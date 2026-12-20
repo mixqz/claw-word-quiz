@@ -32,6 +32,20 @@
 - **테스트**: `tools/test_v40.py` 실패 0 · `tools/test_phase_a.py` 120/120 · `tools/test_phase_b0.py` 111/111
 - 자세한 상태: `docs/v51-status.md`
 
+## Phase B-1 (v5.2) — 영어 파닉스 E1 완성: 30단어 · 음소 8 · 문장 5 · 3과목 복습/기록 (2026-12-21)
+
+B-0 샘플을 **E1 완성 스테이지**로 올렸다. 19단어·11쌍을 그대로 두고 신규 11단어(mat, map, pan, pot, mop, top, box, fox, log, van, fan)를 더해 **30단어 · 최소대립쌍 27쌍**, **음소(GPC) 8개**(a /æ/ · i /ɪ/ · o /ɑ/ · c /k/ · t /t/ · p /p/ · m /m/ · s /s/ — 첫소리 cue 단어로 녹음), **디코더블 문장 5개**(E1 단어 + 사이트워드 a·the·is·on·in·has)를 넣었다.
+
+- **새 파일**: `en-imgdata-e1.js` (76,705B — 신규 클레이 그림 15장 360×360 WebP q55 base64, `window.CWQ_EN_IMG`) · `en-sprite-e1.mp3` 확장(290,298B · 48.285s · 43클립: 단어 30 + 음소 cue 8 + 문장 5, Aoede) · `en-audio-e1.js` 24,970B
+- **그림 19단어**: B-0 재사용 4장(cat·bag·cup·pig) + 신규 15장(en_mat, en_map, en_pan, en_pot, en_mop, en_top, en_box, en_fox, en_log, en_van, en_fan, en_hat, en_dog, en_cot, en_cap) — 나머지 11단어는 색 구분 글자 카드
+- **영어 홈**: 허브 배지 **`E1 완성 · 30단어`** · 활동 3버튼 — **소리·글자(음소 8)** · **단어 듣기(30단어 · 최소대립쌍, 10문제)** · **짧은 문장(5문장)** · **오디오 점검 도구** 접힌 드로어(펼치면 B-0 진단 버튼 그대로) · 모든 문제에 `다시 듣기` + `느리게 0.75x`
+- **복습 탭 3과목**: 국어 + 수학 + **영어 복습**(`cwen_card_en:w:<word>` · `en:gpc:<letter>` · `en:s:<sid>`, 라이트너 0→1→3→7→14→30일, 이제 알아요+되돌리기) · 도크 배지 = 세 과목 대기 합계
+- **기록 탭 3과목**: 영어 요약(마스터 % · 판/문제/정답률 · **약한 소리·쌍 TOP 2** · 최근 영어 기록). 한국어 셀렉터는 그대로, 영어는 별도 블록
+- **저장**: `cwen_*` + 공용 `cwq_history_<ts>`(`sub:'en'`) · `cwq_streak` — Maxi 의 기존 14키는 바이트 불변
+- **자산**: `images` 15회(재생성 0) + `speech` 2회(Aoede). 런타임 합계 3,499,264B (3.34MB), 폴더 35파일
+- **테스트**: `tools/test_v40.py` 212/212 · `tools/test_phase_a.py` 120/120 · `tools/test_phase_b0.py` 111/111 · `tools/test_phase_b1.py` 130/130
+- 자세한 상태: `docs/v52-status.md`
+
 ## 핵심 기능
 
 ### 4탭 구조

@@ -4,7 +4,7 @@
  "sampleRate": 22050,
  "channels": 1,
  "bitrateKbps": 48,
- "duration": 19.419,
+ "duration": 48.285,
  "gap": 0.4,
  "lead": 0.12,
  "tail": 0.25,
@@ -141,27 +141,229 @@
    "dur": 0.461,
    "speechStart": 21.899,
    "speechEnd": 22.31
+  },
+  "mat": {
+   "start": 19.569,
+   "end": 20.303,
+   "dur": 0.734,
+   "speechStart": 0.0,
+   "speechEnd": 0.604
+  },
+  "map": {
+   "start": 20.703,
+   "end": 21.342,
+   "dur": 0.639,
+   "speechStart": 1.237,
+   "speechEnd": 1.745
+  },
+  "pan": {
+   "start": 21.742,
+   "end": 22.362,
+   "dur": 0.62,
+   "speechStart": 2.464,
+   "speechEnd": 2.954
+  },
+  "pot": {
+   "start": 22.762,
+   "end": 23.391,
+   "dur": 0.63,
+   "speechStart": 3.723,
+   "speechEnd": 4.223
+  },
+  "mop": {
+   "start": 23.791,
+   "end": 24.386,
+   "dur": 0.595,
+   "speechStart": 4.959,
+   "speechEnd": 5.424
+  },
+  "top": {
+   "start": 24.786,
+   "end": 25.367,
+   "dur": 0.581,
+   "speechStart": 6.182,
+   "speechEnd": 6.633
+  },
+  "box": {
+   "start": 25.767,
+   "end": 26.544,
+   "dur": 0.776,
+   "speechStart": 7.319,
+   "speechEnd": 7.965
+  },
+  "fox": {
+   "start": 26.944,
+   "end": 27.603,
+   "dur": 0.66,
+   "speechStart": 8.585,
+   "speechEnd": 9.115
+  },
+  "log": {
+   "start": 28.003,
+   "end": 28.769,
+   "dur": 0.766,
+   "speechStart": 9.575,
+   "speechEnd": 10.21
+  },
+  "van": {
+   "start": 29.169,
+   "end": 29.77,
+   "dur": 0.6,
+   "speechStart": 10.875,
+   "speechEnd": 11.345
+  },
+  "fan": {
+   "start": 30.17,
+   "end": 30.758,
+   "dur": 0.588,
+   "speechStart": 11.931,
+   "speechEnd": 12.39
   }
  },
- "order": [
-  "cat",
-  "cot",
-  "cap",
-  "cop",
-  "hat",
-  "hot",
-  "bag",
-  "bug",
-  "pin",
-  "pen",
-  "sit",
-  "set",
-  "big",
-  "bed",
-  "bad",
-  "cup",
-  "dog",
-  "dig",
-  "pig"
- ]
+ "phonemes": {
+  "a": {
+   "start": 31.158,
+   "end": 31.923,
+   "dur": 0.765,
+   "speechStart": 12.989,
+   "speechEnd": 13.624
+  },
+  "i": {
+   "start": 32.323,
+   "end": 33.148,
+   "dur": 0.824,
+   "speechStart": 14.243,
+   "speechEnd": 14.937
+  },
+  "o": {
+   "start": 33.548,
+   "end": 34.309,
+   "dur": 0.761,
+   "speechStart": 15.517,
+   "speechEnd": 16.148
+  },
+  "c": {
+   "start": 34.709,
+   "end": 35.294,
+   "dur": 0.585,
+   "speechStart": 16.756,
+   "speechEnd": 17.211
+  },
+  "t": {
+   "start": 35.694,
+   "end": 36.241,
+   "dur": 0.547,
+   "speechStart": 17.951,
+   "speechEnd": 18.368
+  },
+  "p": {
+   "start": 36.641,
+   "end": 37.171,
+   "dur": 0.53,
+   "speechStart": 19.059,
+   "speechEnd": 19.459
+  },
+  "m": {
+   "start": 37.571,
+   "end": 38.167,
+   "dur": 0.597,
+   "speechStart": 20.212,
+   "speechEnd": 20.679
+  },
+  "s": {
+   "start": 38.567,
+   "end": 39.031,
+   "dur": 0.464,
+   "speechStart": 21.286,
+   "speechEnd": 21.7
+  }
+ },
+ "sentences": {
+  "s1": {
+   "start": 39.431,
+   "end": 40.89,
+   "dur": 1.458,
+   "speechStart": 0.0,
+   "speechEnd": 1.298
+  },
+  "s2": {
+   "start": 41.29,
+   "end": 42.902,
+   "dur": 1.612,
+   "speechStart": 2.108,
+   "speechEnd": 3.559
+  },
+  "s3": {
+   "start": 43.302,
+   "end": 44.538,
+   "dur": 1.237,
+   "speechStart": 4.311,
+   "speechEnd": 5.388
+  },
+  "s4": {
+   "start": 44.938,
+   "end": 46.438,
+   "dur": 1.5,
+   "speechStart": 6.466,
+   "speechEnd": 7.806
+  },
+  "s5": {
+   "start": 46.838,
+   "end": 48.036,
+   "dur": 1.198,
+   "speechStart": 8.682,
+   "speechEnd": 9.82
+  }
+ },
+ "order": {
+  "words": [
+   "cat",
+   "cot",
+   "cap",
+   "cop",
+   "hat",
+   "hot",
+   "bag",
+   "bug",
+   "pin",
+   "pen",
+   "sit",
+   "set",
+   "big",
+   "bed",
+   "bad",
+   "cup",
+   "dog",
+   "dig",
+   "pig",
+   "mat",
+   "map",
+   "pan",
+   "pot",
+   "mop",
+   "top",
+   "box",
+   "fox",
+   "log",
+   "van",
+   "fan"
+  ],
+  "phonemes": [
+   "a",
+   "i",
+   "o",
+   "c",
+   "t",
+   "p",
+   "m",
+   "s"
+  ],
+  "sentences": [
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ]
+ }
 }

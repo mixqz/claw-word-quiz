@@ -34,6 +34,7 @@ INTERVALS = [0, 1, 3, 7, 14, 30]
 
 HTML = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
 EN_JS = open(os.path.join(APP, 'en-audio-e1.js'), encoding='utf-8').read()
+EN_IMG_JS = open(os.path.join(APP, 'en-imgdata-e1.js'), encoding='utf-8').read()
 UNITS_JS = open(os.path.join(APP, 'math-units.js'), encoding='utf-8').read()
 ENG_JS = open(os.path.join(APP, 'math-engine.js'), encoding='utf-8').read()
 MOCKDOM = open(os.path.join(TOOLS, 'mockdom.js'), encoding='utf-8').read()
@@ -54,7 +55,9 @@ MATHJS = [UNITS_JS, ENG_JS, EN_JS]
 EC = quickjs.Context()
 EC.eval('var window = globalThis;')
 EC.eval(EN_JS)
+EC.eval(EN_IMG_JS)
 EN = json.loads(EC.eval('JSON.stringify(window.CWEN_AUDIO)'))
+EN_IMG_KEYS = set(json.loads(EC.eval('JSON.stringify(Object.keys(window.CWQ_EN_IMG))')))
 
 # ---- Maxi 기기의 실제 저장값 14개 (2026-12-20 state get) ----
 FIX14 = {
@@ -235,7 +238,7 @@ def rms_of(a, b):
 
 words = EN['words']
 order = sorted(words, key=lambda w: words[w]['start'])
-check('A1.5 19 words indexed in en-audio-e1.js', len(words) == 19, list(words))
+check('A1.5 30 E1 words indexed in en-audio-e1.js', len(words) == 30, list(words))
 bounds_ok = True
 for i, w in enumerate(order):
     c = words[w]
@@ -290,8 +293,9 @@ check('A1.15 zoom/Aoede voice metadata recorded', EN.get('voice') == 'Aoede' and
 # ============================================================================
 print('\n=== B. E1 CONTENT DATA ===')
 EXPECT_WORDS = ['cat', 'cot', 'cap', 'cop', 'hat', 'hot', 'bag', 'bug', 'pin', 'pen', 'sit', 'set',
-                'big', 'bed', 'bad', 'cup', 'dog', 'dig', 'pig']
-check('B1.1 exactly the 19 planned CVC words', sorted(words) == sorted(EXPECT_WORDS), sorted(words))
+                'big', 'bed', 'bad', 'cup', 'dog', 'dig', 'pig',
+                'mat', 'map', 'pan', 'pot', 'mop', 'top', 'box', 'fox', 'log', 'van', 'fan']
+check('B1.1 exactly the 30 planned CVC words (B-0 19 + B-1 11)', sorted(words) == sorted(EXPECT_WORDS), sorted(words))
 cvc_bad = []
 for w, info in words.items():
     if not re.fullmatch(r'[bcdfghjklmnpqrstvwxyz][aeiou][bcdfghjklmnpqrstvwxyz]', w):
@@ -308,7 +312,7 @@ check('B1.3 vowel guide covers a/e/i/o/u with IPA + Korean hint',
       set(vg.keys()) == {'a', 'e', 'i', 'o', 'u'} and all(vg[v].get('ipa') and vg[v].get('hint') for v in vg))
 pairs = EN['pairs']
 pair_ids = [p['id'] for p in pairs]
-check('B1.4 11 short-vowel minimal pairs with unique ids', len(pairs) == 11 and len(set(pair_ids)) == 11, pair_ids)
+check('B1.4 27 short-vowel minimal pairs with unique ids', len(pairs) == 27 and len(set(pair_ids)) == 27, pair_ids)
 mp_bad = []
 for p in pairs:
     a, b = p['a'], p['b']
@@ -327,7 +331,7 @@ covered = set()
 for p in pairs:
     covered.add(p['a'])
     covered.add(p['b'])
-check('B1.6 the brief example words are all covered (cat/cot cap/cop hat/hot bag/bug pin/pen sit/set big/bug bed/bad cup dog pig)',
+check('B1.6 every one of the 30 E1 words belongs to at least one minimal pair',
       covered == set(EXPECT_WORDS), sorted(set(EXPECT_WORDS) - covered))
 pairs_lower = {tuple(sorted((p['a'], p['b']))) for p in pairs}
 check('B1.7 requested minimal pairs present as pairs (incl. cup↔cap, dog↔dig, pig↔big)',
@@ -336,8 +340,8 @@ check('B1.7 requested minimal pairs present as pairs (incl. cup↔cap, dog↔dig
            ('big', 'bug'), ('bed', 'bad'), ('cup', 'cap'), ('dog', 'dig'), ('pig', 'big')]))
 qs = EN['questions']
 q_ids = [q['id'] for q in qs]
-check('B1.8 22 questions = both directions of all 11 pairs, unique ids and unique (target, other)',
-      len(qs) == 22 and len(set(q_ids)) == 22 and len({(q['target'], q['other']) for q in qs}) == 22)
+check('B1.8 54 questions = both directions of all 27 pairs, unique ids and unique (target, other)',
+      len(qs) == 54 and len(set(q_ids)) == 54 and len({(q['target'], q['other']) for q in qs}) == 54)
 q_bad = []
 pair_by_id = {p['id']: p for p in pairs}
 for q in qs:
@@ -356,14 +360,16 @@ check('B1.10 round size 10 · slow rate 0.75 · pilot stage E1',
 img_keys = set()
 for s in IMGDATA:
     img_keys |= set(re.findall(r'window\.CWQ_IMG\["([^"]+)"\]', s))
-reused = {w: words[w]['img'] for w in words if words[w].get('img')}
+reused = {w: words[w]['img'] for w in words if words[w].get('img') and words[w]['img'] in img_keys}
+newed = {w: words[w]['img'] for w in words if words[w].get('img') and words[w]['img'] not in img_keys}
 expected_reused = {'cat': 'mama_cat_v3', 'bag': 'school_bag_v4', 'cup': 'tea_cup_v3', 'pig': 'pig'}
 check('B1.11 exactly 4 existing clay images reused (cat·bag·cup·pig) and all exist in CWQ_IMG',
       reused == expected_reused and all(k in img_keys for k in reused.values()), reused)
-check('B1.12 other 15 words are letter cards (no img field) — no new images generated',
-      len(reused) == 4 and all(not words[w].get('img') for w in words if w not in expected_reused))
+check('B1.12 15 brand-new clay images (en_*) for 15 words + 11 remaining words are letter cards (no img)',
+      len(newed) == 15 and all(k in EN_IMG_KEYS and k.startswith('en_') for k in newed.values())
+      and len([w for w in words if not words[w].get('img')]) == 11, sorted(newed))
 check('B1.13 no broken image ids referenced anywhere in en-audio-e1.js',
-      all(k in img_keys for k in re.findall(r'"img": "([^"]+)"', EN_JS)))
+      all(k in img_keys or k in EN_IMG_KEYS for k in re.findall(r'"img": "([^"]+)"', EN_JS)))
 
 # ============================================================================
 # C. 정적 런타임 검사
@@ -380,17 +386,17 @@ check('C1.2 no external URLs in index.html / en-audio-e1.js',
 check('C1.3 no alert/confirm/prompt calls in inline', not re.search(r'\b(alert|confirm|prompt)\s*\(', INLINE))
 check('C1.4 key prefixes present: cwen_card_ · cwen_stats; no new cwq_/cwma_ write introduced by English',
       "'cwen_card_'" in INLINE and "'cwen_stats'" in INLINE)
-check('C1.5 en-audio-e1.js compact (< 20KB)', len(EN_JS.encode()) < 20000, len(EN_JS.encode()))
+check('C1.5 en-audio-e1.js compact (< 40KB)', len(EN_JS.encode()) < 40000, len(EN_JS.encode()))
 app_files = []
 for root, dirs, files in os.walk(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 check('C1.6 folder file count still far below 80 limit', len(app_files) < 80, len(app_files))
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in app_files
-                    if f == 'index.html' or f.startswith('imgdata-') or f in
+                    if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-') or f in
                     ('math-units.js', 'math-engine.js', 'en-audio-e1.js', 'en-sprite-e1.mp3'))
 print('  app files: %d · runtime bundle incl. mp3: %d bytes (%.2f MB)' % (len(app_files), runtime_bytes, runtime_bytes / 1024 / 1024))
-check('C1.7 runtime bundle incl. mp3 still under 3.3 MB', runtime_bytes < int(3.3 * 1024 * 1024), runtime_bytes)
+check('C1.7 runtime bundle incl. mp3 and E1 images still under 4.0 MB', runtime_bytes < int(4.0 * 1024 * 1024), runtime_bytes)
 check('C1.8 only 1 new mp3 in the folder (no per-word mp3 files)',
       len([f for f in app_files if f.endswith('.mp3')]) == 1, [f for f in app_files if f.endswith('.mp3')])
 check('C1.9 index has no <video> and no external <script src="http', '<video' not in HTML and 'src="http' not in HTML)
@@ -402,33 +408,36 @@ print('\n=== D. MOCK-DOM: HUB, ENGLISH HOME, SPIKE PANEL ===')
 p = Page(dict(FIX14))
 raw0 = p.jsj('__storageRaw()')
 check('D1.1 load with 14 Maxi keys: zero localStorage writes, byte-identical', p.js('__writeLog()') == '[]' and raw0 == FIX14)
-check('D1.2 hub English card is now a live button "파일럿 · E1 샘플" (no aria-disabled)',
+check('D1.2 hub English card is a live button "E1 완성 · 30단어" (no aria-disabled)',
       p.js('__q(".subject-card[data-subject=\\"en\\"]").tagName') == 'BUTTON'
       and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None
-      and '파일럿 · E1 샘플' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
+      and 'E1 완성 · 30단어' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
-check('D1.3 hub English card: 7 E0~E6 chips with E1 marked live + counts (단어 19개 · 쌍 11개)',
+check('D1.3 hub English card: 7 E0~E6 chips with E1 marked live + counts (단어 30개 · 쌍 27개 · 음소 8개 · 문장 5개)',
       len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[6].startswith('E6')
       and p.js('__q(".subject-card[data-subject=\\"en\\"] .en-chip.is-live").textContent').startswith('E1')
-      and '단어 19개' in p.js('__text(".subject-card[data-subject=\\"en\\"]")')
-      and '쌍 11개' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'), en_chips)
+      and '단어 30개' in p.js('__text(".subject-card[data-subject=\\"en\\"]")')
+      and '쌍 27개' in p.js('__text(".subject-card[data-subject=\\"en\\"]")')
+      and '음소 8개' in p.js('__text(".subject-card[data-subject=\\"en\\"]")')
+      and '문장 5개' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'), en_chips)
 check('D1.4 tap English card opens English home; hub hidden; play/result hidden; no storage write',
       p.js('__click(".subject-card[data-subject=\\"en\\"]")') and p.js('__byId("en-home").hidden') is False
       and p.js('__byId("hub-home").hidden') is True and p.js('__byId("en-play").hidden') is True
       and p.js('__byId("en-result").hidden') is True and p.js('__writeLog()') == '[]')
 head_txt = p.js('__text("#en-head")')
-check('D1.5 English home head: 파일럿 · E1 샘플 label, 10-question start button, sub meta',
-      '파일럿 · E1 샘플' in head_txt and 'E1 샘플 레슨 시작 (10문제)' in p.js('__text("#en-start")')
-      and '한 판 10문제' in head_txt and '단어 19개' in head_txt and '쌍 11개' in head_txt, head_txt)
+check('D1.5 English home head: E1 완성 · 30단어 label + 3 activity mode buttons (소리·글자/단어 듣기/짧은 문장)',
+      'E1 완성 · 30단어' in head_txt and '단어 30' in head_txt and '쌍 27쌍' in head_txt and '문장 5' in head_txt
+      and p.js('!!__byId("en-start-gpc")') and p.js('!!__byId("en-start")') and p.js('!!__byId("en-start-sent")')
+      and '소리·글자' in p.js('__text("#en-start-gpc")') and '단어 듣기' in p.js('__text("#en-start")') and '짧은 문장' in p.js('__text("#en-start-sent")'), head_txt)
 road_ids = p.jsj('__texts("#en-roadmap .en-road-id")')
-check('D1.6 roadmap previews E0~E6 (7 cards): E1 is-now "지금 여기", other 6 "샘플 확인 후 제작 예정"',
+check('D1.6 roadmap previews E0~E6 (7 cards): E1 is-now "지금 여기", other 6 "E1 확인 후 제작 예정"',
       road_ids == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
       and p.js('__q("#en-roadmap .en-road-card.is-now .en-road-id").textContent') == 'E1'
       and '지금 여기' in p.js('__text("#en-roadmap .en-road-card.is-now")')
       and p.js('__qa("#en-roadmap .en-road-card.is-next").length') == 6
-      and all('샘플 확인 후 제작 예정' in t for t in p.jsj('__texts("#en-roadmap .en-road-card.is-next")')), road_ids)
-check('D1.7 roadmap heading says full 600 words come after sample approval',
-      '샘플 확인 후 전체 600단어 제작 예정' in p.js('__text("#en-roadmap")'))
+      and all('E1 확인 후 제작 예정' in t for t in p.jsj('__texts("#en-roadmap .en-road-card.is-next")')), road_ids)
+check('D1.7 roadmap heading says E1 is complete and E0·E2~E6 come after E1 check',
+      'E1 완성 · E0·E2~E6는 E1 확인 후 제작 예정' in p.js('__text("#en-roadmap")'))
 spike_btns = ['en-test-cat', 'en-test-jump', 'en-test-rate', 'en-test-diag']
 check('D1.8 spike panel has all 4 test buttons (개별 cat · 점프 cat→cot→pin→pen · 속도 · 진단) and no TTS button without speechSynthesis',
       all(p.js('!!__byId("%s")' % b) for b in spike_btns)
@@ -474,7 +483,8 @@ p.js('__click("#en-test-diag")')
 diag = p.js('__text("#en-diag-out")')
 check('D2.9 diagnostics show Audio element / MP3 canPlayType / sprite duration & word count',
       'Audio 요소: 있음' in diag and 'MP3 재생: probably' in diag and 'en-sprite-e1.mp3' in diag
-      and ('길이 %.2fs' % EN['duration']) in diag and '단어 19개' in diag and '48kbps' in diag, diag)
+      and ('길이 %.2fs' % EN['duration']) in diag and '단어 30개' in diag and '음소 8개' in diag
+      and '문장 5개' in diag and '48kbps' in diag, diag)
 check('D2.10 diagnostics show Web Speech absent (Android WebView style) and last playback info',
       'Web Speech: 없음' in diag and '지금 속도: 보통 1.0x' in diag and ('마지막 재생: cat @ ' + cat_span) in diag, diag)
 # Web Speech 비교 버튼: 영어 목소리가 있을 때만
@@ -501,11 +511,11 @@ print('\n=== E. MOCK-DOM: E1 SAMPLE LESSON ===')
 p = Page(dict(FIX14))
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
 p.js('__click("#en-start")')
-check('E1.1 start opens English play screen: en-play visible, home panel hidden, 1 / 10, chip E1 샘플',
+check('E1.1 start opens English play screen: en-play visible, home panel hidden, 1 / 10, chip E1 단어',
       p.js('__byId("en-play").hidden') is False and p.js('__byId("screen-home").hidden') is True
       and p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True
       and p.js('__byId("en-play-count").textContent') == '1 / 10'
-      and p.js('__byId("en-play-chip").textContent') == 'E1 샘플')
+      and p.js('__byId("en-play-chip").textContent') == 'E1 단어')
 check('E1.2 is-playing true so sticky next-bar works; prompt asks to listen and choose spelling',
       p.js('document.body.classList.contains("is-playing")') is True
       and '소리를 듣고' in p.js('__byId("en-prompt").textContent'))
@@ -605,9 +615,12 @@ check('E1.22 cwen_stats: rounds 1, answered 10, correct 8, bySkill added up to 1
 all_keys = set(stE.keys())
 new_keys = all_keys - set(FIX14.keys())
 raw1 = p.jsj('__storageRaw()')
-check('E1.23 ONLY cwen_* keys were added (cwen_card_* · cwen_stats); no cwq_*/cwma_* writes at all',
-      all(k.startswith('cwen_') for k in new_keys)
-      and new_keys == set(['cwen_stats'] + ['cwen_card_en:w:' + t for t in {q['target'] for q in round_qs}]), sorted(new_keys))
+check('E1.23 new keys: cwen_card_en:w:* · cwen_stats + shared cwq_history_(sub:en) · cwq_streak only; no cwma_* / no cwq_stats·best·card writes',
+      all(k.startswith('cwen_') or k == 'cwq_streak' or k.startswith('cwq_history_') for k in new_keys)
+      and new_keys == set(['cwen_stats', 'cwq_streak'] + ['cwen_card_en:w:' + t for t in {q['target'] for q in round_qs}]
+                          + [k for k in new_keys if k.startswith('cwq_history_')])
+      and len([k for k in new_keys if k.startswith('cwq_history_')]) == 1
+      and all(v.get('sub') == 'en' for k, v in stE.items() if k.startswith('cwq_history_') and k not in FIX14), sorted(new_keys))
 check('E1.24 all 14 Maxi fixture keys stay byte-identical after an English round',
       all(raw1[k] == FIX14[k] for k in FIX14), [k for k in FIX14 if raw1.get(k) != FIX14[k]])
 res_txt = p.js('__text("#en-result")')
@@ -740,21 +753,31 @@ for _ in range(9):
     p.js('__enPick(true); __byId("btn-next").click();')
 stF = p.jsj('__storage()')
 due_ko = sum(1 for k in FIX14 if k.startswith('cwq_card_') and json.loads(FIX14[k])['due'] <= int(datetime.datetime.now().timestamp() * 1000))
-badge_ok = (p.js('__byId("review-badge").hidden') is True) if due_ko == 0 else (p.js('__byId("review-badge").textContent') == str(due_ko))
-check('F1.1 English wrong answer wrote cwen_card box 0 (due now) at once — review badge still counts Korean/Math only (English ignored)',
+nowF = int(datetime.datetime.now().timestamp() * 1000)
+due_en = sum(1 for k, v in stF.items() if k.startswith('cwen_card_') and v['due'] <= nowF)
+exp_badge = due_ko + due_en
+badge_ok = (p.js('__byId("review-badge").hidden') is True) if exp_badge == 0 else (p.js('__byId("review-badge").textContent') == (str(exp_badge) if exp_badge <= 99 else '99+'))
+check('F1.1 English wrong answer wrote cwen_card box 0 (due now) at once — review badge now sums Korean + Math + English due',
       badge_ok and c_after_wrong['box'] == 0 and c_after_wrong['wrongCount'] == 1
       and abs(c_after_wrong['due'] - p.js('Date.now()')) < 60000
-      and any(k.startswith('cwen_card_') for k in stF), (c_after_wrong, due_ko, p.js('__byId("review-badge").textContent')))
+      and any(k.startswith('cwen_card_') for k in stF), (c_after_wrong, due_ko, due_en, p.js('__byId("review-badge").textContent')))
 p.js('__click(".dock-btn[data-tab=\\"review\\"]")')
 rev_txt = p.js('__text("#view-review")')
-check('F1.2 Korean review tab shows only the 2 fixture Korean cards — English pilot cards never leak into review',
-      p.js('__qa("#view-review .srs-card").length') == 2 and 'cwen' not in rev_txt
-      and 'cat' not in rev_txt and 'cot' not in rev_txt and 'pin' not in rev_txt
-      and (p.js('__byId("btn-review-all").disabled') is (due_ko == 0)), rev_txt[:120])
+check('F1.2 Korean review groups keep the 2 fixture Korean cards, and the English review block lists the due English cards',
+      p.js('__qa("#view-review .srs-group .srs-card").length') == 2 and 'cwen' not in rev_txt
+      and p.js('!!__byId("en-review-block")')
+      and p.js('__qa("#en-review-block .en-srs-card").length') == len([k for k in stF if k.startswith('cwen_card_')])
+      and (('지금 복습할 영어 카드가 ' + str(due_en) + '개 있어요') in p.js('__text("#en-review-block")') if due_en > 0
+           else '지금 복습할 영어 카드가 없어요' in p.js('__text("#en-review-block")'))
+      and (p.js('__byId("btn-en-review-all").disabled') is (due_en == 0))
+      and (p.js('__byId("btn-review-all").disabled') is (due_ko == 0)), (due_en, rev_txt[:160]))
 p.js('__click(".dock-btn[data-tab=\\"records\\"]")')
-check('F1.3 records tab still shows fixture Korean summary only (8판 · 59문제 · 51 정답; English not mixed in)',
+check('F1.3 records keeps Korean summary selectors intact (8판 · 59문제 · 86%) and adds a separate English summary block with 1 round',
       p.jsj('__texts("#view-records .stat strong")') == ['8', '59', '86%']
-      and p.js('__qa("#view-records .hist-row").length') == 8)
+      and p.js('__qa("#view-records .hist-row").length') == 8
+      and p.js('!!__byId("en-records-block")')
+      and p.js('__qa("#en-records-block .en-hist-row").length') == 1
+      and p.jsj('__texts("#en-records-block .en-stat strong")')[0] == '1')
 # 국어 한 판이 그대로 동작 + 기존 키 의미 불변
 p.js('__click(".dock-btn[data-tab=\\"today\\"]")')
 p.js('__click("#ko-back")')
@@ -776,8 +799,10 @@ check('F2.2 Korean round finishes and advances cwq_stats from fixture (rounds 8-
 check('F2.3 existing 14 fixture keys (except cwq_stats via Korean round) untouched; English cwen_* keys preserved',
       all(rawF2[k] == FIX14[k] for k in FIX14 if k != 'cwq_stats')
       and any(k.startswith('cwen_card_') for k in stF2) and stF2.get('cwen_stats', {}).get('rounds') == 1)
-check('F2.4 English round did NOT add any cwq_history_* entry (still 8 legacy + 1 new Korean = 9)',
-      len([k for k in stF2 if k.startswith('cwq_history_')]) == 9)
+check('F2.4 English round added one cwq_history_ entry with sub:en (8 legacy + 1 en + 1 ko = 10)',
+      len([k for k in stF2 if k.startswith('cwq_history_')]) == 10
+      and len([k for k in stF2 if k.startswith('cwq_history_') and k not in FIX14 and stF2[k].get('sub') == 'en']) == 1
+      and len([k for k in stF2 if k.startswith('cwq_history_') and k not in FIX14 and stF2[k].get('sub') == 'ko']) == 1)
 check('F2.5 Korean history entry carries sub:ko as before', any(v.get('sub') == 'ko' for k, v in stF2.items()
                                                                 if k.startswith('cwq_history_') and k not in FIX14))
 

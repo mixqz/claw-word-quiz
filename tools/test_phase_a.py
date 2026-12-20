@@ -483,11 +483,11 @@ check('D1.2 storage is byte-identical to the 14-key fixture after load', raw0 ==
 check('D1.3 hub landing visible by default (subject null), ko/ma panels hidden',
       p.js('__byId("hub-home").hidden') is False and p.js('__byId("ko-home").hidden') is True and p.js('__byId("ma-home").hidden') is True)
 check('D1.4 3 subject cards (국어/수학/영어)', p.js('__qa("#subject-grid .subject-card").length') == 3)
-check('D1.5 Korean/math hub cards live; English card is now the live 파일럿 · E1 샘플 pilot (Phase B-0)',
+check('D1.5 Korean/math hub cards live; English card is now the live E1 완성 · 30단어 stage (Phase B-1)',
       p.js('!!__q(".subject-card[data-subject=\\"ko\\"]") && !!__q(".subject-card[data-subject=\\"ma\\"]")')
       and p.js('!!__q("button.subject-card[data-subject=\\"en\\"]")')
       and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None
-      and '파일럿 · E1 샘플' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
+      and 'E1 완성 · 30단어' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
 check('D1.6 English card previews E0~E6 (7 chips, E1 live) without broken links (no <a>)',
       len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[6].startswith('E6')
@@ -502,7 +502,7 @@ check('D1.8 band chips: 만 5세 ~ 초3 (6) · default suggested 초1 without wr
 check('D1.9 daily cap indicator shown (g1 default 15분), no countdown timer anywhere',
       '15분 기준' in p.js('__text("#hub-today")') and '타이머로 재촉하지 않아요' in p.js('__text("#hub-today")')
       and 'setInterval' not in INLINE and 'countdown' not in INLINE.lower())
-check('D1.10 tapping the English card opens the E1 pilot home with zero storage writes',
+check('D1.10 tapping the English card opens the E1 home with zero storage writes',
       p.js('__click(".subject-card[data-subject=\\"en\\"]")') is True
       and p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True
       and p.js('__byId("en-start") !== null') and p.js('__storageRaw().cwq_band') is None
