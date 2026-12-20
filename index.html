@@ -1683,6 +1683,333 @@ body:not(.is-playing) .next-bar{ display: none !important; }
 }
 .dex-more[hidden]{ display: none; }
 
+/* ==========================================================================
+   Phase A (v5.0) 추가분 — 과목 허브 · 수학 연산 26유닛 · SVG 조작물 · 부모 요약 확장
+   기존 클레이 색 변수(--card, --ink, --primary …)를 그대로 쓴다.
+   ========================================================================== */
+
+/* ---------- 허브: 인사 · 밴드 고르기 ---------- */
+.hub-head{ margin: 2px 2px 10px; }
+.hub-title{
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(25px, 6vw, 31px);
+  line-height: 1.15;
+}
+.hub-sub{ margin: 5px 0 0; font-size: 13px; font-weight: 700; color: var(--ink-soft); line-height: 1.45; }
+.band-row{
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 2px 2px 8px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+}
+.band-row::-webkit-scrollbar{ display: none; }
+.band-chip{
+  flex: none;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 3px 0 var(--edge), 0 5px 8px var(--shadow), inset 0 2px 0 var(--hi);
+  transition: transform .15s ease;
+}
+.band-chip:active{ transform: translateY(2px); }
+.band-chip.is-on{
+  background: var(--primary);
+  color: var(--primary-ink);
+  box-shadow: 0 3px 0 var(--primary-edge), 0 5px 8px var(--shadow);
+}
+
+/* ---------- 허브: 과목 카드 3장 ---------- */
+.subject-grid{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
+.subject-card{
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 28px;
+  text-align: left;
+  color: var(--ink);
+  font-family: inherit;
+}
+button.subject-card:active{
+  transform: translateY(4px) scale(.99);
+  box-shadow: 0 2px 0 var(--edge), 0 6px 10px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.subject-glyph{
+  flex: none;
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 1;
+  color: #FFFFFF;
+  box-shadow: 0 5px 0 var(--edge), inset 0 2px 0 rgba(255,255,255,.32);
+  transform: rotate(-3deg);
+}
+.glyph-ko{ background: var(--primary); box-shadow: 0 5px 0 var(--primary-edge), inset 0 2px 0 rgba(255,255,255,.32); }
+.glyph-ma{ background: #2F8C6E; box-shadow: 0 5px 0 #1B5B46, inset 0 2px 0 rgba(255,255,255,.32); }
+.glyph-en{ background: #6C7FC0; box-shadow: 0 5px 0 #44548A, inset 0 2px 0 rgba(255,255,255,.32); font-size: 27px; }
+.subject-info{ flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 5px; }
+.subject-top{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.subject-name{ font-family: var(--font-display); font-size: 24px; line-height: 1.05; }
+.subject-go{
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-ink);
+  box-shadow: 0 3px 0 var(--primary-edge), inset 0 2px 0 rgba(255,255,255,.24);
+}
+.subject-go svg{ width: 18px; height: 18px; display: block; }
+.subject-desc{ font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+.subject-meta{ font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+.subject-card.is-soon{ opacity: .86; box-shadow: 0 5px 0 var(--edge), 0 10px 16px var(--shadow), inset 0 2px 0 var(--hi); }
+.subject-card.is-soon:active{ transform: translateY(2px); }
+.soon-chip{ background: var(--hard-bg); color: var(--hard-ink); }
+.en-row{ display: flex; flex-wrap: wrap; gap: 4px; }
+.en-chip{
+  display: inline-flex;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ---------- 허브: 오늘 현황 · 하루 상한 ---------- */
+.hub-today{ padding: 15px 15px 13px; border-radius: 28px; display: flex; flex-direction: column; gap: 7px; }
+.hub-today-top{ display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hub-today-top strong{ font-family: var(--font-display); font-weight: 400; font-size: 19px; }
+.hub-today-sub{ font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.hub-due-line{ margin: 0; font-size: 13.5px; font-weight: 700; line-height: 1.5; }
+.cap-note{ margin: 0; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.5; }
+.cap-note.is-done{ font-family: var(--font-display); font-size: 16px; color: var(--primary); }
+.cap-row{ display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.cap-label{ font-size: 11.5px; font-weight: 800; color: var(--ink-soft); margin-right: 2px; }
+.cap-chip{
+  min-height: 38px;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 12.5px;
+  box-shadow: 0 2px 0 var(--edge);
+}
+.cap-chip.is-on{ background: var(--primary); color: var(--primary-ink); box-shadow: 0 2px 0 var(--primary-edge); }
+
+/* ---------- 과목 홈 공통: 뒤로 가기 ---------- */
+.subject-back{
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 0 10px;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 13.5px;
+  box-shadow: 0 3px 0 var(--edge), 0 6px 10px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.subject-back:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+
+/* ---------- 수학 홈 ---------- */
+.ma-head-card{ padding: 16px; border-radius: 30px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ma-head-top{ display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ma-head-title{ margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.15; }
+.ma-head-sub{ margin: 4px 0 0; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.ma-head-actions{ display: flex; flex-direction: column; gap: 10px; }
+.ma-head-actions .btn-primary, .ma-head-actions .btn-2{ width: 100%; }
+.ma-head-meta{ margin: 0; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.ma-chip{ background: #DDF1E8; color: #17553F; }
+@media (prefers-color-scheme: dark){
+  .ma-chip{ background: #1D3B2F; color: #BFEFD3; }
+}
+.ma-unit-grid{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; margin-bottom: 14px; }
+.ma-unit{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 13px;
+  border: none;
+  border-radius: 26px;
+  text-align: left;
+  color: var(--ink);
+  font-family: inherit;
+}
+.ma-unit:active{
+  transform: translateY(4px) scale(.99);
+  box-shadow: 0 2px 0 var(--edge), 0 6px 10px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.ma-unit.is-band{
+  background: linear-gradient(180deg, var(--card), var(--card));
+  box-shadow: 0 7px 0 var(--primary), 0 16px 26px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.ma-unit-no{
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--card-2);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 19px;
+  box-shadow: 0 3px 0 var(--edge);
+}
+.ma-unit.is-band .ma-unit-no{ background: var(--primary); color: var(--primary-ink); box-shadow: 0 3px 0 var(--primary-edge); }
+.ma-unit-body{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.ma-unit-top{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ma-unit-title{ font-family: var(--font-display); font-size: 18px; line-height: 1.2; }
+.ma-unit-std{ font-size: 11px; font-weight: 700; color: var(--ink-soft); overflow-wrap: anywhere; }
+.ma-unit-meta{ font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+.ma-band-tag, .ma-due-dot{
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ma-band-tag{ background: var(--easy-bg); color: var(--easy-ink); }
+.ma-due-dot{ background: var(--review-bg); color: var(--review-ink); }
+
+/* ---------- 수학 풀이 화면 ---------- */
+.ma-stage{
+  margin: 0 auto;
+  width: min(100%, 440px);
+  padding: 12px;
+  border-radius: 32px;
+  background: var(--frame);
+  box-shadow: 0 8px 0 var(--frame-edge), 0 18px 26px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.ma-stage.pop{ animation: pop .5s cubic-bezier(.34,1.56,.64,1); }
+.ma-stage.wobble{ animation: wobble .45s ease; }
+.ma-svg{ width: 100%; height: auto; display: block; max-height: 300px; }
+.ma-choices{ gap: 10px; }
+.ma-choice{ min-height: 60px; padding: 9px 16px; font-size: clamp(22px, 7vw, 30px); letter-spacing: 0; }
+.ma-choice-text{ word-break: keep-all; }
+.ma-fb-steps{ margin: 7px 0 8px; padding-left: 20px; font-size: 14.5px; font-weight: 700; line-height: 1.55; }
+.ma-fb-steps li{ margin: 2px 0; }
+.ma-fb-tag{ margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.5; opacity: .95; }
+.ma-fb-reveal{ margin: 10px auto 0; max-width: 260px; }
+.ma-res-mist{ align-items: flex-start; }
+.ma-res-mist-text{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ma-res-mist-text b{ font-family: var(--font-display); font-weight: 400; font-size: 17px; line-height: 1.3; color: var(--ink); }
+.ma-res-mist-text span{ font-size: 12px; font-weight: 700; color: var(--ink-soft); line-height: 1.4; }
+
+/* ---------- 복습: 수학 묶음 ---------- */
+.ma-srs-group{ margin: 26px 0 6px; padding-top: 16px; border-top: 3px dashed var(--edge); }
+.ma-srs-head{ display: flex; align-items: center; gap: 10px; margin: 0 2px 4px; }
+.ma-count{ font-size: 13px; }
+.ma-srs-meta{ margin: 0 2px 12px; font-size: 12.5px; font-weight: 800; color: var(--ink-soft); }
+.ma-srs-title{ font-family: var(--font-display); font-size: 19px; line-height: 1.2; }
+.ma-srs-sub{ margin: 18px 2px 10px; font-family: var(--font-display); font-weight: 400; font-size: 18px; }
+.ma-srs-card .srs-ctx{ font-size: 12px; }
+.ma-srs-group .srs-card{ margin-bottom: 2px; }
+
+/* ---------- 기록: 수학 부모 요약 ---------- */
+.ma-records-block{ margin-top: 6px; }
+.ma-parent-card{ margin-bottom: 18px; }
+.ma-weak-box{ padding: 12px 13px; border-radius: 20px; background: var(--card-2); }
+.ma-weak-box h3{ margin: 0 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.ma-weak-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgba(120,80,35,.12);
+}
+.ma-weak-row:first-of-type{ border-top: none; }
+.ma-weak-info{ min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ma-weak-name{ font-weight: 800; font-size: 14px; }
+.ma-weak-desc{ font-size: 12px; font-weight: 700; color: var(--ink-soft); line-height: 1.45; }
+.ma-err-count{ font-size: 11px; font-weight: 800; color: var(--primary); margin-left: 3px; }
+.ma-weak-go{
+  flex: none;
+  min-height: 40px;
+  padding: 7px 13px;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: 0 3px 0 var(--primary-edge);
+}
+.ma-weak-go:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--primary-edge); }
+.ma-weak-none{ margin: 0; font-size: 13px; font-weight: 700; color: var(--ink-soft); line-height: 1.5; }
+.ma-rec-line{ margin: 8px 0 0; font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.5; }
+.ma-stat-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.ma-stat strong{ display: block; font-family: var(--font-display); font-weight: 400; font-size: 27px; line-height: 1.2; }
+.ma-stat span{ font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.ma-urow{ padding: 8px 0; border-top: 1px solid rgba(120,80,35,.1); }
+.ma-urow-top{ display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.ma-urow-name{ font-family: var(--font-display); font-size: 15px; }
+.ma-urow-meta{ font-size: 11px; font-weight: 800; color: var(--ink-soft); text-align: right; }
+.ma-urow-bars{ display: flex; flex-direction: column; gap: 4px; }
+.ma-pbar{
+  display: block;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--track);
+  overflow: hidden;
+  box-shadow: inset 0 2px 2px rgba(90,55,20,.12);
+}
+.ma-pbar i{ display: block; height: 100%; border-radius: 999px; }
+.ma-pbar.acc i{ background: linear-gradient(180deg, var(--bar-hi), var(--bar)); }
+.ma-pbar.mas i{ background: linear-gradient(180deg, #57c08f, var(--green)); }
+.ma-hist-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 15px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.ma-hist-when{ display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.ma-hist-empty{ list-style: none; padding: 14px; text-align: center; font-size: 13px; font-weight: 700; color: var(--ink-soft); }
+
+@media (min-width: 720px){
+  .subject-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .subject-card{ flex-direction: column; align-items: flex-start; }
+  .ma-unit-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ma-hist-when{ flex-direction: row; align-items: center; gap: 10px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .ma-stage.pop, .ma-stage.wobble{ animation: none; }
+}
+
 </style>
 </head>
 <body>
@@ -1700,16 +2027,29 @@ body:not(.is-playing) .next-bar{ display: none !important; }
     </button>
   </header>
 
-  <section id="view-today" class="view" aria-label="오늘의 낱말 퀴즈">
+  <section id="view-today" class="view" aria-label="오늘의 학습">
     <div id="screen-home">
-      <div class="summary-strip" id="summary-strip"></div>
+      <div id="hub-home" aria-label="과목 허브">
+        <div id="hub-greet"></div>
+        <div class="subject-grid" id="subject-grid"></div>
+        <div id="hub-today" class="hub-today clay"></div>
+      </div>
+      <div id="ko-home" hidden>
+        <button type="button" class="subject-back" id="ko-back">← 과목 고르기</button>
+        <div class="summary-strip" id="summary-strip"></div>
 
-      <h3 class="section-title">난이도별 한 판 <span class="section-sub">한 판 10문제 · 3~5분</span></h3>
-      <div class="level-grid" id="level-grid"></div>
+        <h3 class="section-title">난이도별 한 판 <span class="section-sub">한 판 10문제 · 3~5분</span></h3>
+        <div class="level-grid" id="level-grid"></div>
 
-      <h3 class="section-title" style="margin-top:22px">오류 유형 집중 모드 <span class="section-sub">헷갈리는 유형만 골라서</span></h3>
-      <p class="levels-note" id="levels-note">낱말 상자에 지금 1,000개의 낱말이 들어 있어요</p>
-      <div class="cat-grid" id="cat-grid"></div>
+        <h3 class="section-title" style="margin-top:22px">오류 유형 집중 모드 <span class="section-sub">헷갈리는 유형만 골라서</span></h3>
+        <p class="levels-note" id="levels-note">낱말 상자에 지금 1,000개의 낱말이 들어 있어요</p>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+      <div id="ma-home" hidden>
+        <button type="button" class="subject-back" id="ma-back">← 과목 고르기</button>
+        <div id="ma-head"></div>
+        <div id="ma-units"></div>
+      </div>
     </div>
 
     <div id="screen-play" hidden>
@@ -1745,6 +2085,32 @@ body:not(.is-playing) .next-bar{ display: none !important; }
     </div>
 
     <div id="screen-result" hidden></div>
+
+    <div id="ma-play" hidden>
+      <div class="play-top">
+        <button type="button" class="ghost-btn" id="ma-btn-quit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+          그만두기
+        </button>
+        <div class="play-meta">
+          <span class="chip ma-chip" id="ma-play-chip">수학</span>
+          <span class="play-count" id="ma-play-count">1 / 8</span>
+        </div>
+      </div>
+      <div class="progress" id="ma-progress" role="progressbar" aria-label="수학 진행률" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <div class="progress-fill" id="ma-progress-fill"></div>
+      </div>
+      <div class="quiz-grid">
+        <div id="ma-stage"></div>
+        <div class="quiz-side">
+          <p class="q-prompt" id="ma-prompt">?</p>
+          <div class="choices ma-choices" id="ma-choices"></div>
+          <div class="feedback" id="ma-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ma-result" hidden></div>
   </section>
 
   <section id="view-review" class="view" aria-label="복습" hidden></section>
@@ -1796,16 +2162,30 @@ body:not(.is-playing) .next-bar{ display: none !important; }
 <script src="imgdata-14.js"></script>
 <script src="imgdata-15.js"></script>
 <script src="imgdata-16.js"></script>
+<script src="math-units.js"></script>
+<script src="math-engine.js"></script>
 <script>
 (function(){
   'use strict';
 
   var CWQ_IMG = window.CWQ_IMG || {};
+  var MA = window.CWM || null;             // 수학 연산 엔진 (math-engine.js)
+  var MA_META = window.CWM_UNITS || null;  // 수학 26유닛 데이터 (math-units.js)
 
   /* ============ 크기와 저장 규칙 ============ */
   var ROUND_SIZE = 10;       // 한 판에 뽑는 문제 수 (낱말이 더 적으면 있는 만큼)
   var REVIEW_MAX = 10;       // 복습 한 판 최대 문제 수
-  var HISTORY_CAP = 20;      // 보관하는 최근 기록 수
+  var HISTORY_CAP = 60;      // 보관하는 최근 기록 수 (v4.0의 20판 → Phase A에서 60판으로, 기존 20판은 삭제하지 않는다)
+  var HISTORY_SHOW = 20;     // 기록 화면에 보여 주는 최근 판 수
+  var KEY_BAND = 'cwq_band';        // 공통: 연령·학년 밴드 'age5|age6|age7|g1|g2|g3'
+  var KEY_CAP = 'cwq_cap_min';      // 공통: 하루 상한(분) '10|15|20'
+  var KEY_MA_CARD = 'cwma_card_';   // 수학 SRS 카드: cwma_card_<스킬 id> (예: cwma_card_ma:s:add2_carry.ones)
+  var KEY_MA_STATS = 'cwma_stats';
+  var KEY_MA_ERR = 'cwma_err_';     // 오류 태그별 누적: cwma_err_<tag>
+  var KEY_MA_BEST = 'cwma_best_';   // 유닛별 최고: cwma_best_<unitId>
+  var DEFAULT_BAND = 'g1';          // 안 골랐을 때 추천 밴드 (저장소에는 쓰지 않음)
+  var MA_REVIEW_MAX = 8;            // 수학 복습 한 판 최대 문제 수
+  var MIN_PER_ROUND = 4;            // 하루 상한 안내용 어림 시간(판당 3~5분의 가운데)
   var KEY_CARD = 'cwq_card_';        // 낱말별 SRS 상자: cwq_card_<id>
   var KEY_WRONG = 'cwq_wrong_';      // 예전 오답노트 키 (읽기 전용 호환)
   var KEY_HISTORY = 'cwq_history_';  // 한 판 기록: cwq_history_<ts>
@@ -3096,10 +3476,27 @@ body:not(.is-playing) .next-bar{ display: none !important; }
         if (!k || k.indexOf(KEY_HISTORY) !== 0) continue;
         var v = readJSON(k);
         if (!v || typeof v !== 'object') continue;
+        var isMa = (v.sub === 'ma') || (typeof v.mode === 'string' && v.mode.indexOf('ma-') === 0);
+        if (isMa){
+          var mm = (v.mode === 'ma-review' || v.mode === 'ma-mix') ? v.mode : 'ma-unit';
+          arr.push({
+            key: k,
+            t: +v.t || 0,
+            sub: 'ma',
+            mode: mm,
+            unit: (MA && MA.unitById(v.unit)) ? v.unit : null,
+            level: null,
+            cat: null,
+            score: Math.max(0, +v.score || 0),
+            total: Math.max(0, +v.total || 0)
+          });
+          continue;
+        }
         var mode = (v.mode === 'review' || v.mode === 'cat') ? v.mode : 'level';
         arr.push({
           key: k,
           t: +v.t || 0,
+          sub: 'ko',
           mode: mode,
           level: LEVELS[v.level] ? v.level : 'easy',
           cat: CATS[v.cat] ? v.cat : null,
@@ -3170,8 +3567,12 @@ body:not(.is-playing) .next-bar{ display: none !important; }
   /* ============ 화면 상태 ============ */
   var state = {
     tab: 'today',
-    screen: 'home',   // home | play | result
+    screen: 'home',   // home | play | result (국어)
+    subject: null,    // null(허브) | 'ko' | 'ma'
+    maScreen: null,   // null | 'play' | 'result' (수학)
     round: null,
+    maRound: null,
+    maResult: null,
     undoFn: null
   };
   var dexCatFilter = 'all';
@@ -3181,6 +3582,9 @@ body:not(.is-playing) .next-bar{ display: none !important; }
   var DEX_PAGE = 120;  // 도감에서 한 번에 그리는 타일 수 (1,000개도 첫 화면이 가볍게)
   var dexLimit = DEX_PAGE;   // 지금까지 그린 타일 수 ('더 보기'로 늘어난다)
   var toastTimer = null;
+
+  // 테스트 하네스가 현재 진행 상태를 읽을 수 있게 열어 둔다 (읽기 전용, 민감정보 없음)
+  try { window.CWQ_TEST = { state: function(){ return state; } }; } catch (e) {}
 
   /* TTS는 지원하는 기기에서만, 그리고 ㅐ/ㅔ 소리 변별에 쓰면 안 되는 모음 문제(vowel)에는 쓰지 않는다. */
   var HAS_TTS = false;
@@ -3292,20 +3696,42 @@ body:not(.is-playing) .next-bar{ display: none !important; }
   }
 
   function syncChrome(){
-    document.body.classList.toggle('is-playing', state.tab === 'today' && state.screen === 'play');
+    document.body.classList.toggle('is-playing', state.tab === 'today' && (state.screen === 'play' || state.maScreen === 'play'));
+  }
+
+  // 오늘 탭 안의 화면(허브·국어 홈·수학 홈·국어 풀이/결과·수학 풀이/결과)을 한곳에서 보여 준다.
+  function syncScreens(){
+    var homeShown = (state.screen === 'home' && !state.maScreen);
+    $('screen-home').hidden = !homeShown;
+    $('screen-play').hidden = (state.screen !== 'play');
+    $('screen-result').hidden = (state.screen !== 'result');
+    $('ma-play').hidden = (state.maScreen !== 'play');
+    $('ma-result').hidden = (state.maScreen !== 'result');
+    if ($('hub-home')) $('hub-home').hidden = (state.subject !== null);
+    if ($('ko-home')) $('ko-home').hidden = (state.subject !== 'ko');
+    if ($('ma-home')) $('ma-home').hidden = (state.subject !== 'ma');
+    syncChrome();
   }
 
   function showQuizScreen(name){
     state.screen = name;
     if (name !== 'play') stopSpeech();
-    $('screen-home').hidden = (name !== 'home');
-    $('screen-play').hidden = (name !== 'play');
-    $('screen-result').hidden = (name !== 'result');
+    if (name === 'play') state.maScreen = null;
     if (name !== 'play'){
       var nb = $('next-bar');
       if (nb){ nb.hidden = true; nb.innerHTML = ''; }
     }
-    syncChrome();
+    syncScreens();
+  }
+
+  function showMaScreen(name){
+    state.maScreen = name || null;
+    if (state.maScreen) state.screen = 'home';
+    if (name !== 'play'){
+      var nb = $('next-bar');
+      if (nb){ nb.hidden = true; nb.innerHTML = ''; }
+    }
+    syncScreens();
   }
 
   function showTab(tab){
@@ -3323,7 +3749,7 @@ body:not(.is-playing) .next-bar{ display: none !important; }
       }
     }
     if (tab === 'today'){
-      if (state.screen === 'home') renderToday();
+      if (state.screen === 'home' && !state.maScreen) renderToday();
     } else if (tab === 'review'){
       renderReview();
     } else if (tab === 'dex'){
@@ -3337,7 +3763,7 @@ body:not(.is-playing) .next-bar{ display: none !important; }
   }
 
   function updateReviewBadge(){
-    var n = dueItems().length;
+    var n = dueItems().length + (MA ? maDueItems().length : 0);
     var b = $('review-badge');
     if (!b) return n;
     if (n > 0){
@@ -3352,6 +3778,7 @@ body:not(.is-playing) .next-bar{ display: none !important; }
 
   /* ============ 색종이 조각 & 꿀렁 애니메이션 ============ */
   function burstTarget(){
+    if (state.maScreen === 'play') return $('ma-frame') || $('card-stage');
     return $('photo-frame') || $('card-stage');
   }
 
@@ -3502,6 +3929,8 @@ body:not(.is-playing) .next-bar{ display: none !important; }
       '</button>';
     }
     cg.innerHTML = ch;
+    renderHubPanels();
+    syncScreens();
   }
 
   /* ============ 한 판 만들기 ============ */
@@ -3529,6 +3958,7 @@ body:not(.is-playing) .next-bar{ display: none !important; }
       locked: false,
       done: false
     };
+    state.maScreen = null;
     hideToast();
     showTab('today');
     showQuizScreen('play');
@@ -3538,6 +3968,7 @@ body:not(.is-playing) .next-bar{ display: none !important; }
 
   function startLevel(level){
     if (!LEVELS[level]) return;
+    state.subject = 'ko';
     var pool = [];
     for (var i = 0; i < QUESTIONS.length; i++){ if (QUESTIONS[i].level === level) pool.push(QUESTIONS[i]); }
     launchRound({ mode: 'level', level: level }, pool);
@@ -3545,6 +3976,7 @@ body:not(.is-playing) .next-bar{ display: none !important; }
 
   function startCat(cat){
     if (!CATS[cat]) return;
+    state.subject = 'ko';
     var pool = [];
     for (var i = 0; i < QUESTIONS.length; i++){ if (QUESTIONS[i].cat === cat) pool.push(QUESTIONS[i]); }
     launchRound({ mode: 'cat', cat: cat }, pool);
@@ -3784,7 +4216,7 @@ body:not(.is-playing) .next-bar{ display: none !important; }
     }
 
     saveStatsFromRound(r);
-    addHistory({ mode: r.mode, level: r.level, cat: r.cat, score: score, total: total });
+    addHistory({ mode: r.mode, level: r.level, cat: r.cat, score: score, total: total, sub: 'ko' });
     touchStreak();
 
     var res = {
@@ -3904,9 +4336,12 @@ body:not(.is-playing) .next-bar{ display: none !important; }
     var cards = readCards();
     var now = Date.now();
     var ids = Object.keys(cards);
+    var maCards = MA ? readMaCards() : {};
+    var maDue = MA ? maDueItems(maCards, now) : [];
+    var maTotal = Object.keys(maCards).length;
     updateReviewBadge();
 
-    if (!ids.length){
+    if (!ids.length && !maTotal){
       box.innerHTML =
         '<div class="page-head"><h2 class="page-title">복습</h2></div>' +
         '<div class="empty-card clay">' +
@@ -3950,20 +4385,22 @@ body:not(.is-playing) .next-bar{ display: none !important; }
       : '오늘 복습할 낱말은 다 끝났어요. 새 낱말은 오늘 화면에서 풀어 보세요.';
 
     box.innerHTML =
-      '<div class="page-head"><h2 class="page-title">복습</h2><span class="count-pill">' + ids.length + '개 낱말</span></div>' +
+      '<div class="page-head"><h2 class="page-title">복습</h2><span class="count-pill">' + ids.length + '개 낱말' + (maTotal ? ' · 수학 ' + maTotal + '개 스킬' : '') + '</span></div>' +
       '<div class="review-cta clay">' +
         '<div class="review-cta-text"><strong>' + (dueN > 0 ? '지금 복습할 낱말이 ' + dueN + '개 있어요' : '지금 복습할 낱말이 없어요') + '</strong><span>' + sub + '</span></div>' +
         '<button type="button" class="btn-primary" id="btn-review-all"' + (dueN === 0 ? ' disabled' : '') + '>복습 시작하기' + (dueN > 0 ? ' (' + roundN + '문제)' : '') + '</button>' +
       '</div>' +
       '<section class="srs-group"><h3 class="srs-head">지금 복습할 낱말 <span class="srs-n">' + dueN + '개</span></h3><div class="srs-grid">' + dueHTML + '</div></section>' +
       '<section class="srs-group"><h3 class="srs-head">익히는 중 (박스 1~4) <span class="srs-n">' + learning.length + '개</span></h3><div class="srs-grid">' + learnHTML + '</div></section>' +
-      '<section class="srs-group"><h3 class="srs-head">마스터 (30일) <span class="srs-n">' + master.length + '개</span></h3><div class="srs-grid">' + masterHTML + '</div></section>';
+      '<section class="srs-group"><h3 class="srs-head">마스터 (30일) <span class="srs-n">' + master.length + '개</span></h3><div class="srs-grid">' + masterHTML + '</div></section>' +
+      (MA ? maReviewHtml(maCards, maDue, now) : '');
 
     $('btn-review-all').onclick = startReview;
     var mbs = box.querySelectorAll('[data-master]');
     for (var m = 0; m < mbs.length; m++){
       mbs[m].onclick = function(){ masterWord(this.getAttribute('data-master')); };
     }
+    if (MA) bindMaReview(box);
   }
 
   function masterWord(id){
@@ -4258,6 +4695,11 @@ body:not(.is-playing) .next-bar{ display: none !important; }
     var masterPct = Math.round(mastered / totalWords * 100);
     var accPct = stats.answered ? Math.round(stats.correct / stats.answered * 100) : 0;
     var hist = listHistory();
+    var koHist = [];
+    for (var hi = 0; hi < hist.length; hi++) if (hist[hi].sub !== 'ma') koHist.push(hist[hi]);
+    koHist = koHist.slice(0, HISTORY_SHOW);
+    var maStats = MA ? getMaStats() : null;
+    var maCards = MA ? readMaCards() : {};
     var weak = computeWeakCats(stats, cards);
     var streak = displayStreak();
 
@@ -4327,9 +4769,9 @@ body:not(.is-playing) .next-bar{ display: none !important; }
     }
 
     var histHTML = '';
-    if (hist.length){
-      for (var h = 0; h < hist.length; h++){
-        var it = hist[h];
+    if (koHist.length){
+      for (var h = 0; h < koHist.length; h++){
+        var it = koHist[h];
         var d = new Date(it.t);
         var when = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
         var label, chipClass;
@@ -4365,6 +4807,7 @@ body:not(.is-playing) .next-bar{ display: none !important; }
           weakHTML +
         '</div>' +
       '</div>' +
+      (MA ? maRecordsHtml(maStats, maCards, hist, now) : '') +
       '<h3 class="section-title">유형별 정답률 · 마스터 <span class="section-sub">7가지 오류 유형</span></h3>' +
       '<div class="bar-card clay">' + barsHTML + '</div>' +
       '<h3 class="section-title">단계별 최고 기록</h3>' +
@@ -4379,12 +4822,985 @@ body:not(.is-playing) .next-bar{ display: none !important; }
         '<p class="summary-line">' + summaryLine + '</p>' +
         '<p class="streak-note">연속 학습 ' + streak + '일째 · 한 판을 마치면 하루가 이어져요</p>' +
       '</div>' +
-      '<h3 class="section-title" style="margin-top:18px">최근 기록 <span class="section-sub">최근 ' + HISTORY_CAP + '판</span></h3>' +
+      '<h3 class="section-title" style="margin-top:18px">최근 기록 <span class="section-sub">최근 ' + HISTORY_SHOW + '판</span></h3>' +
       '<ul class="hist-list">' + histHTML + '</ul>';
 
     var wbs = box.querySelectorAll('[data-weak]');
     for (var q = 0; q < wbs.length; q++){
       wbs[q].onclick = function(){ startCat(this.getAttribute('data-weak')); };
+    }
+    if (MA) bindMaRecords(box);
+  }
+
+  /* ======================================================================
+     Phase A — 과목 허브 · 수학 연산 26유닛 · 공통 밴드/하루 상한
+     기존 국어 키(cwq_*)와 값은 이름·형식을 그대로 둔다. 새 키는 cwma_* 와
+     공통 설정 cwq_band · cwq_cap_min 뿐이다. 읽기만 하고 쓰지 않는다.
+     ====================================================================== */
+
+  /* ---------- 밴드(연령·학년) · 하루 상한 ---------- */
+  function knownBand(id){
+    if (!MA_META) return false;
+    for (var i = 0; i < MA_META.bands.length; i++) if (MA_META.bands[i].id === id) return true;
+    return false;
+  }
+  function maBandById(id){
+    if (knownBand(id)){
+      for (var i = 0; i < MA_META.bands.length; i++) if (MA_META.bands[i].id === id) return MA_META.bands[i];
+    }
+    return { id: DEFAULT_BAND, name: '초1', sub: '1~2학년군', roundSize: 8, capMin: 15 };
+  }
+  function getBandId(){
+    var raw = null;
+    try { raw = localStorage.getItem(KEY_BAND); } catch (e) {}
+    return knownBand(raw) ? raw : DEFAULT_BAND;
+  }
+  function bandPersisted(){
+    try { return localStorage.getItem(KEY_BAND) !== null; } catch (e) { return false; }
+  }
+  function setBand(id){
+    if (!knownBand(id)) return;
+    try { localStorage.setItem(KEY_BAND, id); } catch (e) {}
+  }
+  function getCapMin(){
+    var raw = null;
+    try { raw = localStorage.getItem(KEY_CAP); } catch (e) {}
+    var n = parseInt(raw, 10);
+    if (n === 10 || n === 15 || n === 20) return n;
+    return maBandById(getBandId()).capMin;
+  }
+  function setCapMin(n){
+    if (n !== 10 && n !== 15 && n !== 20) return;
+    try { localStorage.setItem(KEY_CAP, String(n)); } catch (e) {}
+  }
+
+  /* ---------- 수학 저장소 (cwma_*) ---------- */
+  function readMaCards(){
+    var map = {};
+    if (!MA) return map;
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(KEY_MA_CARD) !== 0) continue;
+        var id = k.slice(KEY_MA_CARD.length);
+        if (!MA.parseCardId(id)) continue;
+        var v = readJSON(k);
+        if (!v || typeof v !== 'object') continue;
+        var box = Math.floor(+v.box);
+        if (!isFinite(box)) box = 0;
+        if (box < 0) box = 0;
+        if (box > 5) box = 5;
+        var err = {};
+        if (v.err && typeof v.err === 'object'){
+          for (var t in v.err){
+            if (!Object.prototype.hasOwnProperty.call(v.err, t)) continue;
+            if (MA.err[t]) err[t] = Math.max(0, Math.floor(+v.err[t] || 0));
+          }
+        }
+        map[id] = {
+          box: box,
+          due: isFinite(+v.due) ? +v.due : 0,
+          wrongCount: Math.max(0, Math.floor(+v.wrongCount || 0)),
+          okCount: Math.max(0, Math.floor(+v.okCount || 0)),
+          last: isFinite(+v.last) ? +v.last : 0,
+          manual: !!v.manual,
+          err: err
+        };
+      }
+    } catch (e) {}
+    return map;
+  }
+
+  function writeMaCard(id, card){
+    try {
+      localStorage.setItem(KEY_MA_CARD + id, JSON.stringify({
+        box: card.box,
+        due: card.due,
+        wrongCount: card.wrongCount || 0,
+        okCount: card.okCount || 0,
+        last: card.last || 0,
+        manual: !!card.manual,
+        err: card.err || {}
+      }));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function getMaStats(){
+    var v = readJSON(KEY_MA_STATS);
+    var out = { rounds: 0, answered: 0, correct: 0, bySkill: {}, byErr: {} };
+    if (v && typeof v === 'object'){
+      out.rounds = Math.max(0, +v.rounds || 0);
+      out.answered = Math.max(0, +v.answered || 0);
+      out.correct = Math.max(0, +v.correct || 0);
+      if (v.bySkill && typeof v.bySkill === 'object'){
+        for (var s in v.bySkill){
+          if (!Object.prototype.hasOwnProperty.call(v.bySkill, s)) continue;
+          var bs = v.bySkill[s];
+          if (bs && typeof bs === 'object' && MA && MA.skillByKey(s)) out.bySkill[s] = { a: Math.max(0, +bs.a || 0), c: Math.max(0, +bs.c || 0) };
+        }
+      }
+      if (v.byErr && typeof v.byErr === 'object'){
+        for (var t in v.byErr){
+          if (!Object.prototype.hasOwnProperty.call(v.byErr, t)) continue;
+          if (MA && MA.err[t]) out.byErr[t] = Math.max(0, +v.byErr[t] || 0);
+        }
+      }
+    }
+    return out;
+  }
+  function saveMaStats(s){
+    try { localStorage.setItem(KEY_MA_STATS, JSON.stringify(s)); } catch (e) {}
+  }
+
+  function bumpMaErr(tag){
+    if (!MA || !MA.err[tag]) return;
+    var s = getMaStats();
+    s.byErr[tag] = (s.byErr[tag] || 0) + 1;
+    saveMaStats(s);
+    var cur = readJSON(KEY_MA_ERR + tag);
+    var n = ((cur && typeof cur === 'object') ? Math.max(0, +cur.n || 0) : 0) + 1;
+    try { localStorage.setItem(KEY_MA_ERR + tag, JSON.stringify({ n: n, last: Date.now() })); } catch (e) {}
+  }
+
+  // 수학 한 문제의 답을 SRS 카드(cwma_card_*)와 오류 태그에 반영한다.
+  // 간격은 국어와 같은 라이트너 박스 0→1→3→7→14→30일.
+  function maRecordAnswer(q, ok, picked){
+    if (!MA) return null;
+    var now = Date.now();
+    var tag = ok ? null : MA.classifyError(q, picked);
+    var cards = readMaCards();
+    function apply(id){
+      var cur = cards[id] || { box: 0, due: 0, wrongCount: 0, okCount: 0, last: 0, manual: false, err: {} };
+      var next = {
+        box: cur.box, due: cur.due,
+        wrongCount: cur.wrongCount || 0, okCount: cur.okCount || 0,
+        last: now, manual: false, err: {}
+      };
+      if (cur.err){ for (var t in cur.err) if (Object.prototype.hasOwnProperty.call(cur.err, t)) next.err[t] = cur.err[t]; }
+      if (ok){
+        next.box = Math.min(5, cur.box + 1);
+        next.okCount = (cur.okCount || 0) + 1;
+      } else {
+        next.box = 0;
+        next.wrongCount = (cur.wrongCount || 0) + 1;
+        if (tag && MA.err[tag]) next.err[tag] = (next.err[tag] || 0) + 1;
+      }
+      next.due = now + INTERVALS[next.box] * DAY_MS;
+      writeMaCard(id, next);
+    }
+    if (q.fact){
+      // 구구단 사실 카드: 자주 틀리는 개별 사실만 승격해서 만든다. 이미 있으면 계속 추적.
+      var fid = MA.factCardId(q.fact);
+      if (cards[fid] || !ok) apply(fid);
+    } else if (q.skill){
+      apply(MA.cardIdForSkill(q.skill));
+    }
+    if (!ok && tag) bumpMaErr(tag);
+    return tag;
+  }
+
+  function maSaveRoundStats(r){
+    var s = getMaStats();
+    s.rounds += 1;
+    s.answered += r.qs.length;
+    s.correct += r.score;
+    for (var i = 0; i < r.results.length; i++){
+      var res = r.results[i];
+      if (!res || !res.skill) continue;
+      if (!s.bySkill[res.skill]) s.bySkill[res.skill] = { a: 0, c: 0 };
+      s.bySkill[res.skill].a += 1;
+      if (res.ok) s.bySkill[res.skill].c += 1;
+    }
+    saveMaStats(s);
+  }
+
+  function getMaBest(unitId){
+    var v = readJSON(KEY_MA_BEST + unitId);
+    if (v && typeof v === 'object' && isFinite(+v.score) && isFinite(+v.total) && +v.total > 0){
+      var score = Math.max(0, +v.score), total = Math.max(1, +v.total);
+      return { score: score, total: total, pct: Math.round(score / total * 100) };
+    }
+    return null;
+  }
+  function saveMaBest(unitId, score, total){
+    try { localStorage.setItem(KEY_MA_BEST + unitId, JSON.stringify({ score: score, total: total, pct: Math.round(score / total * 100) })); } catch (e) {}
+  }
+
+  function maDueItems(cards, now){
+    if (!MA) return [];
+    var map = cards || readMaCards();
+    now = now || Date.now();
+    var arr = [];
+    for (var id in map){
+      if (!map.hasOwnProperty(id)) continue;
+      var c = map[id];
+      if (!(c.due <= now)) continue;
+      var info = MA.parseCardId(id);
+      if (!info) continue;
+      arr.push({ id: id, type: info.type, key: info.key, unit: info.unit, label: info.label, card: c });
+    }
+    arr.sort(function(a, b){
+      if (a.card.box !== b.card.box) return a.card.box - b.card.box;
+      return a.card.due - b.card.due;
+    });
+    return arr;
+  }
+
+  function maCardStatusText(card, now){
+    if (card.box === 0) return '박스 0 · 지금 다시 볼 스킬';
+    if (card.box === 5) return card.due <= now ? '마스터 확인 때가 됐어요' : (card.manual ? '이제 알아요 · 30일 뒤 다시 확인' : '마스터 · 30일 뒤 다시 확인');
+    var rem = card.due - now;
+    if (rem <= 0) return '박스 ' + card.box + ' · 지금 복습할 때예요';
+    var days = Math.max(1, Math.round(rem / DAY_MS));
+    return '박스 ' + card.box + ' · ' + (days <= 1 ? '내일' : days + '일 뒤') + ' 다시 봐요';
+  }
+
+  function maDifficultyFor(unitId){
+    var u = MA.unitById(unitId);
+    var base = u ? (u.baseDiff || 2) : 2;
+    if (!u) return base;
+    var st = getMaStats();
+    var a = 0, c = 0;
+    for (var i = 0; i < u.skills.length; i++){
+      var bs = st.bySkill[u.skills[i].key];
+      if (bs){ a += bs.a; c += bs.c; }
+    }
+    if (a >= 8){
+      var acc = c / a;
+      if (acc >= 0.85) return Math.min(3, base + 1);
+      if (acc < 0.5) return Math.max(1, base - 1);
+    }
+    return base;
+  }
+
+  /* ---------- 허브 · 과목 전환 ---------- */
+  function renderHubPanels(){
+    if (MA && MA_META){ renderHub(); renderMaHome(); }
+    if ($('hub-home')) $('hub-home').hidden = (state.subject !== null);
+    if ($('ko-home')) $('ko-home').hidden = (state.subject !== 'ko');
+    if ($('ma-home')) $('ma-home').hidden = (state.subject !== 'ma');
+  }
+
+  function renderHub(){
+    if (!MA || !MA_META) return;
+    var bandId = getBandId();
+    var band = maBandById(bandId);
+    var persisted = bandPersisted();
+    var koCards = readCards();
+    var koDue = dueItems(koCards).length;
+    var maCards = readMaCards();
+    var maDue = maDueItems(maCards).length;
+    var koMastered = 0;
+    for (var k in koCards) if (koCards.hasOwnProperty(k) && koCards[k].box === 5) koMastered++;
+    var maMastered = 0;
+    var maSkillTotal = MA.allSkillIds().length;
+    for (var mid in maCards) if (maCards.hasOwnProperty(mid) && mid.indexOf('ma:s:') === 0 && maCards[mid].box === 5) maMastered++;
+
+    var bandsHtml = '';
+    for (var b = 0; b < MA_META.bands.length; b++){
+      var bb = MA_META.bands[b];
+      bandsHtml += '<button type="button" class="band-chip' + (bb.id === bandId ? ' is-on' : '') + '" data-band="' + bb.id + '" aria-pressed="' + (bb.id === bandId ? 'true' : 'false') + '">' + esc(bb.name) + '</button>';
+    }
+    $('hub-greet').innerHTML =
+      '<div class="hub-head"><h2 class="hub-title">무엇을 배워 볼까?</h2><p class="hub-sub">' + esc(band.name) + ' 단계로 보고 있어요' + (persisted ? '' : ' · 처음이면 아이에게 맞는 단계를 골라 주세요') + '</p></div>' +
+      '<div class="band-row" id="hub-band-row" role="group" aria-label="연령·학년 단계">' + bandsHtml + '</div>';
+
+    var koPct = QUESTIONS.length ? Math.round(koMastered / QUESTIONS.length * 100) : 0;
+    var maPct = maSkillTotal ? Math.round(maMastered / maSkillTotal * 100) : 0;
+    var enHtml = '';
+    for (var e = 0; e < MA.en.length; e++) enHtml += '<span class="en-chip">' + esc(MA.en[e].id) + ' ' + esc(MA.en[e].name) + '</span>';
+
+    $('subject-grid').innerHTML =
+      '<button type="button" class="subject-card clay subj-ko" data-subject="ko">' +
+        '<span class="subject-glyph glyph-ko" aria-hidden="true">가</span>' +
+        '<span class="subject-info">' +
+          '<span class="subject-top"><span class="subject-name">국어</span><span class="subject-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
+          '<span class="subject-desc">말랑 낱말 퀴즈 · 1,000낱말</span>' +
+          '<span class="mini-bar" aria-hidden="true"><i style="width:' + koPct + '%"></i></span>' +
+          '<span class="subject-meta">마스터 ' + koMastered + ' / ' + QUESTIONS.length + (koDue > 0 ? ' · 복습 ' + koDue + '개' : '') + '</span>' +
+        '</span>' +
+      '</button>' +
+      '<button type="button" class="subject-card clay subj-ma" data-subject="ma">' +
+        '<span class="subject-glyph glyph-ma" aria-hidden="true">＋</span>' +
+        '<span class="subject-info">' +
+          '<span class="subject-top"><span class="subject-name">수학</span><span class="subject-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
+          '<span class="subject-desc">기초 사칙연산 · 26유닛</span>' +
+          '<span class="mini-bar" aria-hidden="true"><i style="width:' + maPct + '%"></i></span>' +
+          '<span class="subject-meta">스킬 마스터 ' + maMastered + ' / ' + maSkillTotal + (maDue > 0 ? ' · 복습 ' + maDue + '개' : '') + '</span>' +
+        '</span>' +
+      '</button>' +
+      '<div class="subject-card clay subj-en is-soon" data-subject="en" role="button" tabindex="0" aria-disabled="true" aria-label="영어 파닉스 준비 중">' +
+        '<span class="subject-glyph glyph-en" aria-hidden="true">Aa</span>' +
+        '<span class="subject-info">' +
+          '<span class="subject-top"><span class="subject-name">영어</span><span class="chip soon-chip">준비 중</span></span>' +
+          '<span class="subject-desc">파닉스 · Phase B에서 열려요!</span>' +
+          '<span class="en-row">' + enHtml + '</span>' +
+        '</span>' +
+      '</div>';
+
+    var hist = listHistory();
+    var todayRounds = 0, todayQs = 0;
+    for (var h = 0; h < hist.length; h++) if (isToday(hist[h].t)){ todayRounds++; todayQs += hist[h].total; }
+    var cap = getCapMin();
+    var estMin = todayRounds * MIN_PER_ROUND;
+    var reached = estMin >= cap;
+    var capHtml = '';
+    var capOpts = [10, 15, 20];
+    for (var c = 0; c < capOpts.length; c++) capHtml += '<button type="button" class="cap-chip' + (capOpts[c] === cap ? ' is-on' : '') + '" data-cap="' + capOpts[c] + '" aria-pressed="' + (capOpts[c] === cap ? 'true' : 'false') + '">' + capOpts[c] + '분</button>';
+    $('hub-today').innerHTML =
+      '<div class="hub-today-top"><strong>오늘의 학습</strong><span class="hub-today-sub">' + (todayRounds > 0 ? ('오늘 ' + todayRounds + '판 · ' + todayQs + '문제 · 약 ' + estMin + '분') : '아직 시작 전이에요') + '</span></div>' +
+      '<p class="hub-due-line">' + ((koDue + maDue) > 0 ? ('복습할 문제가 ' + (koDue + maDue) + '개 있어요 (국어 ' + koDue + ' · 수학 ' + maDue + ')') : '오늘 복습할 문제는 다 끝났어요. 좋아요!') + '</p>' +
+      (reached
+        ? '<p class="cap-note is-done">오늘은 여기까지! 내일 또 만나요.</p>'
+        : '<p class="cap-note">하루 상한 ' + cap + '분 기준이면 오늘 ' + Math.max(0, cap - estMin) + '분 더 할 수 있어요 · 타이머로 재촉하지 않아요</p>') +
+      '<div class="cap-row" role="group" aria-label="하루 상한 시간"><span class="cap-label">하루 상한</span>' + capHtml + '</div>';
+
+    var bandBtns = $('hub-greet').querySelectorAll('[data-band]');
+    for (var bi = 0; bi < bandBtns.length; bi++){
+      bandBtns[bi].onclick = function(){ setBand(this.getAttribute('data-band')); renderToday(); };
+    }
+    var subjBtns = $('subject-grid').querySelectorAll('[data-subject]');
+    for (var si = 0; si < subjBtns.length; si++){
+      subjBtns[si].onclick = function(){ openSubject(this.getAttribute('data-subject')); };
+    }
+    var capBtns = $('hub-today').querySelectorAll('[data-cap]');
+    for (var ci = 0; ci < capBtns.length; ci++){
+      capBtns[ci].onclick = function(){ setCapMin(parseInt(this.getAttribute('data-cap'), 10)); renderToday(); };
+    }
+  }
+
+  function openSubject(sub){
+    if (sub === 'en'){
+      showToast('영어 파닉스는 Phase B에서 열려요. 지금은 국어와 수학을 해 볼까요?');
+      return;
+    }
+    if (sub !== 'ko' && sub !== 'ma') return;
+    state.subject = sub;
+    renderToday();
+    scrollTop();
+  }
+
+  function backToHub(){
+    state.subject = null;
+    renderToday();
+    scrollTop();
+  }
+
+  function renderMaHome(){
+    if (!MA || !MA_META) return;
+    var bandId = getBandId();
+    var band = maBandById(bandId);
+    var cards = readMaCards();
+    var due = maDueItems(cards);
+    var st = getMaStats();
+    var accPct = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
+    var dailyN = band.roundSize;
+    $('ma-head').innerHTML =
+      '<div class="ma-head-card clay">' +
+        '<div class="ma-head-top"><div><h2 class="ma-head-title">수학 연산</h2><p class="ma-head-sub">' + esc(band.name) + ' 추천 · 한 판 ' + dailyN + '문제 · 26유닛</p></div><span class="chip ma-chip">' + esc(band.name) + '</span></div>' +
+        '<div class="ma-head-actions">' +
+          '<button type="button" class="btn-primary" id="ma-start-daily">오늘의 수학 시작 (' + dailyN + '문제)</button>' +
+          (due.length ? '<button type="button" class="btn-2" id="ma-start-review">수학 복습 (' + Math.min(MA_REVIEW_MAX, due.length) + '문제 · ' + due.length + '개 대기)</button>' : '') +
+        '</div>' +
+        '<p class="ma-head-meta">' + (st.answered ? ('지금까지 ' + st.rounds + '판 · ' + st.answered + '문제 · 정답률 ' + accPct + '%') : '첫 문제를 풀면 여기 기록이 쌓여요') + '</p>' +
+      '</div>';
+
+    var byGroup = {};
+    for (var i = 0; i < MA.units.length; i++){
+      var u = MA.units[i];
+      if (!byGroup[u.group]) byGroup[u.group] = [];
+      byGroup[u.group].push(u);
+    }
+    var html = '';
+    var order = ['age5', 'age6', 'age7', 'g1', 'g2', 'g3'];
+    for (var g = 0; g < order.length; g++){
+      var gid = order[g];
+      var list = byGroup[gid];
+      if (!list) continue;
+      var gBand = maBandById(gid);
+      html += '<h3 class="section-title">' + esc(gBand.name) + ' 유닛 <span class="section-sub">' + list.length + '개</span></h3>';
+      html += '<div class="ma-unit-grid">';
+      for (var j = 0; j < list.length; j++){
+        var u2 = list[j];
+        var mastered = 0, du = 0;
+        for (var k = 0; k < u2.skills.length; k++){
+          var cc = cards[MA.cardIdForSkill(u2.skills[k].key)];
+          if (cc){ if (cc.box === 5) mastered++; if (cc.due <= Date.now()) du++; }
+        }
+        var totalsk = u2.skills.length;
+        var pct = totalsk ? Math.round(mastered / totalsk * 100) : 0;
+        var best = getMaBest(u2.id);
+        var inBand = u2.bands.indexOf(bandId) !== -1;
+        html += '<button type="button" class="ma-unit clay' + (inBand ? ' is-band' : '') + '" data-ma-unit="' + u2.id + '">' +
+          '<span class="ma-unit-no" aria-hidden="true">' + u2.no + '</span>' +
+          '<span class="ma-unit-body">' +
+            '<span class="ma-unit-top"><span class="ma-unit-title">' + esc(u2.title) + '</span>' + (du > 0 ? '<span class="ma-due-dot">복습 ' + du + '</span>' : (inBand ? '<span class="ma-band-tag">내 단계</span>' : '')) + '</span>' +
+            '<span class="ma-unit-std">' + esc(u2.standard) + '</span>' +
+            '<span class="mini-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+            '<span class="ma-unit-meta">스킬 마스터 ' + mastered + '/' + totalsk + (best ? ' · 최고 ' + best.score + '/' + best.total : ' · 아직 도전 전') + '</span>' +
+          '</span>' +
+        '</button>';
+      }
+      html += '</div>';
+    }
+    $('ma-units').innerHTML = html;
+
+    if ($('ma-start-daily')) $('ma-start-daily').onclick = function(){ startMathDaily(); };
+    if ($('ma-start-review')) $('ma-start-review').onclick = function(){ startMathReview(); };
+    var ubs = $('ma-units').querySelectorAll('[data-ma-unit]');
+    for (var b = 0; b < ubs.length; b++){
+      ubs[b].onclick = function(){ startMathUnit(this.getAttribute('data-ma-unit')); };
+    }
+  }
+
+  /* ---------- 수학 문제 풀이 ---------- */
+  function randSeed(){ return Math.floor(Math.random() * 2147483647); }
+
+  function maQFromDue(it){
+    var dif = maDifficultyFor(it.unit);
+    if (it.type === 'fact') return MA.genFact(it.key, randSeed());
+    return MA.genSkill(it.key, dif, randSeed());
+  }
+
+  function launchMathRound(cfg, questions){
+    if (!questions || !questions.length) return;
+    var qs = [];
+    for (var i = 0; i < questions.length; i++) qs.push({ q: questions[i] });
+    state.maRound = { mode: cfg.mode, unit: cfg.unit || null, qs: qs, i: 0, score: 0, mistakes: [], results: [], locked: false, done: false };
+    state.subject = 'ma';
+    state.screen = 'home';
+    state.maScreen = 'play';
+    hideToast();
+    showTab('today');
+    syncScreens();
+    renderMaQuestion();
+    scrollTop();
+  }
+
+  function startMathUnit(unitId){
+    if (!MA || !MA.unitById(unitId)) return;
+    var u = MA.unitById(unitId);
+    var band = maBandById(getBandId());
+    var n = band.roundSize;
+    var diff = maDifficultyFor(unitId);
+    var qs = [];
+    for (var i = 0; i < n; i++){
+      var sk = u.skills[i % u.skills.length];
+      qs.push(MA.genSkill(sk.key, diff, randSeed()));
+    }
+    launchMathRound({ mode: 'ma-unit', unit: unitId }, qs);
+  }
+
+  function startMathDaily(){
+    if (!MA) return;
+    var band = maBandById(getBandId());
+    var n = band.roundSize;
+    var due = maDueItems();
+    var qs = [];
+    var dueTake = Math.min(due.length, Math.ceil(n / 2));
+    for (var i = 0; i < dueTake; i++) qs.push(maQFromDue(due[i]));
+    var units = MA.unitsForBand(band.id);
+    if (!units.length) units = MA.units;
+    var pool = [];
+    for (var u = 0; u < units.length; u++){
+      for (var s = 0; s < units[u].skills.length; s++) pool.push({ unit: units[u].id, key: units[u].skills[s].key });
+    }
+    shuffle(pool);
+    var pi = 0;
+    while (qs.length < n && pool.length){
+      var p = pool[pi % pool.length];
+      pi++;
+      qs.push(MA.genSkill(p.key, maDifficultyFor(p.unit), randSeed()));
+      if (pi > 200) break;
+    }
+    launchMathRound({ mode: 'ma-mix' }, qs);
+  }
+
+  function startMathReview(){
+    if (!MA) return;
+    var due = maDueItems();
+    if (!due.length) return;
+    var qs = [];
+    var n = Math.min(MA_REVIEW_MAX, due.length);
+    for (var i = 0; i < n; i++) qs.push(maQFromDue(due[i]));
+    launchMathRound({ mode: 'ma-review' }, qs);
+  }
+
+  function startMathMistakes(res){
+    if (!res || !res.mistakes.length) return;
+    var qs = [];
+    for (var i = 0; i < res.mistakes.length && i < MA_REVIEW_MAX; i++) qs.push(res.mistakes[i].q);
+    launchMathRound({ mode: res.mode || 'ma-unit', unit: res.unit }, qs);
+  }
+
+  function renderMaQuestion(){
+    var r = state.maRound;
+    if (!r) return;
+    r.locked = false;
+    var item = r.qs[r.i];
+    var q = item.q;
+    var total = r.qs.length;
+
+    $('ma-play-count').textContent = (r.i + 1) + ' / ' + total;
+    var chip = $('ma-play-chip');
+    if (r.mode === 'ma-review'){ chip.textContent = '수학 복습'; }
+    else if (r.mode === 'ma-mix'){ chip.textContent = '오늘의 수학'; }
+    else { var ru = MA.unitById(r.unit); chip.textContent = ru ? ru.short : '수학'; }
+
+    $('ma-progress-fill').style.width = (r.i / total * 100) + '%';
+    var bar = $('ma-progress');
+    bar.setAttribute('aria-valuemax', String(total));
+    bar.setAttribute('aria-valuenow', String(r.i));
+
+    $('ma-stage').innerHTML = '<div class="ma-stage clay" id="ma-frame">' + MA.svgOf(q.manip) + '</div>';
+    $('ma-prompt').textContent = q.prompt;
+
+    var box = $('ma-choices');
+    box.innerHTML = '';
+    for (var i = 0; i < q.choices.length; i++){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice ma-choice clay';
+      var w = document.createElement('span');
+      w.className = 'ma-choice-text';
+      w.textContent = String(q.choices[i]);
+      var ic = document.createElement('span');
+      ic.className = 'choice-icon';
+      ic.setAttribute('aria-hidden', 'true');
+      b.appendChild(w);
+      b.appendChild(ic);
+      (function(idx){
+        b.addEventListener('click', function(){ chooseMaAnswer(idx); });
+      })(i);
+      box.appendChild(b);
+    }
+
+    var fb = $('ma-feedback');
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+    var nb = $('next-bar');
+    if (nb){ nb.hidden = true; nb.innerHTML = ''; }
+  }
+
+  function popMa(ok){
+    var pf = $('ma-frame');
+    if (!pf) return;
+    pf.classList.remove('pop', 'wobble');
+    void pf.offsetWidth;
+    pf.classList.add(ok ? 'pop' : 'wobble');
+  }
+
+  function chooseMaAnswer(index){
+    var r = state.maRound;
+    if (!r || r.locked) return;
+    var item = r.qs[r.i];
+    var q = item.q;
+    if (index < 0 || index >= q.choices.length) return;
+    r.locked = true;
+
+    var picked = q.choices[index];
+    var ok = (picked === q.answer);
+    playSound(ok ? 'correct' : 'wrong');
+
+    var btns = $('ma-choices').children;
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      b.disabled = true;
+      var val = q.choices[i];
+      var icon = b.querySelector('.choice-icon');
+      if (val === q.answer){ b.classList.add('is-correct'); if (icon) icon.innerHTML = ICON_CHECK; }
+      if (i === index && !ok){ b.classList.add('is-wrong'); if (icon) icon.innerHTML = ICON_CROSS; }
+    }
+
+    var total = r.qs.length;
+    $('ma-progress-fill').style.width = ((r.i + 1) / total * 100) + '%';
+    $('ma-progress').setAttribute('aria-valuenow', String(r.i + 1));
+
+    var tag = maRecordAnswer(q, ok, picked);
+    r.results.push({ unit: q.unit, skill: q.skill, ok: ok, tag: tag || null });
+
+    if (ok){
+      r.score++;
+      popMa(true);
+      fireBurst();
+    } else {
+      r.mistakes.push({ q: q, picked: picked, tag: tag || null });
+      popMa(false);
+    }
+    showMaFeedback(ok, q, picked, tag);
+    updateReviewBadge();
+  }
+
+  function showMaFeedback(ok, q, picked, tag){
+    var fb = $('ma-feedback');
+    var r = state.maRound;
+    var last = (r.i === r.qs.length - 1);
+    var nextLabel = last ? '결과 보기' : '다음 문제';
+    var html;
+    if (ok){
+      html = '<div class="fb-title">딩동댕! <strong>' + esc(String(q.answer)) + '</strong></div>';
+    } else {
+      html = '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(String(q.answer)) + '</strong></div>' +
+        '<div class="fb-compare">' +
+          '<div class="fb-line"><span class="fb-lab">정답</span><span class="fb-word ok">' + esc(String(q.answer)) + '</span></div>' +
+          '<div class="fb-line"><span class="fb-lab">고른 답</span><span class="fb-word no">' + esc(String(picked)) + '</span></div>' +
+        '</div>';
+    }
+    html += '<div><span class="fb-rule">' + esc(q.explain.rule) + '</span></div>';
+    var steps = q.explain.steps || [];
+    if (steps.length){
+      html += '<ul class="ma-fb-steps">';
+      for (var i = 0; i < steps.length; i++) html += '<li>' + esc(steps[i]) + '</li>';
+      html += '</ul>';
+    }
+    if (!ok && tag && MA.err[tag]){
+      html += '<p class="ma-fb-tag">자주 나오는 실수: <b>' + esc(MA.err[tag].label) + '</b> — ' + esc(MA.err[tag].desc) + '</p>';
+    }
+    if (q.reveal){
+      html += '<div class="ma-fb-reveal" aria-label="풀이 그림">' + MA.svgOf(q.reveal) + '</div>';
+    }
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = html;
+    var nb = $('next-bar');
+    if (nb){
+      nb.innerHTML = '<button type="button" class="btn-primary fb-next" id="btn-next">' + nextLabel + ' →</button>';
+      nb.hidden = false;
+      $('btn-next').addEventListener('click', maNextQuestion);
+    }
+  }
+
+  function maNextQuestion(){
+    var r = state.maRound;
+    if (!r) return;
+    r.i++;
+    if (r.i >= r.qs.length){ finishMaRound(); return; }
+    renderMaQuestion();
+    scrollTop();
+  }
+
+  function finishMaRound(){
+    var r = state.maRound;
+    if (!r || r.done) return;
+    r.done = true;
+    var total = r.qs.length;
+    var score = r.score;
+    if (r.mode === 'ma-unit' && r.unit){
+      var prev = getMaBest(r.unit);
+      var p1 = total ? Math.round(score / total * 100) : 0;
+      var better = !prev || p1 > prev.pct || (p1 === prev.pct && score > prev.score);
+      if (better) saveMaBest(r.unit, score, total);
+    }
+    maSaveRoundStats(r);
+    addHistory({ mode: r.mode, sub: 'ma', unit: r.unit, score: score, total: total });
+    touchStreak();
+    var res = { mode: r.mode, unit: r.unit, score: score, total: total, mistakes: r.mistakes.slice() };
+    state.maResult = res;
+    state.maRound = null;
+    updateReviewBadge();
+    playSound('finish');
+    renderMaResult();
+    showMaScreen('result');
+    scrollTop();
+    fireRain();
+  }
+
+  function renderMaResult(){
+    var res = state.maResult;
+    var box = $('ma-result');
+    if (!res) return;
+    var pct = res.total ? Math.round(res.score / res.total * 100) : 0;
+    var chipLabel = '수학';
+    if (res.mode === 'ma-review') chipLabel = '수학 복습';
+    else if (res.mode === 'ma-mix') chipLabel = '오늘의 수학';
+    else { var u = MA.unitById(res.unit); chipLabel = u ? u.title : '수학'; }
+
+    var title;
+    if (res.total > 0 && res.score === res.total) title = '완벽해요! 계산 천재!';
+    else if (pct >= 80) title = '정말 잘했어요!';
+    else if (pct >= 60) title = '잘 풀었어요!';
+    else title = '한 번 더 해 볼까요?';
+
+    var pips = '';
+    for (var i = 0; i < res.total; i++) pips += '<span class="pip' + (i < res.score ? ' is-on' : '') + '"></span>';
+
+    var detail = '';
+    if (res.mistakes.length){
+      var rows = '';
+      for (var m = 0; m < res.mistakes.length; m++){
+        var mm = res.mistakes[m];
+        var q = mm.q;
+        var tagTxt = (mm.tag && MA.err[mm.tag]) ? MA.err[mm.tag].label : '';
+        rows += '<div class="res-mist ma-res-mist">' +
+          '<div class="ma-res-mist-text"><b>' + esc(q.prompt) + '</b><span>정답 ' + esc(String(q.answer)) + ' · 내 답 ' + esc(String(mm.picked)) + (tagTxt ? ' · ' + esc(tagTxt) : '') + '</span></div>' +
+          '<span class="res-mist-tag">복습에 담김</span>' +
+        '</div>';
+      }
+      detail = '<div class="res-box"><h3>이번에 틀린 문제</h3>' + rows + '</div>';
+    } else {
+      detail = '<p class="res-perfect">틀린 문제가 하나도 없어요!</p>';
+    }
+
+    var actions = '';
+    if (res.mistakes.length) actions += '<button type="button" class="btn-primary" id="mares-mistakes">틀린 문제 다시 풀기 (' + Math.min(MA_REVIEW_MAX, res.mistakes.length) + '문제)</button>';
+    actions += '<button type="button" class="btn-2" id="mares-retry">한 번 더 풀기</button>';
+    actions += '<button type="button" class="btn-2" id="mares-home">수학 홈으로</button>';
+    actions += '<button type="button" class="btn-2" id="mares-hub">과목 고르기</button>';
+
+    box.innerHTML =
+      '<div class="result-wrap">' +
+        '<div class="result-card clay">' +
+          '<span class="chip ma-chip">' + esc(chipLabel) + '</span>' +
+          '<div class="score-medal" aria-label="' + res.total + '문제 중 ' + res.score + '문제 정답"><span class="score-big">' + res.score + '</span><span class="score-total">/ ' + res.total + '</span></div>' +
+          '<div class="pips" aria-hidden="true">' + pips + '</div>' +
+          '<h2 class="result-title">' + title + '</h2>' +
+          '<p class="result-sub">정답률 ' + pct + '%</p>' +
+          detail +
+        '</div>' +
+        '<div class="result-actions">' + actions + '</div>' +
+      '</div>';
+
+    if ($('mares-mistakes')) $('mares-mistakes').onclick = function(){ startMathMistakes(res); };
+    $('mares-retry').onclick = function(){
+      state.maScreen = null;
+      if (res.mode === 'ma-unit' && res.unit) startMathUnit(res.unit);
+      else if (res.mode === 'ma-review'){ if (maDueItems().length) startMathReview(); else startMathDaily(); }
+      else startMathDaily();
+    };
+    $('mares-home').onclick = function(){ state.maScreen = null; state.subject = 'ma'; renderToday(); syncScreens(); scrollTop(); };
+    $('mares-hub').onclick = function(){ state.maScreen = null; state.subject = null; renderToday(); syncScreens(); scrollTop(); };
+  }
+
+  function quitMaRound(){
+    state.maRound = null;
+    state.maScreen = null;
+    var nb = $('next-bar');
+    if (nb){ nb.hidden = true; nb.innerHTML = ''; }
+    renderToday();
+    updateReviewBadge();
+    scrollTop();
+  }
+
+  /* ---------- 복습 탭: 수학 SRS 묶음 ---------- */
+  function maSrsCardHtml(it, now){
+    var unit = MA.unitById(it.unit);
+    var title = unit ? unit.title : '수학';
+    var statusCls = it.card.due <= now ? ' is-due' : '';
+    var masterBtn = (it.card.box === 5 && it.card.manual)
+      ? ''
+      : '<button type="button" class="master-btn clay" data-ma-master="' + it.id + '">' + ICON_CHECK + ' 이제 알아요</button>';
+    return '<article class="srs-card clay ma-srs-card">' +
+      '<div class="srs-pic"><span class="srs-ctx">' + esc(unit ? unit.short : '수학') + '</span></div>' +
+      '<div class="srs-body">' +
+        '<div class="srs-words"><span class="ma-srs-title">' + esc(title) + '</span></div>' +
+        '<span class="srs-rule">' + esc(it.type === 'fact' ? ('구구단 ' + it.label) : it.label) + '</span>' +
+        '<p class="srs-status' + statusCls + '">' + esc(maCardStatusText(it.card, now)) + '</p>' +
+      '</div>' +
+      '<div class="srs-foot">' +
+        '<span class="chip ma-chip">' + (it.type === 'fact' ? '구구단 사실 카드' : '수학 스킬') + '</span>' +
+        masterBtn +
+      '</div>' +
+    '</article>';
+  }
+
+  function maCardItem(id, card){
+    var info = MA.parseCardId(id);
+    if (!info) return null;
+    return { id: id, type: info.type, key: info.key, unit: info.unit, label: info.label, card: card };
+  }
+
+  function maReviewHtml(maCards, maDue, now){
+    var ids = Object.keys(maCards);
+    var learning = 0, master = 0;
+    var learnList = [];
+    for (var i = 0; i < ids.length; i++){
+      var c = maCards[ids[i]];
+      if (c.box === 5) master++;
+      else {
+        learning++;
+        if (c.due > now){
+          var lit = maCardItem(ids[i], c);
+          if (lit) learnList.push(lit);
+        }
+      }
+    }
+    learnList.sort(function(a, b){ return a.card.due - b.card.due; });
+    var dueN = maDue.length;
+    var roundN = Math.min(MA_REVIEW_MAX, dueN);
+    var dueHTML = dueN
+      ? maDue.slice(0, 40).map(function(it){ return maSrsCardHtml(it, now); }).join('')
+      : '<p class="srs-empty-note">수학 복습할 스킬은 아직 없어요. 수학 유닛을 풀면 스킬마다 복습 상자가 생겨요.</p>';
+    var learnHTML = learnList.length
+      ? '<div class="srs-grid">' + learnList.slice(0, 40).map(function(it){ return maSrsCardHtml(it, now); }).join('') + '</div>'
+      : '';
+    var sub = dueN > 0
+      ? '맞히면 다음 복습 날짜가 점점 멀어져요 (1일 → 3일 → 7일 → 14일 → 30일). 틀리면 오늘 다시 만나요.'
+      : '수학은 지금 복습할 스킬이 없어요. 새 유닛은 오늘 화면의 수학에서 골라 보세요.';
+    return '<section class="ma-srs-group" id="ma-review-block">' +
+      '<div class="ma-srs-head"><h2 class="page-title">수학 복습</h2><span class="count-pill ma-count">' + ids.length + '개 스킬</span></div>' +
+      '<p class="ma-srs-meta">익히는 중 ' + learning + '개 · 마스터 ' + master + '개 · 지금 복습 ' + dueN + '개</p>' +
+      '<div class="review-cta clay">' +
+        '<div class="review-cta-text"><strong>' + (dueN > 0 ? '지금 복습할 수학 스킬이 ' + dueN + '개 있어요' : '지금 복습할 수학 스킬이 없어요') + '</strong><span>' + sub + '</span></div>' +
+        '<button type="button" class="btn-primary" id="btn-ma-review-all"' + (dueN === 0 ? ' disabled' : '') + '>수학 복습 시작하기' + (dueN > 0 ? ' (' + roundN + '문제)' : '') + '</button>' +
+      '</div>' +
+      '<div class="srs-grid">' + dueHTML + '</div>' +
+      (learnHTML ? ('<h4 class="ma-srs-sub">익히는 중 (곧 다시 봐요) <span class="srs-n">' + learnList.length + '개</span></h4>' + learnHTML) : '') +
+    '</section>';
+  }
+
+  function bindMaReview(box){
+    var btn = $('btn-ma-review-all');
+    if (btn) btn.onclick = startMathReview;
+    var mbs = box.querySelectorAll('[data-ma-master]');
+    for (var i = 0; i < mbs.length; i++){
+      mbs[i].onclick = function(){ maMasterSkill(this.getAttribute('data-ma-master')); };
+    }
+  }
+
+  function maMasterSkill(id){
+    if (!MA) return;
+    var info = MA.parseCardId(id);
+    if (!info) return;
+    var rawBefore = null;
+    try { rawBefore = localStorage.getItem(KEY_MA_CARD + id); } catch (e) {}
+    var cards = readMaCards();
+    var cur = cards[id] || { box: 0, due: 0, wrongCount: 0, okCount: 0, last: 0, manual: false, err: {} };
+    var now = Date.now();
+    writeMaCard(id, { box: 5, due: now + INTERVALS[5] * DAY_MS, wrongCount: cur.wrongCount || 0, okCount: cur.okCount || 0, last: now, manual: true, err: cur.err || {} });
+    updateReviewBadge();
+    renderReview();
+    showToast("'" + info.label + "'를 「이제 알아요」로 옮겼어요 · 30일 뒤 다시 봐요", function(){
+      try {
+        if (rawBefore === null) localStorage.removeItem(KEY_MA_CARD + id);
+        else localStorage.setItem(KEY_MA_CARD + id, rawBefore);
+      } catch (e) {}
+      updateReviewBadge();
+      if (state.tab === 'review') renderReview();
+      else if (state.tab === 'records') renderRecords();
+      else if (state.tab === 'today' && state.screen === 'home' && !state.maScreen) renderToday();
+    });
+  }
+
+  /* ---------- 기록 탭: 수학 부모 요약 ---------- */
+  function maRecordsHtml(st, cards, hist, now){
+    if (!MA || !MA_META) return '';
+    var skillIds = MA.allSkillIds();
+    var mastered = 0, learning = 0, dueN = 0;
+    for (var i = 0; i < skillIds.length; i++){
+      var c = cards[skillIds[i]];
+      if (!c) continue;
+      if (c.box === 5) mastered++; else learning++;
+      if (c.due <= now) dueN++;
+    }
+    var totalSkills = skillIds.length;
+    var masterPct = totalSkills ? Math.round(mastered / totalSkills * 100) : 0;
+    var accPct = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
+
+    var errList = [];
+    for (var t in st.byErr){
+      if (!st.byErr.hasOwnProperty(t)) continue;
+      if (!MA.err[t]) continue;
+      errList.push({ tag: t, n: st.byErr[t] });
+    }
+    errList.sort(function(a, b){ return b.n - a.n; });
+    var weakHtml = '';
+    if (!errList.length){
+      weakHtml = '<p class="ma-weak-none">아직 수학 오류 기록이 없어요. 수학 한 판을 풀고 나면 아이가 자주 하는 실수를 알려 드려요.</p>';
+    } else {
+      for (var w = 0; w < Math.min(2, errList.length); w++){
+        var e = errList[w];
+        var meta = MA.err[e.tag];
+        weakHtml += '<div class="ma-weak-row">' +
+          '<div class="ma-weak-info"><span class="ma-weak-name">' + (w + 1) + '. ' + esc(meta.label) + ' <span class="ma-err-count">' + e.n + '번</span></span><span class="ma-weak-desc">' + esc(meta.desc) + '</span></div>' +
+          '<button type="button" class="ma-weak-go" data-ma-weak="' + e.tag + '" data-ma-weak-unit="' + meta.unit + '">연습하기</button>' +
+        '</div>';
+      }
+      var top = errList[0];
+      var topUnit = MA.unitById(MA.err[top.tag].unit);
+      weakHtml += '<p class="ma-rec-line">추천: ‘' + esc(MA.err[top.tag].label) + '’을 줄이도록 ‘' + esc(topUnit ? topUnit.title : '수학') + '’ 유닛을 연습해 보세요.</p>';
+    }
+
+    var barsHtml = '';
+    for (var u = 0; u < MA.units.length; u++){
+      var unit = MA.units[u];
+      var m = 0, an = 0, cr = 0;
+      for (var s = 0; s < unit.skills.length; s++){
+        var key = unit.skills[s].key;
+        var cc = cards[MA.cardIdForSkill(key)];
+        if (cc && cc.box === 5) m++;
+        var bs = st.bySkill[key];
+        if (bs){ an += bs.a; cr += bs.c; }
+      }
+      var tot = unit.skills.length;
+      var mp = tot ? Math.round(m / tot * 100) : 0;
+      var ap = an ? Math.round(cr / an * 100) : 0;
+      barsHtml += '<div class="ma-urow">' +
+        '<div class="ma-urow-top"><span class="ma-urow-name">' + unit.no + '. ' + esc(unit.title) + '</span><span class="ma-urow-meta">' + (an ? ('정답률 ' + ap + '% (' + cr + '/' + an + ')') : '기록 없음') + ' · 마스터 ' + m + '/' + tot + '</span></div>' +
+        '<div class="ma-urow-bars">' +
+          '<span class="ma-pbar acc" role="img" aria-label="' + esc(unit.title) + ' 정답률 ' + ap + '%"><i style="width:' + ap + '%"></i></span>' +
+          '<span class="ma-pbar mas" role="img" aria-label="' + esc(unit.title) + ' 마스터율 ' + mp + '%"><i style="width:' + mp + '%"></i></span>' +
+        '</div>' +
+      '</div>';
+    }
+
+    var maHist = [];
+    for (var h = 0; h < hist.length; h++) if (hist[h].sub === 'ma') maHist.push(hist[h]);
+    maHist = maHist.slice(0, HISTORY_SHOW);
+    var histHtml = '';
+    if (maHist.length){
+      for (var q = 0; q < maHist.length; q++){
+        var it = maHist[q];
+        var d = new Date(it.t);
+        var when = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+        var un = it.unit ? MA.unitById(it.unit) : null;
+        var label = it.mode === 'ma-review' ? '수학 복습' : (it.mode === 'ma-mix' ? '오늘의 수학' : (un ? un.short : '수학'));
+        var hpct = it.total ? Math.round(it.score / it.total * 100) : 0;
+        histHtml += '<li class="ma-hist-row"><div class="ma-hist-when"><span class="hist-time">' + when + '</span><span class="chip ma-chip">' + esc(label) + '</span></div><div class="hist-score"><strong>' + it.score + ' / ' + it.total + '</strong><span>정답률 ' + hpct + '%</span></div></li>';
+      }
+    } else {
+      histHtml = '<li class="ma-hist-empty">아직 수학 기록이 없어요. 수학 한 판을 풀어 보세요!</li>';
+    }
+
+    return '<div class="ma-records-block" id="ma-records-block">' +
+      '<div class="parent-card clay ma-parent-card">' +
+        '<div class="parent-top">' +
+          '<div class="ring ma-ring" style="--pct:' + masterPct + '%" role="img" aria-label="수학 스킬 마스터율 ' + masterPct + '%"><span class="ring-inner">' + masterPct + '%</span></div>' +
+          '<div>' +
+            '<strong>수학 연산 요약</strong>' +
+            '<p>' + totalSkills + '개 스킬 중 <b>' + mastered + '개</b>를 마스터했어요. 익히는 중 ' + learning + '개 · 오늘 복습 ' + dueN + '개.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="weak-box ma-weak-box">' +
+          '<h3>가장 많이 헷갈리는 수학 오류 TOP 2</h3>' +
+          weakHtml +
+        '</div>' +
+      '</div>' +
+      '<h3 class="section-title">수학 전체 학습</h3>' +
+      '<div class="summary-card clay">' +
+        '<div class="ma-stat-grid">' +
+          '<div class="ma-stat"><strong>' + st.rounds + '</strong><span>푼 판</span></div>' +
+          '<div class="ma-stat"><strong>' + st.answered + '</strong><span>푼 문제</span></div>' +
+          '<div class="ma-stat"><strong>' + accPct + '%</strong><span>정답률</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<h3 class="section-title">수학 유닛별 정답률 · 마스터 <span class="section-sub">26유닛</span></h3>' +
+      '<div class="bar-card clay">' +
+        '<div class="bar-legend"><span><i style="background:var(--bar)"></i>정답률</span><span><i style="background:var(--green)"></i>마스터율</span></div>' +
+        barsHtml +
+      '</div>' +
+      '<h3 class="section-title" style="margin-top:18px">수학 최근 기록 <span class="section-sub">최근 ' + HISTORY_SHOW + '판</span></h3>' +
+      '<ul class="hist-list ma-hist-list">' + histHtml + '</ul>' +
+    '</div>';
+  }
+
+  function bindMaRecords(box){
+    if (!MA) return;
+    var btns = box.querySelectorAll('[data-ma-weak]');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].onclick = function(){
+        var unit = this.getAttribute('data-ma-weak-unit');
+        if (unit && MA.unitById(unit)) startMathUnit(unit);
+      };
     }
   }
 
@@ -4432,6 +5848,10 @@ body:not(.is-playing) .next-bar{ display: none !important; }
       sfxBtns[s].addEventListener('click', toggleSfx);
     }
     syncSfxButtons();
+
+    if ($('ko-back')) $('ko-back').addEventListener('click', backToHub);
+    if ($('ma-back')) $('ma-back').addEventListener('click', backToHub);
+    if ($('ma-btn-quit')) $('ma-btn-quit').addEventListener('click', quitMaRound);
 
     // 처음 열 때는 읽기만 한다 — 저장소에 기본값을 쓰지 않는다.
     showTab('today');

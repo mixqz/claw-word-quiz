@@ -37,6 +37,9 @@ IMGDATA_FILES = sorted(
     key=lambda x: int(x.split('-')[1].split('.')[0])
 )
 IMGDATA = [open(os.path.join(APP, f), encoding='utf-8').read() for f in IMGDATA_FILES]
+# Phase A: 수학 엔진 스크립트(있으면)를 실제 페이지처럼 본문 뒤에 읽어 들인다.
+MATH_FILES = [f for f in ('math-units.js', 'math-engine.js') if os.path.exists(os.path.join(APP, f))]
+MATHJS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in MATH_FILES]
 
 HELPERS = r'''
 function __byId(id){ return document.getElementById(id); }
@@ -118,6 +121,8 @@ class Page:
         self.ctx.eval(MOCKDOM)
         self.ctx.eval('__loadBody(' + json.dumps(BODY) + ');')
         for s in IMGDATA:
+            self.ctx.eval(s)
+        for s in MATHJS:
             self.ctx.eval(s)
         self.ctx.eval('var WORDS = ' + json.dumps(WORDS, ensure_ascii=False) + ';')
         self.ctx.eval(HELPERS)
@@ -717,7 +722,7 @@ p.js('__answerAndNext(true)')
 st = json.loads(p.js('JSON.stringify(__storage())'))
 check('T9.4 new round restarts streak at 1, best kept 5', st['cwq_streak']['count'] == 1 and st['cwq_streak']['best'] == 5, st['cwq_streak'])
 seed = {'cwq_card_ant': json.dumps({'box': 0, 'due': now_ms - 1000, 'wrongCount': 0, 'okCount': 0, 'last': 0})}
-for i in range(22):
+for i in range(62):
     seed['cwq_history_%d' % (1700000000000 + i)] = json.dumps({'t': 1700000000000 + i, 'mode': 'level', 'level': 'easy', 'score': 5, 'total': 10})
 seed['cwq_history_legacy'] = json.dumps({'t': 1600000000000, 'mode': 'review', 'level': 'easy', 'score': 3, 'total': 5})
 p = Page(seed)
@@ -726,7 +731,7 @@ p.js('__byId("btn-review-all").click()')
 p.js('__answerAndNext(true)')
 st = json.loads(p.js('JSON.stringify(__storage())'))
 hkeys = [k for k in st if k.startswith('cwq_history_')]
-check('T9.5 history capped at 20', len(hkeys) == 20, len(hkeys))
+check('T9.5 history capped at 60 (Phase A: 20 -> 60, 기존 20판 보존)', len(hkeys) == 60, len(hkeys))
 p.js('if (__byId("res-home") && __byId("screen-result").hidden === false) __byId("res-home").click();')
 p.js('__click(".dock-btn[data-tab=\\"records\\"]")')
 check('T9.6 records renders legacy history rows', p.js('__qa("#view-records .hist-row").length') == 20)

@@ -15,10 +15,11 @@ base_css = '\n'.join(old[style_start + 1:style_end])
 extra_css = open(os.path.join(TOOLS, 'extra.css'), encoding='utf-8').read()
 extra_v30_css = open(os.path.join(TOOLS, 'extra_v30.css'), encoding='utf-8').read()
 extra_v40_css = open(os.path.join(TOOLS, 'extra_v40.css'), encoding='utf-8').read()
+extra_v50_css = open(os.path.join(TOOLS, 'extra_v50.css'), encoding='utf-8').read()
 tail = open(os.path.join(TOOLS, 'tail.html'), encoding='utf-8').read()
 questions = open(os.path.join(TOOLS, 'questions_literal.js.txt'), encoding='utf-8').read()
 
-out = head + '\n<style>\n' + base_css + '\n' + extra_css + '\n' + extra_v30_css + '\n' + extra_v40_css + '\n</style>\n' + tail
+out = head + '\n<style>\n' + base_css + '\n' + extra_css + '\n' + extra_v30_css + '\n' + extra_v40_css + '\n' + extra_v50_css + '\n</style>\n' + tail
 assert '/*__QUESTIONS__*/' in out
 out = out.replace('/*__QUESTIONS__*/', questions)
 # imgdata-*.js 파일 수에 맞춰 <script> 태그를 만든다 (imgdata-1.js 태그는 tail 에 이미 있음).
