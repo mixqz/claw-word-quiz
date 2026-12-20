@@ -20,6 +20,18 @@
 - **테스트**: `tools/test_v40.py` 212/212 · `tools/test_phase_a.py` 120/120 (26×3×50=3,900문항 독립 검산·SVG XML/범위·오류 태그 26·SRS 0→1→3→7→14→30일·14키 호환 fixture)
 - 자세한 상태: `docs/v50-status.md`, 기획 전문: `docs/kor-eng-math-master-plan.md`
 
+## Phase B-0 (v5.1) — 영어 파닉스 오디오 스파이크 + E1 샘플 파일럿 (2026-12-21)
+
+영어 카드를 **`파일럿 · E1 샘플`** 로 열었다. 앞으로 600단어를 만들기 전 단계로, **`speech` 1회 호출**의 19단어 MP3 스프라이트 하나와 E1 최소대립쌍 샘플 레슨(한 판 10문제)만 넣었다. 신규 이미지 0장.
+
+- **새 파일**: `en-sprite-e1.mp3` (117,106B · 19.419s · 22050Hz 모노 48kbps · Aoede), `en-audio-e1.js` (단어 19 타임스탬프·뜻·IPA, 최소대립쌍 11쌍, 문항 22)
+- **재사용 클레이 그림 4장**: `cat→mama_cat_v3`, `bag→school_bag_v4`, `cup→tea_cup_v3`, `pig→pig` — 나머지 15단어는 글자 카드
+- **허브·영어 홈**: `파일럿 · E1 샘플` 카드 · E0~E6 로드맵(E1 `지금 여기`, 나머지 `샘플 확인 후 제작 예정`) · **오디오 점검 패널**(개별 cat · 연속 점프 cat→cot→pin→pen · 느리게 0.75x · 진단 Audio/MP3/WebSpeech · en 목소리가 있을 때만 Web Speech 비교)
+- **저장 키(엄격히 `cwen_*` 만)**: `cwen_card_en:w:<word>` (라이트너 0→1→3→7→14→30일) · `cwen_stats` — `cwq_*`·`cwma_*`·`cwq_streak`·`cwq_history_*` 는 쓰지 않는다(기존 14키 바이트 불변)
+- **번들**: `index.html` 543,884B + `en-audio-e1.js` 9,352B + `en-sprite-e1.mp3` 117,106B + `math-*` 110,391B + `imgdata-1..16.js` 2,416,611B = 3,197,344B (3.05MB), 폴더 33파일
+- **테스트**: `tools/test_v40.py` 실패 0 · `tools/test_phase_a.py` 120/120 · `tools/test_phase_b0.py` 111/111
+- 자세한 상태: `docs/v51-status.md`
+
 ## 핵심 기능
 
 ### 4탭 구조

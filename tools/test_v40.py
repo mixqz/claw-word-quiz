@@ -38,7 +38,7 @@ IMGDATA_FILES = sorted(
 )
 IMGDATA = [open(os.path.join(APP, f), encoding='utf-8').read() for f in IMGDATA_FILES]
 # Phase A: 수학 엔진 스크립트(있으면)를 실제 페이지처럼 본문 뒤에 읽어 들인다.
-MATH_FILES = [f for f in ('math-units.js', 'math-engine.js') if os.path.exists(os.path.join(APP, f))]
+MATH_FILES = [f for f in ('math-units.js', 'math-engine.js', 'en-audio-e1.js') if os.path.exists(os.path.join(APP, f))]
 MATHJS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in MATH_FILES]
 
 HELPERS = r'''
@@ -808,10 +808,12 @@ check('T11.4 locked dex tile still shows an image element (no loading attr, inli
       and p3.js('__q("[data-dex=\\"sun\\"] .dex-pic img").getAttribute("loading")') is None
       and str(p3.js('__q("[data-dex=\\"sun\\"] .dex-pic img").getAttribute("src")')).startswith('data:image/webp'))
 
-check('T11.5 sound helper is guarded Web Audio (no audio files / <audio>)',
+check('T11.5 sound helper is guarded Web Audio; only the Phase B-0 English sprite adds one local <audio> tag',
       'window.AudioContext || window.webkitAudioContext' in INLINE
       and 'function playSound(' in INLINE and 'function getAudioCtx(' in INLINE
-      and '<audio' not in HTML and '.mp3' not in HTML)
+      and HTML.count('<audio') == 1
+      and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">']
+      and re.findall(r'["\'][^"\']*\.mp3["\']', HTML) == ['"en-sprite-e1.mp3"'])
 check('T11.6 sound toggle buttons in header & play bar, default ON, no write on load',
       p3.js('__qa("[data-sfx-toggle]").length') == 2
       and p3.js('!!__byId("sfx-btn")') is True and p3.js('!!__byId("sfx-btn-play")') is True

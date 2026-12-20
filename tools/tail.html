@@ -37,6 +37,12 @@
         <div id="ma-head"></div>
         <div id="ma-units"></div>
       </div>
+      <div id="en-home" hidden>
+        <button type="button" class="subject-back" id="en-back">← 과목 고르기</button>
+        <div id="en-head"></div>
+        <div id="en-roadmap"></div>
+        <div id="en-spike"></div>
+      </div>
     </div>
 
     <div id="screen-play" hidden>
@@ -98,6 +104,32 @@
     </div>
 
     <div id="ma-result" hidden></div>
+
+    <div id="en-play" hidden>
+      <div class="play-top">
+        <button type="button" class="ghost-btn" id="en-btn-quit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+          그만두기
+        </button>
+        <div class="play-meta">
+          <span class="chip en-chip-b0" id="en-play-chip">E1 샘플</span>
+          <span class="play-count" id="en-play-count">1 / 10</span>
+        </div>
+      </div>
+      <div class="progress" id="en-progress" role="progressbar" aria-label="영어 진행률" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <div class="progress-fill" id="en-progress-fill"></div>
+      </div>
+      <div class="quiz-grid">
+        <div id="en-stage"></div>
+        <div class="quiz-side">
+          <p class="q-prompt" id="en-prompt">소리를 듣고, 맞는 철자를 골라 봐!</p>
+          <div class="choices en-choices" id="en-choices"></div>
+          <div class="feedback" id="en-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="en-result" hidden></div>
   </section>
 
   <section id="view-review" class="view" aria-label="복습" hidden></section>
@@ -127,6 +159,7 @@
   </button>
 </nav>
 
+<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto"></audio>
 <div id="fx" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
   <span id="toast-msg"></span>
@@ -137,6 +170,7 @@
 <!--__IMGDATA__-->
 <script src="math-units.js"></script>
 <script src="math-engine.js"></script>
+<script src="en-audio-e1.js"></script>
 <script>
 (function(){
   'use strict';
@@ -144,6 +178,7 @@
   var CWQ_IMG = window.CWQ_IMG || {};
   var MA = window.CWM || null;             // 수학 연산 엔진 (math-engine.js)
   var MA_META = window.CWM_UNITS || null;  // 수학 26유닛 데이터 (math-units.js)
+  var EN = window.CWEN_AUDIO || null;      // 영어 E1 파일럿 데이터 (en-audio-e1.js)
 
   /* ============ 크기와 저장 규칙 ============ */
   var ROUND_SIZE = 10;       // 한 판에 뽑는 문제 수 (낱말이 더 적으면 있는 만큼)
@@ -156,6 +191,8 @@
   var KEY_MA_STATS = 'cwma_stats';
   var KEY_MA_ERR = 'cwma_err_';     // 오류 태그별 누적: cwma_err_<tag>
   var KEY_MA_BEST = 'cwma_best_';   // 유닛별 최고: cwma_best_<unitId>
+  var KEY_EN_CARD = 'cwen_card_';   // 영어 SRS 카드: cwen_card_en:w:<word>
+  var KEY_EN_STATS = 'cwen_stats';  // 영어 통계: {rounds, answered, correct, bySkill}
   var DEFAULT_BAND = 'g1';          // 안 골랐을 때 추천 밴드 (저장소에는 쓰지 않음)
   var MA_REVIEW_MAX = 8;            // 수학 복습 한 판 최대 문제 수
   var MIN_PER_ROUND = 4;            // 하루 상한 안내용 어림 시간(판당 3~5분의 가운데)
@@ -540,11 +577,14 @@
   var state = {
     tab: 'today',
     screen: 'home',   // home | play | result (국어)
-    subject: null,    // null(허브) | 'ko' | 'ma'
+    subject: null,    // null(허브) | 'ko' | 'ma' | 'en'
     maScreen: null,   // null | 'play' | 'result' (수학)
+    enScreen: null,   // null | 'play' | 'result' (영어 E1 파일럿)
     round: null,
     maRound: null,
     maResult: null,
+    enRound: null,
+    enResult: null,
     undoFn: null
   };
   var dexCatFilter = 'all';
@@ -556,7 +596,7 @@
   var toastTimer = null;
 
   // 테스트 하네스가 현재 진행 상태를 읽을 수 있게 열어 둔다 (읽기 전용, 민감정보 없음)
-  try { window.CWQ_TEST = { state: function(){ return state; } }; } catch (e) {}
+  try { window.CWQ_TEST = { state: function(){ return state; }, enLastPlay: function(){ return enLastPlay; } }; } catch (e) {}
 
   /* TTS는 지원하는 기기에서만, 그리고 ㅐ/ㅔ 소리 변별에 쓰면 안 되는 모음 문제(vowel)에는 쓰지 않는다. */
   var HAS_TTS = false;
@@ -668,20 +708,23 @@
   }
 
   function syncChrome(){
-    document.body.classList.toggle('is-playing', state.tab === 'today' && (state.screen === 'play' || state.maScreen === 'play'));
+    document.body.classList.toggle('is-playing', state.tab === 'today' && (state.screen === 'play' || state.maScreen === 'play' || state.enScreen === 'play'));
   }
 
-  // 오늘 탭 안의 화면(허브·국어 홈·수학 홈·국어 풀이/결과·수학 풀이/결과)을 한곳에서 보여 준다.
+  // 오늘 탭 안의 화면(허브·국어 홈·수학 홈·영어 홈·각 풀이/결과)을 한곳에서 보여 준다.
   function syncScreens(){
-    var homeShown = (state.screen === 'home' && !state.maScreen);
+    var homeShown = (state.screen === 'home' && !state.maScreen && !state.enScreen);
     $('screen-home').hidden = !homeShown;
     $('screen-play').hidden = (state.screen !== 'play');
     $('screen-result').hidden = (state.screen !== 'result');
     $('ma-play').hidden = (state.maScreen !== 'play');
     $('ma-result').hidden = (state.maScreen !== 'result');
+    if ($('en-play')) $('en-play').hidden = (state.enScreen !== 'play');
+    if ($('en-result')) $('en-result').hidden = (state.enScreen !== 'result');
     if ($('hub-home')) $('hub-home').hidden = (state.subject !== null);
     if ($('ko-home')) $('ko-home').hidden = (state.subject !== 'ko');
     if ($('ma-home')) $('ma-home').hidden = (state.subject !== 'ma');
+    if ($('en-home')) $('en-home').hidden = (state.subject !== 'en');
     syncChrome();
   }
 
@@ -706,6 +749,16 @@
     syncScreens();
   }
 
+  function showEnScreen(name){
+    state.enScreen = name || null;
+    if (state.enScreen){ state.screen = 'home'; state.maScreen = null; }
+    if (name !== 'play'){
+      var nb = $('next-bar');
+      if (nb){ nb.hidden = true; nb.innerHTML = ''; }
+    }
+    syncScreens();
+  }
+
   function showTab(tab){
     state.tab = tab;
     var tabs = ['today', 'review', 'dex', 'records'];
@@ -721,7 +774,7 @@
       }
     }
     if (tab === 'today'){
-      if (state.screen === 'home' && !state.maScreen) renderToday();
+      if (state.screen === 'home' && !state.maScreen && !state.enScreen) renderToday();
     } else if (tab === 'review'){
       renderReview();
     } else if (tab === 'dex'){
@@ -2049,9 +2102,11 @@
   /* ---------- 허브 · 과목 전환 ---------- */
   function renderHubPanels(){
     if (MA && MA_META){ renderHub(); renderMaHome(); }
+    if (EN) renderEnHome();
     if ($('hub-home')) $('hub-home').hidden = (state.subject !== null);
     if ($('ko-home')) $('ko-home').hidden = (state.subject !== 'ko');
     if ($('ma-home')) $('ma-home').hidden = (state.subject !== 'ma');
+    if ($('en-home')) $('en-home').hidden = (state.subject !== 'en');
   }
 
   function renderHub(){
@@ -2081,7 +2136,42 @@
     var koPct = QUESTIONS.length ? Math.round(koMastered / QUESTIONS.length * 100) : 0;
     var maPct = maSkillTotal ? Math.round(maMastered / maSkillTotal * 100) : 0;
     var enHtml = '';
-    for (var e = 0; e < MA.en.length; e++) enHtml += '<span class="en-chip">' + esc(MA.en[e].id) + ' ' + esc(MA.en[e].name) + '</span>';
+    for (var e = 0; e < MA.en.length; e++){
+      enHtml += '<span class="en-chip' + (MA.en[e].id === 'E1' ? ' is-live' : '') + '">' + esc(MA.en[e].id) + ' ' + esc(MA.en[e].name) + '</span>';
+    }
+    var enWordsN = 0, enDoneN = 0;
+    var enStatsV = EN ? enStats() : null;
+    if (EN){
+      for (var ew in EN.words){
+        if (!Object.prototype.hasOwnProperty.call(EN.words, ew)) continue;
+        enWordsN++;
+        var enc = normalizeCard(readJSON(KEY_EN_CARD + 'en:w:' + ew));
+        if (enc && enc.box === 5) enDoneN++;
+      }
+    }
+    var enCardHtml;
+    if (EN){
+      enCardHtml =
+        '<button type="button" class="subject-card clay subj-en" data-subject="en">' +
+          '<span class="subject-glyph glyph-en" aria-hidden="true">Aa</span>' +
+          '<span class="subject-info">' +
+            '<span class="subject-top"><span class="subject-name">영어</span><span class="subject-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
+            '<span class="subject-desc">파일럿 · E1 샘플 — 단모음 CVC 최소대립쌍 듣기</span>' +
+            '<span class="en-row">' + enHtml + '</span>' +
+            '<span class="subject-meta">단어 ' + enWordsN + '개 · 쌍 ' + EN.pairs.length + '개 · 스프라이트 1개' + (enStatsV && enStatsV.answered ? (' · ' + enStatsV.rounds + '판 ' + Math.round(enStatsV.correct / enStatsV.answered * 100) + '%') : ' · 샘플 확인 후 전체 600단어 예정') + '</span>' +
+          '</span>' +
+        '</button>';
+    } else {
+      enCardHtml =
+        '<div class="subject-card clay subj-en is-soon" data-subject="en" role="button" tabindex="0" aria-disabled="true" aria-label="영어 파닉스 준비 중">' +
+          '<span class="subject-glyph glyph-en" aria-hidden="true">Aa</span>' +
+          '<span class="subject-info">' +
+            '<span class="subject-top"><span class="subject-name">영어</span><span class="chip soon-chip">준비 중</span></span>' +
+            '<span class="subject-desc">파닉스 · Phase B에서 열려요!</span>' +
+            '<span class="en-row">' + enHtml + '</span>' +
+          '</span>' +
+        '</div>';
+    }
 
     $('subject-grid').innerHTML =
       '<button type="button" class="subject-card clay subj-ko" data-subject="ko">' +
@@ -2102,14 +2192,7 @@
           '<span class="subject-meta">스킬 마스터 ' + maMastered + ' / ' + maSkillTotal + (maDue > 0 ? ' · 복습 ' + maDue + '개' : '') + '</span>' +
         '</span>' +
       '</button>' +
-      '<div class="subject-card clay subj-en is-soon" data-subject="en" role="button" tabindex="0" aria-disabled="true" aria-label="영어 파닉스 준비 중">' +
-        '<span class="subject-glyph glyph-en" aria-hidden="true">Aa</span>' +
-        '<span class="subject-info">' +
-          '<span class="subject-top"><span class="subject-name">영어</span><span class="chip soon-chip">준비 중</span></span>' +
-          '<span class="subject-desc">파닉스 · Phase B에서 열려요!</span>' +
-          '<span class="en-row">' + enHtml + '</span>' +
-        '</span>' +
-      '</div>';
+      enCardHtml;
 
     var hist = listHistory();
     var todayRounds = 0, todayQs = 0;
@@ -2143,11 +2226,11 @@
   }
 
   function openSubject(sub){
-    if (sub === 'en'){
-      showToast('영어 파닉스는 Phase B에서 열려요. 지금은 국어와 수학을 해 볼까요?');
+    if (sub === 'en' && !EN){
+      showToast('영어 파일럿 데이터를 찾지 못했어요. 지금은 국어와 수학을 해 볼까요?');
       return;
     }
-    if (sub !== 'ko' && sub !== 'ma') return;
+    if (sub !== 'ko' && sub !== 'ma' && sub !== 'en') return;
     state.subject = sub;
     renderToday();
     scrollTop();
@@ -2776,6 +2859,573 @@
     }
   }
 
+  /* ======================================================================
+     Phase B-0 — 영어 파닉스 오디오 스파이크 + E1 단모음 CVC 샘플 파일럿
+     - 오디오: en-sprite-e1.mp3 (Aoede, 19단어, 1개 스프라이트) 를 audio 태그로 재생
+     - 저장: cwen_card_en:w:<word> · cwen_stats 만 쓴다 (cwq_* · cwma_* 불변)
+     - 기기 Web Speech(en-US)는 비교용 버튼으로만 (영어 목소리가 있을 때만)
+     ====================================================================== */
+
+  var ICON_SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>';
+
+  var enAudioEl = null;
+  var enPlayToken = 0;
+  var enPlayTimer = null;
+  var enJumpTimers = [];
+  var enSlow = false;      // 점검 패널의 느리게/보통 (저장하지 않음)
+  var enLastPlay = null;   // 마지막 재생 정보 (진단·테스트용)
+  var enSpikeMsg = '';
+  var enDiagMsg = '';
+
+  function enAudio(){ if (!enAudioEl) enAudioEl = $('en-audio'); return enAudioEl; }
+  function enClip(word){ return (EN && EN.words && EN.words[word]) || null; }
+
+  function enStopAll(){
+    enPlayToken++;
+    if (enPlayTimer){ clearTimeout(enPlayTimer); enPlayTimer = null; }
+    for (var i = 0; i < enJumpTimers.length; i++){ clearTimeout(enJumpTimers[i]); }
+    enJumpTimers = [];
+    try {
+      var el = enAudio();
+      if (el && typeof el.pause === 'function') el.pause();
+    } catch (e) {}
+  }
+
+  // 스프라이트에서 한 단어 구간만 재생: currentTime = start → 끝나면 pause.
+  // 모든 재생은 아이의 탭(시작·다음 문제·다시 듣기) 안에서 시작된다.
+  function enPlayWord(word, opts){
+    opts = opts || {};
+    var clip = enClip(word);
+    var el = enAudio();
+    if (!clip || !el) return false;
+    var slow = !!opts.slow;
+    var rate = slow ? ((EN && EN.slowRate) || 0.75) : 1;
+    try { if (typeof el.pause === 'function') el.pause(); } catch (e) {}
+    enPlayToken++;
+    var token = enPlayToken;
+    if (enPlayTimer){ clearTimeout(enPlayTimer); enPlayTimer = null; }
+    try { el.currentTime = clip.start; } catch (e) {}
+    try { el.playbackRate = rate; } catch (e) {}
+    var started = true;
+    try {
+      if (typeof el.play === 'function'){
+        var pr = el.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(function(){});
+      } else {
+        started = false;
+      }
+    } catch (e) { started = false; }
+    enLastPlay = { word: word, start: clip.start, end: clip.end, rate: rate, ok: started, t: Date.now() };
+    var dur = Math.max(0.2, (clip.end - clip.start) / rate);
+    enPlayTimer = setTimeout(function(){
+      if (token !== enPlayToken) return;
+      try { el.pause(); } catch (e) {}
+    }, Math.round(dur * 1000) + 70);
+    return started;
+  }
+
+  // 연속 점프 테스트: cat → cot → pin → pen (한 번에 하나씩)
+  function enPlayJump(list, opts){
+    enStopAll();
+    var i = 0;
+    function step(){
+      if (i >= list.length) return;
+      var w = list[i++];
+      enPlayWord(w, opts);
+      var c = enClip(w);
+      var rate = (opts && opts.slow) ? ((EN && EN.slowRate) || 0.75) : 1;
+      var wait = Math.round(((c ? (c.end - c.start) : 0.6) / rate) * 1000) + 320;
+      enJumpTimers.push(setTimeout(step, wait));
+    }
+    step();
+  }
+
+  var EN_HAS_TTS = false;
+  try {
+    EN_HAS_TTS = (typeof window !== 'undefined') && ('speechSynthesis' in window) && (typeof window.SpeechSynthesisUtterance === 'function');
+  } catch (e) { EN_HAS_TTS = false; }
+
+  function enVoices(){
+    var out = [];
+    try {
+      if (!EN_HAS_TTS || typeof window.speechSynthesis.getVoices !== 'function') return out;
+      var vs = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++){
+        var lg = String(vs[i].lang || '').toLowerCase();
+        if (lg.indexOf('en') === 0) out.push(vs[i]);
+      }
+    } catch (e) {}
+    return out;
+  }
+  function enHasEnVoice(){ return enVoices().length > 0; }
+
+  function enSpeakTTS(text){
+    if (!EN_HAS_TTS) return false;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(String(text));
+      u.lang = 'en-US';
+      u.rate = 0.85;
+      u.pitch = 1;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function enDiagText(){
+    var el = enAudio();
+    var lines = [];
+    var mp3 = '확인 불가';
+    try { if (el && typeof el.canPlayType === 'function') mp3 = el.canPlayType('audio/mpeg') || '모름'; } catch (e) {}
+    lines.push('Audio 요소: ' + (el ? '있음' : '없음') + ' · MP3 재생: ' + mp3);
+    var dur = '';
+    try { dur = (el && isFinite(el.duration)) ? (' · 길이 ' + Number(el.duration).toFixed(2) + 's') : ''; } catch (e) {}
+    var nw = 0;
+    if (EN){ for (var w in EN.words) if (Object.prototype.hasOwnProperty.call(EN.words, w)) nw++; }
+    lines.push('스프라이트: ' + (EN ? (EN.file + dur + ' · 단어 ' + nw + '개 · ' + EN.voice + ' · ' + EN.bitrateKbps + 'kbps') : '없음'));
+    if (EN_HAS_TTS){
+      var vs = enVoices();
+      lines.push('Web Speech: 있음 · 영어 목소리 ' + vs.length + '개' + (vs.length ? (' (' + vs[0].name + ')') : ''));
+    } else {
+      lines.push('Web Speech: 없음 (이 기기의 WebView는 speechSynthesis를 노출하지 않아요)');
+    }
+    lines.push('지금 속도: ' + (enSlow ? ('느리게 ' + (EN ? EN.slowRate : 0.75) + 'x') : '보통 1.0x'));
+    lines.push('마지막 재생: ' + (enLastPlay ? (enLastPlay.word + ' @ ' + Number(enLastPlay.start).toFixed(2) + '–' + Number(enLastPlay.end).toFixed(2) + 's · ' + enLastPlay.rate + 'x' + (enLastPlay.ok ? '' : ' (재생 실패)')) : '아직 없음'));
+    return lines.join('\n');
+  }
+
+  /* ---------- 영어 저장소 (cwen_*) — 기존 키는 건드리지 않는다 ---------- */
+  function enStats(){
+    var v = readJSON(KEY_EN_STATS);
+    var out = { rounds: 0, answered: 0, correct: 0, bySkill: {} };
+    if (v && typeof v === 'object'){
+      out.rounds = Math.max(0, +v.rounds || 0);
+      out.answered = Math.max(0, +v.answered || 0);
+      out.correct = Math.max(0, +v.correct || 0);
+      if (v.bySkill && typeof v.bySkill === 'object'){
+        for (var k in v.bySkill){
+          if (!Object.prototype.hasOwnProperty.call(v.bySkill, k)) continue;
+          var b = v.bySkill[k];
+          if (b && typeof b === 'object') out.bySkill[k] = { a: Math.max(0, +b.a || 0), c: Math.max(0, +b.c || 0) };
+        }
+      }
+    }
+    return out;
+  }
+  function saveEnStats(s){
+    try { localStorage.setItem(KEY_EN_STATS, JSON.stringify(s)); } catch (e) {}
+  }
+
+  // 단어 SRS 카드: cwen_card_en:w:<word> — 라이트너 박스 0→1→3→7→14→30일 (국어·수학과 동일)
+  function enRecordAnswer(word, ok){
+    var now = Date.now();
+    var key = KEY_EN_CARD + 'en:w:' + word;
+    var cur = normalizeCard(readJSON(key)) || { box: 0, due: 0, wrongCount: 0, okCount: 0, last: 0, manual: false };
+    var next = { box: cur.box, due: cur.due, wrongCount: cur.wrongCount || 0, okCount: cur.okCount || 0, last: now, manual: false };
+    if (ok){
+      next.box = Math.min(5, cur.box + 1);
+      next.okCount = (cur.okCount || 0) + 1;
+    } else {
+      next.box = 0;
+      next.wrongCount = (cur.wrongCount || 0) + 1;
+    }
+    next.due = now + INTERVALS[next.box] * DAY_MS;
+    try {
+      localStorage.setItem(key, JSON.stringify({ box: next.box, due: next.due, wrongCount: next.wrongCount, okCount: next.okCount, last: next.last, manual: false }));
+    } catch (e) {}
+    return next;
+  }
+
+  function enSaveRoundStats(r){
+    var s = enStats();
+    s.rounds += 1;
+    s.answered += r.qs.length;
+    s.correct += r.score;
+    for (var i = 0; i < r.results.length; i++){
+      var res = r.results[i];
+      if (!res || !res.skill) continue;
+      if (!s.bySkill[res.skill]) s.bySkill[res.skill] = { a: 0, c: 0 };
+      s.bySkill[res.skill].a += 1;
+      if (res.ok) s.bySkill[res.skill].c += 1;
+    }
+    saveEnStats(s);
+  }
+
+  /* ---------- 영어 홈 ---------- */
+  var EN_ROADMAP = [
+    { id: 'E0', name: '알파벳·음운', ex: 'sun · mat · pin' },
+    { id: 'E1', name: '단모음 CVC', ex: 'cat · cot · pin · pen' },
+    { id: 'E2', name: '단모음 u·e + 나머지 자음', ex: 'sun · bed · pig' },
+    { id: 'E3', name: '이중자음·연속자음', ex: 'ship · frog' },
+    { id: 'E4', name: 'Magic E (VCe)', ex: 'cake · kite' },
+    { id: 'E5', name: 'R-controlled', ex: 'car · bird' },
+    { id: 'E6', name: '모음팀·이중모음·묵음', ex: 'rain · night' }
+  ];
+
+  function enSetSpike(msg){
+    enSpikeMsg = msg || '';
+    var el = $('en-spike-msg');
+    if (el) el.textContent = enSpikeMsg;
+  }
+
+  function renderEnHome(){
+    if (!EN || !$('en-head')) return;
+    var st = enStats();
+    var acc = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
+    var nWords = 0;
+    for (var w in EN.words) if (Object.prototype.hasOwnProperty.call(EN.words, w)) nWords++;
+    var nPairs = EN.pairs.length;
+    var slowLabel = enSlow ? ('느리게 (' + EN.slowRate + 'x)') : '보통 (1.0x)';
+
+    $('en-head').innerHTML =
+      '<div class="en-head-card clay">' +
+        '<div class="en-head-top">' +
+          '<div><h2 class="en-head-title">영어 파닉스 <span class="chip en-pilot-chip">파일럿 · E1 샘플</span></h2>' +
+          '<p class="en-head-sub">단모음 CVC 최소대립쌍 듣기 · 한 판 ' + (EN.roundSize || 10) + '문제 · 단어 ' + nWords + '개 · 쌍 ' + nPairs + '개</p></div>' +
+        '</div>' +
+        '<div class="en-head-actions">' +
+          '<button type="button" class="btn-primary" id="en-start">E1 샘플 레슨 시작 (' + (EN.roundSize || 10) + '문제)</button>' +
+        '</div>' +
+        '<p class="en-head-meta">' + (st.answered ? ('지금까지 ' + st.rounds + '판 · ' + st.answered + '문제 · 정답률 ' + acc + '%') : '소리를 듣고 cat / cot 같은 최소대립쌍 철자를 골라요') + '</p>' +
+      '</div>';
+
+    var rm = '<h3 class="section-title">영어 사다리 E0~E6 <span class="section-sub">샘플 확인 후 전체 600단어 제작 예정</span></h3><div class="en-road-grid">';
+    for (var i = 0; i < EN_ROADMAP.length; i++){
+      var s = EN_ROADMAP[i];
+      var isNow = (s.id === 'E1');
+      rm += '<div class="en-road-card ' + (isNow ? 'is-now' : 'is-next') + '"' + (isNow ? '' : ' aria-disabled="true"') + '>' +
+        '<span class="en-road-id">' + s.id + '</span>' +
+        '<span class="en-road-body"><b>' + esc(s.name) + '</b><span>' + esc(s.ex) + '</span></span>' +
+        '<span class="en-road-tag">' + (isNow ? '지금 여기' : '샘플 확인 후 제작 예정') + '</span>' +
+      '</div>';
+    }
+    rm += '</div>';
+    $('en-roadmap').innerHTML = rm;
+
+    var ttsBtn = enHasEnVoice() ? '<button type="button" class="en-spike-btn" id="en-test-tts">Web Speech 비교 (en-US · 비교용)</button>' : '';
+    $('en-spike').innerHTML =
+      '<div class="en-spike clay" id="en-spike-panel">' +
+        '<h3 class="en-spike-title">오디오 점검 패널 <span>스파이크 테스트 · 10초면 돼요</span></h3>' +
+        '<div class="en-spike-grid">' +
+          '<button type="button" class="en-spike-btn" id="en-test-cat">개별 단어 테스트 (cat)</button>' +
+          '<button type="button" class="en-spike-btn" id="en-test-jump">스프라이트 연속 점프 (cat→cot→pin→pen)</button>' +
+          '<button type="button" class="en-spike-btn" id="en-test-rate">속도: ' + slowLabel + '</button>' +
+          '<button type="button" class="en-spike-btn" id="en-test-diag">음성 지원 여부 진단 (Audio/MP3/WebSpeech)</button>' +
+          ttsBtn +
+        '</div>' +
+        '<p class="en-spike-msg" id="en-spike-msg" aria-live="polite">' + esc(enSpikeMsg || '버튼을 누르면 스프라이트의 그 부분만 재생돼요.') + '</p>' +
+        '<div class="en-diag-out" id="en-diag-out">' + esc(enDiagMsg || '진단 버튼을 누르면 Audio · MP3 · Web Speech 상태를 보여 줘요.') + '</div>' +
+      '</div>';
+
+    $('en-start').onclick = startEnRound;
+    if ($('en-test-cat')) $('en-test-cat').onclick = function(){
+      var okp = enPlayWord('cat', { slow: enSlow });
+      var c = enClip('cat');
+      enSetSpike(okp ? ('재생: cat (' + c.start.toFixed(2) + '–' + c.end.toFixed(2) + 's' + (enSlow ? ', ' + EN.slowRate + 'x' : '') + ')') : '재생을 시작하지 못했어요. 레슨 화면의 다시 듣기를 눌러 보세요.');
+    };
+    if ($('en-test-jump')) $('en-test-jump').onclick = function(){
+      enPlayJump(['cat', 'cot', 'pin', 'pen'], { slow: enSlow });
+      enSetSpike('연속 점프: cat → cot → pin → pen' + (enSlow ? (' (' + EN.slowRate + 'x)') : ''));
+    };
+    if ($('en-test-rate')) $('en-test-rate').onclick = function(){
+      enSlow = !enSlow;
+      enStopAll();
+      renderEnHome();
+      enSetSpike('속도를 바꿨어요: ' + (enSlow ? ('느리게 ' + EN.slowRate + 'x') : '보통 1.0x'));
+    };
+    if ($('en-test-diag')) $('en-test-diag').onclick = function(){
+      enDiagMsg = enDiagText();
+      var out = $('en-diag-out');
+      if (out) out.textContent = enDiagMsg;
+    };
+    if ($('en-test-tts')) $('en-test-tts').onclick = function(){
+      enSpeakTTS('cat');
+      enSetSpike('기기 음성(en-US)으로 cat 을 읽었어요 — 스프라이트와 비교해 보세요');
+    };
+  }
+
+  /* ---------- E1 샘플 레슨 (최소대립쌍 듣고 철자 고르기) ---------- */
+  function launchEnRound(qs){
+    if (!qs || !qs.length) return;
+    enStopAll();
+    state.enRound = { qs: qs, i: 0, score: 0, mistakes: [], results: [], locked: false, done: false };
+    state.subject = 'en';
+    state.screen = 'home';
+    state.maScreen = null;
+    state.enScreen = 'play';
+    hideToast();
+    showTab('today');
+    syncScreens();
+    renderEnQuestion();
+    scrollTop();
+  }
+
+  function startEnRound(){
+    if (!EN) return;
+    var pairs = EN.pairs.slice();
+    shuffle(pairs);
+    var n = Math.min(EN.roundSize || 10, pairs.length);
+    var qs = [];
+    for (var i = 0; i < n; i++){
+      var p = pairs[i];
+      var target = Math.random() < 0.5 ? p.a : p.b;
+      var other = (target === p.a) ? p.b : p.a;
+      var choices = Math.random() < 0.5 ? [p.a, p.b] : [p.b, p.a];
+      qs.push({ pairId: p.id, target: target, other: other, choices: choices, skill: p.skill, diff: p.diff, focus: p.focus, rule: p.rule });
+    }
+    launchEnRound(qs);
+  }
+
+  function startEnMistakes(res){
+    if (!res || !res.mistakes.length) return;
+    var qs = [];
+    for (var i = 0; i < res.mistakes.length && i < 10; i++){
+      var m = res.mistakes[i];
+      var choices = Math.random() < 0.5 ? [m.target, m.other] : [m.other, m.target];
+      qs.push({ pairId: m.pairId, target: m.target, other: m.other, choices: choices, skill: m.skill, diff: m.diff, focus: m.focus, rule: m.rule });
+    }
+    launchEnRound(qs);
+  }
+
+  function quitEnRound(){
+    enStopAll();
+    state.enRound = null;
+    state.enScreen = null;
+    var nb = $('next-bar');
+    if (nb){ nb.hidden = true; nb.innerHTML = ''; }
+    renderToday();
+    updateReviewBadge();
+    scrollTop();
+  }
+
+  function renderEnQuestion(){
+    var r = state.enRound;
+    if (!r) return;
+    r.locked = false;
+    var item = r.qs[r.i];
+    var total = r.qs.length;
+    $('en-play-count').textContent = (r.i + 1) + ' / ' + total;
+    $('en-progress-fill').style.width = (r.i / total * 100) + '%';
+    var bar = $('en-progress');
+    bar.setAttribute('aria-valuemax', String(total));
+    bar.setAttribute('aria-valuenow', String(r.i));
+
+    var ttsBtn = enHasEnVoice() ? '<button type="button" class="en-tts-mini" id="en-tts-btn">기기 음성(비교)</button>' : '';
+    $('en-stage').innerHTML =
+      '<div class="en-stage clay" id="en-frame">' +
+        '<button type="button" class="en-speaker-btn" id="en-play-word" aria-label="단어 소리 다시 듣기">' + ICON_SPEAKER + '<span>다시 듣기</span></button>' +
+        '<p class="en-stage-hint">소리를 귀 기울여 듣고, 맞는 철자를 골라 보세요</p>' +
+        ttsBtn +
+      '</div>';
+    $('en-play-word').onclick = function(){ enPlayWord(item.target, { slow: false }); };
+    if ($('en-tts-btn')) $('en-tts-btn').onclick = function(){ enSpeakTTS(item.target); };
+
+    var box = $('en-choices');
+    box.innerHTML = '';
+    for (var i = 0; i < item.choices.length; i++){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice en-choice clay';
+      var w = document.createElement('span');
+      w.className = 'en-choice-word';
+      w.textContent = item.choices[i];
+      var ic = document.createElement('span');
+      ic.className = 'choice-icon';
+      ic.setAttribute('aria-hidden', 'true');
+      b.appendChild(w);
+      b.appendChild(ic);
+      (function(idx){
+        b.addEventListener('click', function(){ chooseEnAnswer(idx); });
+      })(i);
+      box.appendChild(b);
+    }
+
+    var fb = $('en-feedback');
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+    var nb = $('next-bar');
+    if (nb){ nb.hidden = true; nb.innerHTML = ''; }
+
+    // 문제를 열자마자 한 번 들려준다 (직전 탭이 사용자 제스처라 iPhone에서도 재생 가능).
+    enPlayWord(item.target, { slow: false });
+  }
+
+  function popEn(ok){
+    var pf = $('en-frame');
+    if (!pf) return;
+    pf.classList.remove('pop', 'wobble');
+    void pf.offsetWidth;
+    pf.classList.add(ok ? 'pop' : 'wobble');
+  }
+
+  // 단어 글자 카드: 서로 다른 글자(diff 자리)만 색으로 강조 — 모음이면 모음 색, 자음이면 회색
+  function enWordHtml(word, focusIdx, big){
+    var out = '<span class="en-word' + (big ? ' is-big' : '') + '">';
+    for (var i = 0; i < word.length; i++){
+      var ch = word.charAt(i);
+      if (i === focusIdx){
+        var vc = EN.vowelGuide[ch] ? ('v-' + ch) : 'c-focus';
+        out += '<span class="en-focus ' + vc + '">' + esc(ch) + '</span>';
+      } else {
+        out += '<span class="en-plain">' + esc(ch) + '</span>';
+      }
+    }
+    return out + '</span>';
+  }
+
+  function chooseEnAnswer(index){
+    var r = state.enRound;
+    if (!r || r.locked) return;
+    var item = r.qs[r.i];
+    if (index < 0 || index >= item.choices.length) return;
+    r.locked = true;
+    var word = item.choices[index];
+    var ok = (word === item.target);
+    playSound(ok ? 'correct' : 'wrong');
+    var btns = $('en-choices').children;
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      b.disabled = true;
+      var w = item.choices[i];
+      var icon = b.querySelector('.choice-icon');
+      if (w === item.target){ b.classList.add('is-correct'); if (icon) icon.innerHTML = ICON_CHECK; }
+      if (i === index && !ok){ b.classList.add('is-wrong'); if (icon) icon.innerHTML = ICON_CROSS; }
+    }
+    var total = r.qs.length;
+    $('en-progress-fill').style.width = ((r.i + 1) / total * 100) + '%';
+    $('en-progress').setAttribute('aria-valuenow', String(r.i + 1));
+    enRecordAnswer(item.target, ok);
+    r.results.push({ target: item.target, skill: item.skill, ok: ok });
+    if (ok){ r.score++; popEn(true); fireBurst(); }
+    else { r.mistakes.push(item); popEn(false); }
+    showEnFeedback(ok, item, word);
+  }
+
+  function showEnFeedback(ok, item, picked){
+    var fb = $('en-feedback');
+    var r = state.enRound;
+    var last = (r.i === r.qs.length - 1);
+    var nextLabel = last ? '결과 보기' : '다음 문제';
+    var tw = (EN.words && EN.words[item.target]) || { ko: '', ipa: '' };
+    var vg = EN.vowelGuide || {};
+    var fch = item.target.charAt(item.diff);
+    var och = item.other.charAt(item.diff);
+    var html = '';
+    if (ok){
+      html += '<div class="fb-title">딩동댕! <strong>' + esc(item.target) + '</strong> — ' + esc(tw.ko) + '</div>';
+    } else {
+      html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(item.target) + '</strong> — ' + esc(tw.ko) + '</div>';
+    }
+    html += '<div class="en-fb-word">' + enWordHtml(item.target, item.diff, true) +
+      '<span class="en-fb-ipa">' + esc(tw.ipa) + '</span>' +
+      '<span class="en-fb-ko">' + esc(tw.ko) + '</span></div>';
+    if (tw.img && CWQ_IMG[tw.img]){
+      html += '<div class="en-fb-pic-wrap"><img class="en-fb-pic" src="' + CWQ_IMG[tw.img] + '" alt="' + esc(tw.ko) + '" width="108" height="108"></div>';
+    }
+    html += '<div><span class="fb-rule">' + esc(item.rule) + '</span></div>';
+    var guide;
+    if (item.focus === 'vowel' && vg[fch]){
+      guide = '가운데 ' + fch + '는 ' + vg[fch].ipa + ' (' + vg[fch].hint + ') 소리 · ' + vg[fch].desc + '.';
+      if (!ok && vg[och]) guide += ' 고른 ' + picked + '의 ' + och + '는 ' + vg[och].ipa + ' (' + vg[och].hint + ').';
+    } else {
+      guide = '첫소리 ' + fch + '는 /' + fch + '/, ' + och + '는 /' + och + '/ — ' + (ok ? '잘 들었어요!' : (picked + '의 첫소리는 /' + picked.charAt(0) + '/예요.'));
+    }
+    html += '<p class="fb-tip">' + esc(guide) + '</p>' +
+      '<div class="en-fb-actions">' +
+        '<button type="button" class="en-replay" id="en-replay">' + ICON_SPEAKER + '<span>다시 듣기</span></button>' +
+        (enHasEnVoice() ? '<button type="button" class="en-replay-tts" id="en-replay-tts">기기 음성(비교)</button>' : '') +
+      '</div>';
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = html;
+    if ($('en-replay')) $('en-replay').onclick = function(){ enPlayWord(item.target, { slow: false }); };
+    if ($('en-replay-tts')) $('en-replay-tts').onclick = function(){ enSpeakTTS(item.target); };
+    var nb = $('next-bar');
+    if (nb){
+      nb.innerHTML = '<button type="button" class="btn-primary fb-next" id="btn-next">' + nextLabel + ' →</button>';
+      nb.hidden = false;
+      $('btn-next').addEventListener('click', enNextQuestion);
+    }
+  }
+
+  function enNextQuestion(){
+    var r = state.enRound;
+    if (!r) return;
+    r.i++;
+    if (r.i >= r.qs.length){ finishEnRound(); return; }
+    renderEnQuestion();
+    scrollTop();
+  }
+
+  function finishEnRound(){
+    var r = state.enRound;
+    if (!r || r.done) return;
+    r.done = true;
+    var total = r.qs.length;
+    var score = r.score;
+    enSaveRoundStats(r);
+    var res = { score: score, total: total, mistakes: r.mistakes.slice() };
+    state.enResult = res;
+    state.enRound = null;
+    enStopAll();
+    updateReviewBadge();
+    playSound('finish');
+    renderEnResult();
+    showEnScreen('result');
+    scrollTop();
+    fireRain();
+  }
+
+  function renderEnResult(){
+    var res = state.enResult;
+    var box = $('en-result');
+    if (!res) return;
+    var pct = res.total ? Math.round(res.score / res.total * 100) : 0;
+    var title;
+    if (res.total > 0 && res.score === res.total) title = '완벽해요! 파닉스 천재!';
+    else if (pct >= 80) title = '정말 잘했어요!';
+    else if (pct >= 60) title = '잘 들었어요!';
+    else title = '한 번 더 들어 볼까요?';
+    var pips = '';
+    for (var i = 0; i < res.total; i++) pips += '<span class="pip' + (i < res.score ? ' is-on' : '') + '"></span>';
+    var detail = '';
+    if (res.mistakes.length){
+      var rows = '';
+      for (var m = 0; m < res.mistakes.length; m++){
+        var it = res.mistakes[m];
+        var w = EN.words[it.target] || { ko: '', ipa: '' };
+        var pic = (w.img && CWQ_IMG[w.img]) ? '<img src="' + CWQ_IMG[w.img] + '" alt="" width="44" height="44">' : '';
+        rows += '<div class="res-mist">' + pic +
+          '<div class="en-res-word">' + enWordHtml(it.target, it.diff, false) +
+          '<span class="en-res-ko">' + esc(w.ko) + ' ' + esc(w.ipa || '') + '</span></div>' +
+          '<span class="res-mist-tag">다시 들어요</span></div>';
+      }
+      detail = '<div class="res-box"><h3>이번에 틀린 단어</h3>' + rows + '</div>';
+    } else {
+      detail = '<p class="res-perfect">틀린 단어가 하나도 없어요!</p>';
+    }
+    var actions = '';
+    if (res.mistakes.length) actions += '<button type="button" class="btn-primary" id="enres-mistakes">틀린 단어 다시 풀기 (' + Math.min(10, res.mistakes.length) + '문제)</button>';
+    actions += '<button type="button" class="btn-2" id="enres-retry">한 번 더 풀기</button>';
+    actions += '<button type="button" class="btn-2" id="enres-home">영어 홈으로</button>';
+    actions += '<button type="button" class="btn-2" id="enres-hub">과목 고르기</button>';
+    box.innerHTML =
+      '<div class="result-wrap">' +
+        '<div class="result-card clay">' +
+          '<span class="chip en-chip-b0">E1 샘플</span>' +
+          '<div class="score-medal" aria-label="' + res.total + '문제 중 ' + res.score + '문제 정답"><span class="score-big">' + res.score + '</span><span class="score-total">/ ' + res.total + '</span></div>' +
+          '<div class="pips" aria-hidden="true">' + pips + '</div>' +
+          '<h2 class="result-title">' + title + '</h2>' +
+          '<p class="result-sub">정답률 ' + pct + '%</p>' +
+          detail +
+        '</div>' +
+        '<div class="result-actions">' + actions + '</div>' +
+      '</div>';
+    if ($('enres-mistakes')) $('enres-mistakes').onclick = function(){ startEnMistakes(res); };
+    $('enres-retry').onclick = function(){ startEnRound(); };
+    $('enres-home').onclick = function(){ state.enResult = null; state.enScreen = null; state.subject = 'en'; renderToday(); syncScreens(); scrollTop(); };
+    $('enres-hub').onclick = function(){ state.enResult = null; state.enScreen = null; state.subject = null; renderToday(); syncScreens(); scrollTop(); };
+  }
+
   /* ============ 시작 ============ */
   function init(){
     var dockBtns = document.querySelectorAll('.dock-btn');
@@ -2824,6 +3474,17 @@
     if ($('ko-back')) $('ko-back').addEventListener('click', backToHub);
     if ($('ma-back')) $('ma-back').addEventListener('click', backToHub);
     if ($('ma-btn-quit')) $('ma-btn-quit').addEventListener('click', quitMaRound);
+    if ($('en-back')) $('en-back').addEventListener('click', backToHub);
+    if ($('en-btn-quit')) $('en-btn-quit').addEventListener('click', quitEnRound);
+
+    // 기기 영어 목소리 목록이 뒤늦게 올라오면(voiceschanged) 영어 홈의 비교 버튼을 다시 그린다.
+    try {
+      if (EN_HAS_TTS && window.speechSynthesis && typeof window.speechSynthesis.addEventListener === 'function'){
+        window.speechSynthesis.addEventListener('voiceschanged', function(){
+          if (state.subject === 'en' && state.screen === 'home' && !state.enScreen) renderEnHome();
+        });
+      }
+    } catch (e) {}
 
     // 처음 열 때는 읽기만 한다 — 저장소에 기본값을 쓰지 않는다.
     showTab('today');

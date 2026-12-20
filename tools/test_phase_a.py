@@ -27,6 +27,7 @@ TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
 DAY = 86400000
 UNITS_JS = open(os.path.join(APP, 'math-units.js'), encoding='utf-8').read()
 ENG_JS = open(os.path.join(APP, 'math-engine.js'), encoding='utf-8').read()
+EN_JS = open(os.path.join(APP, 'en-audio-e1.js'), encoding='utf-8').read()
 HTML = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
 MOCKDOM = open(os.path.join(TOOLS, 'mockdom.js'), encoding='utf-8').read()
 WORDS = json.load(open(os.path.join(APP, 'docs', 'words-v40.json'), encoding='utf-8'))
@@ -40,7 +41,7 @@ INLINE = inline_scripts[0]
 IMGDATA_FILES = sorted((f for f in os.listdir(APP) if f.startswith('imgdata-') and f.endswith('.js')),
                        key=lambda x: int(x.split('-')[1].split('.')[0]))
 IMGDATA = [open(os.path.join(APP, f), encoding='utf-8').read() for f in IMGDATA_FILES]
-MATHJS = [UNITS_JS, ENG_JS]
+MATHJS = [UNITS_JS, ENG_JS, EN_JS]
 
 # ---- 엔진 단독 컨텍스트 (생성기·분류기 검증용) ----
 EC = quickjs.Context()
@@ -220,7 +221,9 @@ check('A2.3 no external URLs in index.html / math files',
       all('http://' not in s and 'https://' not in s for s in (HTML, UNITS_JS, ENG_JS)))
 check('A2.4 no alert/confirm/prompt calls in new code',
       not re.search(r'\b(alert|confirm|prompt)\s*\(', INLINE) and not re.search(r'\b(alert|confirm|prompt)\s*\(', ENG_JS))
-check('A2.5 no <audio>/.mp3 (zero audio assets in Phase A)', '<audio' not in HTML and '.mp3' not in HTML and '.mp3' not in ENG_JS)
+check('A2.5 Phase A math engine has no audio; only the Phase B-0 English sprite adds one local <audio> + mp3',
+      '<audio' not in ENG_JS and '.mp3' not in ENG_JS and HTML.count('<audio') == 1
+      and 'en-sprite-e1.mp3' in HTML)
 check('A2.6 old myth word 밝은 absent from index.html', '밝은' not in HTML)
 check('A2.7 math script tags load in order units -> engine -> inline',
       HTML.index('<script src="math-units.js"></script>') < HTML.index('<script src="math-engine.js"></script>'))
@@ -480,13 +483,16 @@ check('D1.2 storage is byte-identical to the 14-key fixture after load', raw0 ==
 check('D1.3 hub landing visible by default (subject null), ko/ma panels hidden',
       p.js('__byId("hub-home").hidden') is False and p.js('__byId("ko-home").hidden') is True and p.js('__byId("ma-home").hidden') is True)
 check('D1.4 3 subject cards (국어/수학/영어)', p.js('__qa("#subject-grid .subject-card").length') == 3)
-check('D1.5 Korean hub card is live; math hub card is live; English is a disabled "준비 중" preview',
+check('D1.5 Korean/math hub cards live; English card is now the live 파일럿 · E1 샘플 pilot (Phase B-0)',
       p.js('!!__q(".subject-card[data-subject=\\"ko\\"]") && !!__q(".subject-card[data-subject=\\"ma\\"]")')
-      and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') == 'true'
-      and 'Phase B' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
+      and p.js('!!__q("button.subject-card[data-subject=\\"en\\"]")')
+      and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None
+      and '파일럿 · E1 샘플' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
-check('D1.6 English card previews E0~E6 without broken links (7 chips, no <a>)',
-      len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[6].startswith('E6') and p.js('__qa("#hub-home a").length') == 0, en_chips)
+check('D1.6 English card previews E0~E6 (7 chips, E1 live) without broken links (no <a>)',
+      len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[6].startswith('E6')
+      and p.js('__q(".subject-card[data-subject=\\"en\\"] .en-chip.is-live").textContent').startswith('E1')
+      and p.js('__qa("#hub-home a").length') == 0, en_chips)
 check('D1.7 hub shows Korean master 0/1000 from fixture + math 0/54',
       '마스터 0 / 1000' in p.js('__texts("#subject-grid .subject-meta")[0]') and '0 / 54' in p.js('__texts("#subject-grid .subject-meta")[1]'))
 band_chips = p.jsj('__texts("#hub-greet .band-chip")')
@@ -494,11 +500,13 @@ check('D1.8 band chips: 만 5세 ~ 초3 (6) · default suggested 초1 without wr
       band_chips == ['만 5세', '만 6세', '만 7세', '초1', '초2', '초3'] and p.js('__q("#hub-greet .band-chip.is-on").textContent') == '초1'
       and 'cwq_band' not in raw0, band_chips)
 check('D1.9 daily cap indicator shown (g1 default 15분), no countdown timer anywhere',
-      '15분' in p.js('__text("#hub-today")') and '오늘은 여기까지' in p.js('__text("#hub-today")')
+      '15분 기준' in p.js('__text("#hub-today")') and '타이머로 재촉하지 않아요' in p.js('__text("#hub-today")')
       and 'setInterval' not in INLINE and 'countdown' not in INLINE.lower())
-check('D1.10 no writes on hub toasts or taps that do not save data',
-      p.js('__click(".subject-card[data-subject=\\"en\\"]")') is True and 'Phase B' in p.js('__text("#toast-msg")')
-      and p.js('__byId("toast").hidden') is False and p.js('__storageRaw().cwq_band') is None)
+check('D1.10 tapping the English card opens the E1 pilot home with zero storage writes',
+      p.js('__click(".subject-card[data-subject=\\"en\\"]")') is True
+      and p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True
+      and p.js('__byId("en-start") !== null') and p.js('__storageRaw().cwq_band') is None
+      and p.js('__writeLog()') == '[]')
 
 # 과목 전환: 국어 홈
 p.js('__click(".subject-card[data-subject=\\"ko\\"]")')
@@ -529,8 +537,15 @@ check('D3.6 all unit cards carry number, standard code and mastery bar',
 # 하루 상한 칩
 p.js('__click("#hub-today .cap-chip[data-cap=\\"20\\"]")')
 check('D4.1 cap chip saves cwq_cap_min=20', p.js('__storageRaw().cwq_cap_min') == '20' and '20분' in p.js('__q("#hub-today .cap-chip.is-on").textContent'))
-check('D4.2 fixture already has 8 rounds today -> gentle cap-reached note (no penalty)',
-      '오늘은 여기까지' in p.js('__text("#hub-today")'))
+# D4.2: 상한 도달 문구는 날짜에 기대지 않도록 오늘 날짜 기록 3판을 넣은 새 페이지에서 확인 (3×4분=12분 ≥ 10분)
+now_ms_d4 = int(datetime.datetime.now().timestamp() * 1000)
+seed_d4 = {k: v for k, v in FIX14.items() if not k.startswith('cwq_history_')}
+for i in range(3):
+    seed_d4['cwq_history_%d' % (now_ms_d4 - 60000 - i)] = json.dumps({'mode': 'level', 'level': 'easy', 'score': 5, 'total': 5, 't': now_ms_d4 - 60000 - i})
+p_d4 = Page(seed_d4)
+p_d4.js('__click("#hub-today .cap-chip[data-cap=\\"10\\"]")')
+check('D4.2 rounds reaching the cap show gentle cap-reached note (no penalty)',
+      '오늘은 여기까지' in p_d4.js('__text("#hub-today")') and p_d4.js('__storageRaw().cwq_cap_min') == '10')
 check('D4.3 existing 14 fixture keys untouched by settings interactions',
       all(p.jsj('__storageRaw()')[k] == FIX14[k] for k in FIX14))
 
