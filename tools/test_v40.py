@@ -760,6 +760,163 @@ check('T10.9 every embedded image is referenced by exactly one image item',
       len(urls) == len(image_ids))
 check('T10.10 no pending images file when all generated', not PENDING)
 
+# ============================================================================
+# 11. v4.1 UX FIXES — 도감 미도전 블러 · 정답/오답 효과음 · 다음 문제 고정
+# ============================================================================
+print('\n=== 11. v4.1 UX FIXES ===')
+
+SFX_STUB = r'''
+var __AUDIO__ = { osc: [], gains: 0, resumed: 0, created: 0 };
+window.AudioContext = function(){
+  var self = this;
+  this.state = 'suspended';
+  this.currentTime = 0;
+  this.destination = {};
+  this.resume = function(){ __AUDIO__.resumed++; self.state = 'running'; return { then: function(){} }; };
+  this.createOscillator = function(){
+    var o = { type: 'sine', frequency: { value: 0 }, started: 0, stopped: 0,
+      connect: function(){}, start: function(t){ this.started = t; }, stop: function(t){ this.stopped = t; } };
+    __AUDIO__.osc.push(o);
+    return o;
+  };
+  this.createGain = function(){
+    __AUDIO__.gains++;
+    return { gain: { value: 1, setValueAtTime: function(){}, linearRampToValueAtTime: function(){}, exponentialRampToValueAtTime: function(){} }, connect: function(){} };
+  };
+  __AUDIO__.created++;
+};
+'''
+
+check('T11.1 locked dex tile uses soft blur silhouette CSS (no solid gray brightness(0))',
+      '.dex-tile.is-new .dex-pic img' in HTML and 'blur(9px)' in HTML
+      and 'brightness(0)' not in HTML and 'scale(1.14)' in HTML)
+check('T11.2 .dex-pic clips the blur with overflow hidden + isolation',
+      re.search(r'\.dex-pic\{[^}]*overflow:\s*hidden', HTML) is not None
+      and re.search(r'\.dex-pic\{[^}]*isolation:\s*isolate', HTML) is not None)
+check('T11.3 dex tile <img> is not lazy (inline data URL already in memory)',
+      "dex-pic\"><img src=\"' + qImg(q) + '\" alt=\"\" width=\"360\" height=\"360\"></span>" in INLINE
+      and "dex-pic\"><img src=\"' + qImg(q) + '\" alt=\"\" width=\"360\" height=\"360\" loading=\"lazy\">" not in INLINE)
+p3 = Page()
+p3.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
+check('T11.4 locked dex tile still shows an image element (no loading attr, inline webp data)',
+      p3.js('__q("[data-dex=\\"sun\\"]").className').find('is-new') != -1
+      and p3.js('__q("[data-dex=\\"sun\\"] .dex-pic img").getAttribute("loading")') is None
+      and str(p3.js('__q("[data-dex=\\"sun\\"] .dex-pic img").getAttribute("src")')).startswith('data:image/webp'))
+
+check('T11.5 sound helper is guarded Web Audio (no audio files / <audio>)',
+      'window.AudioContext || window.webkitAudioContext' in INLINE
+      and 'function playSound(' in INLINE and 'function getAudioCtx(' in INLINE
+      and '<audio' not in HTML and '.mp3' not in HTML)
+check('T11.6 sound toggle buttons in header & play bar, default ON, no write on load',
+      p3.js('__qa("[data-sfx-toggle]").length') == 2
+      and p3.js('!!__byId("sfx-btn")') is True and p3.js('!!__byId("sfx-btn-play")') is True
+      and p3.js('__byId("sfx-btn").getAttribute("aria-pressed")') == 'true'
+      and p3.js('__byId("sfx-btn-play").getAttribute("aria-pressed")') == 'true'
+      and p3.js('__writeLog()') == '[]')
+
+pa = Page(do_init=False)
+pa.ctx.eval(SFX_STUB)
+pa.init()
+check('T11.7 AudioContext is created lazily only when a sound plays',
+      pa.js('__AUDIO__.created') == 0 and pa.js('__writeLog()') == '[]')
+pa.js('__click(".level-card[data-level=\\"easy\\"]")')
+pa.ctx.eval('__AUDIO__.osc.length = 0')
+pa.js('__answer(true)')
+freqs = json.loads(pa.js('JSON.stringify(__AUDIO__.osc.map(function(o){ return o.frequency.value; }))'))
+check('T11.8 correct answer plays bright ascending C5-E5-G5 chime (ctx created + resumed in gesture)',
+      all(f in freqs for f in [523.25, 659.25, 783.99]) and pa.js('__AUDIO__.created') == 1
+      and pa.js('__AUDIO__.resumed') >= 1 and pa.js('__AUDIO__.gains') >= 3, freqs)
+pa.js('__byId("btn-next").click()')
+pa.ctx.eval('__AUDIO__.osc.length = 0')
+pa.js('__answer(false)')
+freqs = json.loads(pa.js('JSON.stringify(__AUDIO__.osc.map(function(o){ return o.frequency.value; }))'))
+check('T11.9 wrong answer plays gentle descending E4-C4 boop (soft warm 2-note, 2 osc)',
+      329.63 in freqs and 261.63 in freqs and len(freqs) == 2, freqs)
+pa.js('__byId("btn-next").click()')
+for _ in range(7):
+    pa.js('__answerAndNext(true)')
+pa.ctx.eval('__AUDIO__.osc.length = 0')
+pa.js('__answer(true)')
+pa.ctx.eval('__AUDIO__.osc.length = 0')
+pa.js('__byId("btn-next").click()')
+freqs = json.loads(pa.js('JSON.stringify(__AUDIO__.osc.map(function(o){ return o.frequency.value; }))'))
+check('T11.10 finishing a round plays happy sparkle arpeggio C5-E5-G5-C6',
+      pa.js('__byId("screen-result").hidden') is False
+      and all(f in freqs for f in [523.25, 659.25, 783.99, 1046.5]), freqs)
+pa.ctx.eval('__AUDIO__.osc.length = 0')
+pa.js('__byId("sfx-btn").click()')
+check('T11.11 toggling off updates both buttons and saves cwq_sfx=0 (no sound)',
+      pa.js('__byId("sfx-btn").getAttribute("aria-pressed")') == 'false'
+      and pa.js('__byId("sfx-btn-play").getAttribute("aria-pressed")') == 'false'
+      and pa.js('localStorage.getItem("cwq_sfx")') == '0'
+      and pa.js('__AUDIO__.osc.length') == 0)
+pa.js('__byId("res-retry").click()')
+pa.ctx.eval('__AUDIO__.osc.length = 0')
+pa.js('__answer(true)')
+check('T11.12 sfx OFF: answering plays no sound', pa.js('__AUDIO__.osc.length') == 0)
+pa.js('__byId("sfx-btn-play").click()')
+freqs = json.loads(pa.js('JSON.stringify(__AUDIO__.osc.map(function(o){ return o.frequency.value; }))'))
+check('T11.13 toggling ON saves cwq_sfx=1 and plays a subtle confirmation tap',
+      pa.js('__byId("sfx-btn").getAttribute("aria-pressed")') == 'true'
+      and pa.js('__byId("sfx-btn-play").getAttribute("aria-pressed")') == 'true'
+      and pa.js('localStorage.getItem("cwq_sfx")') == '1'
+      and 783.99 in freqs, freqs)
+pb = Page({'cwq_sfx': '0'})
+check('T11.14 saved sfx OFF is restored on load (aria-pressed=false, zero writes on load)',
+      pb.js('__byId("sfx-btn").getAttribute("aria-pressed")') == 'false'
+      and pb.js('__byId("sfx-btn-play").getAttribute("aria-pressed")') == 'false'
+      and pb.js('__writeLog()') == '[]')
+pb.js('localStorage.setItem("cwq_stats", JSON.stringify({rounds: 9, answered: 60, correct: 52}))')
+check('T11.15 existing user data keys still read normally with cwq_sfx present',
+      pb.js('__byId("sfx-btn").getAttribute("aria-pressed")') == 'false')
+
+pc = Page()
+check('T11.16 next-bar exists, hidden before answering; CSS pins it fixed above the dock',
+      pc.js('!!__byId("next-bar")') is True and pc.js('__byId("next-bar").hidden') is True
+      and re.search(r'\.next-bar\{[^}]*position:\s*fixed', HTML) is not None
+      and re.search(r'\.next-bar\{[^}]*bottom:\s*calc\(94px \+ env\(safe-area-inset-bottom', HTML) is not None
+      and 'z-index: 55' in HTML)
+pc.js('__click(".level-card[data-level=\\"easy\\"]")')
+check('T11.17 during play before answering, next-bar stays hidden', pc.js('__byId("next-bar").hidden') is True)
+pc.js('__answer(true)')
+check('T11.18 after answering, btn-next is immediately visible in fixed next-bar (not inside feedback)',
+      pc.js('__byId("next-bar").hidden') is False
+      and pc.js('!!__byId("btn-next")') is True
+      and pc.js('__byId("btn-next").parentNode.id') == 'next-bar'
+      and pc.js('__q("#feedback #btn-next")') is None
+      and pc.js('__byId("btn-next").textContent') == '다음 문제 →')
+pc.js('__byId("btn-next").click()')
+check('T11.19 next question hides & clears next-bar again',
+      pc.js('__byId("next-bar").hidden') is True and pc.js('!!__byId("btn-next")') is False)
+pc.js('__answer(false)')
+check('T11.20 wrong answer also shows fixed next-bar button',
+      pc.js('__byId("next-bar").hidden') is False and pc.js('__q("#next-bar #btn-next")') is not None)
+check('T11.21 feedback show adds bottom room so the pinned button never hides the tip',
+      re.search(r'\.feedback\.show\{[^}]*margin-bottom:\s*56px', HTML) is not None)
+check('T11.21b pinned bar only shows while the play screen is active (body.is-playing)',
+      'body:not(.is-playing) .next-bar{ display: none !important; }' in HTML
+      and pc.js('document.body.classList.contains("is-playing")') is True)
+pc.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
+check('T11.21c leaving to another tab removes is-playing so the pinned bar disappears',
+      pc.js('document.body.classList.contains("is-playing")') is False)
+pc.js('__click(".dock-btn[data-tab=\\"today\\"]")')
+check('T11.21d coming back mid-round restores is-playing and the same next button',
+      pc.js('document.body.classList.contains("is-playing")') is True
+      and pc.js('__byId("next-bar").hidden') is False and pc.js('!!__byId("btn-next")') is True)
+pc.js('__byId("btn-quit").click()')
+check('T11.22 quitting mid-round hides the pinned next-bar',
+      pc.js('__byId("next-bar").hidden') is True and pc.js('!!__byId("btn-next")') is False)
+pc.js('__click(".level-card[data-level=\\"easy\\"]")')
+for _ in range(9):
+    pc.js('__answerAndNext(true)')
+pc.js('__answer(true)')
+check('T11.23 last question shows 결과 보기 → in pinned next-bar',
+      pc.js('__byId("btn-next").textContent') == '결과 보기 →')
+pc.js('__byId("btn-next").click()')
+check('T11.24 result screen hides & clears the pinned next-bar',
+      pc.js('__byId("screen-result").hidden') is False
+      and pc.js('__byId("next-bar").hidden') is True and pc.js('!!__byId("btn-next")') is False)
+
 print('\n============================================')
 print('PASSED %d / %d' % (len(PASS), len(PASS) + len(FAIL)))
 if FAIL:

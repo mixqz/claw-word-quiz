@@ -353,13 +353,19 @@
   aspect-ratio: 1 / 1;
   border-radius: 16px;
   overflow: hidden;
+  isolation: isolate;
   background: var(--card-2);
   display: grid;
   place-items: center;
   box-shadow: 0 3px 0 var(--edge);
 }
 .dex-pic img{ width: 100%; height: 100%; object-fit: cover; display: block; }
-.dex-tile.is-new .dex-pic img{ filter: brightness(0) opacity(.20); }
+/* 미도전 타일: 불투명한 클레이 사진이라 흰 실루엣처럼 흐릿하게 보여 준다 */
+.dex-tile.is-new .dex-pic img{
+  filter: blur(9px) saturate(.7) brightness(1.02);
+  transform: scale(1.14);
+  opacity: .88;
+}
 .dex-pic.is-context{
   font-family: var(--font-display);
   font-size: 19px;
@@ -580,3 +586,64 @@
 .listen-btn svg{ width: 18px; height: 18px; flex: none; }
 .listen-btn:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
 .listen-btn[hidden]{ display: none; }
+
+/* ---------- v4.1: 효과음 켜기/끄기 버튼 ---------- */
+.brand-text{ flex: 1 1 auto; min-width: 0; }
+.sfx-btn{
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink-soft);
+  box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi);
+  transition: transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease, opacity .15s ease;
+}
+.sfx-btn svg{ width: 20px; height: 20px; display: block; }
+.sfx-btn .sfx-off{ display: none; }
+.sfx-btn[aria-pressed="false"]{ opacity: .68; }
+.sfx-btn[aria-pressed="false"] .sfx-on{ display: none; }
+.sfx-btn[aria-pressed="false"] .sfx-off{ display: block; }
+.sfx-btn:active{ transform: translateY(2px); box-shadow: 0 2px 0 var(--edge), 0 4px 6px var(--shadow); }
+
+/* ---------- v4.1: '다음 문제' 버튼은 답한 뒤 스크롤 없이 바로 보이게 화면 아래에 고정 ---------- */
+.next-bar{
+  position: fixed;
+  left: 50%;
+  bottom: calc(94px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 55;
+  width: min(calc(100% - 32px), 488px);
+}
+.next-bar[hidden]{ display: none; }
+body:not(.is-playing) .next-bar{ display: none !important; }
+.next-bar::before{
+  content: "";
+  position: absolute;
+  inset: -24px -10px -10px;
+  z-index: -1;
+  background: linear-gradient(to top, var(--mat) 62%, rgba(255,255,255,0));
+  pointer-events: none;
+}
+.next-bar .btn-primary{ width: 100%; }
+.feedback.show{
+  padding-bottom: 16px;
+  margin-bottom: 56px;
+}
+
+/* ---------- v4.1: 좁은 화면에서 퀴즈 카드 세로 여백을 살짝 줄여요 ---------- */
+@media (max-width: 719px){
+  .play-top{ margin-bottom: 8px; }
+  .play-meta{ gap: 6px; }
+  .progress{ margin-bottom: 12px; }
+  .quiz-grid{ gap: 12px; }
+  .photo-frame{ width: min(100%, 260px); }
+  .q-caption{ margin-top: 8px; font-size: 13.5px; line-height: 1.5; }
+  .q-prompt{ margin-bottom: 8px; font-size: 20px; }
+  .choices{ gap: 10px; }
+  .choice{ padding: 9px 18px; }
+}

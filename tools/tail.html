@@ -8,6 +8,10 @@
       <h1>말랑 낱말 퀴즈</h1>
       <p class="tagline">클레이 그림과 문장을 보고, 바른 낱말을 골라 봐!</p>
     </div>
+    <button type="button" class="sfx-btn" id="sfx-btn" data-sfx-toggle aria-pressed="true" aria-label="효과음 끄기" title="효과음 켜짐">
+      <svg class="sfx-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>
+      <svg class="sfx-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+    </button>
   </header>
 
   <section id="view-today" class="view" aria-label="오늘의 낱말 퀴즈">
@@ -31,6 +35,10 @@
         <div class="play-meta">
           <span class="chip easy-chip" id="play-chip">쉬움</span>
           <span class="play-count" id="play-count">1 / 10</span>
+          <button type="button" class="sfx-btn" id="sfx-btn-play" data-sfx-toggle aria-pressed="true" aria-label="효과음 끄기" title="효과음 켜짐">
+            <svg class="sfx-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>
+            <svg class="sfx-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          </button>
         </div>
       </div>
       <div class="progress" id="progress" role="progressbar" aria-label="퀴즈 진행률" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
@@ -57,6 +65,8 @@
   <section id="view-dex" class="view" aria-label="낱말 도감" hidden></section>
   <section id="view-records" class="view" aria-label="기록과 부모 요약" hidden></section>
 </main>
+
+<div class="next-bar" id="next-bar" hidden></div>
 
 <nav class="dock" aria-label="화면 이동">
   <button type="button" class="dock-btn is-active" data-tab="today" aria-current="page">
@@ -101,6 +111,7 @@
   var KEY_HISTORY = 'cwq_history_';  // 한 판 기록: cwq_history_<ts>
   var KEY_STATS = 'cwq_stats';
   var KEY_STREAK = 'cwq_streak';
+  var KEY_SFX = 'cwq_sfx';            // 효과음 설정: '0'이면 끔, 없거나 '1'이면 켬
   var DAY_MS = 86400000;
   var INTERVALS = [0, 1, 3, 7, 14, 30];   // 라이트너 박스 0..5 (일)
 
@@ -493,6 +504,92 @@
     } catch (e) {}
   }
 
+  /* ============ 효과음 (Web Audio API · 외부 오디오 파일 없이 기기 안에서) ============ */
+  var sfxOn = true;
+  try { sfxOn = localStorage.getItem(KEY_SFX) !== '0'; } catch (e) {}
+  var audioCtx = null;
+
+  function getAudioCtx(){
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended' && audioCtx.resume){
+        var rp = audioCtx.resume();
+        if (rp && rp.catch) rp.catch(function(){});
+      }
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  // 부드러운 마림바·장난감 종소리 느낌: 짧은 공격 + 부드럽게 잦아드는 소리
+  function sfxTone(ctx, freq, start, dur, vol, warm){
+    try {
+      var t0 = (ctx.currentTime || 0) + start;
+      var g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      g.connect(ctx.destination);
+      var o = ctx.createOscillator();
+      o.type = warm ? 'triangle' : 'sine';
+      o.frequency.value = freq;
+      o.connect(g);
+      o.start(t0);
+      o.stop(t0 + dur + 0.03);
+      if (!warm){
+        var o2 = ctx.createOscillator();
+        var g2 = ctx.createGain();
+        o2.type = 'triangle';
+        o2.frequency.value = freq * 2;
+        g2.gain.value = 0.22;
+        o2.connect(g2);
+        g2.connect(g);
+        o2.start(t0);
+        o2.stop(t0 + dur + 0.03);
+      }
+    } catch (e) {}
+  }
+
+  function playSound(name){
+    if (!sfxOn) return;
+    try {
+      var ctx = getAudioCtx();
+      if (!ctx) return;
+      if (name === 'correct'){
+        sfxTone(ctx, 523.25, 0,     0.15, 0.16, false);   // C5
+        sfxTone(ctx, 659.25, 0.060, 0.15, 0.16, false);   // E5
+        sfxTone(ctx, 783.99, 0.120, 0.20, 0.18, false);   // G5
+      } else if (name === 'wrong'){
+        sfxTone(ctx, 329.63, 0,     0.16, 0.13, true);    // E4
+        sfxTone(ctx, 261.63, 0.105, 0.19, 0.13, true);    // C4
+      } else if (name === 'finish'){
+        sfxTone(ctx, 523.25, 0,     0.16, 0.15, false);   // C5
+        sfxTone(ctx, 659.25, 0.070, 0.16, 0.15, false);   // E5
+        sfxTone(ctx, 783.99, 0.140, 0.16, 0.16, false);   // G5
+        sfxTone(ctx, 1046.50, 0.210, 0.30, 0.18, false);  // C6
+      } else if (name === 'tap'){
+        sfxTone(ctx, 783.99, 0,     0.09, 0.10, false);   // G5
+      }
+    } catch (e) {}
+  }
+
+  function syncSfxButtons(){
+    var btns = document.querySelectorAll('[data-sfx-toggle]');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].setAttribute('aria-pressed', sfxOn ? 'true' : 'false');
+      btns[i].setAttribute('aria-label', sfxOn ? '효과음 끄기' : '효과음 켜기');
+      btns[i].setAttribute('title', sfxOn ? '효과음 켜짐' : '효과음 꺼짐');
+    }
+  }
+
+  function toggleSfx(){
+    sfxOn = !sfxOn;
+    try { localStorage.setItem(KEY_SFX, sfxOn ? '1' : '0'); } catch (e) {}
+    syncSfxButtons();
+    if (sfxOn) playSound('tap');
+  }
+
   function syncChrome(){
     document.body.classList.toggle('is-playing', state.tab === 'today' && state.screen === 'play');
   }
@@ -503,6 +600,10 @@
     $('screen-home').hidden = (name !== 'home');
     $('screen-play').hidden = (name !== 'play');
     $('screen-result').hidden = (name !== 'result');
+    if (name !== 'play'){
+      var nb = $('next-bar');
+      if (nb){ nb.hidden = true; nb.innerHTML = ''; }
+    }
     syncChrome();
   }
 
@@ -848,6 +949,8 @@
     var fb = $('feedback');
     fb.className = 'feedback';
     fb.innerHTML = '';
+    var nb = $('next-bar');
+    if (nb){ nb.hidden = true; nb.innerHTML = ''; }
 
     var lb = $('btn-listen');
     if (lb){
@@ -889,11 +992,16 @@
         '</div>';
     }
     html += '<div><span class="fb-rule">' + esc(q.rule) + '</span></div>' +
-      '<p class="fb-tip">' + esc(q.tip) + '</p>' +
-      '<button type="button" class="btn-primary" id="btn-next">' + nextLabel + ' →</button>';
+      '<p class="fb-tip">' + esc(q.tip) + '</p>';
     fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
     fb.innerHTML = html;
-    $('btn-next').addEventListener('click', nextQuestion);
+    // '다음 문제' 버튼은 화면 아래(독 위)에 고정된 막대에 따로 그려 스크롤 없이 바로 보이게 한다.
+    var nb = $('next-bar');
+    if (nb){
+      nb.innerHTML = '<button type="button" class="btn-primary fb-next" id="btn-next">' + nextLabel + ' →</button>';
+      nb.hidden = false;
+      $('btn-next').addEventListener('click', nextQuestion);
+    }
   }
 
   function chooseAnswer(index){
@@ -906,6 +1014,7 @@
 
     var word = item.choices[index];
     var ok = (word === q.answer);
+    playSound(ok ? 'correct' : 'wrong');
     var btns = $('choices').children;
     for (var i = 0; i < btns.length; i++){
       var b = btns[i];
@@ -983,6 +1092,7 @@
     };
     state.round = null;
     updateReviewBadge();
+    playSound('finish');
     renderResult(res);
     showQuizScreen('result');
     scrollTop();
@@ -1205,7 +1315,7 @@
     var q = it.q, card = it.card, st = it.st;
     var pic;
     if (q.cardType === 'image'){
-      pic = '<span class="dex-pic"><img src="' + qImg(q) + '" alt="" width="360" height="360" loading="lazy"></span>';
+      pic = '<span class="dex-pic"><img src="' + qImg(q) + '" alt="" width="360" height="360"></span>';
     } else if (st === 'new'){
       pic = '<span class="dex-pic is-context">?</span>';
     } else {
@@ -1615,6 +1725,12 @@
       hideToast();
       if (fn) fn();
     });
+
+    var sfxBtns = document.querySelectorAll('[data-sfx-toggle]');
+    for (var s = 0; s < sfxBtns.length; s++){
+      sfxBtns[s].addEventListener('click', toggleSfx);
+    }
+    syncSfxButtons();
 
     // 처음 열 때는 읽기만 한다 — 저장소에 기본값을 쓰지 않는다.
     showTab('today');
