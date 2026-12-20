@@ -1,0 +1,1632 @@
+</head>
+<body>
+
+<main class="shell">
+  <header class="brand" id="brand">
+    <span class="brand-mark" aria-hidden="true">가</span>
+    <div class="brand-text">
+      <h1>말랑 낱말 퀴즈</h1>
+      <p class="tagline">클레이 그림과 문장을 보고, 바른 낱말을 골라 봐!</p>
+    </div>
+  </header>
+
+  <section id="view-today" class="view" aria-label="오늘의 낱말 퀴즈">
+    <div id="screen-home">
+      <div class="summary-strip" id="summary-strip"></div>
+
+      <h3 class="section-title">난이도별 한 판 <span class="section-sub">한 판 10문제 · 3~5분</span></h3>
+      <div class="level-grid" id="level-grid"></div>
+
+      <h3 class="section-title" style="margin-top:22px">오류 유형 집중 모드 <span class="section-sub">헷갈리는 유형만 골라서</span></h3>
+      <p class="levels-note" id="levels-note">낱말 상자에 지금 1,000개의 낱말이 들어 있어요</p>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+
+    <div id="screen-play" hidden>
+      <div class="play-top">
+        <button type="button" class="ghost-btn" id="btn-quit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+          그만두기
+        </button>
+        <div class="play-meta">
+          <span class="chip easy-chip" id="play-chip">쉬움</span>
+          <span class="play-count" id="play-count">1 / 10</span>
+        </div>
+      </div>
+      <div class="progress" id="progress" role="progressbar" aria-label="퀴즈 진행률" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="quiz-grid">
+        <div id="card-stage"></div>
+        <div class="quiz-side">
+          <p class="q-prompt" id="q-prompt">그림에 맞는 낱말은?</p>
+          <div class="choices" id="choices"></div>
+          <button type="button" class="listen-btn clay" id="btn-listen" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>
+            <span>문장 듣기</span>
+          </button>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-result" hidden></div>
+  </section>
+
+  <section id="view-review" class="view" aria-label="복습" hidden></section>
+  <section id="view-dex" class="view" aria-label="낱말 도감" hidden></section>
+  <section id="view-records" class="view" aria-label="기록과 부모 요약" hidden></section>
+</main>
+
+<nav class="dock" aria-label="화면 이동">
+  <button type="button" class="dock-btn is-active" data-tab="today" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.2L12 4.2l8 7"/><path d="M6.3 10.3V19.8h11.4v-9.5"/><path d="M9.8 19.8v-5h4.4v5"/></svg>
+    <span>오늘</span>
+  </button>
+  <button type="button" class="dock-btn" data-tab="review">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.6 12a7.4 7.4 0 0 1 12.7-5.1l2 1.9"/><path d="M19.6 4.6v4.4H15.2"/><path d="M19.4 12a7.4 7.4 0 0 1-12.7 5.1l-2-1.9"/><path d="M4.4 19.4V15h4.4"/></svg>
+    <span>복습</span>
+    <span class="dock-badge" id="review-badge" hidden>0</span>
+  </button>
+  <button type="button" class="dock-btn" data-tab="dex">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="1.8"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="1.8"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="1.8"/></svg>
+    <span>도감</span>
+  </button>
+  <button type="button" class="dock-btn" data-tab="records">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><rect x="5.6" y="11.5" width="3.3" height="5.6" rx="1"/><rect x="10.4" y="8" width="3.3" height="9.1" rx="1"/><rect x="15.1" y="4.8" width="3.3" height="12.3" rx="1"/></svg>
+    <span>기록</span>
+  </button>
+</nav>
+
+<div id="fx" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-msg"></span>
+  <button type="button" class="toast-undo" id="toast-undo" hidden>되돌리기</button>
+</div>
+
+<script src="imgdata-1.js"></script>
+<!--__IMGDATA__-->
+<script>
+(function(){
+  'use strict';
+
+  var CWQ_IMG = window.CWQ_IMG || {};
+
+  /* ============ 크기와 저장 규칙 ============ */
+  var ROUND_SIZE = 10;       // 한 판에 뽑는 문제 수 (낱말이 더 적으면 있는 만큼)
+  var REVIEW_MAX = 10;       // 복습 한 판 최대 문제 수
+  var HISTORY_CAP = 20;      // 보관하는 최근 기록 수
+  var KEY_CARD = 'cwq_card_';        // 낱말별 SRS 상자: cwq_card_<id>
+  var KEY_WRONG = 'cwq_wrong_';      // 예전 오답노트 키 (읽기 전용 호환)
+  var KEY_HISTORY = 'cwq_history_';  // 한 판 기록: cwq_history_<ts>
+  var KEY_STATS = 'cwq_stats';
+  var KEY_STREAK = 'cwq_streak';
+  var DAY_MS = 86400000;
+  var INTERVALS = [0, 1, 3, 7, 14, 30];   // 라이트너 박스 0..5 (일)
+
+  var LEVEL_ORDER = ['easy', 'medium', 'hard'];
+  var LEVELS = {
+    easy:   { name: '쉬움',   img: CWQ_IMG.pig,            line: '가볍게 몸풀기' },
+    medium: { name: '보통',   img: CWQ_IMG.tteokbokki,     line: '한 번 더 생각해 봐' },
+    hard:   { name: '어려움', img: CWQ_IMG.fast_hourglass, line: '도전! 헷갈리는 낱말' }
+  };
+  var CAT_ORDER = ['vowel', 'batchim', 'tense', 'morph', 'sai', 'loan', 'pair'];
+  var CATS = {
+    vowel:   { name: '모음 ㅐ·ㅔ',  desc: '소리로는 구분이 안 돼요. 낱말 모양으로 기억해요' },
+    batchim: { name: '받침·소리',   desc: '들은 대로 쓰면 틀려요. 받침과 소리 변화를 익혀요' },
+    tense:   { name: '된소리',      desc: '세게 나도 안 쓸 때가 있어요' },
+    morph:   { name: '어법·형태',   desc: '뜻과 어법에 맞게 적어요' },
+    sai:     { name: '사이시옷',    desc: '두 낱말 사이에 ㅅ이 들어갈 때가 있어요' },
+    loan:    { name: '외래어',      desc: '외국말은 규칙대로 적어요' },
+    pair:    { name: '헷갈리는 쌍', desc: '소리는 같아도 뜻과 글자가 달라요' }
+  };
+
+  /* ============ 낱말 창고 (1,000개 검증 낱말) ============
+     새 낱말은 이 배열에 한 줄씩 더하면 된다.
+     id 는 저장 키(cwq_card_<id>)가 되므로 절대 겹치면 안 된다. */
+  var QUESTIONS = /*__QUESTIONS__*/;
+
+  var byId = {};
+  (function(){
+    for (var i = 0; i < QUESTIONS.length; i++) byId[QUESTIONS[i].id] = QUESTIONS[i];
+  })();
+
+  /* ============ 작은 그림들 (전부 페이지 안의 인라인 SVG) ============ */
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.6"/></svg>';
+  var ICON_CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>';
+  var ICON_STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6 6.8 19.4l1-5.9L3.5 9.4l5.9-.8z"/></svg>';
+  var CONFETTI_COLORS = ['#F2A93B', '#E2643A', '#5DBB8B', '#7FB4E8', '#C98BE0', '#F28CA5', '#FFE08A'];
+
+  /* ============ 도우미 ============ */
+  function $(id){ return document.getElementById(id); }
+
+  function qImg(q){ return q && q.cardType === 'image' ? (CWQ_IMG[q.img || q.id] || '') : ''; }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  function shuffle(arr){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function scrollTop(){
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function reduceMotion(){
+    try {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (e) { return false; }
+  }
+
+  function dayKey(ms){
+    var d = new Date(ms);
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+
+  function isToday(ms){ return dayKey(ms) === dayKey(Date.now()); }
+
+  function readJSON(key){
+    try {
+      var raw = localStorage.getItem(key);
+      if (raw === null || raw === '') return null;
+      return JSON.parse(raw);
+    } catch (e) { return null; }
+  }
+
+  /* ============ 라이트너 상자 (읽을 때는 아무것도 쓰지 않는다) ============ */
+
+  function normalizeCard(v){
+    if (!v || typeof v !== 'object') return null;
+    var box = Math.floor(+v.box);
+    if (!isFinite(box)) return null;
+    if (box < 0) box = 0;
+    if (box > 5) box = 5;
+    return {
+      box: box,
+      due: isFinite(+v.due) ? +v.due : 0,
+      wrongCount: Math.max(0, Math.floor(+v.wrongCount || 0)),
+      okCount: Math.max(0, Math.floor(+v.okCount || 0)),
+      last: isFinite(+v.last) ? +v.last : 0,
+      manual: !!v.manual
+    };
+  }
+
+  // 카드 키(cwq_card_<id>)를 먼저 읽고, 카드가 없는데 예전 오답 키(cwq_wrong_<id>)가 있으면
+  // 박스 0(지금 복습)으로 여긴다. 여기서는 아무것도 쓰지 않는다.
+  function readCards(){
+    var map = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(KEY_CARD) !== 0) continue;
+        var id = k.slice(KEY_CARD.length);
+        if (!byId[id]) continue;
+        var c = normalizeCard(readJSON(k));
+        if (c) map[id] = c;
+      }
+      for (var j = 0; j < localStorage.length; j++){
+        var k2 = localStorage.key(j);
+        if (!k2 || k2.indexOf(KEY_WRONG) !== 0) continue;
+        var id2 = k2.slice(KEY_WRONG.length);
+        if (!byId[id2] || map[id2]) continue;
+        map[id2] = { box: 0, due: 0, wrongCount: 1, okCount: 0, last: 0, manual: false, legacy: true };
+      }
+    } catch (e) {}
+    return map;
+  }
+
+  function writeCard(id, card){
+    try {
+      localStorage.setItem(KEY_CARD + id, JSON.stringify({
+        box: card.box,
+        due: card.due,
+        wrongCount: card.wrongCount || 0,
+        okCount: card.okCount || 0,
+        last: card.last || 0,
+        manual: !!card.manual
+      }));
+      try { localStorage.removeItem(KEY_WRONG + id); } catch (e2) {}
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // 정답이면 박스 +1(최대 5), 오답이면 박스 0(지금 다시). due 는 epoch ms.
+  function recordAnswer(q, ok){
+    var now = Date.now();
+    var map = readCards();
+    var cur = map[q.id] || { box: 0, due: 0, wrongCount: 0, okCount: 0, last: 0, manual: false };
+    var next = {
+      box: cur.box,
+      due: cur.due,
+      wrongCount: cur.wrongCount || 0,
+      okCount: cur.okCount || 0,
+      last: now,
+      manual: false
+    };
+    if (ok){
+      next.box = Math.min(5, cur.box + 1);
+      next.okCount = (cur.okCount || 0) + 1;
+    } else {
+      next.box = 0;
+      next.wrongCount = (cur.wrongCount || 0) + 1;
+    }
+    next.due = now + INTERVALS[next.box] * DAY_MS;
+    writeCard(q.id, next);
+    return next;
+  }
+
+  // '이제 알아요' — 박스 5(마스터), 30일 뒤 다시 확인. 되돌리기용 스냅숏을 돌려준다.
+  function markKnown(id){
+    var snap = { cardRaw: null, legacyRaw: null };
+    try {
+      snap.cardRaw = localStorage.getItem(KEY_CARD + id);
+      snap.legacyRaw = localStorage.getItem(KEY_WRONG + id);
+    } catch (e) {}
+    var map = readCards();
+    var cur = map[id] || { box: 0, wrongCount: 0, okCount: 0 };
+    var now = Date.now();
+    writeCard(id, {
+      box: 5,
+      due: now + INTERVALS[5] * DAY_MS,
+      wrongCount: cur.wrongCount || 0,
+      okCount: cur.okCount || 0,
+      last: now,
+      manual: true
+    });
+    return snap;
+  }
+
+  function undoMarkKnown(id, snap){
+    try {
+      if (snap.cardRaw === null) localStorage.removeItem(KEY_CARD + id);
+      else localStorage.setItem(KEY_CARD + id, snap.cardRaw);
+      if (snap.legacyRaw !== null) localStorage.setItem(KEY_WRONG + id, snap.legacyRaw);
+    } catch (e) {}
+  }
+
+  function dueItems(cards, now){
+    var map = cards || readCards();
+    now = now || Date.now();
+    var arr = [];
+    for (var id in map){
+      if (!map.hasOwnProperty(id)) continue;
+      var c = map[id];
+      if (!byId[id]) continue;
+      if (c.due <= now) arr.push({ q: byId[id], card: c });
+    }
+    arr.sort(function(a, b){
+      if (a.card.box !== b.card.box) return a.card.box - b.card.box;
+      return a.card.due - b.card.due;
+    });
+    return arr;
+  }
+
+  function cardStatusText(card, now){
+    if (card.box === 0) return '박스 0 · 지금 다시 볼 낱말';
+    if (card.box === 5) return card.due <= now ? '마스터 확인 때가 됐어요' : '마스터 · 30일 뒤 다시 확인';
+    var rem = card.due - now;
+    if (rem <= 0) return '박스 ' + card.box + ' · 지금 복습할 때예요';
+    var days = Math.max(1, Math.round(rem / DAY_MS));
+    return '박스 ' + card.box + ' · ' + (days <= 1 ? '내일' : days + '일 뒤') + ' 다시 봐요';
+  }
+
+  /* ============ 최고 기록 · 통계 · 기록 · 연속 학습 ============ */
+
+  function getBest(level){
+    var v = readJSON('cwq_best_' + level);
+    if (v && typeof v === 'object' && isFinite(+v.score) && isFinite(+v.total) && +v.total > 0){
+      var score = Math.max(0, +v.score);
+      var total = Math.max(1, +v.total);
+      return { score: score, total: total, pct: Math.round(score / total * 100) };
+    }
+    return null;
+  }
+
+  function saveBest(level, score, total){
+    try {
+      localStorage.setItem('cwq_best_' + level, JSON.stringify({
+        score: score, total: total, pct: Math.round(score / total * 100)
+      }));
+    } catch (e) {}
+  }
+
+  function getStats(){
+    var v = readJSON(KEY_STATS);
+    var out = { rounds: 0, answered: 0, correct: 0, byCat: {} };
+    if (v && typeof v === 'object'){
+      out.rounds = Math.max(0, +v.rounds || 0);
+      out.answered = Math.max(0, +v.answered || 0);
+      out.correct = Math.max(0, +v.correct || 0);
+      if (v.byCat && typeof v.byCat === 'object'){
+        for (var i = 0; i < CAT_ORDER.length; i++){
+          var c = CAT_ORDER[i];
+          var bc = v.byCat[c];
+          if (bc && typeof bc === 'object'){
+            out.byCat[c] = { a: Math.max(0, +bc.a || 0), c: Math.max(0, +bc.c || 0) };
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  function saveStatsFromRound(round){
+    var s = getStats();
+    s.rounds += 1;
+    s.answered += round.qs.length;
+    s.correct += round.score;
+    for (var i = 0; i < round.results.length; i++){
+      var res = round.results[i];
+      if (!res || !CATS[res.cat]) continue;
+      if (!s.byCat[res.cat]) s.byCat[res.cat] = { a: 0, c: 0 };
+      s.byCat[res.cat].a += 1;
+      if (res.ok) s.byCat[res.cat].c += 1;
+    }
+    try { localStorage.setItem(KEY_STATS, JSON.stringify(s)); } catch (e) {}
+  }
+
+  function listHistory(){
+    var arr = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(KEY_HISTORY) !== 0) continue;
+        var v = readJSON(k);
+        if (!v || typeof v !== 'object') continue;
+        var mode = (v.mode === 'review' || v.mode === 'cat') ? v.mode : 'level';
+        arr.push({
+          key: k,
+          t: +v.t || 0,
+          mode: mode,
+          level: LEVELS[v.level] ? v.level : 'easy',
+          cat: CATS[v.cat] ? v.cat : null,
+          score: Math.max(0, +v.score || 0),
+          total: Math.max(0, +v.total || 0)
+        });
+      }
+    } catch (e) {}
+    arr.sort(function(a, b){ return b.t - a.t; });
+    return arr;
+  }
+
+  function addHistory(entry){
+    var t = Date.now();
+    var key = KEY_HISTORY + t;
+    var n = 1;
+    try {
+      while (localStorage.getItem(key) !== null){
+        key = KEY_HISTORY + t + '_' + (n++);
+      }
+      entry.t = t;
+      localStorage.setItem(key, JSON.stringify(entry));
+    } catch (e) { return; }
+    var all = listHistory();
+    if (all.length > HISTORY_CAP){
+      for (var i = HISTORY_CAP; i < all.length; i++){
+        try { localStorage.removeItem(all[i].key); } catch (e2) {}
+      }
+    }
+  }
+
+  function getStreak(){
+    var v = readJSON(KEY_STREAK);
+    if (!v || typeof v !== 'object') return { count: 0, lastDate: '', best: 0 };
+    return {
+      count: Math.max(0, +v.count || 0),
+      lastDate: String(v.lastDate || ''),
+      best: Math.max(0, +v.best || 0)
+    };
+  }
+
+  // 어제나 오늘까지 이어진 기록만 연속으로 보여 준다. 벌점·경고 문구는 없다.
+  function displayStreak(){
+    var s = getStreak();
+    var t = dayKey(Date.now());
+    var y = dayKey(Date.now() - DAY_MS);
+    if (s.lastDate === t || s.lastDate === y) return s.count;
+    return 0;
+  }
+
+  // 한 판을 끝냈을 때만 기록한다.
+  function touchStreak(){
+    var s = getStreak();
+    var t = dayKey(Date.now());
+    var y = dayKey(Date.now() - DAY_MS);
+    if (s.lastDate === t){
+      // 오늘 이미 기록함
+    } else if (s.lastDate === y){
+      s.count = s.count + 1;
+    } else {
+      s.count = 1;
+    }
+    s.lastDate = t;
+    s.best = Math.max(s.best || 0, s.count);
+    try { localStorage.setItem(KEY_STREAK, JSON.stringify(s)); } catch (e) {}
+  }
+
+  /* ============ 화면 상태 ============ */
+  var state = {
+    tab: 'today',
+    screen: 'home',   // home | play | result
+    round: null,
+    undoFn: null
+  };
+  var dexCatFilter = 'all';
+  var dexStateFilter = 'all';
+  var dexLevelFilter = 'all';
+  var dexQuery = '';   // 도감 검색어 (저장하지 않고 이 화면에서만 쓴다)
+  var DEX_PAGE = 120;  // 도감에서 한 번에 그리는 타일 수 (1,000개도 첫 화면이 가볍게)
+  var dexLimit = DEX_PAGE;   // 지금까지 그린 타일 수 ('더 보기'로 늘어난다)
+  var toastTimer = null;
+
+  /* TTS는 지원하는 기기에서만, 그리고 ㅐ/ㅔ 소리 변별에 쓰면 안 되는 모음 문제(vowel)에는 쓰지 않는다. */
+  var HAS_TTS = false;
+  try {
+    HAS_TTS = (typeof window !== 'undefined') && ('speechSynthesis' in window) && (typeof window.SpeechSynthesisUtterance === 'function');
+  } catch (e) { HAS_TTS = false; }
+
+  function stopSpeech(){
+    try { if (HAS_TTS) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  function speakSentence(q){
+    if (!HAS_TTS || !q || q.cat === 'vowel') return;
+    try {
+      var text = String(q.sentence).replace('___', '빈칸');
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = 'ko-KR';
+      u.rate = 0.9;
+      u.pitch = 1;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+
+  function syncChrome(){
+    document.body.classList.toggle('is-playing', state.tab === 'today' && state.screen === 'play');
+  }
+
+  function showQuizScreen(name){
+    state.screen = name;
+    if (name !== 'play') stopSpeech();
+    $('screen-home').hidden = (name !== 'home');
+    $('screen-play').hidden = (name !== 'play');
+    $('screen-result').hidden = (name !== 'result');
+    syncChrome();
+  }
+
+  function showTab(tab){
+    state.tab = tab;
+    var tabs = ['today', 'review', 'dex', 'records'];
+    for (var i = 0; i < tabs.length; i++){
+      var t = tabs[i];
+      $('view-' + t).hidden = (t !== tab);
+      var btn = document.querySelector('.dock-btn[data-tab="' + t + '"]');
+      if (btn){
+        var on = (t === tab);
+        btn.classList.toggle('is-active', on);
+        if (on) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      }
+    }
+    if (tab === 'today'){
+      if (state.screen === 'home') renderToday();
+    } else if (tab === 'review'){
+      renderReview();
+    } else if (tab === 'dex'){
+      renderDex();
+    } else if (tab === 'records'){
+      renderRecords();
+    }
+    updateReviewBadge();
+    syncChrome();
+    scrollTop();
+  }
+
+  function updateReviewBadge(){
+    var n = dueItems().length;
+    var b = $('review-badge');
+    if (!b) return n;
+    if (n > 0){
+      b.textContent = n > 99 ? '99+' : String(n);
+      b.hidden = false;
+    } else {
+      b.textContent = '0';
+      b.hidden = true;
+    }
+    return n;
+  }
+
+  /* ============ 색종이 조각 & 꿀렁 애니메이션 ============ */
+  function burstTarget(){
+    return $('photo-frame') || $('card-stage');
+  }
+
+  function fireBurst(){
+    if (reduceMotion()) return;
+    var el = burstTarget();
+    if (!el || !el.getBoundingClientRect) return;
+    var r = el.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height / 2;
+    var fx = $('fx');
+    for (var i = 0; i < 18; i++){
+      var p = document.createElement('i');
+      p.className = 'confetti';
+      p.style.background = CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0];
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      var size = 9 + Math.random() * 8;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      var a = Math.random() * Math.PI * 2;
+      var dist = 70 + Math.random() * 130;
+      var dx = Math.cos(a) * dist;
+      var dy = Math.sin(a) * dist + 60;
+      var rot = Math.random() * 540 - 270;
+      if (p.animate){
+        var anim = p.animate([
+          { transform: 'translate(-50%, -50%) scale(.3) rotate(0deg)', opacity: 1 },
+          { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(1) rotate(' + rot + 'deg)', opacity: 0 }
+        ], { duration: 650 + Math.random() * 450, easing: 'cubic-bezier(.2,.7,.3,1)' });
+        anim.onfinish = (function(el2){ return function(){ if (el2.parentNode) el2.parentNode.removeChild(el2); }; })(p);
+      }
+      fx.appendChild(p);
+      if (!p.animate){ setTimeout((function(el2){ return function(){ if (el2.parentNode) el2.parentNode.removeChild(el2); }; })(p), 900); }
+    }
+  }
+
+  function fireRain(){
+    if (reduceMotion()) return;
+    var fx = $('fx');
+    var h = window.innerHeight || 640;
+    for (var i = 0; i < 26; i++){
+      var p = document.createElement('i');
+      p.className = 'confetti';
+      p.style.background = CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0];
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.top = '-16px';
+      var size = 8 + Math.random() * 8;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      var rot = Math.random() * 720 - 360;
+      if (p.animate){
+        var anim = p.animate([
+          { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+          { transform: 'translateY(' + (h + 60) + 'px) rotate(' + rot + 'deg)', opacity: 1 }
+        ], { duration: 1500 + Math.random() * 1300, delay: Math.random() * 350, easing: 'cubic-bezier(.25,.6,.45,1)', fill: 'forwards' });
+        anim.onfinish = (function(el){ return function(){ if (el.parentNode) el.parentNode.removeChild(el); }; })(p);
+      }
+      fx.appendChild(p);
+      if (!p.animate){ setTimeout((function(el2){ return function(){ if (el2.parentNode) el2.parentNode.removeChild(el2); }; })(p), 1800); }
+    }
+  }
+
+  function popPhoto(ok){
+    var pf = $('photo-frame');
+    if (!pf) return;
+    pf.classList.remove('pop', 'wobble');
+    void pf.offsetWidth;
+    pf.classList.add(ok ? 'pop' : 'wobble');
+  }
+
+  /* ============ 알림 쪽지 ============ */
+  function showToast(msg, undoFn){
+    var t = $('toast');
+    $('toast-msg').textContent = msg;
+    state.undoFn = undoFn || null;
+    $('toast-undo').hidden = !undoFn;
+    t.hidden = false;
+    t.style.animation = 'none';
+    void t.offsetWidth;
+    t.style.animation = '';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 5000);
+  }
+
+  function hideToast(){
+    var t = $('toast');
+    t.hidden = true;
+    state.undoFn = null;
+    if (toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+  }
+
+  /* ============ 오늘 화면 ============ */
+  function renderToday(){
+    var cards = readCards();
+    var now = Date.now();
+    var dueN = dueItems(cards, now).length;
+    var hist = listHistory();
+    var todayN = 0;
+    for (var i = 0; i < hist.length; i++){ if (isToday(hist[i].t)) todayN += hist[i].total; }
+    var streak = displayStreak();
+    var note = $('levels-note');
+    if (note) note.textContent = '낱말 상자에 지금 ' + QUESTIONS.length + '개의 낱말이 들어 있어요';
+
+    $('summary-strip').innerHTML =
+      '<div class="sum-tile clay"><strong>' + todayN + '</strong><span>오늘 푼 문제</span></div>' +
+      '<button type="button" class="sum-tile clay is-link' + (dueN > 0 ? ' is-due' : '') + '" id="sum-due"><strong>' + dueN + '</strong><span>복습 대기</span></button>' +
+      '<div class="sum-tile clay"><strong>' + streak + '</strong><span>연속 학습</span></div>';
+    $('sum-due').onclick = function(){ showTab('review'); };
+
+    var lg = $('level-grid');
+    var html = '';
+    for (var l = 0; l < LEVEL_ORDER.length; l++){
+      var lv = LEVEL_ORDER[l];
+      var L = LEVELS[lv];
+      var count = 0;
+      for (var j = 0; j < QUESTIONS.length; j++){ if (QUESTIONS[j].level === lv) count++; }
+      var perRound = Math.min(ROUND_SIZE, count);
+      var b = getBest(lv);
+      var bestText = b ? ('최고 ' + b.score + ' / ' + b.total) : '아직 도전 전';
+      html += '<button type="button" class="level-card clay ' + lv + '" data-level="' + lv + '">' +
+        '<span class="level-pic"><img src="' + L.img + '" alt="" width="360" height="360" loading="lazy"></span>' +
+        '<span class="level-info">' +
+          '<span class="level-top"><span class="level-name">' + L.name + '</span><span class="level-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
+          '<span class="level-meta">' + L.line + ' · 낱말 ' + count + '개, 한 판 ' + perRound + '문제</span>' +
+          '<span class="level-best">' + bestText + '</span>' +
+        '</span>' +
+      '</button>';
+    }
+    lg.innerHTML = html;
+
+    var cg = $('cat-grid');
+    var ch = '';
+    for (var c = 0; c < CAT_ORDER.length; c++){
+      var cat = CAT_ORDER[c];
+      var total = 0, mastered = 0;
+      for (var k = 0; k < QUESTIONS.length; k++){
+        if (QUESTIONS[k].cat !== cat) continue;
+        total++;
+        if (cards[QUESTIONS[k].id] && cards[QUESTIONS[k].id].box === 5) mastered++;
+      }
+      var pct = total ? Math.round(mastered / total * 100) : 0;
+      ch += '<button type="button" class="cat-card clay" data-cat="' + cat + '">' +
+        '<span class="cat-name">' + esc(CATS[cat].name) + '</span>' +
+        '<span class="cat-count">' + total + '개 낱말 · ' + Math.min(ROUND_SIZE, total) + '문제</span>' +
+        '<span class="mini-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+        '<span class="cat-meta">마스터 ' + mastered + ' / ' + total + '</span>' +
+      '</button>';
+    }
+    cg.innerHTML = ch;
+  }
+
+  /* ============ 한 판 만들기 ============ */
+  function makeItem(q){
+    var choices = Math.random() < 0.5 ? [q.answer, q.wrong] : [q.wrong, q.answer];
+    return { q: q, choices: choices };
+  }
+
+  function launchRound(cfg, pool){
+    if (!pool || !pool.length) return;
+    var copy = pool.slice();
+    shuffle(copy);
+    var picked = copy.slice(0, Math.min(ROUND_SIZE, copy.length));
+    var items = [];
+    for (var i = 0; i < picked.length; i++) items.push(makeItem(picked[i]));
+    state.round = {
+      mode: cfg.mode,
+      level: cfg.level || null,
+      cat: cfg.cat || null,
+      qs: items,
+      i: 0,
+      score: 0,
+      mistakes: [],
+      results: [],
+      locked: false,
+      done: false
+    };
+    hideToast();
+    showTab('today');
+    showQuizScreen('play');
+    renderQuestion();
+    scrollTop();
+  }
+
+  function startLevel(level){
+    if (!LEVELS[level]) return;
+    var pool = [];
+    for (var i = 0; i < QUESTIONS.length; i++){ if (QUESTIONS[i].level === level) pool.push(QUESTIONS[i]); }
+    launchRound({ mode: 'level', level: level }, pool);
+  }
+
+  function startCat(cat){
+    if (!CATS[cat]) return;
+    var pool = [];
+    for (var i = 0; i < QUESTIONS.length; i++){ if (QUESTIONS[i].cat === cat) pool.push(QUESTIONS[i]); }
+    launchRound({ mode: 'cat', cat: cat }, pool);
+  }
+
+  function startReview(){
+    var due = dueItems();
+    if (!due.length) return;
+    var qs = [];
+    var n = Math.min(REVIEW_MAX, due.length);
+    for (var i = 0; i < n; i++) qs.push(due[i].q);
+    launchRound({ mode: 'review' }, qs);
+  }
+
+  function startMistakes(ids){
+    var pool = [];
+    for (var i = 0; i < ids.length; i++){ if (byId[ids[i]]) pool.push(byId[ids[i]]); }
+    launchRound({ mode: 'review' }, pool.slice(0, REVIEW_MAX));
+  }
+
+  function quitRound(){
+    state.round = null;
+    showQuizScreen('home');
+    renderToday();
+    updateReviewBadge();
+    scrollTop();
+  }
+
+  /* ============ 문제 풀기 ============ */
+  function sentenceHtml(s){
+    var parts = String(s).split('___');
+    var out = '';
+    for (var i = 0; i < parts.length; i++){
+      out += esc(parts[i]);
+      if (i < parts.length - 1) out += '<span class="blank">___</span>';
+    }
+    return out;
+  }
+
+  function renderQuestion(){
+    var r = state.round;
+    if (!r) return;
+    r.locked = false;
+    var item = r.qs[r.i];
+    var q = item.q;
+    var total = r.qs.length;
+
+    $('play-count').textContent = (r.i + 1) + ' / ' + total;
+    var chip = $('play-chip');
+    if (r.mode === 'review'){
+      chip.textContent = '복습';
+      chip.className = 'chip review-chip';
+    } else if (r.mode === 'cat'){
+      chip.textContent = CATS[r.cat].name;
+      chip.className = 'chip cat-chip';
+    } else {
+      chip.textContent = LEVELS[r.level].name;
+      chip.className = 'chip ' + r.level + '-chip';
+    }
+
+    $('progress-fill').style.width = (r.i / total * 100) + '%';
+    var bar = $('progress');
+    bar.setAttribute('aria-valuemax', String(total));
+    bar.setAttribute('aria-valuenow', String(r.i));
+
+    var stage = $('card-stage');
+    if (q.cardType === 'image'){
+      stage.innerHTML =
+        '<figure class="photo-frame" id="photo-frame">' +
+          '<img id="q-img" src="' + qImg(q) + '" alt="" width="360" height="360">' +
+        '</figure>' +
+        '<p class="q-caption"><span class="cap-label">문장</span>' + sentenceHtml(q.sentence) + '</p>';
+      $('q-prompt').textContent = '그림에 맞는 낱말은?';
+    } else {
+      stage.innerHTML =
+        '<div class="context-card clay" id="photo-frame">' +
+          '<span class="context-badge">' + esc(CATS[q.cat].name) + '</span>' +
+          '<p class="context-sentence">' + sentenceHtml(q.sentence) + '</p>' +
+        '</div>';
+      $('q-prompt').textContent = '빈칸에 알맞은 낱말은?';
+    }
+
+    var box = $('choices');
+    box.innerHTML = '';
+    for (var i = 0; i < item.choices.length; i++){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice clay';
+      var w = document.createElement('span');
+      w.className = 'choice-word';
+      w.textContent = item.choices[i];
+      var ic = document.createElement('span');
+      ic.className = 'choice-icon';
+      ic.setAttribute('aria-hidden', 'true');
+      b.appendChild(w);
+      b.appendChild(ic);
+      (function(idx){
+        b.addEventListener('click', function(){ chooseAnswer(idx); });
+      })(i);
+      box.appendChild(b);
+    }
+
+    var fb = $('feedback');
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+
+    var lb = $('btn-listen');
+    if (lb){
+      if (HAS_TTS && q.cat !== 'vowel'){
+        lb.hidden = false;
+        lb.onclick = function(){ speakSentence(q); };
+      } else {
+        lb.hidden = true;
+        lb.onclick = null;
+      }
+    }
+  }
+
+  function diffMark(a, b){
+    var A = String(a).split('');
+    var B = String(b).split('');
+    var out = '';
+    for (var i = 0; i < A.length; i++){
+      var ch = A[i];
+      if (ch !== B[i]) out += '<span class="ch-diff">' + esc(ch) + '</span>';
+      else out += esc(ch);
+    }
+    return out;
+  }
+
+  function showFeedback(ok, q, picked){
+    var fb = $('feedback');
+    var r = state.round;
+    var last = (r.i === r.qs.length - 1);
+    var nextLabel = last ? '결과 보기' : '다음 문제';
+    var html;
+    if (ok){
+      html = '<div class="fb-title">딩동댕! <strong>' + esc(q.answer) + '</strong></div>';
+    } else {
+      html = '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(q.answer) + '</strong></div>' +
+        '<div class="fb-compare">' +
+          '<div class="fb-line"><span class="fb-lab">정답</span><span class="fb-word ok">' + diffMark(q.answer, picked) + '</span></div>' +
+          '<div class="fb-line"><span class="fb-lab">고른 답</span><span class="fb-word no">' + diffMark(picked, q.answer) + '</span></div>' +
+        '</div>';
+    }
+    html += '<div><span class="fb-rule">' + esc(q.rule) + '</span></div>' +
+      '<p class="fb-tip">' + esc(q.tip) + '</p>' +
+      '<button type="button" class="btn-primary" id="btn-next">' + nextLabel + ' →</button>';
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = html;
+    $('btn-next').addEventListener('click', nextQuestion);
+  }
+
+  function chooseAnswer(index){
+    var r = state.round;
+    if (!r || r.locked) return;
+    var item = r.qs[r.i];
+    var q = item.q;
+    if (index < 0 || index >= item.choices.length) return;
+    r.locked = true;
+
+    var word = item.choices[index];
+    var ok = (word === q.answer);
+    var btns = $('choices').children;
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      b.disabled = true;
+      var w = item.choices[i];
+      var icon = b.querySelector('.choice-icon');
+      if (w === q.answer){
+        b.classList.add('is-correct');
+        if (icon) icon.innerHTML = ICON_CHECK;
+      }
+      if (i === index && !ok){
+        b.classList.add('is-wrong');
+        if (icon) icon.innerHTML = ICON_CROSS;
+      }
+    }
+
+    var total = r.qs.length;
+    $('progress-fill').style.width = ((r.i + 1) / total * 100) + '%';
+    $('progress').setAttribute('aria-valuenow', String(r.i + 1));
+
+    recordAnswer(q, ok);
+    r.results.push({ id: q.id, cat: q.cat, ok: ok });
+
+    if (ok){
+      r.score++;
+      popPhoto(true);
+      fireBurst();
+    } else {
+      r.mistakes.push(q.id);
+      popPhoto(false);
+    }
+    showFeedback(ok, q, word);
+    updateReviewBadge();
+  }
+
+  function nextQuestion(){
+    var r = state.round;
+    if (!r) return;
+    r.i++;
+    if (r.i >= r.qs.length){
+      finishRound();
+      return;
+    }
+    renderQuestion();
+    if (state.tab === 'today') scrollTop();
+  }
+
+  /* ============ 한 판 끝내기 & 결과 ============ */
+  function finishRound(){
+    var r = state.round;
+    if (!r || r.done) return;
+    r.done = true;
+
+    var total = r.qs.length;
+    var score = r.score;
+    var pct = total ? Math.round(score / total * 100) : 0;
+
+    if (r.mode === 'level'){
+      var prev = getBest(r.level);
+      var better = !prev;
+      if (prev){
+        if (pct > prev.pct) better = true;
+        else if (pct === prev.pct && score > prev.score) better = true;
+      }
+      if (better) saveBest(r.level, score, total);
+    }
+
+    saveStatsFromRound(r);
+    addHistory({ mode: r.mode, level: r.level, cat: r.cat, score: score, total: total });
+    touchStreak();
+
+    var res = {
+      mode: r.mode, level: r.level, cat: r.cat,
+      score: score, total: total, mistakes: r.mistakes.slice()
+    };
+    state.round = null;
+    updateReviewBadge();
+    renderResult(res);
+    showQuizScreen('result');
+    scrollTop();
+    fireRain();
+  }
+
+  function renderResult(res){
+    var box = $('screen-result');
+    var pct = res.total ? Math.round(res.score / res.total * 100) : 0;
+    var chipClass, chipLabel;
+    if (res.mode === 'review'){ chipClass = 'review-chip'; chipLabel = '복습'; }
+    else if (res.mode === 'cat'){ chipClass = 'cat-chip'; chipLabel = CATS[res.cat].name; }
+    else { chipClass = res.level + '-chip'; chipLabel = LEVELS[res.level].name; }
+
+    var title;
+    if (res.total > 0 && res.score === res.total) title = '완벽해요! 낱말 천재!';
+    else if (pct >= 80) title = '정말 잘했어요!';
+    else if (pct >= 60) title = '잘 풀었어요!';
+    else title = '한 번 더 해 볼까요?';
+
+    var pips = '';
+    for (var i = 0; i < res.total; i++){
+      pips += '<span class="pip' + (i < res.score ? ' is-on' : '') + '"></span>';
+    }
+
+    var detail = '';
+    if (res.mistakes.length){
+      var rows = '';
+      for (var m = 0; m < res.mistakes.length; m++){
+        var q = byId[res.mistakes[m]];
+        if (!q) continue;
+        var thumb = q.cardType === 'image'
+          ? '<img src="' + qImg(q) + '" alt="" width="360" height="360" loading="lazy">'
+          : '<span class="res-mist-ctx">' + esc(CATS[q.cat].name) + '</span>';
+        rows += '<div class="res-mist">' + thumb +
+          '<div class="res-mist-words"><b>' + esc(q.answer) + '</b> <s>' + esc(q.wrong) + '</s></div>' +
+          '<span class="res-mist-tag">복습에 담김</span>' +
+        '</div>';
+      }
+      detail += '<div class="res-box"><h3>이번에 틀린 낱말</h3>' + rows + '</div>';
+    } else {
+      detail += '<p class="res-perfect">틀린 낱말이 하나도 없어요!</p>';
+    }
+
+    var remaining = dueItems().length;
+    var actions = '';
+    if (res.mistakes.length){
+      actions += '<button type="button" class="btn-primary" id="res-mistakes">틀린 낱말 다시 풀기 (' + Math.min(REVIEW_MAX, res.mistakes.length) + '문제)</button>';
+    }
+    if (res.mode === 'level'){
+      actions += '<button type="button" class="btn-2" id="res-retry">' + LEVELS[res.level].name + ' 한 번 더</button>';
+    } else if (res.mode === 'cat'){
+      actions += '<button type="button" class="btn-2" id="res-retry">' + esc(CATS[res.cat].name) + ' 한 번 더</button>';
+    }
+    if (remaining > 0){
+      actions += '<button type="button" class="btn-2" id="res-review">복습하러 가기 (' + remaining + '개 대기)</button>';
+    }
+    actions += '<button type="button" class="btn-2" id="res-home">오늘 화면으로</button>';
+
+    box.innerHTML =
+      '<div class="result-wrap">' +
+        '<div class="result-card clay">' +
+          '<span class="chip ' + chipClass + '">' + chipLabel + '</span>' +
+          '<div class="score-medal" aria-label="' + res.total + '문제 중 ' + res.score + '문제 정답"><span class="score-big">' + res.score + '</span><span class="score-total">/ ' + res.total + '</span></div>' +
+          '<div class="pips" aria-hidden="true">' + pips + '</div>' +
+          '<h2 class="result-title">' + title + '</h2>' +
+          '<p class="result-sub">정답률 ' + pct + '%</p>' +
+          detail +
+        '</div>' +
+        '<div class="result-actions">' + actions + '</div>' +
+      '</div>';
+
+    if ($('res-mistakes')) $('res-mistakes').onclick = function(){ startMistakes(res.mistakes); };
+    if ($('res-retry')) $('res-retry').onclick = function(){
+      if (res.mode === 'cat') startCat(res.cat);
+      else startLevel(res.level);
+    };
+    if ($('res-review')) $('res-review').onclick = function(){ showTab('review'); };
+    $('res-home').onclick = function(){ showQuizScreen('home'); renderToday(); scrollTop(); };
+  }
+
+  /* ============ 복습 화면 (라이트너 상자) ============ */
+  function srsCardHtml(q, card, now){
+    var pic = q.cardType === 'image'
+      ? '<div class="srs-pic"><img src="' + qImg(q) + '" alt="' + esc(q.answer) + ' 클레이 그림" width="360" height="360" loading="lazy"></div>'
+      : '<div class="srs-pic"><span class="srs-ctx">' + esc(CATS[q.cat].name) + '</span></div>';
+    var statusCls = card.due <= now ? ' is-due' : '';
+    var masterBtn = card.box === 5
+      ? ''
+      : '<button type="button" class="master-btn clay" data-master="' + q.id + '">' + ICON_CHECK + ' 이제 알아요</button>';
+    return '<article class="srs-card clay">' +
+      pic +
+      '<div class="srs-body">' +
+        '<div class="srs-words"><span class="word-right">' + esc(q.answer) + '</span><span class="word-wrong">' + esc(q.wrong) + '</span></div>' +
+        '<span class="srs-rule">' + esc(q.rule) + '</span>' +
+        '<p class="wrong-tip">' + esc(q.tip) + '</p>' +
+        '<p class="srs-status' + statusCls + '">' + esc(cardStatusText(card, now)) + '</p>' +
+      '</div>' +
+      '<div class="srs-foot">' +
+        '<span class="chip ' + q.level + '-chip">' + LEVELS[q.level].name + '</span>' +
+        masterBtn +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderReview(){
+    var box = $('view-review');
+    var cards = readCards();
+    var now = Date.now();
+    var ids = Object.keys(cards);
+    updateReviewBadge();
+
+    if (!ids.length){
+      box.innerHTML =
+        '<div class="page-head"><h2 class="page-title">복습</h2></div>' +
+        '<div class="empty-card clay">' +
+          '<img src="' + CWQ_IMG.rainbow + '" alt="" width="360" height="360">' +
+          '<strong>복습할 낱말이 아직 없어요</strong>' +
+          '<p>퀴즈를 풀면 낱말마다 복습 상자가 생겨요.<br>틀린 낱말은 오늘 다시, 맞힌 낱말은 1일 → 3일 → 7일 → 14일 → 30일 간격으로 다시 만나요.</p>' +
+          '<button type="button" class="btn-primary" id="btn-go-today" style="margin-top:14px">퀴즈 풀러 가기</button>' +
+        '</div>';
+      $('btn-go-today').onclick = function(){ showTab('today'); };
+      return;
+    }
+
+    var due = [], learning = [], master = [];
+    for (var i = 0; i < ids.length; i++){
+      var id = ids[i];
+      var q = byId[id];
+      var c = cards[id];
+      if (!q) continue;
+      if (c.due <= now) due.push({ q: q, card: c });
+      else if (c.box === 5) master.push({ q: q, card: c });
+      else learning.push({ q: q, card: c });
+    }
+    due.sort(function(a, b){ return (a.card.box - b.card.box) || (a.card.due - b.card.due); });
+    learning.sort(function(a, b){ return a.card.due - b.card.due; });
+    master.sort(function(a, b){ return b.card.last - a.card.last; });
+
+    var dueHTML = due.length
+      ? due.map(function(it){ return srsCardHtml(it.q, it.card, now); }).join('')
+      : '<p class="srs-empty-note">지금 바로 복습할 낱말은 없어요. 아주 좋아요!</p>';
+    var learnHTML = learning.length
+      ? learning.map(function(it){ return srsCardHtml(it.q, it.card, now); }).join('')
+      : '<p class="srs-empty-note">아직 익히는 중인 낱말이 없어요.</p>';
+    var masterHTML = master.length
+      ? master.map(function(it){ return srsCardHtml(it.q, it.card, now); }).join('')
+      : '<p class="srs-empty-note">30일 확인을 기다리는 마스터 낱말이 없어요.</p>';
+
+    var dueN = due.length;
+    var roundN = Math.min(REVIEW_MAX, dueN);
+    var sub = dueN > 0
+      ? '맞히면 다음 복습 날짜가 점점 멀어져요 (1일 → 3일 → 7일 → 14일 → 30일). 틀리면 오늘 다시 만나요.'
+      : '오늘 복습할 낱말은 다 끝났어요. 새 낱말은 오늘 화면에서 풀어 보세요.';
+
+    box.innerHTML =
+      '<div class="page-head"><h2 class="page-title">복습</h2><span class="count-pill">' + ids.length + '개 낱말</span></div>' +
+      '<div class="review-cta clay">' +
+        '<div class="review-cta-text"><strong>' + (dueN > 0 ? '지금 복습할 낱말이 ' + dueN + '개 있어요' : '지금 복습할 낱말이 없어요') + '</strong><span>' + sub + '</span></div>' +
+        '<button type="button" class="btn-primary" id="btn-review-all"' + (dueN === 0 ? ' disabled' : '') + '>복습 시작하기' + (dueN > 0 ? ' (' + roundN + '문제)' : '') + '</button>' +
+      '</div>' +
+      '<section class="srs-group"><h3 class="srs-head">지금 복습할 낱말 <span class="srs-n">' + dueN + '개</span></h3><div class="srs-grid">' + dueHTML + '</div></section>' +
+      '<section class="srs-group"><h3 class="srs-head">익히는 중 (박스 1~4) <span class="srs-n">' + learning.length + '개</span></h3><div class="srs-grid">' + learnHTML + '</div></section>' +
+      '<section class="srs-group"><h3 class="srs-head">마스터 (30일) <span class="srs-n">' + master.length + '개</span></h3><div class="srs-grid">' + masterHTML + '</div></section>';
+
+    $('btn-review-all').onclick = startReview;
+    var mbs = box.querySelectorAll('[data-master]');
+    for (var m = 0; m < mbs.length; m++){
+      mbs[m].onclick = function(){ masterWord(this.getAttribute('data-master')); };
+    }
+  }
+
+  function masterWord(id){
+    var q = byId[id];
+    if (!q) return;
+    var snap = markKnown(id);
+    updateReviewBadge();
+    renderReview();
+    showToast("'" + q.answer + "'를 마스터로 옮겼어요 · 30일 뒤 다시 봐요", function(){
+      undoMarkKnown(id, snap);
+      updateReviewBadge();
+      if (state.tab === 'review') renderReview();
+      else if (state.tab === 'dex') renderDex();
+      else if (state.tab === 'records') renderRecords();
+      else if (state.tab === 'today' && state.screen === 'home') renderToday();
+    });
+  }
+
+  /* ============ 도감 화면 ============ */
+  function dexStateOf(card){
+    if (!card) return 'new';
+    return card.box === 5 ? 'master' : 'learning';
+  }
+
+  // 도감 검색: 정답·오답·규칙·팁 네 곳에서 찾는다.
+  function dexMatches(q, query){
+    if (!query) return true;
+    var hay = (q.answer + ' ' + q.wrong + ' ' + q.rule + ' ' + q.tip).toLowerCase();
+    return hay.indexOf(query) !== -1;
+  }
+
+  // 도감에 보일 조건에 맞는 낱말을 전체 1,000개에서 찾는다(검색·필터는 항상 전체 대상).
+  function dexFiltered(cards){
+    var query = dexQuery.trim().toLowerCase();
+    var list = [];
+    for (var i = 0; i < QUESTIONS.length; i++){
+      var q = QUESTIONS[i];
+      if (dexCatFilter !== 'all' && q.cat !== dexCatFilter) continue;
+      if (dexLevelFilter !== 'all' && q.level !== dexLevelFilter) continue;
+      var card = cards[q.id];
+      var st = dexStateOf(card);
+      if (dexStateFilter !== 'all' && st !== dexStateFilter) continue;
+      if (!dexMatches(q, query)) continue;
+      list.push({ q: q, card: card, st: st });
+    }
+    return list;
+  }
+
+  function dexTileHtml(it){
+    var q = it.q, card = it.card, st = it.st;
+    var pic;
+    if (q.cardType === 'image'){
+      pic = '<span class="dex-pic"><img src="' + qImg(q) + '" alt="" width="360" height="360" loading="lazy"></span>';
+    } else if (st === 'new'){
+      pic = '<span class="dex-pic is-context">?</span>';
+    } else {
+      pic = '<span class="dex-pic is-context">' + esc(q.answer) + '</span>';
+    }
+    var badges = '';
+    if (st === 'master') badges += '<span class="dex-star" aria-hidden="true">' + ICON_STAR + '</span>';
+    else if (st === 'learning') badges += '<span class="dex-box" aria-hidden="true">' + (card.box === 0 ? '오늘' : card.box) + '</span>';
+    var name = st === 'new' ? '???' : q.answer;
+    var aria = st === 'new'
+      ? ('아직 안 만난 낱말 (' + CATS[q.cat].name + ')')
+      : (q.answer + ', ' + (st === 'master' ? '마스터' : '익히는 중'));
+    return '<button type="button" class="dex-tile is-' + st + '" data-dex="' + q.id + '" aria-label="' + esc(aria) + '">' +
+      pic + badges + '<span class="dex-name">' + esc(name) + '</span></button>';
+  }
+
+  function dexTilesHtml(cards){
+    var query = dexQuery.trim().toLowerCase();
+    var list = dexFiltered(cards);
+    var shown = list.length;
+    var limit = Math.min(dexLimit, shown);
+    var tiles = '';
+    for (var i = 0; i < limit; i++) tiles += dexTileHtml(list[i]);
+    if (!shown){
+      tiles = '<p class="srs-empty-note">' + (query
+        ? "'" + esc(dexQuery.trim()) + "'에 맞는 낱말이 없어요. 다른 낱말이나 규칙으로 찾아보세요."
+        : '이 조건에 맞는 낱말이 없어요.') + '</p>';
+    }
+    return { html: tiles, shown: shown, rendered: shown ? limit : 0 };
+  }
+
+  function bindDexTiles(){
+    var box = $('view-dex');
+    var dt = box.querySelectorAll('[data-dex]');
+    for (var h = 0; h < dt.length; h++){
+      dt[h].onclick = function(){ openDexSheet(this.getAttribute('data-dex')); };
+    }
+  }
+
+  // 검색어를 칠 때는 격자만 다시 그린다 — 입력칸의 글자와 커서가 그대로 남는다.
+  function renderDexGrid(){
+    var cards = readCards();
+    var res = dexTilesHtml(cards);
+    var grid = $('dex-grid');
+    if (grid) grid.innerHTML = res.html;
+    bindDexTiles();
+    var found = $('dex-found');
+    if (found){
+      var q = dexQuery.trim();
+      found.innerHTML = q
+        ? "'" + esc(q) + "' <b>" + res.shown + "</b>개 찾음 · 전체 " + QUESTIONS.length + "개"
+        : '전체 <b>' + QUESTIONS.length + '</b>개 낱말 · 낱말·규칙·팁으로 찾아보세요';
+    }
+    var more = $('dex-more');
+    if (more){
+      var left = res.shown - res.rendered;
+      if (left > 0){
+        more.hidden = false;
+        more.textContent = '더 보기 (' + left + '개 더)';
+      } else {
+        more.hidden = true;
+        more.textContent = '더 보기';
+      }
+    }
+    var clr = $('dex-q-clear');
+    if (clr) clr.hidden = !dexQuery.trim();
+  }
+
+  function renderDex(){
+    var box = $('view-dex');
+    var cards = readCards();
+    var mastered = 0;
+    for (var k in cards){ if (cards.hasOwnProperty(k) && cards[k].box === 5) mastered++; }
+
+    var catsHtml = '<button type="button" class="filter-chip' + (dexCatFilter === 'all' ? ' is-on' : '') + '" data-fcat="all">전체</button>';
+    for (var c = 0; c < CAT_ORDER.length; c++){
+      var cat = CAT_ORDER[c];
+      catsHtml += '<button type="button" class="filter-chip' + (dexCatFilter === cat ? ' is-on' : '') + '" data-fcat="' + cat + '">' + esc(CATS[cat].name) + '</button>';
+    }
+    var states = [['all', '전체'], ['new', '미도전'], ['learning', '익히는 중'], ['master', '마스터']];
+    var stHtml = '';
+    for (var s = 0; s < states.length; s++){
+      stHtml += '<button type="button" class="filter-chip' + (dexStateFilter === states[s][0] ? ' is-on' : '') + '" data-fstate="' + states[s][0] + '">' + states[s][1] + '</button>';
+    }
+    var lvOpts = [['all', '전체'], ['easy', '쉬움'], ['medium', '보통'], ['hard', '어려움']];
+    var lvHtml = '';
+    for (var lvo = 0; lvo < lvOpts.length; lvo++){
+      lvHtml += '<button type="button" class="filter-chip' + (dexLevelFilter === lvOpts[lvo][0] ? ' is-on' : '') + '" data-flevel="' + lvOpts[lvo][0] + '">' + lvOpts[lvo][1] + '</button>';
+    }
+
+    box.innerHTML =
+      '<div class="page-head"><h2 class="page-title">도감</h2><span class="count-pill">마스터 ' + mastered + ' / ' + QUESTIONS.length + '</span></div>' +
+      '<div class="dex-search">' +
+        '<input type="search" id="dex-q" class="dex-q" placeholder="낱말·규칙·팁 찾기" aria-label="도감에서 낱말 찾기" value="' + esc(dexQuery) + '" autocomplete="off" spellcheck="false">' +
+        '<button type="button" class="dex-q-clear" id="dex-q-clear" aria-label="검색어 지우기"' + (dexQuery.trim() ? '' : ' hidden') + '>' + ICON_CROSS + '</button>' +
+      '</div>' +
+      '<p class="dex-found" id="dex-found" aria-live="polite"></p>' +
+      '<div class="dex-filters">' +
+        '<div class="filter-row" id="dex-cat-row">' + catsHtml + '</div>' +
+        '<div class="filter-row" id="dex-level-row">' + lvHtml + '</div>' +
+        '<div class="filter-row" id="dex-state-row">' + stHtml + '</div>' +
+      '</div>' +
+      '<div class="dex-grid" id="dex-grid"></div>' +
+      '<div class="dex-more-wrap"><button type="button" class="dex-more" id="dex-more" hidden>더 보기</button></div>' +
+      '<div class="dex-sheet-back" id="dex-sheet-back" hidden></div>';
+
+    var fc = box.querySelectorAll('[data-fcat]');
+    for (var f = 0; f < fc.length; f++){
+      fc[f].onclick = function(){ dexCatFilter = this.getAttribute('data-fcat'); dexLimit = DEX_PAGE; renderDex(); };
+    }
+    var fs = box.querySelectorAll('[data-fstate]');
+    for (var g = 0; g < fs.length; g++){
+      fs[g].onclick = function(){ dexStateFilter = this.getAttribute('data-fstate'); dexLimit = DEX_PAGE; renderDex(); };
+    }
+    var fl = box.querySelectorAll('[data-flevel]');
+    for (var gl = 0; gl < fl.length; gl++){
+      fl[gl].onclick = function(){ dexLevelFilter = this.getAttribute('data-flevel'); dexLimit = DEX_PAGE; renderDex(); };
+    }
+    var qi = $('dex-q');
+    if (qi){
+      qi.oninput = function(){
+        dexQuery = (this.value === null || this.value === undefined) ? '' : String(this.value);
+        dexLimit = DEX_PAGE;
+        renderDexGrid();
+      };
+    }
+    var clr = $('dex-q-clear');
+    if (clr){
+      clr.onclick = function(){
+        dexQuery = '';
+        dexLimit = DEX_PAGE;
+        if (qi) qi.value = '';
+        renderDexGrid();
+        if (qi && qi.focus) qi.focus();
+      };
+    }
+    var more = $('dex-more');
+    if (more){
+      more.onclick = function(){
+        dexLimit += DEX_PAGE;
+        renderDexGrid();
+      };
+    }
+    renderDexGrid();
+  }
+
+  function openDexSheet(id){
+    var q = byId[id];
+    if (!q) return;
+    var back = $('dex-sheet-back');
+    if (!back) return;
+    var cards = readCards();
+    var card = cards[id];
+    var st = dexStateOf(card);
+    var inner;
+    if (st === 'new'){
+      inner = '<span class="context-badge">' + esc(CATS[q.cat].name) + '</span>' +
+        '<h3 class="result-title" style="text-align:left; margin-top:10px">아직 안 만난 낱말이에요</h3>' +
+        '<p class="dex-sheet-tip">퀴즈에서 이 낱말을 만나면 도감에 차례차례 열려요. ' + esc(CATS[q.cat].desc) + '.</p>';
+    } else {
+      var pic = q.cardType === 'image'
+        ? '<img class="dex-sheet-pic" src="' + qImg(q) + '" alt="" width="360" height="360">'
+        : '';
+      var fullSent = esc(q.sentence).split('___').join('<b>' + esc(q.answer) + '</b>');
+      inner = pic +
+        '<div class="dex-sheet-words"><span class="word-right">' + esc(q.answer) + '</span><span class="word-wrong">' + esc(q.wrong) + '</span></div>' +
+        '<span class="srs-rule">' + esc(q.rule) + '</span>' +
+        '<p class="dex-sheet-tip">' + esc(q.tip) + '</p>' +
+        '<p class="dex-sheet-sent">' + fullSent + '</p>' +
+        '<p class="srs-status' + (card.due <= Date.now() ? ' is-due' : '') + '">' + esc(cardStatusText(card, Date.now())) + '</p>';
+    }
+    back.innerHTML = '<div class="dex-sheet clay" role="dialog" aria-modal="true" aria-label="낱말 자세히 보기">' +
+      inner +
+      '<button type="button" class="btn-2" id="dex-close">닫기</button></div>';
+    back.hidden = false;
+    $('dex-close').onclick = closeDexSheet;
+    back.onclick = function(e){ if (e.target === back) closeDexSheet(); };
+  }
+
+  function closeDexSheet(){
+    var b = $('dex-sheet-back');
+    if (b){ b.hidden = true; b.innerHTML = ''; }
+  }
+
+  /* ============ 기록 화면 (점수 · 부모 요약) ============ */
+  function computeWeakCats(stats, cards){
+    var list = [];
+    for (var i = 0; i < CAT_ORDER.length; i++){
+      var cat = CAT_ORDER[i];
+      var total = 0, mastered = 0, unresolved = 0;
+      for (var j = 0; j < QUESTIONS.length; j++){
+        if (QUESTIONS[j].cat !== cat) continue;
+        total++;
+        var c = cards[QUESTIONS[j].id];
+        if (c){
+          if (c.box === 5) mastered++;
+          else unresolved++;
+        }
+      }
+      var bc = stats.byCat[cat] || { a: 0, c: 0 };
+      var acc = bc.a > 0 ? bc.c / bc.a : null;
+      list.push({
+        cat: cat, total: total, mastered: mastered, unresolved: unresolved,
+        answered: bc.a, correct: bc.c, acc: acc
+      });
+    }
+    var ans = [];
+    for (var k = 0; k < list.length; k++){ if (list[k].answered > 0) ans.push(list[k]); }
+    ans.sort(function(a, b){
+      if (a.acc !== b.acc) return a.acc - b.acc;
+      return b.unresolved - a.unresolved;
+    });
+    var out = ans.slice(0, 2);
+    if (out.length < 2){
+      var rest = [];
+      for (var m = 0; m < list.length; m++){
+        if (out.indexOf(list[m]) !== -1) continue;
+        if (list[m].unresolved > 0 || (list[m].answered > 0 && list[m].acc < 1)) rest.push(list[m]);
+      }
+      rest.sort(function(a, b){ return b.unresolved - a.unresolved; });
+      while (out.length < 2 && rest.length) out.push(rest.shift());
+    }
+    return out;
+  }
+
+  function renderRecords(){
+    var box = $('view-records');
+    var stats = getStats();
+    var cards = readCards();
+    var now = Date.now();
+    var mastered = 0, learning = 0, dueN = 0;
+    for (var id in cards){
+      if (!cards.hasOwnProperty(id)) continue;
+      var c = cards[id];
+      if (c.box === 5) mastered++; else learning++;
+      if (c.due <= now) dueN++;
+    }
+    var totalWords = QUESTIONS.length;
+    var masterPct = Math.round(mastered / totalWords * 100);
+    var accPct = stats.answered ? Math.round(stats.correct / stats.answered * 100) : 0;
+    var hist = listHistory();
+    var weak = computeWeakCats(stats, cards);
+    var streak = displayStreak();
+
+    var weakHTML = '';
+    if (!weak.length){
+      weakHTML = '<p class="weak-none">아직 연습 기록이 없어요. 한 판 풀고 나면 아이가 많이 헷갈리는 유형을 알려 드려요.</p>';
+    } else {
+      for (var w = 0; w < weak.length; w++){
+        var x = weak[w];
+        var desc = x.answered > 0
+          ? ('정답률 ' + Math.round(x.acc * 100) + '% · 마스터 ' + x.mastered + '/' + x.total)
+          : ('익히는 낱말 ' + x.unresolved + '개 · 마스터 ' + x.mastered + '/' + x.total);
+        weakHTML += '<div class="weak-row">' +
+          '<div class="weak-info"><span class="weak-name">' + (w + 1) + '. ' + esc(CATS[x.cat].name) + '</span><span class="weak-desc">' + desc + '</span></div>' +
+          '<button type="button" class="weak-go" data-weak="' + x.cat + '">연습하기</button>' +
+        '</div>';
+      }
+      var top = weak[0];
+      var rec = top.answered > 0
+        ? ("추천: '" + CATS[top.cat].name + "' 집중 모드로 " + Math.min(ROUND_SIZE, top.total) + "문제만 풀어 보세요.")
+        : ("추천: '" + CATS[top.cat].name + "' 집중 모드로 익히는 낱말을 함께 복습해 보세요.");
+      weakHTML += '<p class="rec-line">' + esc(rec) + '</p>';
+    }
+
+    var barsHTML = '<div class="bar-legend"><span><i style="background:var(--bar)"></i>정답률</span><span><i style="background:var(--green)"></i>마스터율</span></div>';
+    for (var b = 0; b < CAT_ORDER.length; b++){
+      var cat = CAT_ORDER[b];
+      var catTotal = 0, catMaster = 0;
+      for (var j = 0; j < QUESTIONS.length; j++){
+        if (QUESTIONS[j].cat !== cat) continue;
+        catTotal++;
+        if (cards[QUESTIONS[j].id] && cards[QUESTIONS[j].id].box === 5) catMaster++;
+      }
+      var bc = stats.byCat[cat] || { a: 0, c: 0 };
+      var acc = bc.a ? Math.round(bc.c / bc.a * 100) : 0;
+      var mas = catTotal ? Math.round(catMaster / catTotal * 100) : 0;
+      var accLabel = bc.a ? (acc + '% (' + bc.c + '/' + bc.a + ')') : '기록 없음';
+      barsHTML += '<div class="prow">' +
+        '<div class="prow-top"><span class="prow-name">' + esc(CATS[cat].name) + '</span><span class="prow-meta">정답률 ' + accLabel + ' · 마스터 ' + catMaster + '/' + catTotal + '</span></div>' +
+        '<div class="prow-bars">' +
+          '<span class="pbar acc" role="img" aria-label="' + esc(CATS[cat].name) + ' 정답률 ' + acc + '%"><i style="width:' + acc + '%"></i></span>' +
+          '<span class="pbar mas" role="img" aria-label="' + esc(CATS[cat].name) + ' 마스터율 ' + mas + '%"><i style="width:' + mas + '%"></i></span>' +
+        '</div>' +
+      '</div>';
+    }
+
+    var bestHTML = '';
+    for (var l = 0; l < LEVEL_ORDER.length; l++){
+      var lv = LEVEL_ORDER[l];
+      var L = LEVELS[lv];
+      var best = getBest(lv);
+      var filled = best ? Math.round(best.pct / 20) : 0;
+      var pips = '';
+      for (var p = 0; p < 5; p++){
+        pips += '<span class="pip' + (p < filled ? ' is-on' : '') + '"></span>';
+      }
+      var scoreHTML = best
+        ? ('<strong>' + best.score + '</strong><span> / ' + best.total + '</span>')
+        : '<strong class="best-dash">—</strong>';
+      var note = best ? (best.pct >= 100 ? '만점! 완벽해요' : '최고 기록 ' + best.pct + '%') : '아직 도전 전';
+      bestHTML += '<div class="best-card clay">' +
+        '<span class="chip ' + lv + '-chip">' + L.name + '</span>' +
+        '<div class="best-score">' + scoreHTML + '</div>' +
+        '<div class="pips">' + pips + '</div>' +
+        '<p class="best-note">' + note + '</p>' +
+      '</div>';
+    }
+
+    var histHTML = '';
+    if (hist.length){
+      for (var h = 0; h < hist.length; h++){
+        var it = hist[h];
+        var d = new Date(it.t);
+        var when = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+        var label, chipClass;
+        if (it.mode === 'review'){ label = '복습'; chipClass = 'review-chip'; }
+        else if (it.mode === 'cat' && it.cat){ label = CATS[it.cat].name; chipClass = 'cat-chip'; }
+        else { label = LEVELS[it.level].name; chipClass = it.level + '-chip'; }
+        var hpct = it.total ? Math.round(it.score / it.total * 100) : 0;
+        histHTML += '<li class="hist-row">' +
+          '<div class="hist-when"><span class="hist-time">' + when + '</span><span class="chip ' + chipClass + '">' + esc(label) + '</span></div>' +
+          '<div class="hist-score"><strong>' + it.score + ' / ' + it.total + '</strong><span>정답률 ' + hpct + '%</span></div>' +
+        '</li>';
+      }
+    } else {
+      histHTML = '<li class="hist-empty">아직 기록이 없어요. 첫 낱말 퀴즈를 풀어 보세요!</li>';
+    }
+
+    var summaryLine = stats.answered
+      ? (stats.answered + '문제 중 ' + stats.correct + '개를 맞혔어요')
+      : '첫 퀴즈를 풀면 기록이 쌓여요';
+
+    box.innerHTML =
+      '<div class="page-head"><h2 class="page-title">기록</h2><span class="count-pill">연속 ' + streak + '일</span></div>' +
+      '<div class="parent-card clay">' +
+        '<div class="parent-top">' +
+          '<div class="ring" style="--pct:' + masterPct + '%" role="img" aria-label="전체 마스터율 ' + masterPct + '%"><span class="ring-inner">' + masterPct + '%</span></div>' +
+          '<div>' +
+            '<strong>부모용 요약</strong>' +
+            '<p>' + totalWords + '개 낱말 중 <b>' + mastered + '개</b>를 마스터했어요. 익히는 중 ' + learning + '개 · 오늘 복습 ' + dueN + '개.</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="weak-box">' +
+          '<h3>가장 많이 헷갈리는 유형 TOP 2</h3>' +
+          weakHTML +
+        '</div>' +
+      '</div>' +
+      '<h3 class="section-title">유형별 정답률 · 마스터 <span class="section-sub">7가지 오류 유형</span></h3>' +
+      '<div class="bar-card clay">' + barsHTML + '</div>' +
+      '<h3 class="section-title">단계별 최고 기록</h3>' +
+      '<div class="best-wrap"><div class="best-grid">' + bestHTML + '</div></div>' +
+      '<h3 class="section-title">전체 학습</h3>' +
+      '<div class="summary-card clay">' +
+        '<div class="stat-grid">' +
+          '<div class="stat"><strong>' + stats.rounds + '</strong><span>푼 판</span></div>' +
+          '<div class="stat"><strong>' + stats.answered + '</strong><span>푼 문제</span></div>' +
+          '<div class="stat"><strong>' + accPct + '%</strong><span>정답률</span></div>' +
+        '</div>' +
+        '<p class="summary-line">' + summaryLine + '</p>' +
+        '<p class="streak-note">연속 학습 ' + streak + '일째 · 한 판을 마치면 하루가 이어져요</p>' +
+      '</div>' +
+      '<h3 class="section-title" style="margin-top:18px">최근 기록 <span class="section-sub">최근 ' + HISTORY_CAP + '판</span></h3>' +
+      '<ul class="hist-list">' + histHTML + '</ul>';
+
+    var wbs = box.querySelectorAll('[data-weak]');
+    for (var q = 0; q < wbs.length; q++){
+      wbs[q].onclick = function(){ startCat(this.getAttribute('data-weak')); };
+    }
+  }
+
+  /* ============ 시작 ============ */
+  function init(){
+    var dockBtns = document.querySelectorAll('.dock-btn');
+    for (var i = 0; i < dockBtns.length; i++){
+      dockBtns[i].addEventListener('click', function(){
+        showTab(this.getAttribute('data-tab'));
+      });
+    }
+
+    $('btn-quit').addEventListener('click', quitRound);
+
+    $('level-grid').addEventListener('click', function(e){
+      var el = e.target;
+      while (el && el !== this){
+        if (el.classList && el.classList.contains('level-card')){
+          startLevel(el.getAttribute('data-level'));
+          return;
+        }
+        el = el.parentNode;
+      }
+    });
+
+    $('cat-grid').addEventListener('click', function(e){
+      var el = e.target;
+      while (el && el !== this){
+        if (el.classList && el.classList.contains('cat-card')){
+          startCat(el.getAttribute('data-cat'));
+          return;
+        }
+        el = el.parentNode;
+      }
+    });
+
+    $('toast-undo').addEventListener('click', function(){
+      var fn = state.undoFn;
+      hideToast();
+      if (fn) fn();
+    });
+
+    // 처음 열 때는 읽기만 한다 — 저장소에 기본값을 쓰지 않는다.
+    showTab('today');
+    updateReviewBadge();
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

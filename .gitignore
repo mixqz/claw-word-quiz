@@ -1,0 +1,23 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Raw image archive & review sheets (kept locally — too large for git)
+clay-word-quiz-images/
+*.png
+*.jpg
+*.jpeg
+*.webp
+
+# Scratch / build snapshots
+pulled_*.html
+questions_literal.js.txt
+pending-images-*.json
+state_*.json
+state_before.hash
+list_after.txt
+pull_out.txt

@@ -1,0 +1,26 @@
+/* ==========================================================================
+   v4.0 추가분 — 1,000낱말 도감 '더 보기' 배치 버튼
+   ========================================================================== */
+.dex-more-wrap{
+  display: flex;
+  justify-content: center;
+  margin: 14px 0 6px;
+}
+.dex-more{
+  min-height: 46px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  box-shadow: 0 3px 0 var(--edge), 0 6px 12px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.dex-more:active{
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--edge), 0 3px 6px var(--shadow);
+}
+.dex-more[hidden]{ display: none; }

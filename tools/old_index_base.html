@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7E2BC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221712" media="(prefers-color-scheme: dark)">
+<title>말랑 낱말 퀴즈</title>
+<style>
+/* ==========================================================================
+   말랑 낱말 퀴즈 — 화면의 모습 (own-look)
+
+   이 페이지가 될 수 있는 서로 다른 세 가지:
+   1. 촉감 있는 클레이 놀이 매트 / 장난감 상자 식탁 —
+      햇살 드는 버터크림색 찰흙 매트 위에 손만 한 클레이 조각들이 놓여 있고,
+      누르면 쏙 꺼지고, 사진은 도톰한 크림 액자에 끼워진 장난감 상자 창처럼 보인다.
+   2. 미니어처 스톱모션 조소 스튜디오 세트 —
+      따뜻한 스포트라이트가 비친 린넨 배경 앞에 클레이 배우들이 차례로 무대에 오른다.
+   3. 누빔 천 피크닉 담요 —
+      격자무늬 패브릭 위에 펠트 글자 패치와 과자 부스러기가 흩어진 부드러운 놀이터.
+
+   고른 것: 1번, 촉감 있는 클레이 놀이 매트 / 장난감 상자 식탁.
+   바탕색: 낮에는 햇살 드는 버터크림 매트(#F7E2BC),
+          밤에는 따뜻한 스탠드가 비치는 초코색 책상(#221712).
+   놓인 방식: 모든 것이 클레이 알약처럼 도톰한 둥근 모서리, 아랫면 두꺼운 그림자,
+   윗면 하이라이트, 누르면 쏙 들어가는 탄성 애니메이션. 그림은 클레이 상자 창처럼
+   크림 액자에 끼워 보여 준다. 글씨는 Jua(제목·낱말)와 Pretendard(팁·안내).
+   ========================================================================== */
+
+:root{
+  --font-display: "Jua", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-body: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+
+  --mat: #F7E2BC;
+  --glow-a: rgba(255,255,255,.65);
+  --glow-b: rgba(255,205,135,.55);
+  --dot: rgba(120,80,35,.08);
+
+  --card: #FFF8EA;
+  --card-2: #FBEEDA;
+  --ink: #3B2A1D;
+  --ink-soft: #6B5544;
+  --hi: rgba(255,255,255,.58);
+  --edge: #DCC090;
+  --shadow: rgba(122,84,42,.26);
+
+  --frame: #FFFDF4;
+  --frame-edge: #D5B682;
+  --frame-inner: #F4E0BC;
+  --choice-bg: #FFFDF6;
+  --choice-edge: #D9BC8B;
+
+  --primary: #C2451F;
+  --primary-ink: #FFF3E2;
+  --primary-edge: #8A2C0E;
+  --green: #1E7C50;
+  --green-edge: #125434;
+  --red: #B93737;
+  --red-edge: #7E2121;
+  --focus: #1C64A8;
+
+  --easy-bg: #D5F2E0;
+  --easy-ink: #1B5A3C;
+  --med-bg: #FCE5B4;
+  --med-ink: #6A4207;
+  --hard-bg: #F0D9F5;
+  --hard-ink: #59286B;
+  --review-bg: #FAD9C8;
+  --review-ink: #7A2C12;
+
+  --track: #E9D1A6;
+  --bar: #E2643A;
+  --bar-hi: #F58A5E;
+
+  --ok-bg: #D5F2E0;
+  --ok-ink: #17563A;
+  --ok-edge: #9AD3B3;
+  --no-bg: #FCE3D8;
+  --no-ink: #7A2818;
+  --no-edge: #EBB4A0;
+  --good-ink: #17563A;
+  --bad-ink: #9E3B2B;
+
+  --pip-off: #E8D5B2;
+  --star: #F2A93B;
+  --star-edge: #C4801B;
+  --medal-bg: #FFE9B8;
+  --medal-ink: #5E3A05;
+  --medal-edge: #E4BC73;
+
+  --dock-bg: #FFF8EA;
+  --dock-edge: #D5B988;
+  --tab-active: #F5D9AE;
+  --toast-bg: #3B2A1D;
+  --toast-ink: #FFF8EA;
+}
+
+@media (prefers-color-scheme: dark){
+  :root{
+    --mat: #221712;
+    --glow-a: rgba(255,186,110,.22);
+    --glow-b: rgba(255,150,80,.08);
+    --dot: rgba(255,220,170,.05);
+
+    --card: #33241B;
+    --card-2: #3E2C21;
+    --ink: #FCEFD9;
+    --ink-soft: #D6BFA4;
+    --hi: rgba(255,235,205,.10);
+    --edge: #170F0B;
+    --shadow: rgba(0,0,0,.55);
+
+    --frame: #3E2C21;
+    --frame-edge: #150D09;
+    --frame-inner: #2A1C14;
+    --choice-bg: #432F22;
+    --choice-edge: #170F0B;
+
+    --primary: #C2451F;
+    --primary-ink: #FFF3E2;
+    --primary-edge: #74240B;
+    --green: #1F7A50;
+    --green-edge: #0E3E26;
+    --red: #B93737;
+    --red-edge: #611919;
+    --focus: #FFC56E;
+
+    --easy-bg: #1E3F2E;
+    --easy-ink: #BFEFD3;
+    --med-bg: #4A3208;
+    --med-ink: #FCE5B4;
+    --hard-bg: #3D1D4A;
+    --hard-ink: #F0D9F5;
+    --review-bg: #4E2416;
+    --review-ink: #FFD3BF;
+
+    --track: #1A110C;
+    --bar: #E2643A;
+    --bar-hi: #F58A5E;
+
+    --ok-bg: #1E3F2E;
+    --ok-ink: #D6F5E3;
+    --ok-edge: #10281C;
+    --no-bg: #48221A;
+    --no-ink: #FFD9CC;
+    --no-edge: #2A120C;
+    --good-ink: #9FE7C0;
+    --bad-ink: #FFB09E;
+
+    --pip-off: #4B372A;
+    --star: #F2A93B;
+    --star-edge: #8F5A10;
+    --medal-bg: #5B3F1B;
+    --medal-ink: #FFE9B8;
+    --medal-edge: #2C1D09;
+
+    --dock-bg: #33241B;
+    --dock-edge: #120C09;
+    --tab-active: #5A3B27;
+    --toast-bg: #FCEFD9;
+    --toast-ink: #221712;
+  }
+}
+
+*{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden]{ display: none !important; }
+html{ -webkit-text-size-adjust: 100%; }
+body{
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  background-color: var(--mat);
+  background-image:
+    radial-gradient(ellipse 100% 55% at 50% -5%, var(--glow-a) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 45% at 90% 105%, var(--glow-b) 0%, transparent 70%),
+    radial-gradient(var(--dot) 2px, transparent 2.6px);
+  background-size: auto, auto, 28px 28px;
+  background-attachment: fixed;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom));
+  overflow-x: hidden;
+}
+body.is-playing .brand{ display: none; }
+
+button{ font: inherit; color: inherit; cursor: pointer; }
+button:disabled{ cursor: default; }
+:focus-visible{ outline: 3px solid var(--focus); outline-offset: 3px; }
+
+.shell{
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+}
+
+/* ---------- 머리말 ---------- */
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 2px 18px;
+}
+.brand-mark{
+  flex: none;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border-radius: 19px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-family: var(--font-display);
+  font-size: 29px;
+  line-height: 1;
+  transform: rotate(-4deg);
+  box-shadow: 0 5px 0 var(--primary-edge), 0 10px 18px var(--shadow), inset 0 2px 0 rgba(255,255,255,.32);
+}
+.brand h1{
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(25px, 6.4vw, 32px);
+  line-height: 1.12;
+  letter-spacing: -.4px;
+}
+.tagline{
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.view{ animation: fadeUp .28s ease both; }
+
+/* ---------- 공통 클레이 조각 ---------- */
+.clay{
+  border: none;
+  background: var(--card);
+  box-shadow: 0 7px 0 var(--edge), 0 16px 26px var(--shadow), inset 0 2px 0 var(--hi);
+  transition: transform .16s cubic-bezier(.34,1.56,.64,1), box-shadow .16s ease;
+}
+.btn-primary{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: .2px;
+  box-shadow: 0 6px 0 var(--primary-edge), 0 12px 18px var(--shadow), inset 0 2px 0 rgba(255,255,255,.24);
+  transition: transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease;
+}
+.btn-primary:active{ transform: translateY(4px); box-shadow: 0 2px 0 var(--primary-edge), 0 4px 8px var(--shadow), inset 0 2px 0 rgba(255,255,255,.18); }
+.btn-2{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 19px;
+  letter-spacing: .2px;
+  box-shadow: 0 6px 0 var(--edge), 0 12px 18px var(--shadow), inset 0 2px 0 var(--hi);
+  transition: transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease;
+}
+.btn-2:active{ transform: translateY(4px); box-shadow: 0 2px 0 var(--edge), 0 4px 8px var(--shadow), inset 0 2px 0 var(--hi); }
+
+.chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.easy-chip{ background: var(--easy-bg); color: var(--easy-ink); }
+.medium-chip{ background: var(--med-bg); color: var(--med-ink); }
+.hard-chip{ background: var(--hard-bg); color: var(--hard-ink); }
+.review-chip{ background: var(--review-bg); color: var(--review-ink); }
+
+.pips{ display: flex; justify-content: center; flex-wrap: wrap; gap: 7px; }
+.pip{
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--pip-off);
+  box-shadow: inset 0 2px 2px rgba(0,0,0,.12);
+}
+.pip.is-on{
+  background: var(--star);
+  box-shadow: 0 3px 0 var(--star-edge), inset 0 2px 0 rgba(255,255,255,.5);
+}
+
+.page-head{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 2px 14px;
+}
+.page-title{
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.1;
+}
+.count-pill{
+  font-family: var(--font-display);
+  font-size: 16px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  box-shadow: 0 3px 0 var(--primary-edge);
+}
+
+/* ---------- 단계 고르기 ---------- */
+.levels-note{
+  margin: 0 4px 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.level-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.level-card{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 28px;
+  text-align: left;
+  color: var(--ink);
+  font-family: inherit;
+}
+.level-card:active{
+  transform: translateY(5px) scale(.99);
+  box-shadow: 0 2px 0 var(--edge), 0 6px 10px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.level-pic{
+  flex: none;
+  width: 96px;
+  height: 96px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 var(--edge), inset 0 0 0 3px var(--card);
+}
+.level-pic img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.level-info{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.level-top{
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.level-name{
+  font-family: var(--font-display);
+  font-size: 27px;
+  line-height: 1.05;
+  letter-spacing: .4px;
+}
+.level-go{
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-ink);
+  box-shadow: 0 4px 0 var(--primary-edge), inset 0 2px 0 rgba(255,255,255,.24);
+}
+.level-go svg{ width: 21px; height: 21px; display: block; }
+.level-meta{
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.level-best{
+  display: inline-flex;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--ink-soft);
+}
+.level-card.easy .level-best{ background: var(--easy-bg); color: var(--easy-ink); }
+.level-card.medium .level-best{ background: var(--med-bg); color: var(--med-ink); }
+.level-card.hard .level-best{ background: var(--hard-bg); color: var(--hard-ink); }
+
+/* ---------- 이즈 놀이 화면 ---------- */
+.play-top{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 10px;
+}
+.ghost-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 8px 15px 8px 10px;
+  border: none;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi);
+  transition: transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease;
+}
+.ghost-btn svg{ width: 18px; height: 18px; display: block; }
+.ghost-btn:active{ transform: translateY(3px); box-shadow: 0 1px 0 var(--edge), 0 3px 6px var(--shadow); }
+.play-meta{ display: flex; align-items: center; gap: 8px; }
+.play-count{
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: .5px;
+}
+
+.progress{
+  height: 16px;
+  border-radius: 999px;
+  background: var(--track);
+  box-shadow: inset 0 3px 4px rgba(90,55,20,.18);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.progress-fill{
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--bar-hi), var(--bar));
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.35);
+  transition: width .35s cubic-bezier(.34,1.4,.64,1);
+}
+
+.quiz-grid{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.photo-frame{
+  margin: 0 auto;
+  width: min(100%, 300px);
+  aspect-ratio: 1 / 1;
+  padding: 10px;
+  border-radius: 38px;
+  background: var(--frame);
+  box-shadow: 0 9px 0 var(--frame-edge), 0 20px 30px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.photo-frame img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 28px;
+  display: block;
+  background: var(--frame-inner);
+}
+.photo-frame.pop{ animation: pop .5s cubic-bezier(.34,1.56,.64,1); }
+.photo-frame.wobble{ animation: wobble .45s ease; }
+@keyframes pop{
+  0%{ transform: scale(1) rotate(0deg); }
+  45%{ transform: scale(1.05) rotate(-1.5deg); }
+  100%{ transform: scale(1) rotate(0deg); }
+}
+@keyframes wobble{
+  0%,100%{ transform: translateX(0); }
+  20%{ transform: translateX(-8px) rotate(-1deg); }
+  40%{ transform: translateX(7px) rotate(1deg); }
+  60%{ transform: translateX(-5px); }
+  80%{ transform: translateX(4px); }
+}
+
+.q-prompt{
+  margin: 0 0 12px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 22px;
+  letter-spacing: -.2px;
+}
+.choices{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.choice{
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 26px;
+  background: var(--choice-bg);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: 1px;
+  box-shadow: 0 7px 0 var(--choice-edge), 0 14px 20px var(--shadow), inset 0 2px 0 var(--hi);
+  transition: transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease, background-color .2s ease, color .2s ease;
+}
+.choice:not(:disabled):active{
+  transform: translateY(5px) scale(.985);
+  box-shadow: 0 2px 0 var(--choice-edge), 0 4px 8px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.choice:disabled{ opacity: 1; }
+.choice:disabled:not(.is-correct):not(.is-wrong){ opacity: .48; }
+.choice.is-correct{
+  background: var(--green);
+  color: #FFFFFF;
+  box-shadow: 0 7px 0 var(--green-edge), 0 14px 20px var(--shadow), inset 0 2px 0 rgba(255,255,255,.22);
+}
+.choice.is-wrong{
+  background: var(--red);
+  color: #FFFFFF;
+  box-shadow: 0 7px 0 var(--red-edge), 0 14px 20px var(--shadow), inset 0 2px 0 rgba(255,255,255,.18);
+  animation: shake .4s ease;
+}
+.choice.is-wrong .choice-word{ text-decoration: line-through; text-decoration-thickness: 4px; }
+.choice-icon{ display: inline-grid; place-items: center; width: 28px; height: 28px; flex: none; }
+.choice-icon svg{ width: 26px; height: 26px; display: block; }
+@keyframes shake{
+  0%,100%{ transform: translateX(0); }
+  25%{ transform: translateX(-7px); }
+  50%{ transform: translateX(6px); }
+  75%{ transform: translateX(-3px); }
+}
+
+.feedback{ display: none; margin-top: 14px; padding: 16px 16px 14px; border-radius: 26px; }
+.feedback.show{ display: block; animation: fadeUp .25s ease both; }
+.feedback.ok{ background: var(--ok-bg); color: var(--ok-ink); box-shadow: 0 5px 0 var(--ok-edge); }
+.feedback.no{ background: var(--no-bg); color: var(--no-ink); box-shadow: 0 5px 0 var(--no-edge); }
+.fb-title{
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.3;
+  margin-bottom: 4px;
+}
+.fb-title strong{ font-weight: 400; font-size: 26px; }
+.fb-tip{ margin: 6px 0 8px; font-size: 15.5px; font-weight: 700; line-height: 1.55; }
+.fb-saved{ margin: 0 0 12px; font-size: 13px; font-weight: 800; opacity: .92; }
+.feedback .btn-primary{ width: 100%; }
+
+/* ---------- 결과 ---------- */
+.result-wrap{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.result-card{
+  padding: 22px 18px;
+  border-radius: 36px;
+  text-align: center;
+}
+.score-medal{
+  margin: 14px auto 10px;
+  width: 138px;
+  height: 138px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  padding-top: 30px;
+  border-radius: 50%;
+  background: var(--medal-bg);
+  color: var(--medal-ink);
+  box-shadow: 0 8px 0 var(--medal-edge), 0 16px 22px var(--shadow), inset 0 3px 0 rgba(255,255,255,.32);
+}
+.score-big{ font-family: var(--font-display); font-size: 62px; line-height: 1; }
+.score-total{ font-family: var(--font-display); font-size: 24px; margin-left: 5px; opacity: .85; }
+.result-title{
+  margin: 12px 0 4px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.2;
+}
+.result-sub{ margin: 0; font-size: 14.5px; font-weight: 800; color: var(--ink-soft); }
+.res-perfect{ margin: 14px 0 0; font-size: 15px; font-weight: 800; color: var(--good-ink); }
+.res-box{
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: var(--card-2);
+  text-align: left;
+}
+.res-box h3{ margin: 0 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.res-mist{ display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.res-mist img{ width: 44px; height: 44px; border-radius: 14px; object-fit: cover; flex: none; box-shadow: 0 3px 0 var(--edge); }
+.res-mist-words{ flex: 1; min-width: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.res-mist-words b{ font-family: var(--font-display); font-weight: 400; font-size: 20px; color: var(--good-ink); }
+.res-mist-words s{ font-family: var(--font-display); font-size: 16px; color: var(--bad-ink); text-decoration-thickness: 2px; }
+.res-mist-tag{ flex: none; font-size: 11.5px; font-weight: 800; color: var(--ink-soft); background: var(--card); padding: 3px 8px; border-radius: 999px; }
+.mastered-chips{ display: flex; flex-wrap: wrap; gap: 6px; }
+.mastered-chip{
+  font-family: var(--font-display);
+  font-size: 16px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ok-bg);
+  color: var(--ok-ink);
+}
+.result-actions{ display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- 오답노트 ---------- */
+.review-cta{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
+  border-radius: 30px;
+}
+.review-cta-text{ display: flex; flex-direction: column; gap: 4px; }
+.review-cta-text strong{ font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.25; }
+.review-cta-text span{ font-size: 13.5px; font-weight: 600; color: var(--ink-soft); line-height: 1.45; }
+.wrong-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+.wrong-card{
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px 14px;
+  align-items: start;
+  padding: 14px;
+  border-radius: 28px;
+}
+.wrong-pic{
+  width: 88px;
+  height: 88px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 4px 0 var(--edge);
+}
+.wrong-pic img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.wrong-body{ min-width: 0; }
+.wrong-words{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.word-right{ font-family: var(--font-display); font-size: 26px; line-height: 1.15; color: var(--good-ink); }
+.word-wrong{ font-family: var(--font-display); font-size: 20px; line-height: 1.2; color: var(--bad-ink); text-decoration: line-through; text-decoration-thickness: 3px; }
+.wrong-tip{ margin: 6px 0 0; font-size: 14.5px; font-weight: 600; line-height: 1.55; }
+.wrong-foot{
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.master-btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--card-2);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 13.5px;
+  box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow);
+  transition: transform .15s cubic-bezier(.34,1.56,.64,1), box-shadow .15s ease;
+}
+.master-btn svg{ width: 16px; height: 16px; display: block; }
+.master-btn:active{ transform: translateY(3px); box-shadow: 0 1px 0 var(--edge); }
+
+.empty-card{
+  padding: 26px 20px 24px;
+  border-radius: 32px;
+  text-align: center;
+}
+.empty-card img{
+  width: 150px;
+  height: 150px;
+  display: block;
+  margin: 0 auto 14px;
+  object-fit: cover;
+  border-radius: 32px;
+  box-shadow: 0 6px 0 var(--edge);
+}
+.empty-card strong{ display: block; font-family: var(--font-display); font-weight: 400; font-size: 22px; margin-bottom: 6px; }
+.empty-card p{ margin: 0; font-size: 14px; font-weight: 600; line-height: 1.55; color: var(--ink-soft); }
+
+/* ---------- 점수기록 ---------- */
+.scores-top{
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.best-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.best-card{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  border-radius: 26px;
+  text-align: center;
+}
+.best-score{ font-family: var(--font-display); font-size: 26px; line-height: 1; }
+.best-score strong{ font-family: var(--font-display); font-weight: 400; font-size: 38px; }
+.best-score span{ font-size: 17px; opacity: .75; }
+.best-score .best-dash{ font-size: 30px; opacity: .5; }
+.best-card .pips{ gap: 4px; }
+.best-card .pip{ width: 11px; height: 11px; }
+.best-card .pip.is-on{ box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+.best-note{ margin: 0; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.summary-card{ padding: 16px; border-radius: 28px; }
+.stat-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.stat strong{ display: block; font-family: var(--font-display); font-weight: 400; font-size: 27px; line-height: 1.2; }
+.stat span{ font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.summary-line{ margin: 10px 0 0; text-align: center; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); }
+.section-title{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 2px 10px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 20px;
+}
+.section-sub{ font-family: var(--font-body); font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.hist-list{ list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.hist-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 22px;
+  background: var(--card);
+  box-shadow: 0 5px 0 var(--edge), 0 10px 16px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.hist-when{ display: flex; flex-direction: column; align-items: flex-start; gap: 5px; min-width: 0; }
+.hist-time{ font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+.hist-score{ flex: none; display: flex; flex-direction: column; align-items: flex-end; }
+.hist-score strong{ font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.15; }
+.hist-score span{ font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.hist-empty{
+  padding: 20px 14px;
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 5px 0 var(--edge);
+}
+
+/* ---------- 아래 클레이 메뉴 ---------- */
+.dock{
+  position: fixed;
+  left: 50%;
+  bottom: calc(10px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(calc(100% - 24px), 480px);
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 30px;
+  background: var(--dock-bg);
+  box-shadow: 0 7px 0 var(--dock-edge), 0 18px 30px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.dock-btn{
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border: none;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-weight: 800;
+  font-size: 12.5px;
+  line-height: 1.2;
+  transition: background-color .2s ease, color .2s ease, transform .15s ease;
+}
+.dock-btn svg{ width: 22px; height: 22px; display: block; }
+.dock-btn:active{ transform: scale(.95); }
+.dock-btn.is-active{
+  background: var(--tab-active);
+  color: var(--ink);
+  box-shadow: inset 0 2px 0 var(--hi), 0 3px 0 var(--edge);
+}
+.dock-badge{
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 9px);
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-ink);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 2px 0 var(--primary-edge);
+}
+
+/* ---------- 알림 쪽지 & 색종이 ---------- */
+.toast{
+  position: fixed;
+  left: 50%;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(calc(100% - 32px), 440px);
+  padding: 8px 10px 8px 18px;
+  border-radius: 999px;
+  background: var(--toast-bg);
+  color: var(--toast-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0,0,0,.28);
+  animation: fadeUp .2s ease both;
+}
+.toast-undo{
+  flex: none;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--toast-ink);
+  font-weight: 800;
+  font-size: 13.5px;
+  text-decoration: underline;
+}
+#fx{ position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; }
+.confetti{
+  position: fixed;
+  display: block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+@keyframes fadeUp{
+  from{ opacity: 0; transform: translateY(8px); }
+  to{ opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- 넓은 화면 (태블릿·컴퓨터·가로 화면) ---------- */
+@media (min-width: 720px){
+  .shell{ max-width: 940px; padding: 26px 28px 0; }
+  .brand{ gap: 16px; margin-bottom: 22px; }
+  .brand-mark{ width: 62px; height: 62px; font-size: 33px; border-radius: 21px; }
+  .tagline{ font-size: 15px; }
+  .level-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .level-card{ flex-direction: column; align-items: stretch; gap: 12px; padding: 14px; border-radius: 32px; }
+  .level-pic{ width: 100%; height: auto; aspect-ratio: 5 / 4; border-radius: 26px; }
+  .level-name{ font-size: 30px; }
+  .level-meta{ font-size: 14px; }
+  .quiz-grid{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; align-items: center; }
+  .photo-frame{ width: 100%; max-width: 440px; }
+  .quiz-side{ min-width: 0; }
+  .q-prompt{ text-align: left; font-size: 26px; }
+  .choice{ font-size: 34px; min-height: 76px; }
+  .result-wrap{ max-width: 620px; }
+  .result-actions{ flex-direction: row; flex-wrap: wrap; justify-content: center; }
+  .result-actions > *{ flex: 1 1 200px; }
+  .wrong-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .review-cta{ flex-direction: row; align-items: center; justify-content: space-between; gap: 20px; }
+  .review-cta-text{ flex: 1; min-width: 0; }
+  .review-cta .btn-primary{ flex: none; }
+  .scores-top{ display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: stretch; }
+  .best-grid{ gap: 14px; }
+  .hist-row{ padding: 14px 18px; }
+  .hist-when{ flex-direction: row; align-items: center; gap: 10px; }
+}
+
+@media (max-width: 360px){
+  .choice{ font-size: 27px; }
+  .level-name{ font-size: 24px; }
+  .best-score strong{ font-size: 33px; }
+  .brand h1{ font-size: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .photo-frame.pop, .photo-frame.wobble, .choice.is-wrong{ animation: none !important; }
+}
+</style>
+</head>
+<body>
+
+<main class="shell">
+  <header class="brand" id="brand">
+    <span class="brand-mark" aria-hidden="true">가</span>
+    <div class="brand-text">
+      <h1>말랑 낱말 퀴즈</h1>
+      <p class="tagline">클레이 그림을 보고, 맞는 낱말을 골라 봐!</p>
+    </div>
+  </header>
+
+  <section id="view-quiz" class="view" aria-label="낱말 퀴즈">
+    <div id="screen-levels">
+      <p class="levels-note" id="levels-note"></p>
+      <div class="level-grid" id="level-grid"></div>
+    </div>
+
+    <div id="screen-play" hidden>
+      <div class="play-top">
+        <button type="button" class="ghost-btn" id="btn-quit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+          그만두기
+        </button>
+        <div class="play-meta">
+          <span class="chip easy-chip" id="play-chip">쉬움</span>
+          <span class="play-count" id="play-count">1 / 5</span>
+        </div>
+      </div>
+      <div class="progress" id="progress" role="progressbar" aria-label="퀴즈 진행률" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="quiz-grid">
+        <figure class="photo-frame" id="photo-frame">
+          <img id="q-img" alt="" width="512" height="512">
+        </figure>
+        <div class="quiz-side">
+          <p class="q-prompt" id="q-prompt">그림에 맞는 낱말은?</p>
+          <div class="choices" id="choices"></div>
+          <div class="feedback" id="feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-result" hidden></div>
+  </section>
+
+  <section id="view-wrong" class="view" aria-label="오답노트" hidden></section>
+  <section id="view-scores" class="view" aria-label="점수기록" hidden></section>
+</main>
+
+<nav class="dock" aria-label="화면 이동">
+  <button type="button" class="dock-btn is-active" data-tab="quiz" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.4a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor" stroke="none"/></svg>
+    <span>퀴즈</span>
+  </button>
+  <button type="button" class="dock-btn" data-tab="wrong">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="13" height="17" rx="2.5"/><path d="M6 7.5H3.5M6 12H3.5M6 16.5H3.5"/><path d="M10 8.5h5.5M10 12h3.5"/></svg>
+    <span>오답노트</span>
+    <span class="dock-badge" id="wrong-badge" hidden>0</span>
+  </button>
+  <button type="button" class="dock-btn" data-tab="scores">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5.5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5.2v1.3a2.8 2.8 0 0 0 2.8 2.8"/><path d="M16 5.5h2.8v1.3a2.8 2.8 0 0 1-2.8 2.8"/><path d="M12 13.5v3.2"/><path d="M8.8 19.5h6.4"/><path d="M10 16.7h4v2.8h-4z"/></svg>
+    <span>점수기록</span>
+  </button>
+</nav>
+
+<div id="fx" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-msg"></span>
+  <button type="button" class="toast-undo" id="toast-undo" hidden>되돌리기</button>
+</div>
+
+<script src="imgdata-1.js"></script>
+<script src="imgdata-2.js"></script>
+<script src="imgdata-3.js"></script>
+<script src="imgdata-4.js"></script>
+<script src="imgdata-5.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var CWQ_IMG = window.CWQ_IMG || {};
+
+  /* ============ 한 판 크기와 저장소 규칙 ============ */
+  var ROUND_SIZE = 10;      // 한 판에 뽑는 문제 수 (낱말이 더 적으면 있는 만큼)
+  var REVIEW_MAX = 10;      // 오답 복습 한 판에 뽑는 최대 문제 수
+  var HISTORY_CAP = 20;     // 보관하는 최근 기록 개수
+  var KEY_PREFIX_WRONG = 'cwq_wrong_';
+  var KEY_PREFIX_HISTORY = 'cwq_history_';
+  var KEY_STATS = 'cwq_stats';
+
+  var LEVEL_ORDER = ['easy', 'medium', 'hard'];
+  var LEVELS = {
+    easy:   { name: '쉬움',   img: CWQ_IMG.pig,            line: '가볍게 몸풀기' },
+    medium: { name: '보통',   img: CWQ_IMG.tteokbokki,     line: '한 번 더 생각해 봐' },
+    hard:   { name: '어려움', img: CWQ_IMG.fast_hourglass, line: '도전! 헷갈리는 낱말' }
+  };
+
+  /* ============ 낱말 창고 ============
+     새 낱말은 이 배열에 한 줄씩 더하면 된다.
+     id 는 오답노트 저장 키(cwq_wrong_<id>)가 되므로 절대 겹치면 안 된다. */
+  var QUESTIONS = [
+    { id: 'ant',            level: 'easy',   answer: '개미',    wrong: '게미',    tip: "기어 다니는 작은 곤충 '개미'는 밝은 'ㅐ'를 써요!" },
+    { id: 'pig',            level: 'easy',   answer: '돼지',    wrong: '되제',    tip: "꿀꿀 우는 동물은 '돼지'! '돼'는 '되어'를 줄인 글자예요." },
+    { id: 'sweet_potato',   level: 'easy',   answer: '고구마',   wrong: '고그마',   tip: "입을 크게 '구~' 하고 먹는 달콤한 '고구마'!" },
+    { id: 'turtle',         level: 'easy',   answer: '거북이',   wrong: '거부기',   tip: "'거북' 뒤에 '이'가 붙어서 '거북이'가 돼요!" },
+    { id: 'rainbow',        level: 'easy',   answer: '무지개',   wrong: '무지게',   tip: "비 온 뒤 하늘에 뜨는 일곱 빛깔 '무지개'는 끝이 'ㅐ'!" },
+    { id: 'dog',            level: 'easy',   answer: '강아지',   wrong: '강아찌',   tip: "'강아지'의 '지'는 예사소리! 세게 '찌'라고 쓰지 않아요." },
+    { id: 'cat',            level: 'easy',   answer: '고양이',   wrong: '고양히',   tip: "'고양' 뒤에 '이'가 붙어서 '고양이'! 소리 나는 대로 '히'가 아니에요." },
+    { id: 'rabbit',         level: 'easy',   answer: '토끼',    wrong: '토기',    tip: "'토끼'는 첫 글자부터 된소리 'ㄲ'을 써요! '토기'가 아니에요." },
+    { id: 'chick',          level: 'easy',   answer: '병아리',   wrong: '병알이',   tip: "'병아'에 '리'가 붙어 '병아리'! '알'이 아니에요." },
+    { id: 'tiger',          level: 'easy',   answer: '호랑이',   wrong: '호랑히',   tip: "'호랑' 뒤에 '이'가 붙은 '호랑이'! '히'가 아니에요." },
+    { id: 'flower',         level: 'easy',   answer: '꽃',     wrong: '꼳',     tip: "꽃은 받침 'ㅊ'! 꽃잎, 꽃병처럼 언제나 '꽃'을 써요." },
+    { id: 'sun',            level: 'easy',   answer: '해',     wrong: '헤',     tip: "하늘에 뜬 둥근 '해'는 'ㅐ'! '헤'는 '헤어지다'에나 써요." },
+    { id: 'watermelon',     level: 'easy',   answer: '수박',    wrong: '수빡',    tip: "'수박'은 예사소리 'ㅂ'! 세게 '빡'이라 쓰지 않아요." },
+    { id: 'strawberry',     level: 'easy',   answer: '딸기',    wrong: '딸끼',    tip: "'딸기'는 첫 소리만 된소리! '기'는 예사소리로 써요." },
+    { id: 'grapes',         level: 'easy',   answer: '포도',    wrong: '포또',    tip: "'포도'의 '도'는 예사소리! '또'로 쓰지 않아요." },
+    { id: 'pizza',          level: 'easy',   answer: '피자',    wrong: '피짜',    tip: "'피자'의 '자'는 예사소리! '짜'는 아니에요." },
+    { id: 'umbrella',       level: 'easy',   answer: '우산',    wrong: '우싼',    tip: "'우산'의 '산'은 예사소리! 비 오는 날 펴는 '우산'." },
+    { id: 'backpack',       level: 'easy',   answer: '가방',    wrong: '가빵',    tip: "'가방'의 '방'은 예사소리! 세게 '빵'이라 쓰지 않아요." },
+    { id: 'hat',            level: 'easy',   answer: '모자',    wrong: '모짜',    tip: "'모자'의 '자'는 예사소리! '짜'가 아니에요." },
+    { id: 'eraser',         level: 'easy',   answer: '지우개',   wrong: '지우게',   tip: "'지우다'에 '개'가 붙어 '지우개'! 끝은 'ㅐ'예요." },
+    { id: 'toothbrush',     level: 'easy',   answer: '칫솔',    wrong: '치솔',    tip: "'이' 사이에 'ㅅ'이 들어가 '칫솔'! '칫솔'로 기억해요." },
+    { id: 'seesaw',         level: 'easy',   answer: '시소',    wrong: '시쏘',    tip: "'시소'는 예사소리로 써요! '쏘'가 아니에요." },
+    { id: 'swing',          level: 'easy',   answer: '그네',    wrong: '그내',    tip: "나무에 매달린 '그네'는 'ㅔ'! '내'가 아니에요." },
+    { id: 'train',          level: 'easy',   answer: '기차',    wrong: '기챠',    tip: "'기차'의 '차'는 'ㅊ+ㅏ'! '챠'로 쓰지 않아요." },
+    { id: 'airplane',       level: 'easy',   answer: '비행기',   wrong: '비행끼',   tip: "하늘을 나는 '비행기'의 '기'는 예사소리! '끼'가 아니에요." },
+    { id: 'ambulance',      level: 'easy',   answer: '구급차',   wrong: '구급챠',   tip: "아픈 사람을 싣는 '구급차'! '차'를 '챠'로 쓰지 않아요." },
+    { id: 'firetruck',      level: 'easy',   answer: '소방차',   wrong: '소방챠',   tip: "불을 끄는 '소방차'! '차'를 '챠'로 쓰지 않아요." },
+    { id: 'square_shape',   level: 'easy',   answer: '네모',    wrong: '내모',    tip: "각진 네모는 '네'! '네모, 세모'는 모두 'ㅔ'를 써요." },
+    { id: 'triangle_shape', level: 'easy',   answer: '세모',    wrong: '새모',    tip: "뾰족한 세모는 '세'! '네모, 세모'는 모두 'ㅔ'를 써요." },
+    { id: 'shrimp',         level: 'easy',   answer: '새우',    wrong: '세우',    tip: "바다에서 껍질이 딱딱한 '새우'는 'ㅐ'! '세우'가 아니에요." },
+    { id: 'calf',           level: 'easy',   answer: '송아지',   wrong: '송아찌',   tip: "어미 '소'의 새끼 '송아지'! '지'는 예사소리예요." },
+    { id: 'cucumber',       level: 'easy',   answer: '오이',    wrong: '오히',    tip: "아삭아삭한 '오이'! '히'로 쓰지 않아요." },
+    { id: 'snack',          level: 'easy',   answer: '과자',    wrong: '과짜',    tip: "맛있는 '과자'의 '자'는 예사소리! '짜'가 아니에요." },
+    { id: 'sparrow',        level: 'easy',   answer: '참새',    wrong: '참세',    tip: "작은 새 '참새'는 'ㅐ'! '세'가 아니에요." },
+
+    { id: 'celebrity',      level: 'medium', answer: '연예인',   wrong: '연애인',   tip: "가수나 배우는 재주를 펼치는 사람이라 '예(藝)'! '연애'는 사랑이에요." },
+    { id: 'stew',           level: 'medium', answer: '찌개',    wrong: '찌게',    tip: "보글보글 김치찌개, 된장찌개는 모두 'ㅐ'로 끝나요!" },
+    { id: 'tteokbokki',     level: 'medium', answer: '떡볶이',   wrong: '떡뽁이',   tip: "'떡을 볶다'에서 온 말이라 겹받침 'ㄲ'을 써서 '떡볶이'!" },
+    { id: 'pillow',         level: 'medium', answer: '베개',    wrong: '베게',    tip: "머리를 '베는' 물건 '베개'는 뒤가 '개(ㅐ)'예요!" },
+    { id: 'teacher',        level: 'medium', answer: '선생님',   wrong: '선셍님',   tip: "먼저 배워 알려 주시는 '선생(先生)'님은 'ㅐ'!" },
+    { id: 'frog',           level: 'medium', answer: '개구리',   wrong: '개그리',   tip: "폴짝폴짝 '개구리'! '구'를 '그'로 쓰지 않아요." },
+    { id: 'zebra',          level: 'medium', answer: '얼룩말',   wrong: '얼룽말',   tip: "줄무늬가 '얼룩얼룩'한 '얼룩말'! '룽'이 아니에요." },
+    { id: 'squirrel',       level: 'medium', answer: '다람쥐',   wrong: '다람지',   tip: "도토리를 먹는 '다람쥐'! 끝은 '쥐'예요." },
+    { id: 'snail',          level: 'medium', answer: '달팽이',   wrong: '달펭이',   tip: "집을 지고 느릿느릿 '달팽이'! '팽'은 'ㅐ'예요." },
+    { id: 'tadpole',        level: 'medium', answer: '올챙이',   wrong: '올쳉이',   tip: "개구리 새끼 '올챙이'! '챙'은 'ㅐ'예요." },
+    { id: 'cicada',         level: 'medium', answer: '매미',    wrong: '메미',    tip: "여름에 맴맴 우는 '매미'는 'ㅐ'!" },
+    { id: 'seagull',        level: 'medium', answer: '갈매기',   wrong: '갈메기',   tip: "바닷가 새 '갈매기'는 'ㅐ'! '메기'는 물고기예요." },
+    { id: 'crow',           level: 'medium', answer: '까마귀',   wrong: '까마기',   tip: "까맣고 반짝이는 '까마귀'! '귀'를 '기'로 쓰지 않아요." },
+    { id: 'whale',          level: 'medium', answer: '고래',    wrong: '고레',    tip: "바다에서 물을 뿜는 '고래'는 'ㅐ'!" },
+    { id: 'rooster',        level: 'medium', answer: '닭',     wrong: '닥',     tip: "'닭'은 받침 두 개 'ㄺ'! '닭'을 꼭 기억해요." },
+    { id: 'parrot',         level: 'medium', answer: '앵무새',   wrong: '엥무새',   tip: "말을 따라 하는 '앵무새'! 첫 글자는 '애(ㅐ)'예요." },
+    { id: 'banana',         level: 'medium', answer: '바나나',   wrong: '반나나',   tip: "길쭉길쭉 노란 '바나나'! '반'이 아니라 '바'예요." },
+    { id: 'peach',          level: 'medium', answer: '복숭아',   wrong: '복숭하',   tip: "'복숭' 뒤에 '아'가 붙어 '복숭아'! '하'가 아니에요." },
+    { id: 'oriental_melon', level: 'medium', answer: '참외',    wrong: '참웨',    tip: "여름 과일 '참외'! '외'를 '웨'로 쓰지 않아요." },
+    { id: 'cake',           level: 'medium', answer: '케이크',   wrong: '케잌',    tip: "생일 '케이크'! 받침 없이 '크'로 끝나요." },
+    { id: 'juice',          level: 'medium', answer: '주스',    wrong: '쥬스',    tip: "'주스'는 'ㅈ+ㅜ'! '쥬'로 쓰지 않아요." },
+    { id: 'sausage',        level: 'medium', answer: '소시지',   wrong: '소세지',   tip: "'소시지'는 'ㅣ'! '세'가 아니에요." },
+    { id: 'egg',            level: 'medium', answer: '계란',    wrong: '게란',    tip: "닭이 낳은 '계란'은 '계'! '게'가 아니에요." },
+    { id: 'forsythia',      level: 'medium', answer: '개나리',   wrong: '게나리',   tip: "봄에 노랗게 피는 '개나리'는 'ㅐ'!" },
+    { id: 'sunflower',      level: 'medium', answer: '해바라기',  wrong: '헤바라기',  tip: "해를 닮은 '해바라기'는 '해'!" },
+    { id: 'lightning',      level: 'medium', answer: '번개',    wrong: '번게',    tip: "반짝! 쿵! '번개'는 'ㅐ'!" },
+    { id: 'dandelion',      level: 'medium', answer: '민들레',   wrong: '민들래',   tip: "하얀 씨앗이 날아가는 '민들레'! 끝은 '레'예요." },
+    { id: 'spoon',          level: 'medium', answer: '숟가락',   wrong: '숫가락',   tip: "밥을 뜨는 '숟가락'! 받침은 'ㅅ'이 아니라 'ㄷ'이에요." },
+    { id: 'chopsticks',     level: 'medium', answer: '젓가락',   wrong: '젖가락',   tip: "반찬을 집는 '젓가락'! 받침은 'ㅅ'이에요." },
+    { id: 'clock',          level: 'medium', answer: '시계',    wrong: '시게',    tip: "시간을 알려 주는 '시계'는 '계'! '게'가 아니에요." },
+    { id: 'pencil_case',    level: 'medium', answer: '필통',    wrong: '피통',    tip: "연필을 넣는 '필통'! '필'을 꼭 써요." },
+    { id: 'notebook',       level: 'medium', answer: '공책',    wrong: '공첵',    tip: "'공책'의 '책'은 'ㅐ'! '첵'이 아니에요." },
+    { id: 'bicycle',        level: 'medium', answer: '자전거',   wrong: '자정거',   tip: "페달을 굴리는 '자전거'! '전'을 '정'으로 쓰지 않아요." },
+
+    { id: 'dishwashing',    level: 'hard',   answer: '설거지',   wrong: '설겆이',   tip: "받침 없이 소리 나는 대로 깔끔하게 '설거지'!" },
+    { id: 'calendar',       level: 'hard',   answer: '며칠',    wrong: '몇일',    tip: "날짜가 얼마나 됐는지 물을 땐 언제나 '며칠'이 정답!" },
+    { id: 'fast_hourglass', level: 'hard',   answer: '금세',    wrong: '금새',    tip: "'금시에'가 줄어든 말이라 언제나 '금세'를 써요!" },
+    { id: 'developer',      level: 'hard',   answer: '개발자',   wrong: '계발자',   tip: "앱이나 게임을 새로 만드는 사람은 '개발자'! (재능을 깨울 땐 계발)" },
+    { id: 'kkakdugi',       level: 'hard',   answer: '깍두기',   wrong: '깍뚜기',   tip: "된소리 '뚜'가 아니라 예사소리 '두'를 써서 '깍두기'!" },
+    { id: 'leaf',           level: 'hard',   answer: '잎',     wrong: '입',     tip: "나뭇잎의 '잎'은 받침 'ㅍ'! '입'은 사람의 입이에요." },
+    { id: 'soil',           level: 'hard',   answer: '흙',     wrong: '흑',     tip: "식물이 자라는 '흙'은 받침 'ㄺ'! '흑'이 아니에요." },
+    { id: 'dried_persimmon', level: 'hard',   answer: '곶감',    wrong: '곳감',    tip: "감을 말린 '곶감'은 '곶'! '곳'이 아니에요." },
+    { id: 'iron_pot',       level: 'hard',   answer: '솥',     wrong: '솟',     tip: "밥을 짓는 가마솥의 '솥'! 받침은 'ㅌ'이에요." },
+    { id: 'comb',           level: 'hard',   answer: '빗',     wrong: '빛',     tip: "머리를 빗는 '빗'! 빛나는 '빛'과 헷갈리지 않아요." },
+    { id: 'kitchen',        level: 'hard',   answer: '부엌',    wrong: '부억',    tip: "밥을 짓는 '부엌'은 받침 'ㅋ'! '억'이 아니에요." },
+    { id: 'grasshopper',    level: 'hard',   answer: '메뚜기',   wrong: '매뚜기',   tip: "논에서 폴짝 뛰는 '메뚜기'는 '메'!" },
+    { id: 'toad',           level: 'hard',   answer: '두꺼비',   wrong: '두꺼삐',   tip: "울퉁불퉁 '두꺼비'! '비'는 예사소리예요." },
+    { id: 'owl',            level: 'hard',   answer: '부엉이',   wrong: '부헝이',   tip: "밤에 우는 '부엉이'! '엉'을 '헝'으로 쓰지 않아요." },
+    { id: 'kangaroo',       level: 'hard',   answer: '캥거루',   wrong: '켕거루',   tip: "호주에서 뛰노는 '캥거루'! '캥'은 'ㅐ'예요." },
+    { id: 'penguin',        level: 'hard',   answer: '펭귄',    wrong: '펭긴',    tip: "뒤뚱뒤뚱 '펭귄'! '귄'을 '긴'으로 쓰지 않아요." },
+    { id: 'octopus',        level: 'hard',   answer: '문어',    wrong: '문너',    tip: "바다의 '문어'! '어'를 '너'로 쓰지 않아요." },
+    { id: 'crab',           level: 'hard',   answer: '게',     wrong: '개',     tip: "바다에서 옆으로 걷는 '게'! '개'는 멍멍 짖는 동물이에요." },
+    { id: 'sand',           level: 'hard',   answer: '모래',    wrong: '모레',    tip: "바닷가의 '모래'는 'ㅐ'! '모레'는 내일을 뜻하는 말이에요." },
+    { id: 'beach',          level: 'hard',   answer: '바닷가',   wrong: '바다가',   tip: "'바다'에 '가'가 붙을 때 사이에 'ㅅ'이 들어가 '바닷가'!" },
+    { id: 'raindrop',       level: 'hard',   answer: '빗방울',   wrong: '비방울',   tip: "비에 젖은 '빗방울'! '비'와 '방울' 사이에 'ㅅ'이 들어가요." },
+    { id: 'soap_bubble',    level: 'hard',   answer: '비눗방울',  wrong: '비누방울',  tip: "둥실둥실 '비눗방울'! '비누'와 '방울' 사이에 'ㅅ'이 들어가요." },
+    { id: 'candle_flame',   level: 'hard',   answer: '촛불',    wrong: '초불',    tip: "초에 붙은 불 '촛불'! '초'와 '불' 사이에 'ㅅ'이 들어가요." },
+    { id: 'chocolate',      level: 'hard',   answer: '초콜릿',   wrong: '초코렛',   tip: "달콤한 '초콜릿'! 끝은 '릿'이에요." },
+    { id: 'sandwich',       level: 'hard',   answer: '샌드위치',  wrong: '센드위치',  tip: "'샌드위치'의 첫 글자는 '새'! '센'이 아니에요." },
+    { id: 'donut',          level: 'hard',   answer: '도넛',    wrong: '도너츠',   tip: "동그란 '도넛'! 뒤에 '츠'를 붙이지 않아요." },
+    { id: 'tomato',         level: 'hard',   answer: '토마토',   wrong: '도마도',   tip: "빨간 '토마토'! 첫 소리와 가운데 소리 모두 'ㅌ'이에요." },
+    { id: 'crayon',         level: 'hard',   answer: '크레용',   wrong: '크래용',   tip: "'크레용'은 '레'! '래'가 아니에요." },
+    { id: 'toy_block',      level: 'hard',   answer: '블록',    wrong: '블럭',    tip: "쌓고 노는 '블록'! '록'은 'ㅗ'예요." },
+    { id: 'rocket',         level: 'hard',   answer: '로켓',    wrong: '로케트',   tip: "하늘로 슝 '로켓'! '케트'가 아니라 '켓'이에요." },
+    { id: 'helicopter',     level: 'hard',   answer: '헬리콥터',  wrong: '헬리곱터',  tip: "하늘을 나는 '헬리콥터'! '콥'은 'ㅂ'이 아니라 'ㅍ'이에요." },
+    { id: 'knee',           level: 'hard',   answer: '무릎',    wrong: '무릅',    tip: "다리를 굽히는 '무릎'! 받침은 'ㅍ'이에요." },
+    { id: 'eyebrow',        level: 'hard',   answer: '눈썹',    wrong: '눈섭',    tip: "눈 위를 덮은 '눈썹'! 받침은 'ㅍ'이에요." }
+  ];
+
+  var byId = {};
+  (function(){
+    for (var i = 0; i < QUESTIONS.length; i++) byId[QUESTIONS[i].id] = QUESTIONS[i];
+  })();
+
+  /* ============ 작은 그림들 (전부 페이지 안의 인라인 SVG) ============ */
+  var ICON_CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.5 4.5L19 7.6"/></svg>';
+  var ICON_CROSS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var ICON_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>';
+  var CONFETTI_COLORS = ['#F2A93B', '#E2643A', '#5DBB8B', '#7FB4E8', '#C98BE0', '#F28CA5', '#FFE08A'];
+
+  /* ============ 도우미 ============ */
+  function $(id){ return document.getElementById(id); }
+
+  function qImg(q){ return CWQ_IMG[q.id] || ''; }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  function shuffle(arr){
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function scrollTop(){
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function reduceMotion(){
+    try {
+      return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch (e) { return false; }
+  }
+
+  /* ============ 저장소 (읽을 때는 아무것도 쓰지 않는다) ============ */
+
+  // 최고 기록: cwq_best_<level> = {"score":4,"total":5,"pct":80}
+  function getBest(level){
+    try {
+      var raw = localStorage.getItem('cwq_best_' + level);
+      if (raw === null || raw === '') return null;
+      var v = JSON.parse(raw);
+      if (v && typeof v === 'object' && isFinite(+v.score) && isFinite(+v.total) && +v.total > 0){
+        var score = Math.max(0, +v.score);
+        var total = Math.max(1, +v.total);
+        return { score: score, total: total, pct: Math.round(score / total * 100) };
+      }
+    } catch (e) {}
+    return null;
+  }
+
+  function saveBest(level, score, total){
+    try {
+      localStorage.setItem('cwq_best_' + level, JSON.stringify({
+        score: score, total: total, pct: Math.round(score / total * 100)
+      }));
+    } catch (e) {}
+  }
+
+  // 전체 통계: cwq_stats = {"rounds":3,"answered":15,"correct":12}
+  function getStats(){
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY_STATS) || 'null');
+      if (v && typeof v === 'object'){
+        return {
+          rounds: Math.max(0, +v.rounds || 0),
+          answered: Math.max(0, +v.answered || 0),
+          correct: Math.max(0, +v.correct || 0)
+        };
+      }
+    } catch (e) {}
+    return { rounds: 0, answered: 0, correct: 0 };
+  }
+
+  function addStats(answered, correct){
+    var s = getStats();
+    s.rounds += 1;
+    s.answered += answered;
+    s.correct += correct;
+    try { localStorage.setItem(KEY_STATS, JSON.stringify(s)); } catch (e) {}
+  }
+
+  // 오답노트: 낱말마다 키 하나 — cwq_wrong_<id> = {"level":"easy","at":173...}
+  function readWrongMap(){
+    var map = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(KEY_PREFIX_WRONG) !== 0) continue;
+        var id = k.slice(KEY_PREFIX_WRONG.length);
+        if (!byId[id]) continue;
+        var at = 0;
+        var level = byId[id].level;
+        try {
+          var v = JSON.parse(localStorage.getItem(k) || 'null');
+          if (v && typeof v === 'object'){
+            at = +v.at || 0;
+            if (LEVELS[v.level]) level = v.level;
+          }
+        } catch (e2) {}
+        map[id] = { level: level, at: at };
+      }
+    } catch (e) {}
+    return map;
+  }
+
+  function getWrongItems(){
+    var map = readWrongMap();
+    var ids = Object.keys(map);
+    var items = [];
+    for (var i = 0; i < ids.length; i++){
+      var id = ids[i];
+      items.push({ q: byId[id], at: map[id].at || 0 });
+    }
+    items.sort(function(a, b){ return b.at - a.at; });
+    return items;
+  }
+
+  function markWrong(q){
+    try {
+      localStorage.setItem(KEY_PREFIX_WRONG + q.id, JSON.stringify({ level: q.level, at: Date.now() }));
+    } catch (e) {}
+  }
+
+  function clearWrong(id){
+    try {
+      localStorage.removeItem(KEY_PREFIX_WRONG + id);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  // 최근 기록: 한 판마다 키 하나 — cwq_history_<timestamp>
+  function listHistory(){
+    var arr = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(KEY_PREFIX_HISTORY) !== 0) continue;
+        var v = null;
+        try { v = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e2) { v = null; }
+        if (!v || typeof v !== 'object') continue;
+        arr.push({
+          key: k,
+          t: +v.t || 0,
+          mode: v.mode === 'review' ? 'review' : 'level',
+          level: LEVELS[v.level] ? v.level : 'easy',
+          score: Math.max(0, +v.score || 0),
+          total: Math.max(0, +v.total || 0)
+        });
+      }
+    } catch (e) {}
+    arr.sort(function(a, b){ return b.t - a.t; });
+    return arr;
+  }
+
+  function addHistory(entry){
+    var t = Date.now();
+    var key = KEY_PREFIX_HISTORY + t;
+    var n = 1;
+    try {
+      while (localStorage.getItem(key) !== null){
+        key = KEY_PREFIX_HISTORY + t + '_' + (n++);
+      }
+      entry.t = t;
+      localStorage.setItem(key, JSON.stringify(entry));
+    } catch (e) { return; }
+    var all = listHistory();
+    if (all.length > HISTORY_CAP){
+      for (var i = HISTORY_CAP; i < all.length; i++){
+        try { localStorage.removeItem(all[i].key); } catch (e2) {}
+      }
+    }
+  }
+
+  /* ============ 화면 상태 ============ */
+  var state = {
+    tab: 'quiz',
+    screen: 'levels',   // levels | play | result
+    round: null,
+    lastLevel: null,
+    autoTimer: null,
+    undoFn: null
+  };
+  var toastTimer = null;
+
+  function clearAutoTimer(){
+    if (state.autoTimer){
+      clearTimeout(state.autoTimer);
+      state.autoTimer = null;
+    }
+  }
+
+  function syncChrome(){
+    document.body.classList.toggle('is-playing', state.tab === 'quiz' && state.screen === 'play');
+  }
+
+  function showQuizScreen(name){
+    state.screen = name;
+    $('screen-levels').hidden = (name !== 'levels');
+    $('screen-play').hidden = (name !== 'play');
+    $('screen-result').hidden = (name !== 'result');
+    syncChrome();
+  }
+
+  function showTab(tab){
+    state.tab = tab;
+    var tabs = ['quiz', 'wrong', 'scores'];
+    for (var i = 0; i < tabs.length; i++){
+      var t = tabs[i];
+      $('view-' + t).hidden = (t !== tab);
+      var btn = document.querySelector('.dock-btn[data-tab="' + t + '"]');
+      if (btn){
+        var on = (t === tab);
+        btn.classList.toggle('is-active', on);
+        if (on) btn.setAttribute('aria-current', 'page');
+        else btn.removeAttribute('aria-current');
+      }
+    }
+    if (tab === 'quiz' && state.screen === 'levels') renderLevels();
+    if (tab === 'wrong') renderWrongNote();
+    if (tab === 'scores') renderScores();
+    syncChrome();
+    scrollTop();
+  }
+
+  function updateWrongBadge(){
+    var n = getWrongItems().length;
+    var b = $('wrong-badge');
+    if (n > 0){
+      b.textContent = n > 99 ? '99+' : String(n);
+      b.hidden = false;
+    } else {
+      b.textContent = '0';
+      b.hidden = true;
+    }
+    return n;
+  }
+
+  /* ============ 색종이 조각 & 꿀렁 애니메이션 ============ */
+  function fireBurst(){
+    if (reduceMotion()) return;
+    var frame = $('photo-frame');
+    var r = frame.getBoundingClientRect();
+    var cx = r.left + r.width / 2;
+    var cy = r.top + r.height / 2;
+    var fx = $('fx');
+    for (var i = 0; i < 18; i++){
+      var p = document.createElement('i');
+      p.className = 'confetti';
+      p.style.background = CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0];
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      var size = 9 + Math.random() * 8;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      var a = Math.random() * Math.PI * 2;
+      var dist = 70 + Math.random() * 130;
+      var dx = Math.cos(a) * dist;
+      var dy = Math.sin(a) * dist + 60;
+      var rot = Math.random() * 540 - 270;
+      var anim = p.animate([
+        { transform: 'translate(-50%, -50%) scale(.3) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(1) rotate(' + rot + 'deg)', opacity: 0 }
+      ], { duration: 650 + Math.random() * 450, easing: 'cubic-bezier(.2,.7,.3,1)' });
+      anim.onfinish = (function(el){ return function(){ if (el.parentNode) el.parentNode.removeChild(el); }; })(p);
+      fx.appendChild(p);
+    }
+  }
+
+  function fireRain(){
+    if (reduceMotion()) return;
+    var fx = $('fx');
+    var h = window.innerHeight || 640;
+    for (var i = 0; i < 26; i++){
+      var p = document.createElement('i');
+      p.className = 'confetti';
+      p.style.background = CONFETTI_COLORS[(Math.random() * CONFETTI_COLORS.length) | 0];
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.top = '-16px';
+      var size = 8 + Math.random() * 8;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      var rot = Math.random() * 720 - 360;
+      var anim = p.animate([
+        { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+        { transform: 'translateY(' + (h + 60) + 'px) rotate(' + rot + 'deg)', opacity: 1 }
+      ], { duration: 1500 + Math.random() * 1300, delay: Math.random() * 350, easing: 'cubic-bezier(.25,.6,.45,1)', fill: 'forwards' });
+      anim.onfinish = (function(el){ return function(){ if (el.parentNode) el.parentNode.removeChild(el); }; })(p);
+      fx.appendChild(p);
+    }
+  }
+
+  function popPhoto(ok){
+    var pf = $('photo-frame');
+    pf.classList.remove('pop', 'wobble');
+    void pf.offsetWidth;
+    pf.classList.add(ok ? 'pop' : 'wobble');
+  }
+
+  /* ============ 알림 쪽지 ============ */
+  function showToast(msg, undoFn){
+    var t = $('toast');
+    $('toast-msg').textContent = msg;
+    state.undoFn = undoFn || null;
+    $('toast-undo').hidden = !undoFn;
+    t.hidden = false;
+    t.style.animation = 'none';
+    void t.offsetWidth;
+    t.style.animation = '';
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 4500);
+  }
+
+  function hideToast(){
+    var t = $('toast');
+    t.hidden = true;
+    state.undoFn = null;
+    if (toastTimer){ clearTimeout(toastTimer); toastTimer = null; }
+  }
+
+  /* ============ 단계 고르기 화면 ============ */
+  function renderLevels(){
+    var grid = $('level-grid');
+    var html = '';
+    for (var i = 0; i < LEVEL_ORDER.length; i++){
+      var lv = LEVEL_ORDER[i];
+      var L = LEVELS[lv];
+      var count = 0;
+      for (var j = 0; j < QUESTIONS.length; j++){ if (QUESTIONS[j].level === lv) count++; }
+      var perRound = Math.min(ROUND_SIZE, count);
+      var b = getBest(lv);
+      var bestText = b ? ('최고 ' + b.score + ' / ' + b.total) : '아직 도전 전';
+      html += '<button type="button" class="level-card clay ' + lv + '" data-level="' + lv + '">' +
+        '<span class="level-pic"><img src="' + L.img + '" alt="" width="512" height="512" loading="lazy"></span>' +
+        '<span class="level-info">' +
+          '<span class="level-top"><span class="level-name">' + L.name + '</span><span class="level-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
+          '<span class="level-meta">' + L.line + ' · 낱말 ' + count + '개, 한 판 ' + perRound + '문제</span>' +
+          '<span class="level-best">' + bestText + '</span>' +
+        '</span>' +
+      '</button>';
+    }
+    grid.innerHTML = html;
+    $('levels-note').textContent = '클레이 낱말 상자에 지금 ' + QUESTIONS.length + '개의 낱말이 들어 있어요';
+  }
+
+  /* ============ 한 판 만들기 ============ */
+  function makeItem(q){
+    var choices = Math.random() < 0.5 ? [q.answer, q.wrong] : [q.wrong, q.answer];
+    return { q: q, choices: choices };
+  }
+
+  function playRound(round){
+    clearAutoTimer();
+    hideToast();
+    state.round = round;
+    state.tab = 'quiz';
+    state.screen = 'play';
+    showTab('quiz');
+    showQuizScreen('play');
+    renderQuestion();
+    scrollTop();
+  }
+
+  function startLevel(level){
+    if (!LEVELS[level]) return;
+    var pool = [];
+    for (var i = 0; i < QUESTIONS.length; i++){ if (QUESTIONS[i].level === level) pool.push(QUESTIONS[i]); }
+    if (!pool.length) return;
+    shuffle(pool);
+    var picked = pool.slice(0, Math.min(ROUND_SIZE, pool.length));
+    var items = [];
+    for (var j = 0; j < picked.length; j++) items.push(makeItem(picked[j]));
+    playRound({
+      mode: 'level', level: level, qs: items,
+      i: 0, score: 0, mistakes: [], mastered: [], locked: false, done: false
+    });
+  }
+
+  function startReview(){
+    var wrongItems = getWrongItems();
+    if (!wrongItems.length) return;
+    var qs = [];
+    for (var i = 0; i < wrongItems.length; i++) qs.push(wrongItems[i].q);
+    shuffle(qs);
+    var picked = qs.slice(0, Math.min(REVIEW_MAX, qs.length));
+    var items = [];
+    for (var j = 0; j < picked.length; j++) items.push(makeItem(picked[j]));
+    playRound({
+      mode: 'review', level: null, qs: items,
+      i: 0, score: 0, mistakes: [], mastered: [], locked: false, done: false
+    });
+  }
+
+  function quitRound(){
+    clearAutoTimer();
+    state.round = null;
+    showQuizScreen('levels');
+    renderLevels();
+    scrollTop();
+  }
+
+  /* ============ 문제 풀기 ============ */
+  function renderQuestion(){
+    var r = state.round;
+    if (!r) return;
+    r.locked = false;
+    var item = r.qs[r.i];
+    var q = item.q;
+    var total = r.qs.length;
+
+    $('play-count').textContent = (r.i + 1) + ' / ' + total;
+    var chip = $('play-chip');
+    if (r.mode === 'review'){
+      chip.textContent = '오답 복습';
+      chip.className = 'chip review-chip';
+    } else {
+      chip.textContent = LEVELS[r.level].name;
+      chip.className = 'chip ' + r.level + '-chip';
+    }
+
+    $('progress-fill').style.width = (r.i / total * 100) + '%';
+    var bar = $('progress');
+    bar.setAttribute('aria-valuemax', String(total));
+    bar.setAttribute('aria-valuenow', String(r.i));
+
+    var img = $('q-img');
+    img.src = qImg(q);
+    img.alt = '';
+    $('photo-frame').classList.remove('pop', 'wobble');
+
+    var box = $('choices');
+    box.innerHTML = '';
+    for (var i = 0; i < item.choices.length; i++){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'choice clay';
+      var w = document.createElement('span');
+      w.className = 'choice-word';
+      w.textContent = item.choices[i];
+      var ic = document.createElement('span');
+      ic.className = 'choice-icon';
+      ic.setAttribute('aria-hidden', 'true');
+      b.appendChild(w);
+      b.appendChild(ic);
+      bindChoice(b, i);
+      box.appendChild(b);
+    }
+
+    var fb = $('feedback');
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+  }
+
+  function bindChoice(btn, idx){
+    btn.addEventListener('click', function(){ chooseAnswer(idx); });
+  }
+
+  function showFeedback(ok, q){
+    var fb = $('feedback');
+    var r = state.round;
+    var last = (r.i === r.qs.length - 1);
+    var nextLabel = last ? '결과 보기' : '다음 문제';
+    var title;
+    if (ok){
+      title = (r.mode === 'review') ? '딩동댕! 오답노트에서 지웠어요' : '딩동댕! 정답이에요';
+      fb.className = 'feedback show ok';
+      fb.innerHTML =
+        '<div class="fb-title">' + title + '</div>' +
+        '<button type="button" class="btn-primary" id="btn-next">' + nextLabel + ' →</button>';
+    } else {
+      title = '아쉬워요! 정답은 <strong>' + esc(q.answer) + '</strong>';
+      var saved = (r.mode === 'review') ? '오답노트에 그대로 남아 있어요' : '오답노트에 담아 뒀어요';
+      fb.className = 'feedback show no';
+      fb.innerHTML =
+        '<div class="fb-title">' + title + '</div>' +
+        '<p class="fb-tip">' + esc(q.tip) + '</p>' +
+        '<p class="fb-saved">' + saved + '</p>' +
+        '<button type="button" class="btn-primary" id="btn-next">' + nextLabel + ' →</button>';
+    }
+    $('btn-next').addEventListener('click', nextQuestion);
+  }
+
+  function chooseAnswer(index){
+    var r = state.round;
+    if (!r || r.locked) return;
+    var item = r.qs[r.i];
+    var q = item.q;
+    if (index < 0 || index >= item.choices.length) return;
+    r.locked = true;
+
+    var word = item.choices[index];
+    var ok = (word === q.answer);
+    var btns = $('choices').children;
+    for (var i = 0; i < btns.length; i++){
+      var b = btns[i];
+      b.disabled = true;
+      var w = item.choices[i];
+      var icon = b.querySelector('.choice-icon');
+      if (w === q.answer){
+        b.classList.add('is-correct');
+        if (icon) icon.innerHTML = ICON_CHECK;
+      }
+      if (i === index && !ok){
+        b.classList.add('is-wrong');
+        if (icon) icon.innerHTML = ICON_CROSS;
+      }
+    }
+
+    var total = r.qs.length;
+    $('progress-fill').style.width = ((r.i + 1) / total * 100) + '%';
+    $('progress').setAttribute('aria-valuenow', String(r.i + 1));
+
+    if (ok){
+      r.score++;
+      if (r.mode === 'review'){
+        if (clearWrong(q.id)) r.mastered.push(q.id);
+      }
+      popPhoto(true);
+      fireBurst();
+      showFeedback(true, q);
+      updateWrongBadge();
+      clearAutoTimer();
+      state.autoTimer = setTimeout(function(){
+        state.autoTimer = null;
+        nextQuestion();
+      }, 1250);
+    } else {
+      r.mistakes.push(q.id);
+      if (r.mode === 'level') markWrong(q);
+      popPhoto(false);
+      showFeedback(false, q);
+      updateWrongBadge();
+    }
+  }
+
+  function nextQuestion(){
+    clearAutoTimer();
+    var r = state.round;
+    if (!r) return;
+    r.i++;
+    if (r.i >= r.qs.length){
+      finishRound();
+      return;
+    }
+    renderQuestion();
+    if (state.tab === 'quiz') scrollTop();
+  }
+
+  /* ============ 한 판 끝내기 & 결과 ============ */
+  function finishRound(){
+    var r = state.round;
+    if (!r || r.done) return;
+    r.done = true;
+    clearAutoTimer();
+
+    var total = r.qs.length;
+    var score = r.score;
+    var pct = total ? Math.round(score / total * 100) : 0;
+
+    if (r.mode === 'level'){
+      var prev = getBest(r.level);
+      var better = !prev;
+      if (prev){
+        if (pct > prev.pct) better = true;
+        else if (pct === prev.pct && score > prev.score) better = true;
+      }
+      if (better) saveBest(r.level, score, total);
+    }
+
+    addStats(total, score);
+    addHistory({ mode: r.mode, level: r.level, score: score, total: total });
+
+    var res = {
+      mode: r.mode, level: r.level, score: score, total: total,
+      mistakes: r.mistakes.slice(), mastered: r.mastered.slice()
+    };
+    state.round = null;
+    updateWrongBadge();
+    renderResult(res);
+    showQuizScreen('result');
+    scrollTop();
+    fireRain();
+  }
+
+  function renderResult(res){
+    var box = $('screen-result');
+    var isReview = (res.mode === 'review');
+    var pct = res.total ? Math.round(res.score / res.total * 100) : 0;
+    var level = isReview ? null : res.level;
+    var chipClass = isReview ? 'review-chip' : (level + '-chip');
+    var chipLabel = isReview ? '오답 복습' : LEVELS[level].name;
+
+    var title;
+    if (res.total > 0 && res.score === res.total) title = isReview ? '오답을 모두 맞혔어요!' : '완벽해요! 낱말 천재!';
+    else if (pct >= 80) title = '정말 잘했어요!';
+    else if (pct >= 60) title = '잘 풀었어요!';
+    else title = '한 번 더 해 볼까요?';
+
+    var pips = '';
+    for (var i = 0; i < res.total; i++){
+      pips += '<span class="pip' + (i < res.score ? ' is-on' : '') + '"></span>';
+    }
+
+    var detail = '';
+    if (res.mistakes.length){
+      var rows = '';
+      for (var m = 0; m < res.mistakes.length; m++){
+        var q = byId[res.mistakes[m]];
+        if (!q) continue;
+        rows += '<div class="res-mist">' +
+          '<img src="' + qImg(q) + '" alt="" width="512" height="512" loading="lazy">' +
+          '<div class="res-mist-words"><b>' + esc(q.answer) + '</b> <s>' + esc(q.wrong) + '</s></div>' +
+          '<span class="res-mist-tag">오답노트</span>' +
+        '</div>';
+      }
+      detail += '<div class="res-box"><h3>이번에 틀린 낱말</h3>' + rows + '</div>';
+    } else if (!isReview){
+      detail += '<p class="res-perfect">틀린 낱말이 하나도 없어요!</p>';
+    }
+
+    if (isReview && res.mastered.length){
+      var chips = '';
+      for (var k = 0; k < res.mastered.length; k++){
+        var mq = byId[res.mastered[k]];
+        if (!mq) continue;
+        chips += '<span class="mastered-chip">' + esc(mq.answer) + '</span>';
+      }
+      detail += '<div class="res-box"><h3>오답노트에서 지운 낱말</h3><div class="mastered-chips">' + chips + '</div></div>';
+    }
+
+    var wc = getWrongItems().length;
+    var actions = '';
+    if (wc > 0){
+      actions += '<button type="button" class="btn-primary" id="res-review">오답만 다시 풀기 (' + Math.min(REVIEW_MAX, wc) + '문제)</button>';
+    }
+    if (isReview){
+      actions += '<button type="button" class="btn-2" id="res-levels">단계 고르기</button>';
+    } else {
+      actions += '<button type="button" class="btn-2" id="res-retry">' + LEVELS[level].name + ' 한 번 더</button>';
+      actions += '<button type="button" class="btn-2" id="res-levels">단계 고르기</button>';
+    }
+
+    box.innerHTML =
+      '<div class="result-wrap">' +
+        '<div class="result-card clay">' +
+          '<span class="chip ' + chipClass + '">' + chipLabel + '</span>' +
+          '<div class="score-medal" aria-label="' + res.total + '문제 중 ' + res.score + '문제 정답"><span class="score-big">' + res.score + '</span><span class="score-total">/ ' + res.total + '</span></div>' +
+          '<div class="pips" aria-hidden="true">' + pips + '</div>' +
+          '<h2 class="result-title">' + title + '</h2>' +
+          '<p class="result-sub">정답률 ' + pct + '%</p>' +
+          detail +
+        '</div>' +
+        '<div class="result-actions">' + actions + '</div>' +
+      '</div>';
+
+    if ($('res-review')) $('res-review').onclick = startReview;
+    if ($('res-retry')) $('res-retry').onclick = function(){ startLevel(level); };
+    $('res-levels').onclick = function(){ showQuizScreen('levels'); renderLevels(); scrollTop(); };
+  }
+
+  /* ============ 오답노트 화면 ============ */
+  function renderWrongNote(){
+    var box = $('view-wrong');
+    var items = getWrongItems();
+    updateWrongBadge();
+
+    if (!items.length){
+      box.innerHTML =
+        '<div class="page-head"><h2 class="page-title">오답노트</h2></div>' +
+        '<div class="empty-card clay">' +
+          '<img src="' + CWQ_IMG.rainbow + '" alt="" width="512" height="512">' +
+          '<strong>오답이 없어요!</strong>' +
+          '<p>틀린 낱말은 여기에 차곡차곡 모여요.<br>오답만 다시 풀면서 하나씩 깨칠 수 있어요.</p>' +
+        '</div>';
+      return;
+    }
+
+    var cards = '';
+    for (var i = 0; i < items.length; i++){
+      var q = items[i].q;
+      cards += '<article class="wrong-card clay">' +
+        '<div class="wrong-pic"><img src="' + qImg(q) + '" alt="' + esc(q.answer) + ' 클레이 그림" width="512" height="512" loading="lazy"></div>' +
+        '<div class="wrong-body">' +
+          '<div class="wrong-words"><span class="word-right">' + esc(q.answer) + '</span><span class="word-wrong">' + esc(q.wrong) + '</span></div>' +
+          '<p class="wrong-tip">' + esc(q.tip) + '</p>' +
+        '</div>' +
+        '<div class="wrong-foot">' +
+          '<span class="chip ' + q.level + '-chip">' + LEVELS[q.level].name + '</span>' +
+          '<button type="button" class="master-btn clay" data-master="' + q.id + '">' + ICON_CHECK + ' 이제 알아요</button>' +
+        '</div>' +
+      '</article>';
+    }
+
+    var n = items.length;
+    var roundN = Math.min(REVIEW_MAX, n);
+    var sub = n > REVIEW_MAX
+      ? ('오답 ' + n + '개 중 ' + REVIEW_MAX + '문제를 골라 풀어요. 맞히면 오답노트에서 사라져요.')
+      : '맞히면 오답노트에서 하나씩 사라져요.';
+
+    box.innerHTML =
+      '<div class="page-head"><h2 class="page-title">오답노트</h2><span class="count-pill">' + n + '개</span></div>' +
+      '<div class="review-cta clay">' +
+        '<div class="review-cta-text"><strong>틀린 낱말만 모아서 다시 풀어 봐요</strong><span>' + sub + '</span></div>' +
+        '<button type="button" class="btn-primary" id="btn-review-all">오답만 다시 풀기 (' + roundN + '문제)</button>' +
+      '</div>' +
+      '<div class="wrong-grid">' + cards + '</div>';
+
+    $('btn-review-all').onclick = startReview;
+    var mbs = box.querySelectorAll('[data-master]');
+    for (var m = 0; m < mbs.length; m++){
+      mbs[m].onclick = function(){
+        masterWrong(this.getAttribute('data-master'));
+      };
+    }
+  }
+
+  function masterWrong(id){
+    var q = byId[id];
+    if (!q) return;
+    var map = readWrongMap();
+    var meta = map[id] || { level: q.level, at: Date.now() };
+    clearWrong(id);
+    updateWrongBadge();
+    renderWrongNote();
+    showToast("'" + q.answer + "'를 오답노트에서 지웠어요", function(){
+      try {
+        localStorage.setItem(KEY_PREFIX_WRONG + id, JSON.stringify({ level: meta.level, at: meta.at }));
+      } catch (e) {}
+      updateWrongBadge();
+      renderWrongNote();
+    });
+  }
+
+  /* ============ 점수기록 화면 ============ */
+  function renderScores(){
+    var box = $('view-scores');
+    var stats = getStats();
+    var pct = stats.answered ? Math.round(stats.correct / stats.answered * 100) : 0;
+    var hist = listHistory();
+
+    var bestHTML = '';
+    for (var i = 0; i < LEVEL_ORDER.length; i++){
+      var lv = LEVEL_ORDER[i];
+      var L = LEVELS[lv];
+      var b = getBest(lv);
+      var filled = b ? Math.round(b.pct / 20) : 0;
+      var pips = '';
+      for (var p = 0; p < 5; p++){
+        pips += '<span class="pip' + (p < filled ? ' is-on' : '') + '"></span>';
+      }
+      var scoreHTML = b
+        ? ('<strong>' + b.score + '</strong><span> / ' + b.total + '</span>')
+        : '<strong class="best-dash">—</strong>';
+      var note = b ? (b.pct >= 100 ? '만점! 완벽해요' : '최고 기록 ' + b.pct + '%') : '아직 도전 전';
+      bestHTML += '<div class="best-card clay">' +
+        '<span class="chip ' + lv + '-chip">' + L.name + '</span>' +
+        '<div class="best-score">' + scoreHTML + '</div>' +
+        '<div class="pips">' + pips + '</div>' +
+        '<p class="best-note">' + note + '</p>' +
+      '</div>';
+    }
+
+    var histHTML = '';
+    if (hist.length){
+      for (var h = 0; h < hist.length; h++){
+        var it = hist[h];
+        var d = new Date(it.t);
+        var when = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+        var isRev = (it.mode === 'review');
+        var label = isRev ? '오답 복습' : LEVELS[it.level].name;
+        var chipClass = isRev ? 'review-chip' : (it.level + '-chip');
+        var hpct = it.total ? Math.round(it.score / it.total * 100) : 0;
+        histHTML += '<li class="hist-row">' +
+          '<div class="hist-when"><span class="hist-time">' + when + '</span><span class="chip ' + chipClass + '">' + label + '</span></div>' +
+          '<div class="hist-score"><strong>' + it.score + ' / ' + it.total + '</strong><span>정답률 ' + hpct + '%</span></div>' +
+        '</li>';
+      }
+    } else {
+      histHTML = '<li class="hist-empty">아직 기록이 없어요. 첫 낱말 퀴즈를 풀어 보세요!</li>';
+    }
+
+    var summaryLine = stats.answered
+      ? (stats.answered + '문제 중 ' + stats.correct + '개를 맞혔어요')
+      : '첫 퀴즈를 풀면 기록이 쌓여요';
+
+    box.innerHTML =
+      '<div class="page-head"><h2 class="page-title">점수기록</h2></div>' +
+      '<div class="scores-top">' +
+        '<div class="best-grid">' + bestHTML + '</div>' +
+        '<div class="summary-card clay">' +
+          '<div class="stat-grid">' +
+            '<div class="stat"><strong>' + stats.rounds + '</strong><span>푼 판</span></div>' +
+            '<div class="stat"><strong>' + stats.answered + '</strong><span>푼 문제</span></div>' +
+            '<div class="stat"><strong>' + pct + '%</strong><span>정답률</span></div>' +
+          '</div>' +
+          '<p class="summary-line">' + summaryLine + '</p>' +
+        '</div>' +
+      '</div>' +
+      '<h3 class="section-title">최근 기록 <span class="section-sub">최근 ' + HISTORY_CAP + '판</span></h3>' +
+      '<ul class="hist-list">' + histHTML + '</ul>';
+  }
+
+  /* ============ 시작 ============ */
+  function init(){
+    var dockBtns = document.querySelectorAll('.dock-btn');
+    for (var i = 0; i < dockBtns.length; i++){
+      dockBtns[i].addEventListener('click', function(){
+        showTab(this.getAttribute('data-tab'));
+      });
+    }
+
+    $('btn-quit').addEventListener('click', quitRound);
+
+    $('level-grid').addEventListener('click', function(e){
+      var el = e.target;
+      while (el && el !== this){
+        if (el.classList && el.classList.contains('level-card')){
+          startLevel(el.getAttribute('data-level'));
+          return;
+        }
+        el = el.parentNode;
+      }
+    });
+
+    $('toast-undo').addEventListener('click', function(){
+      var fn = state.undoFn;
+      hideToast();
+      if (fn) fn();
+    });
+
+    // 처음 열 때는 읽기만 한다 — 저장소에 기본값을 쓰지 않는다.
+    showTab('quiz');
+    updateWrongBadge();
+  }
+
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
