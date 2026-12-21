@@ -103,7 +103,7 @@ E1(30단어) 위에 **E0 알파벳 소리·음운(26글자)**, **E2 단모음 u�
 - **자산**: `speech` 10회(Aoede — e1x1·e1x2·e2x1·e2x2·e3x1·e3x2·e4x1·e5x1·e6x1·e6x2, 신규 297항목: 단어 261 + 문장 36) + `images` 0회.
 - **테스트**: `tools/test_v40.py` 214/214 · `tools/test_phase_a.py` 120/120 · `tools/test_phase_b0.py` 111/111 · `tools/test_phase_b1.py` 130/130 · `tools/test_phase_b2.py` 203/203 · `tools/test_phase_b3.py` 245/245 · **`tools/test_phase_b4.py` 82/82**
 - **모바일 레이아웃**: Playwright headless Chromium 360×640·390×720·412×780 에서 E1~E6 × (소리·글자/단어/문장) + 하트워드 전 모드 · 모든 문제 `scrollHeight == clientHeight`(**0px 스크롤**), 선택지 아래 여백 최소 86.7px(360×640)
-- **배포**: `seen` 마커 `poNP69PKlRJuhTSnkCRfcUiFG5AqGiE-aqxFiMva_pL8` · pull SHA-256 `6be51a92c368f46fde2590539d1683466aa787904af04824fefdb87527683a5b`
+- **배포**: `seen` 마커 `poNP69PKlRJuhTSnkCRfcUiFG5AqGiE-aqxFiMva_pL8` · pull SHA-256 `6be51a92c368f46fde2590539d1683466aa787904af04824fefdb87527683a5b` · 커밋 `d94567e`
 - 자세한 상태: `docs/v55-status.md`
 
 ## 핵심 기능

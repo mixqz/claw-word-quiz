@@ -62,7 +62,7 @@ mini-app `a0d3faf4-f2a5-449b-a14d-29e40917dc52` 「말랑 낱말 퀴즈」 · �
 - `mini-app update` → 페이지 `seen` 마커 **`poNP69PKlRJuhTSnkCRfcUiFG5AqGiE-aqxFiMva_pL8`**, 업로드 38파일(페이지 1 + 폴더 37, docs 15파일 제외).
 - `mini-app pull` SHA-256 **`6be51a92c368f46fde2590539d1683466aa787904af04824fefdb87527683a5b`** = 로컬 `index.html`.
 - 배포 후 `mini-app state get`: **45키 전/후 완전 동일(`diff []`)**, `tools/state_after_phase_b4.json`.
-- GitHub 커밋 `__COMMIT__` (`feat: Phase B-4 — expand English phonics to 600 decodable words`) → `mixqz/claw-word-quiz` main.
+- GitHub 커밋 ``d94567e`` (`feat: Phase B-4 — expand English phonics to 600 decodable words`) → `mixqz/claw-word-quiz` main.
 
 ## 실기기에서 아직 확인하지 못한 것 (Maxi 10초 체크)
 
