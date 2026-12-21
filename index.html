@@ -2463,7 +2463,7 @@ button.subject-card:active{
 }
 
 /* 국어 활동 공용 */
-#ko-play, #ko-result, #ko-readlist{ width: 100%; }
+#ko-play, #ko-result, #ko-readlist, #ko-levels{ width: 100%; }
 .ko-chip{ background: #E4EEFF; color: #2F5E9E; }
 .ko-choices{ gap: 8px; }
 
@@ -2862,11 +2862,8 @@ button.subject-card:active{
         <button type="button" class="subject-back" id="ko-back">← 과목 고르기</button>
         <div class="summary-strip" id="summary-strip"></div>
 
-        <h3 class="section-title ko-modes-title">국어 활동 <span class="section-sub">누르면 바로 시작해요</span></h3>
+        <h3 class="section-title ko-modes-title">국어 활동 <span class="section-sub">퀴즈 · 받아쓰기 · 어휘 · 읽기 · 진단</span></h3>
         <div class="ko-modes" id="ko-modes"></div>
-
-        <h3 class="section-title">맞춤법 퀴즈 · 난이도별 한 판 <span class="section-sub">한 판 10문제 · 3~5분</span></h3>
-        <div class="level-grid" id="level-grid"></div>
 
         <h3 class="section-title" style="margin-top:22px">오류 유형 집중 모드 <span class="section-sub">헷갈리는 유형만 골라서</span></h3>
         <p class="levels-note" id="levels-note">낱말 상자에 지금 1,000개의 낱말이 들어 있어요</p>
@@ -3001,6 +2998,12 @@ button.subject-card:active{
     <div id="ko-result" hidden></div>
 
     <div id="ko-readlist" hidden></div>
+
+    <div id="ko-levels" hidden>
+      <button type="button" class="subject-back" id="ko-levels-back">← 국어 홈</button>
+      <h3 class="section-title" style="margin-top:8px">맞춤법 퀴즈 <span class="section-sub">난이도를 골라 한 판 시작해요 · 10문제 · 3~5분</span></h3>
+      <div class="level-grid" id="level-grid"></div>
+    </div>
   </section>
 
   <section id="view-review" class="view" aria-label="복습" hidden></section>
@@ -4785,6 +4788,7 @@ button.subject-card:active{
     if ($('ko-play')) $('ko-play').hidden = (state.koScreen !== 'play');
     if ($('ko-result')) $('ko-result').hidden = (state.koScreen !== 'result');
     if ($('ko-readlist')) $('ko-readlist').hidden = (state.koScreen !== 'readlist');
+    if ($('ko-levels')) $('ko-levels').hidden = (state.koScreen !== 'levels');
     if ($('hub-home')) $('hub-home').hidden = (state.subject !== null);
     if ($('ko-home')) $('ko-home').hidden = (state.subject !== 'ko');
     if ($('ma-home')) $('ma-home').hidden = (state.subject !== 'ma');
@@ -9033,15 +9037,6 @@ button.subject-card:active{
   }
 
   /* ---------- 국어 홈: 모드 카드 ---------- */
-  function koDefaultLevel(){
-    try {
-      var hist = listHistory();
-      for (var i = 0; i < hist.length; i++){
-        if (hist[i].sub === 'ko' && hist[i].mode === 'level' && LEVELS[hist[i].level]) return hist[i].level;
-      }
-    } catch (e) {}
-    return 'easy';
-  }
   function koRenderModes(){
     var box = $('ko-modes');
     if (!box) return;
@@ -9059,12 +9054,6 @@ button.subject-card:active{
     var vocabN = KO_VOCAB ? KO_VOCAB.counts.total : 0;
     var readN = KO_READ ? KO_READ.counts.total : 0;
     var diagN = KO_DIAG ? KO_DIAG.counts.total : 12;
-    var defLv = koDefaultLevel();
-    var quizBest = getBest(defLv);
-    var quizN = 0;
-    for (var qi = 0; qi < QUESTIONS.length; qi++){ if (QUESTIONS[qi].level === defLv) quizN++; }
-    var quizStat = LEVELS[defLv].name + ' 한 판 ' + Math.min(ROUND_SIZE, quizN) + '문제' +
-      (quizBest ? (' · 최고 ' + quizBest.score + '/' + quizBest.total) : ' · 아직 시작 전');
     var go = '<span class="ko-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>';
     var html = '';
     html += '<button type="button" class="ko-mode-card clay" data-ko-mode="quiz">' +
@@ -9072,7 +9061,7 @@ button.subject-card:active{
       '<span class="ko-mode-body">' +
         '<span class="ko-mode-top"><b>맞춤법 퀴즈</b><span class="ko-mode-n">1,000</span></span>' +
         '<span class="ko-mode-sub">그림·문장 보고 낱말 고르기</span>' +
-        '<span class="ko-mode-stat">' + quizStat + '</span>' +
+        '<span class="ko-mode-stat">쉬움·보통·어려움 중 골라 시작</span>' +
       '</span>' + go +
     '</button>';
     html += '<button type="button" class="ko-mode-card clay" data-ko-mode="dict">' +
@@ -9114,8 +9103,14 @@ button.subject-card:active{
     }
   }
 
+  function koOpenLevels(){
+    state.koScreen = 'levels';
+    syncScreens();
+    scrollTop();
+  }
+
   function koModeTap(mode){
-    if (mode === 'quiz'){ startLevel(koDefaultLevel()); return; }
+    if (mode === 'quiz'){ koOpenLevels(); return; }
     if (mode === 'dict'){ koStartDict(); return; }
     if (mode === 'vocab'){ koStartVocab(); return; }
     if (mode === 'read'){ koOpenReadList(); return; }
@@ -10008,6 +10003,8 @@ button.subject-card:active{
   function koInitBindings(){
     var qb = $('ko-btn-quit');
     if (qb) qb.addEventListener('click', koQuit);
+    var lb = $('ko-levels-back');
+    if (lb) lb.addEventListener('click', koQuit);
   }
 
   // 테스트 하네스가 자모 분해·데이터를 읽을 수 있게 열어 둔다 (읽기 전용, 민감정보 없음)
