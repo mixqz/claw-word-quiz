@@ -83,7 +83,7 @@ Maxi 피드백(2026-12-21, Android): "선택지가 스크롤 없이 첫 화면�
 390×720: gpc 715.1→472.0 · first 738.5→452.6 · sent 568.3→350.4 · scrollHeight 827→720. 412×780: gpc 715.1→472.0 · first 725.0→455.0 · sent 570.5→351.9 · scrollHeight 827→780.
 - 기존 테스트 통과: `test_v40.py` 214/214 · `test_phase_a.py` 120/120 · `test_phase_b0.py` 111/111 · `test_phase_b1.py` 130/130 · `test_phase_b2.py` 203/203 (검사 수정 없음).
 - 배포: 페이지 `seen` **`poNP69PKlRJuhTSnkCRfcUggH2l9v60But04gAbOoDEU`** · `mini-app pull` SHA-256 **`4f953afadbd87c2cf717426728506527e87dab695e6b4bb63fab9fc77d0bdc81`** = 로컬 `index.html` · 저장값 43키 배포 전후 바이트 동일(`diff []`, `tools/state_before_polish.json`·`state_after_polish.json`).
-- GitHub 커밋: (아래 docs 커밋에서 기록)
+- GitHub 커밋: **`3e54e3e`** (`fix: compact English audio controls so choices fit above the fold on mobile`) → `mixqz/claw-word-quiz` main.
 
 ## 다음 (멈춤 지점)
 
