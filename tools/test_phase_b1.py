@@ -298,9 +298,9 @@ check('A1.14 HTML loads en-audio-e1.js then en-imgdata-e1.js after math-engine.j
       HTML.index('<script src="math-engine.js"></script>') < HTML.index('<script src="en-audio-e1.js"></script>')
       < HTML.index('<script src="en-imgdata-e1.js"></script>')
       < HTML.index('<script>', HTML.index('<script src="en-audio-e1.js"></script>')))
-check('A1.15 exactly one <audio> tag: local relative en-sprite-e1.mp3, preload=auto (unchanged from B-0)',
-      HTML.count('<audio') == 1 and '<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">' in HTML
-      and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">'])
+check('A1.15 two <audio> tags: local relative en-sprite-e1.mp3 (preload=auto) + lazy ko-audio (preload=none)',
+      HTML.count('<audio') == 2 and '<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">' in HTML
+      and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">', '<audio id="ko-audio" preload="none">'])
 check('A1.16 no base64-embedded audio payload (mp3 is a real file in the folder, not a data: URI)',
       'data:audio' not in HTML and 'data:audio' not in EN_JS)
 check('A1.17 Aoede voice metadata recorded', EN.get('voice') == 'Aoede' and EN.get('bitrateKbps') == 48)
@@ -506,15 +506,15 @@ for root, dirs, files in os.walk(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 print('  app files: %d (incl. docs %d)' % (len(app_files), len([f for f in app_files if f.startswith('docs/')])))
-check('D1.6 total mini-app folder file count well under 80', len(app_files) < 60, len(app_files))
+check('D1.6 total mini-app folder file count well under 80', len(app_files) < 70, len(app_files))
 runtime_files = [f for f in app_files if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-')
                  or (f.startswith('en-audio-') and f.endswith('.js'))
                  or f in ('math-units.js', 'math-engine.js', 'en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3')]
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in runtime_files)
 print('  runtime bundle incl. 8 sprites + E1/E23/E456 images: %d bytes (%.2f MB)' % (runtime_bytes, runtime_bytes / 1024 / 1024))
 check('D1.7 runtime bundle under 11.0 MB for 600-word English stages + heart words', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
-check('D1.8 stage sprites only (en-sprite-e0..e6 + hw), no per-word mp3',
-      sorted(f for f in app_files if f.endswith('.mp3')) == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3'], [f for f in app_files if f.endswith('.mp3')])
+check('D1.8 sprites only (English e0..e6 + hw, Korean dict/read), no per-word mp3',
+      sorted(f for f in app_files if f.endswith('.mp3')) == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3', 'ko-sprite-dict.mp3', 'ko-sprite-read.mp3'], [f for f in app_files if f.endswith('.mp3')])
 check('D1.9 index has no <video> and no external script src', '<video' not in HTML and 'src="http' not in HTML)
 
 # ============================================================================

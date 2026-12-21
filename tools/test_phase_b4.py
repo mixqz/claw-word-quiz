@@ -694,12 +694,13 @@ for st in ('E4', 'E5', 'E6'):
             alias_bad.append(st + ':' + ph['letter'] + ':data')
 check('E4 phoneme clips keep their cue-word alias timestamps (E4~E6)', not alias_bad, alias_bad[:8])
 mp3s = sorted(f for f in os.listdir(APP) if f.endswith('.mp3'))
-check('E5 exactly 8 stage sprites (no per-word mp3; appended in place keeps file count flat)',
+check('E5 exactly 10 sprites (English 8 unchanged + Korean dict/read 2; no per-word mp3)',
       mp3s == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3',
-               'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3'], mp3s)
+               'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3',
+               'ko-sprite-dict.mp3', 'ko-sprite-read.mp3'], mp3s)
 print('  sprites:', ' '.join('%s %d B %.3fs' % (st, sizes[st], STAGES[st]['duration']) for st in STAGE_ORDER), '· hw 870060 B')
-check('E6 HTML still has exactly one <audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">',
-      HTML.count('<audio') == 1 and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">'])
+check('E6 HTML has exactly two <audio> tags: en-audio (preload=auto) + lazy ko-audio (preload=none)',
+      HTML.count('<audio') == 2 and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">', '<audio id="ko-audio" preload="none">'])
 check('E7 no data:audio payloads', all('data:audio' not in x for x in (HTML, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS)))
 
 # ============================================================================

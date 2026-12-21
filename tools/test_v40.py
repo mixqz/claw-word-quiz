@@ -808,11 +808,11 @@ check('T11.4 locked dex tile still shows an image element (no loading attr, inli
       and p3.js('__q("[data-dex=\\"sun\\"] .dex-pic img").getAttribute("loading")') is None
       and str(p3.js('__q("[data-dex=\\"sun\\"] .dex-pic img").getAttribute("src")')).startswith('data:image/webp'))
 
-check('T11.5 sound helper is guarded Web Audio; only the Phase B-0 English sprite adds one local <audio> tag',
+check('T11.5 sound helper is guarded Web Audio; two local <audio> tags only: English sprite (preload auto) + lazy Korean sprite (preload none)',
       'window.AudioContext || window.webkitAudioContext' in INLINE
       and 'function playSound(' in INLINE and 'function getAudioCtx(' in INLINE
-      and HTML.count('<audio') == 1
-      and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">']
+      and HTML.count('<audio') == 2
+      and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">', '<audio id="ko-audio" preload="none">']
       and re.findall(r'["\'][^"\']*\.mp3["\']', HTML) == ['"en-sprite-e1.mp3"'])
 check('T11.6 sound toggle buttons in header & play bar, default ON, no write on load',
       p3.js('__qa("[data-sfx-toggle]").length') == 2

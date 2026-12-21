@@ -231,9 +231,9 @@ check('A2.3 no external URLs in index.html / math files',
       all('http://' not in s and 'https://' not in s for s in (HTML, UNITS_JS, ENG_JS)))
 check('A2.4 no alert/confirm/prompt calls in new code',
       not re.search(r'\b(alert|confirm|prompt)\s*\(', INLINE) and not re.search(r'\b(alert|confirm|prompt)\s*\(', ENG_JS))
-check('A2.5 Phase A math engine has no audio; only the Phase B-0 English sprite adds one local <audio> + mp3',
-      '<audio' not in ENG_JS and '.mp3' not in ENG_JS and HTML.count('<audio') == 1
-      and 'en-sprite-e1.mp3' in HTML)
+check('A2.5 Phase A math engine has no audio; English sprite + lazy Korean sprite are the only two local <audio> tags',
+      '<audio' not in ENG_JS and '.mp3' not in ENG_JS and HTML.count('<audio') == 2
+      and 'en-sprite-e1.mp3' in HTML and '<audio id="ko-audio" preload="none">' in HTML)
 check('A2.6 old myth word 밝은 absent from index.html', '밝은' not in HTML)
 check('A2.7 math script tags load in order units -> engine -> inline',
       HTML.index('<script src="math-units.js"></script>') < HTML.index('<script src="math-engine.js"></script>'))

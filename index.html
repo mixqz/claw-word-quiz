@@ -2393,6 +2393,177 @@ button.subject-card:active{
   #en-stage .en-hw-qbadge{ font-size: clamp(18px, 5.6vw, 24px); }
 }
 
+/* ==========================================================================
+   Phase C-1 — 국어 확장 (자모 타일 받아쓰기 · 어휘 관계 300 · 읽기 40편 · 배치 진단 12)
+   국어 홈 모드 카드 + 국어 활동 화면(#ko-play · #ko-result · #ko-readlist)만 다룬다.
+   기존 국어(맞춤법 1,000)·수학·영어 화면의 규칙은 건드리지 않는다.
+   ========================================================================== */
+.ko-mode-grid, .ko-modes{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 4px 0 18px; }
+.ko-mode-card{
+  display: flex; flex-direction: column; align-items: stretch; gap: 3px; width: 100%;
+  min-height: 56px; padding: 10px 14px; border: none; border-radius: 22px;
+  background: var(--card); color: var(--ink); font-family: inherit; text-align: left;
+  box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.ko-mode-card:active{ transform: translateY(2px); box-shadow: 0 2px 0 var(--edge); }
+.ko-mode-card.is-quiz{ background: #EAF3FF; box-shadow: 0 4px 0 #A9C4E8, 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
+.ko-mode-top{ display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ko-mode-top b{ font-family: var(--font-display); font-weight: 400; font-size: 19px; line-height: 1.2; }
+.ko-mode-n{ flex: none; font-size: 12px; font-weight: 800; color: #2F6DB5; background: #E4EEFF; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.ko-mode-sub{ font-size: 11.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.35; }
+.ko-mode-stat{ font-size: 11px; font-weight: 800; color: #7A5A2B; }
+@media (min-width: 720px){ .ko-mode-grid, .ko-modes{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 국어 활동 공용 */
+#ko-play, #ko-result, #ko-readlist{ width: 100%; }
+.ko-chip{ background: #E4EEFF; color: #2F5E9E; }
+.ko-choices{ gap: 8px; }
+
+/* 1) 자모 타일 받아쓰기 */
+.ko-dict-card{ display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.ko-dict-pic{ width: 92px; height: 92px; padding: 5px; border-radius: 22px; background: var(--frame); box-shadow: 0 4px 0 var(--frame-edge), inset 0 2px 0 var(--hi); flex: none; }
+.ko-dict-pic img{ width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block; }
+.ko-dict-sent{ margin: 0; font-family: var(--font-body); font-weight: 800; font-size: clamp(16px, 4.6vw, 20px); line-height: 1.45; color: var(--ink); word-break: keep-all; }
+.ko-blank{ display: inline-block; min-width: 1.6em; padding: 0 4px; border-bottom: 3px solid #8C6A3B; color: #B5651D; font-family: var(--font-display); }
+.ko-audio-row{ display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; flex-wrap: nowrap; margin-top: 2px; }
+.ko-speaker-btn{
+  min-width: 0; min-height: 42px; height: 42px; padding: 4px 16px 4px 12px; border: none; border-radius: 999px;
+  background: #4F7FD0; color: #FFFFFF; font-family: var(--font-display); font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  box-shadow: 0 4px 0 #34589B, 0 8px 12px var(--shadow), inset 0 2px 0 rgba(255,255,255,.3);
+}
+.ko-speaker-btn svg{ width: 20px; height: 20px; display: block; }
+.ko-speaker-btn:active{ transform: translateY(2px); box-shadow: 0 2px 0 #34589B; }
+.ko-slow-btn{
+  min-height: 42px; height: 42px; padding: 4px 14px; border: none; border-radius: 999px;
+  background: var(--card-2); color: var(--ink); font-family: inherit; font-weight: 800; font-size: 12.5px;
+  box-shadow: 0 3px 0 var(--edge);
+}
+.ko-slow-btn:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.ko-dict-noaudio{ margin: 0; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.ko-syl-boxes{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 8px; }
+.ko-syl-box{ display: inline-flex; align-items: center; gap: 2px; padding: 5px 7px; border-radius: 16px; background: var(--frame); box-shadow: 0 3px 0 var(--frame-edge), inset 0 2px 0 var(--hi); }
+.ko-syl-box.is-active{ outline: 3px solid #4F7FD0; }
+.ko-syl-box.is-done{ background: #DDF2E4; box-shadow: 0 3px 0 #8FC0A0; }
+.ko-jamo-slot{ min-width: 28px; min-height: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 2px 4px; border-radius: 9px; background: var(--card); font-family: var(--font-display); font-size: 24px; line-height: 1; color: var(--ink); }
+.ko-jamo-slot.slot-jong{ font-size: 19px; color: var(--ink-soft); }
+.ko-jamo-slot.is-wrong{ background: #FFE3E0; color: #B3261E; animation: koWobble .4s ease; }
+@keyframes koWobble{ 0%,100%{ transform: translateX(0); } 25%{ transform: translateX(-3px); } 75%{ transform: translateX(3px); } }
+.ko-tile-tray{ display: flex; flex-direction: column; gap: 5px; }
+.ko-tile-row{ display: flex; align-items: center; justify-content: center; gap: 6px; }
+.ko-tile-label{ flex: none; width: 46px; text-align: right; font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+.ko-tile{ min-width: 54px; min-height: 44px; padding: 4px 8px; border: none; border-radius: 14px; background: var(--card); color: var(--ink); font-family: var(--font-display); font-size: 23px; line-height: 1;
+  box-shadow: 0 3px 0 var(--edge), inset 0 2px 0 var(--hi); }
+.ko-tile:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.ko-tile.is-none{ font-family: var(--font-body); font-size: 12px; font-weight: 800; }
+.ko-tile.is-hint{ background: #FFF0B8; outline: 3px solid #E8A628; animation: koPulseHint 1s ease infinite; }
+@keyframes koPulseHint{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.06); } }
+.ko-dict-tools{ display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+.ko-tool-btn{ min-height: 40px; padding: 4px 14px; border: none; border-radius: 999px; background: var(--card-2); color: var(--ink); font-family: inherit; font-weight: 800; font-size: 12.5px; box-shadow: 0 3px 0 var(--edge); }
+.ko-tool-btn:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.ko-fb-audio{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+/* 2) 어휘 관계 · 4) 배치 진단 */
+.ko-vocab-card{ display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 22px; background: rgba(255,255,255,.35); }
+.ko-vocab-chips{ display: flex; align-items: center; gap: 6px; justify-content: center; }
+.ko-vocab-chip{ font-size: 11.5px; font-weight: 800; color: #2F5E4E; background: #DFF3EA; border-radius: 999px; padding: 2px 10px; }
+.ko-vocab-level{ font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+.ko-vocab-stem{ margin: 2px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 6.4vw, 30px); line-height: 1.32; color: var(--ink); text-align: center; word-break: keep-all; }
+.ko-vocab-choices{ display: flex; flex-direction: column; gap: 8px; }
+.ko-choice{ display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 8px 14px; border: none; border-radius: 22px; background: var(--card); color: var(--ink); font-family: inherit; box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
+.ko-choice:active{ transform: translateY(2px); box-shadow: 0 2px 0 var(--edge); }
+.ko-choice-word{ font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 6.2vw, 30px); line-height: 1.2; }
+.ko-choice.is-right{ background: var(--ok-bg); color: var(--ok-ink); box-shadow: 0 4px 0 var(--ok-edge); }
+.ko-choice.is-wrong{ background: var(--no-bg); color: var(--no-ink); box-shadow: 0 4px 0 var(--no-edge); }
+.ko-choice:disabled{ opacity: 1; }
+
+/* 3) 읽기 40편 */
+.ko-read-article{ display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.ko-read-head{ display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.ko-read-level{ font-size: 11px; font-weight: 800; color: #6A45A0; background: #EFE6FB; border-radius: 999px; padding: 2px 9px; }
+.ko-read-title{ margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, 5.6vw, 26px); line-height: 1.25; color: var(--ink); }
+.ko-read-sent{ margin: 0; font-family: var(--font-body); font-weight: 700; font-size: clamp(17px, 4.9vw, 22px); line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.ko-read-done{ width: 100%; min-height: 60px; padding: 10px 18px; border: none; border-radius: 24px; background: #2F8F6B; color: #FFFFFF; font-family: var(--font-display); font-size: clamp(22px, 6vw, 28px); box-shadow: 0 5px 0 #1F664C, 0 10px 14px var(--shadow), inset 0 2px 0 rgba(255,255,255,.28); }
+.ko-read-done:active{ transform: translateY(3px); box-shadow: 0 2px 0 #1F664C; }
+.ko-read-actions{ display: flex; gap: 8px; margin-top: 8px; }
+.ko-read-actions .btn-primary, .ko-read-actions .btn-2{ flex: 1; min-height: 48px; padding: 8px 10px; font-size: 15px; }
+
+#ko-readlist .ko-readlist-top{ display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.ko-readlist-sum{ display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 22px; margin: 8px 0 10px; }
+.ko-readlist-sum strong{ font-family: var(--font-display); font-weight: 400; font-size: 19px; }
+.ko-readlist-sum span{ font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.ko-read-filters{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ko-read-chip{ min-height: 40px; padding: 6px 14px; border: none; border-radius: 999px; background: var(--card-2); color: var(--ink); font-family: inherit; font-weight: 800; font-size: 12.5px; box-shadow: 0 3px 0 var(--edge); }
+.ko-read-chip.is-on{ background: #6A45A0; color: #FFFFFF; box-shadow: 0 3px 0 #472B70; }
+.ko-read-grid{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 16px; }
+@media (min-width: 720px){ .ko-read-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ko-read-card{ display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 10px 14px; border: none; border-radius: 20px; background: var(--card); color: var(--ink); font-family: inherit; text-align: left; box-shadow: 0 3px 0 var(--edge); }
+.ko-read-card:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.ko-read-card.is-read{ background: #EAF7EF; box-shadow: 0 3px 0 #9BC7A8; }
+.ko-read-card-top{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ko-read-card-title{ font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.ko-read-badge{ flex: none; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #EFE6FB; color: #6A45A0; }
+.ko-read-badge.lv-L1{ background: #DFF3EA; color: #2F5E4E; }
+.ko-read-badge.lv-L3{ background: #FFE9D6; color: #8A4A12; }
+.ko-read-card-meta{ font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+
+/* 결과 카드 · 기록 칩 */
+.ko-result-card{ display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 20px 16px; border-radius: 30px; margin-top: 6px; }
+.ko-result-chip{ font-size: 11.5px; font-weight: 800; color: #2F6DB5; background: #E4EEFF; border-radius: 999px; padding: 3px 10px; }
+.ko-result-title{ margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 6.4vw, 28px); line-height: 1.25; }
+.ko-result-score{ display: flex; align-items: baseline; gap: 4px; }
+.ko-result-score .score-big{ font-size: 62px; }
+.ko-result-score .score-total{ font-family: var(--font-display); font-size: 22px; color: var(--ink-soft); }
+.ko-result-msg{ margin: 0; font-size: 14px; font-weight: 800; color: var(--ink-soft); }
+.ko-result-note{ margin: 0; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.ko-result-actions{ display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 6px; }
+.ko-result-actions .btn-primary, .ko-result-actions .btn-2{ min-height: 50px; }
+.hist-list .chip.ko-dict-chip{ background: #E4EEFF; color: #2F5E9E; }
+.hist-list .chip.ko-vocab-chip2{ background: #DFF3EA; color: #2F5E4E; }
+.hist-list .chip.ko-read-chip2{ background: #EFE6FB; color: #6A45A0; }
+.hist-list .chip.ko-diag-chip{ background: #FFE9D6; color: #8A4A12; }
+
+/* 모바일 컴팩트 — 폰 폭(≤719px)에서 첫 화면에 들어오게 */
+@media (max-width: 719px){
+  body.ko-playing .brand{ display: none; }
+  body.ko-playing .shell{ padding-top: 8px; }
+  #ko-play .play-top{ margin-bottom: 4px; }
+  #ko-play .progress{ height: 10px; margin-bottom: 6px; }
+  #ko-play .quiz-grid{ gap: 6px; }
+  #ko-play .q-prompt{ margin-bottom: 4px; font-size: 15px; line-height: 1.3; }
+  #ko-stage .ko-dict-card{ gap: 4px; padding: 6px 10px; border-radius: 26px; }
+  #ko-stage .ko-dict-pic{ width: 66px; height: 66px; border-radius: 18px; padding: 4px; }
+  #ko-stage .ko-dict-sent{ font-size: clamp(15px, 4.4vw, 18px); line-height: 1.4; }
+  #ko-stage .ko-vocab-card{ padding: 8px 10px; border-radius: 20px; gap: 4px; }
+  #ko-stage .ko-vocab-stem{ font-size: clamp(19px, 5.4vw, 25px); }
+  #ko-stage .ko-read-article{ gap: 4px; padding: 8px 10px; border-radius: 22px; }
+  #ko-stage .ko-read-title{ font-size: clamp(18px, 5vw, 22px); }
+  #ko-stage .ko-read-sent{ font-size: clamp(15.5px, 4.4vw, 18px); line-height: 1.45; }
+  #ko-play .ko-syl-boxes{ gap: 4px; margin-bottom: 5px; }
+  #ko-play .ko-syl-box{ padding: 4px 5px; border-radius: 13px; gap: 1px; }
+  #ko-play .ko-jamo-slot{ min-width: 24px; min-height: 30px; font-size: 22px; padding: 1px 3px; }
+  #ko-play .ko-jamo-slot.slot-jong{ font-size: 17px; }
+  #ko-play .ko-tile-row{ gap: 5px; }
+  #ko-play .ko-tile{ min-width: 50px; min-height: 42px; padding: 3px 6px; font-size: 22px; border-radius: 13px; }
+  #ko-play .ko-tile-label{ width: 42px; font-size: 10.5px; }
+  #ko-play .ko-dict-tools{ margin-top: 4px; }
+  #ko-play .ko-tool-btn{ min-height: 38px; padding: 4px 12px; font-size: 12px; }
+  #ko-play .ko-vocab-choices{ gap: 6px; }
+  #ko-play .ko-choice{ min-height: clamp(46px, 8.2dvh, 56px); padding: 5px 12px; border-radius: 20px; }
+  #ko-play .ko-choice-word{ font-size: clamp(20px, 5.8vw, 26px); }
+  #ko-play .ko-read-done{ min-height: clamp(48px, 8.6dvh, 58px); font-size: clamp(20px, 5.6vw, 26px); border-radius: 22px; }
+  #ko-play .ko-read-actions{ margin-top: 6px; }
+  #ko-play .ko-read-actions .btn-primary, #ko-play .ko-read-actions .btn-2{ min-height: 44px; font-size: 14px; }
+  #ko-play .feedback{ margin-top: 8px; padding: 10px 12px; border-radius: 22px; }
+  #ko-play .feedback .fb-title{ font-size: 16px; }
+  #ko-play .feedback .fb-title strong{ font-size: 22px; }
+  #ko-play .feedback .fb-tip{ font-size: 12.5px; line-height: 1.4; }
+  #ko-stage .ko-audio-row{ margin-top: 0; }
+  #ko-stage .ko-speaker-btn{ height: 42px; min-height: 42px; padding: 4px 14px 4px 10px; font-size: 15px; }
+  #ko-stage .ko-slow-btn{ height: 42px; min-height: 42px; padding: 4px 12px; font-size: 12px; }
+  #ko-result .ko-result-card{ padding: 14px 12px; }
+  #ko-result .ko-result-score .score-big{ font-size: 54px; }
+}
 </style>
 </head>
 <body>
@@ -2420,6 +2591,9 @@ button.subject-card:active{
       <div id="ko-home" hidden>
         <button type="button" class="subject-back" id="ko-back">← 과목 고르기</button>
         <div class="summary-strip" id="summary-strip"></div>
+
+        <h3 class="section-title ko-modes-title">국어 활동 <span class="section-sub">받아쓰기 · 어휘 · 읽기 · 진단</span></h3>
+        <div class="ko-modes" id="ko-modes"></div>
 
         <h3 class="section-title">난이도별 한 판 <span class="section-sub">한 판 10문제 · 3~5분</span></h3>
         <div class="level-grid" id="level-grid"></div>
@@ -2529,6 +2703,34 @@ button.subject-card:active{
     </div>
 
     <div id="en-result" hidden></div>
+
+    <div id="ko-play" hidden>
+      <div class="play-top">
+        <button type="button" class="ghost-btn" id="ko-btn-quit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+          그만두기
+        </button>
+        <div class="play-meta">
+          <span class="chip ko-chip" id="ko-play-chip">국어 활동</span>
+          <span class="play-count" id="ko-play-count">1 / 8</span>
+        </div>
+      </div>
+      <div class="progress" id="ko-progress" role="progressbar" aria-label="국어 활동 진행률" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0">
+        <div class="progress-fill" id="ko-progress-fill"></div>
+      </div>
+      <div class="quiz-grid">
+        <div id="ko-stage"></div>
+        <div class="quiz-side">
+          <p class="q-prompt" id="ko-prompt">국어 활동</p>
+          <div class="choices ko-choices" id="ko-choices"></div>
+          <div class="feedback" id="ko-feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="ko-result" hidden></div>
+
+    <div id="ko-readlist" hidden></div>
   </section>
 
   <section id="view-review" class="view" aria-label="복습" hidden></section>
@@ -2559,6 +2761,7 @@ button.subject-card:active{
 </nav>
 
 <audio id="en-audio" src="en-sprite-e1.mp3" preload="auto"></audio>
+<audio id="ko-audio" preload="none"></audio>
 <div id="fx" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden>
   <span id="toast-msg"></span>
@@ -2594,6 +2797,10 @@ button.subject-card:active{
 <script src="en-imgdata-e1.js"></script>
 <script src="en-imgdata-e23.js"></script>
 <script src="en-imgdata-e456.js"></script>
+<script src="ko-vocab.js"></script>
+<script src="ko-read.js"></script>
+<script src="ko-diag.js"></script>
+<script src="ko-dict-audio.js"></script>
 <script>
 (function(){
   'use strict';
@@ -3953,6 +4160,13 @@ button.subject-card:active{
           });
           continue;
         }
+        if (v.sub === 'ko' && typeof v.mode === 'string' && v.mode.indexOf('ko-') === 0){
+          arr.push({
+            key: k, t: +v.t || 0, sub: 'ko', mode: v.mode, level: null, cat: null,
+            score: Math.max(0, +v.score || 0), total: Math.max(0, +v.total || 0)
+          });
+          continue;
+        }
         var mode = (v.mode === 'review' || v.mode === 'cat') ? v.mode : 'level';
         arr.push({
           key: k,
@@ -4161,13 +4375,14 @@ button.subject-card:active{
   }
 
   function syncChrome(){
-    document.body.classList.toggle('is-playing', state.tab === 'today' && (state.screen === 'play' || state.maScreen === 'play' || state.enScreen === 'play'));
+    document.body.classList.toggle('is-playing', state.tab === 'today' && (state.screen === 'play' || state.maScreen === 'play' || state.enScreen === 'play' || state.koScreen === 'play'));
     document.body.classList.toggle('en-playing', state.tab === 'today' && state.enScreen === 'play');
+    document.body.classList.toggle('ko-playing', state.tab === 'today' && state.koScreen === 'play');
   }
 
   // 오늘 탭 안의 화면(허브·국어 홈·수학 홈·영어 홈·각 풀이/결과)을 한곳에서 보여 준다.
   function syncScreens(){
-    var homeShown = (state.screen === 'home' && !state.maScreen && !state.enScreen);
+    var homeShown = (state.screen === 'home' && !state.maScreen && !state.enScreen && !state.koScreen);
     $('screen-home').hidden = !homeShown;
     $('screen-play').hidden = (state.screen !== 'play');
     $('screen-result').hidden = (state.screen !== 'result');
@@ -4175,6 +4390,9 @@ button.subject-card:active{
     $('ma-result').hidden = (state.maScreen !== 'result');
     if ($('en-play')) $('en-play').hidden = (state.enScreen !== 'play');
     if ($('en-result')) $('en-result').hidden = (state.enScreen !== 'result');
+    if ($('ko-play')) $('ko-play').hidden = (state.koScreen !== 'play');
+    if ($('ko-result')) $('ko-result').hidden = (state.koScreen !== 'result');
+    if ($('ko-readlist')) $('ko-readlist').hidden = (state.koScreen !== 'readlist');
     if ($('hub-home')) $('hub-home').hidden = (state.subject !== null);
     if ($('ko-home')) $('ko-home').hidden = (state.subject !== 'ko');
     if ($('ma-home')) $('ma-home').hidden = (state.subject !== 'ma');
@@ -4185,7 +4403,7 @@ button.subject-card:active{
   function showQuizScreen(name){
     state.screen = name;
     if (name !== 'play') stopSpeech();
-    if (name === 'play') state.maScreen = null;
+    if (name === 'play'){ state.maScreen = null; state.koScreen = null; }
     if (name !== 'play'){
       var nb = $('next-bar');
       if (nb){ nb.hidden = true; nb.innerHTML = ''; }
@@ -4228,7 +4446,7 @@ button.subject-card:active{
       }
     }
     if (tab === 'today'){
-      if (state.screen === 'home' && !state.maScreen && !state.enScreen) renderToday();
+      if (state.screen === 'home' && !state.maScreen && !state.enScreen && !state.koScreen) renderToday();
     } else if (tab === 'review'){
       renderReview();
     } else if (tab === 'dex'){
@@ -4408,6 +4626,7 @@ button.subject-card:active{
       '</button>';
     }
     cg.innerHTML = ch;
+    koRenderModes();
     renderHubPanels();
     syncScreens();
   }
@@ -4438,6 +4657,7 @@ button.subject-card:active{
       done: false
     };
     state.maScreen = null;
+    state.koScreen = null;
     hideToast();
     showTab('today');
     showQuizScreen('play');
@@ -4821,9 +5041,11 @@ button.subject-card:active{
     var enCards = EN ? readEnCards() : {};
     var enDue = EN ? enDueItems(enCards, now) : [];
     var enTotal = Object.keys(enCards).length;
+    var koVMap = KO_VOCAB ? koVocabCardMap() : {};
+    var koVTotal = Object.keys(koVMap).length;
     updateReviewBadge();
 
-    if (!ids.length && !maTotal && !enTotal){
+    if (!ids.length && !maTotal && !enTotal && !koVTotal){
       box.innerHTML =
         '<div class="page-head"><h2 class="page-title">복습</h2></div>' +
         '<div class="empty-card clay">' +
@@ -4867,7 +5089,7 @@ button.subject-card:active{
       : '오늘 복습할 낱말은 다 끝났어요. 새 낱말은 오늘 화면에서 풀어 보세요.';
 
     box.innerHTML =
-      '<div class="page-head"><h2 class="page-title">복습</h2><span class="count-pill">' + ids.length + '개 낱말' + (maTotal ? ' · 수학 ' + maTotal + '개 스킬' : '') + (enTotal ? ' · 영어 ' + enTotal + '개 카드' : '') + '</span></div>' +
+      '<div class="page-head"><h2 class="page-title">복습</h2><span class="count-pill">' + ids.length + '개 낱말' + (maTotal ? ' · 수학 ' + maTotal + '개 스킬' : '') + (enTotal ? ' · 영어 ' + enTotal + '개 카드' : '') + (koVTotal ? ' · 국어 어휘 ' + koVTotal + '개 카드' : '') + '</span></div>' +
       '<div class="review-cta clay">' +
         '<div class="review-cta-text"><strong>' + (dueN > 0 ? '지금 복습할 낱말이 ' + dueN + '개 있어요' : '지금 복습할 낱말이 없어요') + '</strong><span>' + sub + '</span></div>' +
         '<button type="button" class="btn-primary" id="btn-review-all"' + (dueN === 0 ? ' disabled' : '') + '>복습 시작하기' + (dueN > 0 ? ' (' + roundN + '문제)' : '') + '</button>' +
@@ -4876,7 +5098,8 @@ button.subject-card:active{
       '<section class="srs-group"><h3 class="srs-head">익히는 중 (박스 1~4) <span class="srs-n">' + learning.length + '개</span></h3><div class="srs-grid">' + learnHTML + '</div></section>' +
       '<section class="srs-group"><h3 class="srs-head">마스터 (30일) <span class="srs-n">' + master.length + '개</span></h3><div class="srs-grid">' + masterHTML + '</div></section>' +
       (MA ? maReviewHtml(maCards, maDue, now) : '') +
-      (EN ? enReviewHtml(enCards, enDue, now) : '');
+      (EN ? enReviewHtml(enCards, enDue, now) : '') +
+      (KO_VOCAB ? koVocabReviewHtml(now) : '');
 
     $('btn-review-all').onclick = startReview;
     var mbs = box.querySelectorAll('[data-master]');
@@ -4885,6 +5108,7 @@ button.subject-card:active{
     }
     if (MA) bindMaReview(box);
     if (EN) bindEnReview(box);
+    if (KO_VOCAB) bindKoReview(box);
   }
 
   function masterWord(id){
@@ -5261,7 +5485,11 @@ button.subject-card:active{
         var d = new Date(it.t);
         var when = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
         var label, chipClass;
-        if (it.mode === 'review'){ label = '복습'; chipClass = 'review-chip'; }
+        if (it.mode === 'ko-dict'){ label = '자모 받아쓰기'; chipClass = 'ko-dict-chip'; }
+        else if (it.mode === 'ko-vocab'){ label = '어휘 관계'; chipClass = 'ko-vocab-chip2'; }
+        else if (it.mode === 'ko-read'){ label = '읽기'; chipClass = 'ko-read-chip2'; }
+        else if (it.mode === 'ko-diag'){ label = '배치 진단'; chipClass = 'ko-diag-chip'; }
+        else if (it.mode === 'review'){ label = '복습'; chipClass = 'review-chip'; }
         else if (it.mode === 'cat' && it.cat){ label = CATS[it.cat].name; chipClass = 'cat-chip'; }
         else { label = LEVELS[it.level].name; chipClass = it.level + '-chip'; }
         var hpct = it.total ? Math.round(it.score / it.total * 100) : 0;
@@ -5643,7 +5871,7 @@ button.subject-card:active{
         '<span class="subject-glyph glyph-ko" aria-hidden="true">가</span>' +
         '<span class="subject-info">' +
           '<span class="subject-top"><span class="subject-name">국어</span><span class="subject-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
-          '<span class="subject-desc">말랑 낱말 퀴즈 · 1,000낱말</span>' +
+          '<span class="subject-desc">맞춤법 1,000 · 받아쓰기 · 어휘 300 · 읽기 40</span>' +
           '<span class="mini-bar" aria-hidden="true"><i style="width:' + koPct + '%"></i></span>' +
           '<span class="subject-meta">마스터 ' + koMastered + ' / ' + QUESTIONS.length + (koDue > 0 ? ' · 복습 ' + koDue + '개' : '') + '</span>' +
         '</span>' +
@@ -8102,6 +8330,1262 @@ button.subject-card:active{
   }
 
   /* ============ 시작 ============ */
+  /* ======================================================================
+     Phase C-1 — 국어 확장: 자모 타일 받아쓰기 · 어휘 관계 300 · 읽기 40편 · 배치 진단 12
+     - 자모 받아쓰기: 기존 1,000낱말의 한글 음절을 초성/중성/종성으로 자동 분해해 타일로 조립
+       (ko-sprite-dict.mp3 음성 150단어 + 그림/문맥 문장. ㅐ/ㅔ 소리만으로 묻지 않는다 — 항상 뜻·문맥을 함께)
+     - 어휘 관계 300문항 (반의어 120 · 유의어 90 · 포함·분류 90) — SRS 카드 cwq_card_ko:v:<id>
+     - 읽기 40편 (L1 15 · L2 15 · L3 10) — '읽었어요!' 확인 + 확인 문제 1개, cwq_read_* 에 기록
+     - 배치 진단 12문항 — 추천만 저장(cwq_place_ko), 어떤 모드도 잠그지 않는다
+     - 새 키: cwq_card_ko:* · cwq_ko_dict · cwq_ko_vocab · cwq_read_stats · cwq_read_<id> · cwq_place_ko
+       기존 국어·수학·영어 키의 이름·형식·값은 그대로 둔다.
+     ====================================================================== */
+
+  var KO_VOCAB = window.CWQ_KO_VOCAB || null;
+  var KO_READ = window.CWQ_KO_READ || null;
+  var KO_DIAG = window.CWQ_KO_DIAG || null;
+  var KO_AUDIO = window.CWQ_KO_AUDIO || null;
+  var KO_CHO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  var KO_JUNG = ['ㅏ', 'ㅐ', 'ㅑ', 'ㅒ', 'ㅓ', 'ㅔ', 'ㅕ', 'ㅖ', 'ㅗ', 'ㅘ', 'ㅙ', 'ㅚ', 'ㅛ', 'ㅜ', 'ㅝ', 'ㅞ', 'ㅟ', 'ㅠ', 'ㅡ', 'ㅢ', 'ㅣ'];
+  var KO_JONG = ['', 'ㄱ', 'ㄲ', 'ㄳ', 'ㄴ', 'ㄵ', 'ㄶ', 'ㄷ', 'ㄹ', 'ㄺ', 'ㄻ', 'ㄼ', 'ㄽ', 'ㄾ', 'ㄿ', 'ㅀ', 'ㅁ', 'ㅂ', 'ㅄ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  var KO_DICT_ROUND = 8;
+  var KO_VOCAB_ROUND = 10;
+  var KEY_KO_PLACE = 'cwq_place_ko';
+  var KEY_KO_DICT_STATS = 'cwq_ko_dict';
+  var KEY_KO_VOCAB_STATS = 'cwq_ko_vocab';
+  var KEY_KO_READ_STATS = 'cwq_read_stats';
+  var KEY_KO_CARD = 'cwq_card_ko:';
+  var KO_READ_PREFIX = 'cwq_read_';
+  var koPlayTimer = null;
+  var koPlayToken = 0;
+
+  /* ---------- 한글 음절 분해/조립 (초성·중성·종성) ---------- */
+  function koDecomposeChar(ch){
+    var code = ch.charCodeAt(0) - 0xAC00;
+    if (code < 0 || code > 11171) return null;
+    return { cho: Math.floor(code / 588), jung: Math.floor((code % 588) / 28), jong: code % 28 };
+  }
+
+  function koComposeChar(p){
+    return String.fromCharCode(0xAC00 + p.cho * 588 + p.jung * 28 + p.jong);
+  }
+
+  function koDecompose(word){
+    var out = [];
+    var w = String(word || '');
+    for (var i = 0; i < w.length; i++){
+      var ch = w.charAt(i);
+      if (ch === ' '){
+        out.push({ space: true, ch: ch });
+        continue;
+      }
+      var d = koDecomposeChar(ch);
+      if (d){
+        out.push({ space: false, ch: ch, cho: d.cho, jung: d.jung, jong: d.jong });
+      } else {
+        out.push({ space: false, ch: ch, other: true });
+      }
+    }
+    return out;
+  }
+
+  function koSyllableCount(word){
+    var n = 0;
+    var w = String(word || '');
+    for (var i = 0; i < w.length; i++) if (w.charAt(i) !== ' ') n++;
+    return n;
+  }
+
+  function koHash(str){
+    var h = 2166136261;
+    var s = String(str);
+    for (var i = 0; i < s.length; i++){
+      h ^= s.charCodeAt(i);
+      h = (h * 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function koTileOptions(correct, all, seed){
+    var pool = [];
+    for (var i = 0; i < all.length; i++){
+      if (all[i] !== correct && pool.indexOf(all[i]) === -1) pool.push(all[i]);
+    }
+    var h = koHash(seed);
+    var picked = [];
+    var guard = 0;
+    while (picked.length < 2 && pool.length && guard < 300){
+      h = (h * 1103515245 + 12345) >>> 0;
+      var idx = (h >>> 8) % pool.length;
+      var v = pool.splice(idx, 1)[0];
+      if (picked.indexOf(v) === -1) picked.push(v);
+      guard++;
+    }
+    var opts = [correct].concat(picked);
+    var hh = koHash(seed + '#');
+    for (var k = opts.length - 1; k > 0; k--){
+      hh = (hh * 1103515245 + 12345) >>> 0;
+      var j = (hh >>> 8) % (k + 1);
+      var tmp = opts[k];
+      opts[k] = opts[j];
+      opts[j] = tmp;
+    }
+    return opts;
+  }
+
+  /* ---------- 작은 도우미 ---------- */
+  function koJsonObj(key){
+    var v = readJSON(key);
+    return (v && typeof v === 'object') ? v : {};
+  }
+
+  function koDictAudioOn(){
+    return !!(KO_AUDIO && KO_AUDIO.words && KO_AUDIO.files);
+  }
+
+  function koAudioEl(){ return $('ko-audio'); }
+
+  function koStopAudio(){
+    koPlayToken++;
+    if (koPlayTimer){ clearTimeout(koPlayTimer); koPlayTimer = null; }
+    try {
+      var a = koAudioEl();
+      if (a && a.pause) a.pause();
+    } catch (e) {}
+  }
+
+  function koEnsureAudioFile(kind){
+    var a = koAudioEl();
+    if (!a || !KO_AUDIO || !KO_AUDIO.files) return a;
+    var f = KO_AUDIO.files[kind];
+    if (!f) return a;
+    try {
+      if (a.getAttribute('src') !== f.src){
+        a.setAttribute('src', f.src);
+        if (typeof a.load === 'function') a.load();
+      }
+    } catch (e) {}
+    return a;
+  }
+
+  function koPlayClip(kind, clip, slow){
+    if (!clip || !KO_AUDIO) return;
+    var a = koEnsureAudioFile(kind);
+    if (!a) return;
+    koStopAudio();
+    var my = ++koPlayToken;
+    var rate = slow ? 0.75 : 1;
+    try {
+      a.currentTime = clip.start;
+      try { a.playbackRate = rate; } catch (e2) {}
+      var dur = Math.max(80, (clip.end - clip.start) * 1000 / rate + 80);
+      koPlayTimer = setTimeout(function(){
+        if (my === koPlayToken){
+          try { a.pause(); } catch (e3) {}
+        }
+      }, dur);
+      var pr = a.play();
+      if (pr && pr.catch) pr.catch(function(){});
+    } catch (e) {}
+  }
+
+  function koProgress(i, total){
+    var p = $('ko-progress');
+    if (p){
+      p.setAttribute('aria-valuemax', String(total));
+      p.setAttribute('aria-valuenow', String(i));
+    }
+    if ($('ko-progress-fill')){
+      $('ko-progress-fill').style.width = (total ? Math.round(i / total * 100) : 0) + '%';
+    }
+  }
+
+  function koSetNext(label, fn){
+    var nb = $('next-bar');
+    if (!nb) return;
+    nb.innerHTML = '<button type="button" class="btn-primary fb-next" id="btn-next">' + label + ' →</button>';
+    nb.hidden = false;
+    var btn = $('btn-next');
+    if (btn) btn.addEventListener('click', fn);
+  }
+
+  function koHideNext(){
+    var nb = $('next-bar');
+    if (nb){ nb.hidden = true; nb.innerHTML = ''; }
+  }
+
+  /* ---------- SRS 카드 · 통계 (새 키만) ---------- */
+  function koSrsWrite(suffix, ok){
+    var key = KEY_KO_CARD + suffix;
+    var cur = normalizeCard(readJSON(key)) || { box: 0, due: 0, wrongCount: 0, okCount: 0, last: 0, manual: false };
+    var now = Date.now();
+    var next = {
+      box: cur.box, due: cur.due, wrongCount: cur.wrongCount || 0,
+      okCount: cur.okCount || 0, last: now, manual: false
+    };
+    if (ok){
+      next.box = Math.min(5, cur.box + 1);
+      next.okCount = (next.okCount || 0) + 1;
+    } else {
+      next.box = 0;
+      next.wrongCount = (next.wrongCount || 0) + 1;
+    }
+    next.due = now + INTERVALS[next.box] * DAY_MS;
+    try { localStorage.setItem(key, JSON.stringify(next)); } catch (e) {}
+    return next;
+  }
+
+  function koDictStatsAdd(ok){
+    var s = koJsonObj(KEY_KO_DICT_STATS);
+    s.rounds = +(s.rounds || 0);
+    s.answered = +(s.answered || 0) + 1;
+    s.correct = +(s.correct || 0) + (ok ? 1 : 0);
+    try { localStorage.setItem(KEY_KO_DICT_STATS, JSON.stringify(s)); } catch (e) {}
+  }
+
+  function koDictStatsRoundDone(){
+    var s = koJsonObj(KEY_KO_DICT_STATS);
+    s.rounds = +(s.rounds || 0) + 1;
+    s.answered = +(s.answered || 0);
+    s.correct = +(s.correct || 0);
+    try { localStorage.setItem(KEY_KO_DICT_STATS, JSON.stringify(s)); } catch (e) {}
+  }
+
+  function koVocabStatsAdd(v, ok){
+    var s = koJsonObj(KEY_KO_VOCAB_STATS);
+    s.rounds = +(s.rounds || 0);
+    s.answered = +(s.answered || 0) + 1;
+    s.correct = +(s.correct || 0) + (ok ? 1 : 0);
+    if (!s.byRel) s.byRel = {};
+    var br = s.byRel[v.rel] || { a: 0, c: 0 };
+    br.a = (+br.a || 0) + 1;
+    br.c = (+br.c || 0) + (ok ? 1 : 0);
+    s.byRel[v.rel] = br;
+    try { localStorage.setItem(KEY_KO_VOCAB_STATS, JSON.stringify(s)); } catch (e) {}
+  }
+
+  function koVocabStatsRoundDone(){
+    var s = koJsonObj(KEY_KO_VOCAB_STATS);
+    s.rounds = +(s.rounds || 0) + 1;
+    s.answered = +(s.answered || 0);
+    s.correct = +(s.correct || 0);
+    try { localStorage.setItem(KEY_KO_VOCAB_STATS, JSON.stringify(s)); } catch (e) {}
+  }
+
+  function koReadStats(){
+    var v = koJsonObj(KEY_KO_READ_STATS);
+    return {
+      reads: +(v.reads || 0),
+      answered: +(v.answered || 0),
+      correct: +(v.correct || 0),
+      byLevel: (v.byLevel && typeof v.byLevel === 'object') ? v.byLevel : {}
+    };
+  }
+
+  function koReadRecordRead(p){
+    var s = koReadStats();
+    s.reads += 1;
+    try { localStorage.setItem(KEY_KO_READ_STATS, JSON.stringify(s)); } catch (e) {}
+    var card = koJsonObj(KO_READ_PREFIX + p.id);
+    card.reads = (+card.reads || 0) + 1;
+    card.qOk = +card.qOk || 0;
+    card.qTotal = +card.qTotal || 0;
+    card.last = Date.now();
+    try { localStorage.setItem(KO_READ_PREFIX + p.id, JSON.stringify(card)); } catch (e2) {}
+  }
+
+  function koReadRecordAnswer(p, ok){
+    var s = koReadStats();
+    s.answered += 1;
+    s.correct += ok ? 1 : 0;
+    var lv = s.byLevel[p.level] || { a: 0, c: 0 };
+    lv.a = (+lv.a || 0) + 1;
+    lv.c = (+lv.c || 0) + (ok ? 1 : 0);
+    s.byLevel[p.level] = lv;
+    try { localStorage.setItem(KEY_KO_READ_STATS, JSON.stringify(s)); } catch (e) {}
+    var card = koJsonObj(KO_READ_PREFIX + p.id);
+    card.reads = +card.reads || 0;
+    card.qTotal = (+card.qTotal || 0) + 1;
+    card.qOk = (+card.qOk || 0) + (ok ? 1 : 0);
+    card.last = Date.now();
+    try { localStorage.setItem(KO_READ_PREFIX + p.id, JSON.stringify(card)); } catch (e2) {}
+  }
+
+  /* ---------- 국어 홈: 모드 카드 ---------- */
+  function koRenderModes(){
+    var box = $('ko-modes');
+    if (!box) return;
+    if (!KO_VOCAB && !KO_READ && !KO_DIAG){
+      box.innerHTML = '';
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    var dictStats = koJsonObj(KEY_KO_DICT_STATS);
+    var vocabStats = koJsonObj(KEY_KO_VOCAB_STATS);
+    var rs = koReadStats();
+    var place = koJsonObj(KEY_KO_PLACE);
+    var audioN = koDictAudioOn() ? (KO_AUDIO.order && KO_AUDIO.order.words ? KO_AUDIO.order.words.length : 0) : 0;
+    var vocabN = KO_VOCAB ? KO_VOCAB.counts.total : 0;
+    var readN = KO_READ ? KO_READ.counts.total : 0;
+    var diagN = KO_DIAG ? KO_DIAG.counts.total : 12;
+    var html = '';
+    html += '<button type="button" class="ko-mode-card clay is-quiz" data-ko-mode="quiz">' +
+      '<span class="ko-mode-top"><b>맞춤법 퀴즈</b><span class="ko-mode-n">1,000낱말</span></span>' +
+      '<span class="ko-mode-sub">그림·문장을 보고 바른 낱말 고르기 · 한 판 10문제</span>' +
+      '<span class="ko-mode-stat">아래 난이도·유형에서 골라요</span>' +
+    '</button>';
+    html += '<button type="button" class="ko-mode-card clay" data-ko-mode="dict">' +
+      '<span class="ko-mode-top"><b>자모 받아쓰기</b><span class="ko-mode-n">1,000낱말</span></span>' +
+      '<span class="ko-mode-sub">초성·중성·종성 타일 조립' + (audioN ? ' · 소리 ' + audioN + '단어' : ' · 그림과 문장으로') + '</span>' +
+      '<span class="ko-mode-stat">' + (dictStats.answered ? ('정답률 ' + Math.round((dictStats.correct || 0) / (dictStats.answered || 1) * 100) + '% · ' + (dictStats.answered || 0) + '낱말') : '아직 시작 전') + '</span>' +
+    '</button>';
+    html += '<button type="button" class="ko-mode-card clay" data-ko-mode="vocab">' +
+      '<span class="ko-mode-top"><b>어휘 관계</b><span class="ko-mode-n">' + vocabN + '문항</span></span>' +
+      '<span class="ko-mode-sub">반의어 120 · 유의어 90 · 포함·분류 90</span>' +
+      '<span class="ko-mode-stat">' + (vocabStats.answered ? ('정답률 ' + Math.round((vocabStats.correct || 0) / (vocabStats.answered || 1) * 100) + '% · ' + (vocabStats.answered || 0) + '문항') : '아직 시작 전') + '</span>' +
+    '</button>';
+    html += '<button type="button" class="ko-mode-card clay" data-ko-mode="read">' +
+      '<span class="ko-mode-top"><b>읽기 40편</b><span class="ko-mode-n">' + readN + '편</span></span>' +
+      '<span class="ko-mode-sub">쉬움 15 · 보통 15 · 어려움 10 · 확인 문제 1개</span>' +
+      '<span class="ko-mode-stat">' + (rs.reads ? ('읽은 횟수 ' + rs.reads + '번' + (rs.answered ? ' · 정답률 ' + Math.round(rs.correct / rs.answered * 100) + '%' : '')) : '아직 시작 전') + '</span>' +
+    '</button>';
+    html += '<button type="button" class="ko-mode-card clay" data-ko-mode="diag">' +
+      '<span class="ko-mode-top"><b>배치 진단</b><span class="ko-mode-n">' + diagN + '문항</span></span>' +
+      '<span class="ko-mode-sub">맞춤법 4 · 어휘 4 · 읽기·받아쓰기 4 · 추천만 해요</span>' +
+      '<span class="ko-mode-stat">' + (place && place.label ? ('추천: ' + esc(place.label)) : '아직 진단 전') + '</span>' +
+    '</button>';
+    box.innerHTML = html;
+    var btns = box.querySelectorAll('[data-ko-mode]');
+    for (var i = 0; i < btns.length; i++){
+      btns[i].onclick = function(){ koModeTap(this.getAttribute('data-ko-mode')); };
+    }
+  }
+
+  function koModeTap(mode){
+    if (mode === 'quiz'){
+      var lg = $('level-grid');
+      if (lg && lg.scrollIntoView){
+        try { lg.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+      } else {
+        scrollTop();
+      }
+      return;
+    }
+    if (mode === 'dict'){ koStartDict(); return; }
+    if (mode === 'vocab'){ koStartVocab(); return; }
+    if (mode === 'read'){ koOpenReadList(); return; }
+    if (mode === 'diag'){ koStartDiag(); return; }
+  }
+
+  /* ======================================================================
+     1) 자모 타일 받아쓰기
+     ====================================================================== */
+  function koDictPickRound(){
+    var audio = [], extra = [];
+    var haveAudio = koDictAudioOn();
+    for (var i = 0; i < QUESTIONS.length; i++){
+      var q = QUESTIONS[i];
+      if (koSyllableCount(q.answer) > 3) continue;
+      if (haveAudio && KO_AUDIO.words[q.id]) audio.push(q);
+      else if (q.cardType === 'image') extra.push(q);
+    }
+    var list = [];
+    shuffle(audio);
+    shuffle(extra);
+    if (audio.length && extra.length){
+      var wantA = Math.min(6, audio.length);
+      var wantE = Math.min(KO_DICT_ROUND - wantA, extra.length);
+      for (i = 0; i < wantA; i++) list.push({ kind: 'dict', q: audio[i], hasAudio: true });
+      for (i = 0; i < wantE; i++) list.push({ kind: 'dict', q: extra[i], hasAudio: false });
+    } else {
+      var all = audio.length ? audio : extra;
+      var n = Math.min(KO_DICT_ROUND, all.length);
+      for (i = 0; i < n; i++) list.push({ kind: 'dict', q: all[i], hasAudio: haveAudio && !!(KO_AUDIO.words[all[i].id]) });
+    }
+    shuffle(list);
+    return list;
+  }
+
+  function koDictNewState(item){
+    var q = item.q;
+    var syls = koDecompose(q.answer);
+    var built = [];
+    for (var i = 0; i < syls.length; i++){
+      if (syls[i].space) built.push({ space: true });
+      else built.push({ cho: null, jung: null, jong: null });
+    }
+    var st = { syls: syls, built: built, active: -1, done: false, wrong: 0, hint: false, hintPos: null, hintVal: null, solved: false, doneSyls: {}, flash: null };
+    for (var k = 0; k < syls.length; k++){
+      if (!syls[k].space){ st.active = k; break; }
+    }
+    item.dict = st;
+    return st;
+  }
+
+  function koDictNextIndex(st, from){
+    for (var i = from + 1; i < st.syls.length; i++) if (!st.syls[i].space) return i;
+    return -1;
+  }
+
+  function koBlankSentenceHtml(q){
+    var s = esc(String(q.sentence || ''));
+    return s.replace(/___/g, '<span class="ko-blank">?</span>');
+  }
+
+  function koDictStageHtml(item){
+    var q = item.q;
+    var img = qImg(q);
+    var html = '';
+    if (img){
+      html += '<div class="ko-dict-pic clay"><img src="' + img + '" alt="" width="120" height="120"></div>';
+    }
+    html += '<p class="ko-dict-sent">' + koBlankSentenceHtml(q) + '</p>';
+    if (item.hasAudio && koDictAudioOn()){
+      html += '<div class="ko-audio-row" id="ko-audio-row">' +
+        '<button type="button" class="ko-speaker-btn" id="ko-play-word">' + ICON_SPEAKER + '<span>다시 듣기</span></button>' +
+        '<button type="button" class="ko-slow-btn" id="ko-play-slow">🐢 느리게 0.75x</button>' +
+      '</div>';
+    } else {
+      html += '<p class="ko-dict-noaudio">' + (img ? '그림과 문장을 보고 빈칸 낱말을 만들어 봐요.' : '문장을 보고 빈칸 낱말을 만들어 봐요.') + '</p>';
+    }
+    return html;
+  }
+
+  function koDictHtml(item){
+    var q = item.q;
+    var st = item.dict;
+    var boxes = '';
+    for (var i = 0; i < st.syls.length; i++){
+      var sy = st.syls[i];
+      if (sy.space){ boxes += '<span class="ko-syl-space" aria-hidden="true"></span>'; continue; }
+      var cls = 'ko-syl-box';
+      if (st.doneSyls[i]) cls += ' is-done';
+      if (i === st.active) cls += ' is-active';
+      var b = st.built[i];
+      var fl = st.flash && i === st.active ? st.flash : null;
+      var choTxt = b.cho === null ? '·' : b.cho;
+      var jungTxt = b.jung === null ? '·' : b.jung;
+      var jongTxt = b.jong === null ? '·' : (b.jong === '' ? '없음' : b.jong);
+      boxes += '<span class="' + cls + '" data-syl="' + i + '">' +
+        '<span class="ko-jamo-slot slot-cho' + (fl && fl.cho ? ' is-wrong' : '') + '">' + esc(choTxt) + '</span>' +
+        '<span class="ko-jamo-slot slot-jung' + (fl && fl.jung ? ' is-wrong' : '') + '">' + esc(jungTxt) + '</span>' +
+        '<span class="ko-jamo-slot slot-jong' + (fl && fl.jong ? ' is-wrong' : '') + '">' + esc(jongTxt) + '</span>' +
+      '</span>';
+    }
+    var tray = '';
+    var cur = st.syls[st.active];
+    if (cur && !st.doneSyls[st.active]){
+      var seedBase = q.id + ':' + st.active;
+      var rows = [
+        { pos: 'cho', label: '첫소리', ans: KO_CHO[cur.cho], all: KO_CHO, opts: koTileOptions(KO_CHO[cur.cho], KO_CHO, seedBase + ':cho') },
+        { pos: 'jung', label: '가운데', ans: KO_JUNG[cur.jung], all: KO_JUNG, opts: koTileOptions(KO_JUNG[cur.jung], KO_JUNG, seedBase + ':jung') },
+        { pos: 'jong', label: '받침', ans: KO_JONG[cur.jong], all: KO_JONG, opts: koTileOptions(KO_JONG[cur.jong], KO_JONG, seedBase + ':jong') }
+      ];
+      for (var r = 0; r < rows.length; r++){
+        var row = rows[r];
+        tray += '<div class="ko-tile-row" data-pos="' + row.pos + '"><span class="ko-tile-label">' + row.label + '</span>';
+        for (var t = 0; t < row.opts.length; t++){
+          var val = row.opts[t];
+          var txt = val === '' ? '없음' : val;
+          var extraCls = '';
+          if (val === '') extraCls += ' is-none';
+          if (st.hintPos === row.pos && st.hintVal === val) extraCls += ' is-hint';
+          tray += '<button type="button" class="ko-tile' + extraCls + '" data-pos="' + row.pos + '" data-val="' + esc(val) + '">' + esc(txt) + '</button>';
+        }
+        tray += '</div>';
+      }
+    }
+    return '<div id="ko-dict-boxes" class="ko-syl-boxes" aria-label="낱말 칸">' + boxes + '</div>' +
+      '<div id="ko-dict-tray" class="ko-tile-tray">' + tray + '</div>' +
+      '<div class="ko-dict-tools">' +
+        '<button type="button" class="ko-tool-btn" id="ko-dict-back">⌫ 지우기</button>' +
+        '<button type="button" class="ko-tool-btn" id="ko-dict-hint">💡 힌트</button>' +
+      '</div>';
+  }
+
+  function koDictBind(item){
+    var box = $('ko-choices');
+    if (!box) return;
+    var tiles = box.querySelectorAll('.ko-tile');
+    for (var i = 0; i < tiles.length; i++){
+      tiles[i].onclick = function(){ koDictTap(this.getAttribute('data-pos'), this.getAttribute('data-val')); };
+    }
+    if ($('ko-dict-back')) $('ko-dict-back').onclick = koDictBack;
+    if ($('ko-dict-hint')) $('ko-dict-hint').onclick = koDictHint;
+  }
+
+  function koDictRender(item, fbKind){
+    var box = $('ko-choices');
+    if (!box) return;
+    box.innerHTML = koDictHtml(item);
+    koDictBind(item);
+    if (fbKind === 'retry'){
+      var st = item.dict;
+      var which = [];
+      if (st.flash && st.flash.cho) which.push('첫소리');
+      if (st.flash && st.flash.jung) which.push('가운데 소리');
+      if (st.flash && st.flash.jong) which.push('받침');
+      var q = item.q;
+      var fb = $('ko-feedback');
+      fb.className = 'feedback show no';
+      fb.innerHTML = '<div class="fb-title">아쉬워요! ' + esc(which.join('·')) + '를 다시 봐요.</div>' +
+        '<div><span class="fb-rule">' + esc(q.rule) + '</span></div>' +
+        '<p class="fb-tip">' + esc(q.tip) + '</p>';
+    } else if (fbKind === 'hint'){
+      var st2 = item.dict;
+      var label = st2.hintPos === 'cho' ? '첫소리' : (st2.hintPos === 'jung' ? '가운데 소리' : '받침');
+      var txt = st2.hintVal === '' ? '받침은 없어요.' : (label + '는 \'' + st2.hintVal + '\'예요.');
+      var fb2 = $('ko-feedback');
+      fb2.className = 'feedback show';
+      fb2.innerHTML = '<div class="fb-title">힌트: ' + esc(txt) + '</div><p class="fb-tip">반짝이는 타일을 눌러 봐요.</p>';
+    } else if (fbKind === 'good'){
+      var fb3 = $('ko-feedback');
+      fb3.className = 'feedback show ok';
+      fb3.innerHTML = '<div class="fb-title">한 글자 완성!</div><p class="fb-tip">다음 글자도 만들어 봐요.</p>';
+    }
+  }
+
+  function koDictTap(pos, val){
+    var r = state.koRound;
+    if (!r || r.mode !== 'ko-dict') return;
+    var item = r.qs[r.i];
+    var st = item.dict;
+    if (!st || st.solved) return;
+    var sy = st.syls[st.active];
+    if (!sy || st.doneSyls[st.active]) return;
+    var b = st.built[st.active];
+    if (b[pos] === val) return;
+    b[pos] = val;
+    st.hintPos = null;
+    st.flash = null;
+    if (b.cho !== null && b.jung !== null && b.jong !== null){
+      var okSyl = (b.cho === KO_CHO[sy.cho] && b.jung === KO_JUNG[sy.jung] && b.jong === KO_JONG[sy.jong]);
+      if (okSyl){
+        st.doneSyls[st.active] = true;
+        var nx = koDictNextIndex(st, st.active);
+        if (nx === -1){
+          st.solved = true;
+          koDictFinish(item, st);
+          return;
+        }
+        st.active = nx;
+        koDictRender(item, 'good');
+        return;
+      }
+      st.wrong += 1;
+      var bad = {};
+      if (b.cho !== KO_CHO[sy.cho]){ bad.cho = true; b.cho = null; }
+      if (b.jung !== KO_JUNG[sy.jung]){ bad.jung = true; b.jung = null; }
+      if (b.jong !== KO_JONG[sy.jong]){ bad.jong = true; b.jong = null; }
+      st.flash = bad;
+      koDictRender(item, 'retry');
+      return;
+    }
+    koDictRender(item, null);
+  }
+
+  function koDictBack(){
+    var r = state.koRound;
+    if (!r || r.mode !== 'ko-dict') return;
+    var item = r.qs[r.i];
+    var st = item.dict;
+    if (!st || st.solved) return;
+    var b = st.built[st.active];
+    if (!b) return;
+    if (b.jong !== null) b.jong = null;
+    else if (b.jung !== null) b.jung = null;
+    else if (b.cho !== null) b.cho = null;
+    else {
+      var prev = -1;
+      for (var i = st.active - 1; i >= 0; i--){
+        if (!st.syls[i].space){ prev = i; break; }
+      }
+      if (prev >= 0){
+        st.doneSyls[prev] = false;
+        st.built[prev] = { cho: null, jung: null, jong: null };
+        st.active = prev;
+      }
+    }
+    st.flash = null;
+    st.hintPos = null;
+    koDictRender(item, null);
+  }
+
+  function koDictHint(){
+    var r = state.koRound;
+    if (!r || r.mode !== 'ko-dict') return;
+    var item = r.qs[r.i];
+    var st = item.dict;
+    if (!st || st.solved) return;
+    var sy = st.syls[st.active];
+    if (!sy) return;
+    var b = st.built[st.active];
+    var pos = b.cho === null ? 'cho' : (b.jung === null ? 'jung' : 'jong');
+    var val = pos === 'cho' ? KO_CHO[sy.cho] : (pos === 'jung' ? KO_JUNG[sy.jung] : KO_JONG[sy.jong]);
+    st.hint = true;
+    st.hintPos = pos;
+    st.hintVal = val;
+    st.flash = null;
+    koDictRender(item, 'hint');
+  }
+
+  function koDictFinish(item, st){
+    var r = state.koRound;
+    var ok = st.wrong === 0;
+    r.results.push({ id: item.q.id, ok: ok });
+    if (ok) r.score++;
+    else r.mistakes.push({ q: item.q });
+    koSrsWrite('d:' + item.q.id, ok);
+    koDictStatsAdd(ok);
+    var q = item.q;
+    var fb = $('ko-feedback');
+    fb.className = 'feedback show ok';
+    fb.innerHTML = '<div class="fb-title">' + (ok ? '딩동댕! <strong>' + esc(q.answer) + '</strong>' : '완성! <strong>' + esc(q.answer) + '</strong>') + '</div>' +
+      '<div><span class="fb-rule">' + esc(q.rule) + '</span></div>' +
+      '<p class="fb-tip">' + esc(q.tip) + '</p>' +
+      (item.hasAudio && koDictAudioOn()
+        ? '<div class="ko-fb-audio"><button type="button" class="ko-speaker-btn" id="ko-fb-replay">' + ICON_SPEAKER + '<span>다시 듣기</span></button><button type="button" class="ko-slow-btn" id="ko-fb-slow">🐢 느리게 0.75x</button></div>'
+        : '');
+    if ($('ko-fb-replay')) $('ko-fb-replay').onclick = function(){ koPlayWord(item, false); };
+    if ($('ko-fb-slow')) $('ko-fb-slow').onclick = function(){ koPlayWord(item, true); };
+    koDictRender(item, null);
+    if (ok){ popEn(true); fireBurst(); } else { popEn(false); }
+    var last = (r.i === r.qs.length - 1);
+    koSetNext(last ? '결과 보기' : '다음 문제', koNextQuestion);
+  }
+
+  function koPlayWord(item, slow){
+    if (!item.hasAudio || !koDictAudioOn()) return;
+    var clip = KO_AUDIO.words[item.q.id];
+    if (!clip) return;
+    koPlayClip('dict', clip, slow);
+  }
+
+  function koRenderDictQuestion(){
+    var r = state.koRound;
+    var item = r.qs[r.i];
+    if (!item.dict) koDictNewState(item);
+    $('ko-play-chip').textContent = '자모 받아쓰기';
+    $('ko-play-count').textContent = (r.i + 1) + ' / ' + r.qs.length;
+    koProgress(r.i, r.qs.length);
+    $('ko-prompt').textContent = '문장을 읽고, 빈칸 낱말을 자모 타일로 만들어 봐!';
+    $('ko-stage').innerHTML = '<div class="ko-dict-card clay">' + koDictStageHtml(item) + '</div>';
+    if ($('ko-play-word')) $('ko-play-word').onclick = function(){ koPlayWord(item, false); };
+    if ($('ko-play-slow')) $('ko-play-slow').onclick = function(){ koPlayWord(item, true); };
+    var fb = $('ko-feedback');
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+    koDictRender(item, null);
+    koHideNext();
+  }
+
+  function koStartDict(){
+    hideToast();
+    state.subject = 'ko';
+    state.screen = 'home';
+    state.maScreen = null;
+    state.enScreen = null;
+    state.koScreen = 'play';
+    state.koRound = { mode: 'ko-dict', qs: koDictPickRound(), i: 0, score: 0, mistakes: [], results: [], locked: false };
+    if (!state.koRound.qs.length){ state.koScreen = null; renderToday(); return; }
+    showTab('today');
+    koRenderDictQuestion();
+    syncScreens();
+    scrollTop();
+  }
+
+  /* ======================================================================
+     2) 어휘 관계 300문항
+     ====================================================================== */
+  function koVocabPickRound(list){
+    var items = (list && list.length) ? list : (KO_VOCAB ? KO_VOCAB.items : []);
+    var byRel = { antonym: [], synonym: [], category: [] };
+    for (var i = 0; i < items.length; i++){
+      if (byRel[items[i].rel]) byRel[items[i].rel].push(items[i]);
+    }
+    shuffle(byRel.antonym);
+    shuffle(byRel.synonym);
+    shuffle(byRel.category);
+    var qs = [];
+    if (list && list.length){
+      var n = Math.min(KO_VOCAB_ROUND, items.length);
+      for (var m = 0; m < n; m++) qs.push({ kind: 'vocab', item: items[m], answered: false });
+      return qs;
+    }
+    var want = { antonym: 4, synonym: 3, category: 3 };
+    var keys = ['antonym', 'synonym', 'category'];
+    for (var k = 0; k < keys.length; k++){
+      var key = keys[k];
+      for (var j = 0; j < want[key] && j < byRel[key].length; j++){
+        qs.push({ kind: 'vocab', item: byRel[key][j], answered: false });
+      }
+    }
+    shuffle(qs);
+    return qs;
+  }
+
+  function koVocabRenderChoices(v){
+    var html = '<div class="ko-vocab-choices">';
+    for (var c = 0; c < v.choices.length; c++){
+      html += '<button type="button" class="ko-choice clay" data-ko-i="' + c + '"><span class="ko-choice-word">' + esc(v.choices[c]) + '</span></button>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function koRenderVocabQuestion(){
+    var r = state.koRound;
+    var it = r.qs[r.i];
+    var v = it.item;
+    $('ko-play-chip').textContent = '어휘 관계';
+    $('ko-play-count').textContent = (r.i + 1) + ' / ' + r.qs.length;
+    koProgress(r.i, r.qs.length);
+    var relName = (KO_VOCAB && KO_VOCAB.relNames && KO_VOCAB.relNames[v.rel]) || '어휘';
+    var lvName = (KO_VOCAB && KO_VOCAB.levels && KO_VOCAB.levels[v.level]) || v.level;
+    $('ko-prompt').textContent = '뜻이 어떤 낱말인지 골라 봐!';
+    $('ko-stage').innerHTML =
+      '<div class="ko-vocab-card clay">' +
+        '<div class="ko-vocab-chips"><span class="ko-vocab-chip">' + esc(relName) + '</span><span class="ko-vocab-level">' + esc(lvName) + '</span></div>' +
+        '<p class="ko-vocab-stem">' + esc(v.stem) + '</p>' +
+      '</div>';
+    $('ko-choices').innerHTML = koVocabRenderChoices(v);
+    var fb = $('ko-feedback');
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+    var btns = $('ko-choices').querySelectorAll('.ko-choice');
+    for (var b = 0; b < btns.length; b++){
+      btns[b].onclick = function(){ koVocabAnswer(parseInt(this.getAttribute('data-ko-i'), 10)); };
+    }
+    koHideNext();
+  }
+
+  function koVocabAnswer(idx){
+    var r = state.koRound;
+    if (!r || r.mode !== 'ko-vocab') return;
+    var it = r.qs[r.i];
+    if (it.answered) return;
+    it.answered = true;
+    var v = it.item;
+    var picked = v.choices[idx];
+    var ok = (picked === v.answer);
+    var btns = $('ko-choices').querySelectorAll('.ko-choice');
+    for (var i = 0; i < btns.length; i++){
+      var val = v.choices[parseInt(btns[i].getAttribute('data-ko-i'), 10)];
+      btns[i].disabled = true;
+      if (val === v.answer) btns[i].classList.add('is-right');
+      else if (val === picked) btns[i].classList.add('is-wrong');
+    }
+    if (ok){ r.score++; popEn(true); fireBurst(); } else { r.mistakes.push(v); popEn(false); }
+    r.results.push({ id: v.id, rel: v.rel, ok: ok });
+    koSrsWrite('v:' + v.id, ok);
+    koVocabStatsAdd(v, ok);
+    var fb = $('ko-feedback');
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = '<div class="fb-title">' + (ok ? '딩동댕!' : '아쉬워요! 정답은 <strong>' + esc(v.answer) + '</strong>') + '</div>' +
+      '<p class="fb-tip"><strong>왜?</strong> ' + esc(v.tip) + '</p>';
+    var last = (r.i === r.qs.length - 1);
+    koSetNext(last ? '결과 보기' : '다음 문제', koNextQuestion);
+  }
+
+  function koStartVocab(){
+    if (!KO_VOCAB) return;
+    hideToast();
+    state.subject = 'ko';
+    state.screen = 'home';
+    state.maScreen = null;
+    state.enScreen = null;
+    state.koScreen = 'play';
+    state.koRound = { mode: 'ko-vocab', qs: koVocabPickRound(), i: 0, score: 0, mistakes: [], results: [] };
+    if (!state.koRound.qs.length){ state.koScreen = null; renderToday(); return; }
+    showTab('today');
+    koRenderVocabQuestion();
+    syncScreens();
+    scrollTop();
+  }
+
+  /* ---------- 어휘 SRS 복습(복습 탭) ---------- */
+  function koVocabCardMap(){
+    var out = {};
+    if (!KO_VOCAB) return out;
+    var byIdV = {};
+    for (var i = 0; i < KO_VOCAB.items.length; i++) byIdV[KO_VOCAB.items[i].id] = KO_VOCAB.items[i];
+    try {
+      for (var j = 0; j < localStorage.length; j++){
+        var k = localStorage.key(j);
+        if (!k || k.indexOf(KEY_KO_CARD + 'v:') !== 0) continue;
+        var id = k.slice((KEY_KO_CARD + 'v:').length);
+        if (!byIdV[id]) continue;
+        var c = normalizeCard(readJSON(k));
+        if (c) out[id] = { card: c, item: byIdV[id] };
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function koVocabReviewItems(now){
+    var map = koVocabCardMap();
+    var due = [];
+    for (var id in map){
+      if (!map.hasOwnProperty(id)) continue;
+      if (map[id].card.due <= now) due.push(map[id]);
+    }
+    due.sort(function(a, b){ return (a.card.box - b.card.box) || (a.card.due - b.card.due); });
+    return due;
+  }
+
+  function koVocabReviewHtml(now){
+    if (!KO_VOCAB) return '';
+    var map = koVocabCardMap();
+    var ids = Object.keys(map);
+    if (!ids.length) return '';
+    var due = koVocabReviewItems(now);
+    var learning = 0, master = 0;
+    for (var i = 0; i < ids.length; i++){
+      if (map[ids[i]].card.box === 5) master++; else learning++;
+    }
+    return '<section class="ma-srs-group ko-vocab-srs" id="ko-vocab-review-block">' +
+      '<div class="ma-srs-head"><h2 class="page-title">국어 어휘 복습</h2><span class="count-pill ma-count">' + ids.length + '개 카드</span></div>' +
+      '<p class="ma-srs-meta">익히는 중 ' + learning + '개 · 마스터 ' + master + '개 · 지금 복습 ' + due.length + '개</p>' +
+      '<div class="review-cta clay">' +
+        '<div class="review-cta-text"><strong>' + (due.length ? '지금 복습할 어휘 카드가 ' + due.length + '개 있어요' : '지금 복습할 어휘 카드가 없어요') + '</strong><span>어휘 관계에서 틀린 문항은 오늘 다시, 맞힌 문항은 점점 멀리 다시 만나요.</span></div>' +
+        '<button type="button" class="btn-primary" id="btn-ko-vocab-review"' + (due.length === 0 ? ' disabled' : '') + '>어휘 복습 시작하기' + (due.length ? ' (' + Math.min(KO_VOCAB_ROUND, due.length) + '문제)' : '') + '</button>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function koStartVocabReview(){
+    if (!KO_VOCAB) return;
+    var due = koVocabReviewItems(Date.now());
+    if (!due.length) return;
+    var n = Math.min(KO_VOCAB_ROUND, due.length);
+    var list = [];
+    for (var i = 0; i < n; i++) list.push(due[i].item);
+    hideToast();
+    state.subject = 'ko';
+    state.tab = 'today';
+    state.screen = 'home';
+    state.maScreen = null;
+    state.enScreen = null;
+    state.koScreen = 'play';
+    state.koRound = { mode: 'ko-vocab', qs: koVocabPickRound(list), i: 0, score: 0, mistakes: [], results: [], review: true };
+    showTab('today');
+    koRenderVocabQuestion();
+    syncScreens();
+    scrollTop();
+  }
+
+  function bindKoReview(box){
+    var btn = $('btn-ko-vocab-review');
+    if (btn) btn.onclick = koStartVocabReview;
+  }
+
+  /* ======================================================================
+     3) 짧은 글 읽기 40편
+     ====================================================================== */
+  function koReadPassageById(rid){
+    if (!KO_READ) return null;
+    for (var i = 0; i < KO_READ.passages.length; i++) if (KO_READ.passages[i].id === rid) return KO_READ.passages[i];
+    return null;
+  }
+
+  function koReadNextId(rid){
+    if (!KO_READ) return rid;
+    var list = KO_READ.passages;
+    for (var i = 0; i < list.length; i++) if (list[i].id === rid) return list[(i + 1) % list.length].id;
+    return list.length ? list[0].id : rid;
+  }
+
+  function koPlayRead(p, slow){
+    if (!KO_AUDIO || !KO_AUDIO.read) return;
+    var clip = KO_AUDIO.read[p.id];
+    if (!clip) return;
+    koPlayClip('read', clip, slow);
+  }
+
+  function koRenderRead(){
+    var r = state.koRound;
+    if (!r || r.mode !== 'ko-read') return;
+    var p = r.p;
+    var lv = (KO_READ && KO_READ.levels && KO_READ.levels[p.level]) || { name: p.level };
+    $('ko-play-chip').textContent = '읽기 ' + p.level;
+    $('ko-play-count').textContent = (r.phase === 'read' ? '읽는 중' : '확인 문제');
+    koProgress(r.phase === 'read' ? 0 : 1, 2);
+    var hasAud = !!(KO_AUDIO && KO_AUDIO.read && KO_AUDIO.read[p.id]);
+    var sents = '';
+    for (var i = 0; i < p.sentences.length; i++){
+      sents += '<p class="ko-read-sent">' + esc(p.sentences[i]) + '</p>';
+    }
+    $('ko-stage').innerHTML =
+      '<article class="ko-read-article clay">' +
+        '<div class="ko-read-head"><span class="ko-read-level">' + esc(p.level + ' ' + (lv.name || '')) + '</span><h3 class="ko-read-title">' + esc(p.title) + '</h3></div>' +
+        sents +
+        (hasAud
+          ? '<div class="ko-audio-row" id="ko-read-audio-row"><button type="button" class="ko-speaker-btn" id="ko-read-play">' + ICON_SPEAKER + '<span>듣기</span></button><button type="button" class="ko-slow-btn" id="ko-read-slow">🐢 느리게 0.75x</button></div>'
+          : '') +
+      '</article>';
+    if ($('ko-read-play')) $('ko-read-play').onclick = function(){ koPlayRead(p, false); };
+    if ($('ko-read-slow')) $('ko-read-slow').onclick = function(){ koPlayRead(p, true); };
+    var fb = $('ko-feedback');
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+    if (r.phase === 'read'){
+      $('ko-prompt').textContent = '소리 내어 읽어 보고, 다 읽었으면 버튼을 눌러요.';
+      $('ko-choices').innerHTML = '<button type="button" class="ko-read-done clay" id="ko-read-done">읽었어요!</button>';
+      if ($('ko-read-done')) $('ko-read-done').onclick = koReadDone;
+    } else {
+      $('ko-prompt').textContent = p.question.q;
+      $('ko-choices').innerHTML = koVocabRenderChoices(p.question);
+      var btns = $('ko-choices').querySelectorAll('.ko-choice');
+      for (var b = 0; b < btns.length; b++){
+        btns[b].onclick = function(){ koReadAnswer(parseInt(this.getAttribute('data-ko-i'), 10)); };
+      }
+    }
+    koHideNext();
+  }
+
+  function koOpenRead(rid){
+    var p = koReadPassageById(rid);
+    if (!p) return;
+    koStopAudio();
+    state.subject = 'ko';
+    state.screen = 'home';
+    state.maScreen = null;
+    state.enScreen = null;
+    state.koScreen = 'play';
+    state.koRound = { mode: 'ko-read', p: p, rid: p.id, phase: 'read', answered: false, ok: false };
+    showTab('today');
+    koRenderRead();
+    syncScreens();
+    scrollTop();
+  }
+
+  function koReadDone(){
+    var r = state.koRound;
+    if (!r || r.mode !== 'ko-read' || r.phase !== 'read') return;
+    r.phase = 'q';
+    koReadRecordRead(r.p);
+    koRenderRead();
+    scrollTop();
+  }
+
+  function koReadAnswer(idx){
+    var r = state.koRound;
+    if (!r || r.mode !== 'ko-read' || r.answered) return;
+    r.answered = true;
+    var p = r.p;
+    var q = p.question;
+    var picked = q.choices[idx];
+    var ok = (picked === q.answer);
+    r.ok = ok;
+    var btns = $('ko-choices').querySelectorAll('.ko-choice');
+    for (var i = 0; i < btns.length; i++){
+      var v = q.choices[parseInt(btns[i].getAttribute('data-ko-i'), 10)];
+      btns[i].disabled = true;
+      if (v === q.answer) btns[i].classList.add('is-right');
+      else if (v === picked) btns[i].classList.add('is-wrong');
+    }
+    if (ok){ popEn(true); fireBurst(); } else { popEn(false); }
+    koReadRecordAnswer(p, ok);
+    addHistory({ mode: 'ko-read', sub: 'ko', score: ok ? 1 : 0, total: 1 });
+    touchStreak();
+    var fb = $('ko-feedback');
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = '<div class="fb-title">' + (ok ? '딩동댕!' : '아쉬워요! 정답은 <strong>' + esc(q.answer) + '</strong>') + '</div>' +
+      '<p class="fb-tip">' + esc(q.exp) + '</p>' +
+      '<div class="ko-read-actions">' +
+        '<button type="button" class="btn-primary" id="ko-read-next">다음 글 →</button>' +
+        '<button type="button" class="btn-2" id="ko-read-list">목록으로</button>' +
+      '</div>';
+    if ($('ko-read-next')) $('ko-read-next').onclick = function(){ koOpenRead(koReadNextId(p.id)); };
+    if ($('ko-read-list')) $('ko-read-list').onclick = function(){ koOpenReadList(); };
+    // 피드백의 다음 글/목록 버튼이 하단 독에 가리지 않게 살짝 올려 준다 (360×640)
+    try {
+      if (fb.getBoundingClientRect && document.querySelector && window.scrollBy){
+        var dkEl = document.querySelector('.dock');
+        if (dkEl && dkEl.getBoundingClientRect){
+          var fr = fb.getBoundingClientRect();
+          var dr = dkEl.getBoundingClientRect();
+          if (fr.bottom > dr.top - 6) window.scrollBy(0, fr.bottom - dr.top + 10);
+        }
+      }
+    } catch (e) {}
+  }
+
+  function koOpenReadList(){
+    koStopAudio();
+    state.subject = 'ko';
+    state.screen = 'home';
+    state.maScreen = null;
+    state.enScreen = null;
+    state.koScreen = 'readlist';
+    state.koRound = null;
+    hideToast();
+    koHideNext();
+    showTab('today');
+    koRenderReadList();
+    syncScreens();
+    scrollTop();
+  }
+
+  function koRenderReadList(){
+    if (!KO_READ) return;
+    var box = $('ko-readlist');
+    if (!box) return;
+    var st = koReadStats();
+    var pct = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
+    var filter = state.koReadFilter || 'all';
+    var readN = 0;
+    var opts = [['all', '전체 40편'], ['L1', '쉬움 15'], ['L2', '보통 15'], ['L3', '어려움 10']];
+    var chips = '';
+    for (var o = 0; o < opts.length; o++){
+      chips += '<button type="button" class="ko-read-chip' + (filter === opts[o][0] ? ' is-on' : '') + '" data-read-filter="' + opts[o][0] + '">' + opts[o][1] + '</button>';
+    }
+    var cards = '';
+    for (var i = 0; i < KO_READ.passages.length; i++){
+      var p = KO_READ.passages[i];
+      var rec = koJsonObj(KO_READ_PREFIX + p.id);
+      var read = (+rec.reads || 0) > 0;
+      if (read) readN++;
+      if (filter !== 'all' && p.level !== filter) continue;
+      var lv = (KO_READ.levels && KO_READ.levels[p.level]) || { name: p.level };
+      var qok = rec.qTotal ? (rec.qOk || 0) + '/' + rec.qTotal : '';
+      cards += '<button type="button" class="ko-read-card clay' + (read ? ' is-read' : '') + '" data-rid="' + p.id + '">' +
+        '<span class="ko-read-card-top"><span class="ko-read-card-title">' + esc(p.title) + '</span><span class="ko-read-badge lv-' + p.level + '">' + esc(p.level + ' ' + (lv.name || '')) + '</span></span>' +
+        '<span class="ko-read-card-meta">' + p.sentences.length + '문장' + (read ? (' · 읽음' + (qok ? ' · 확인 ' + qok : '')) : '') + '</span>' +
+      '</button>';
+    }
+    box.innerHTML =
+      '<div class="ko-readlist-top">' +
+        '<button type="button" class="subject-back" id="ko-readlist-back">← 국어 홈</button>' +
+        '<div class="page-head"><h2 class="page-title">짧은 글 읽기</h2><span class="count-pill">40편</span></div>' +
+      '</div>' +
+      '<div class="ko-readlist-sum clay">' +
+        '<strong>읽은 글 ' + readN + ' / ' + KO_READ.passages.length + '편</strong>' +
+        '<span>' + (st.answered ? ('확인 문제 정답률 ' + pct + '% (' + st.correct + ' / ' + st.answered + ')') : '글을 다 읽고 확인 문제를 풀어 봐요') + '</span>' +
+      '</div>' +
+      '<div class="ko-read-filters" role="group" aria-label="읽기 단계">' + chips + '</div>' +
+      '<div class="ko-read-grid" id="ko-read-grid">' + cards + '</div>';
+    var fbtns = box.querySelectorAll('[data-read-filter]');
+    for (var f = 0; f < fbtns.length; f++){
+      fbtns[f].onclick = function(){ state.koReadFilter = this.getAttribute('data-read-filter'); koRenderReadList(); };
+    }
+    var rbtns = box.querySelectorAll('[data-rid]');
+    for (var r = 0; r < rbtns.length; r++){
+      rbtns[r].onclick = function(){ koOpenRead(this.getAttribute('data-rid')); };
+    }
+    if ($('ko-readlist-back')) $('ko-readlist-back').onclick = koQuit;
+  }
+
+  /* ======================================================================
+     4) 배치 진단 12문항
+     ====================================================================== */
+  function koDiagPickRound(){
+    var out = [];
+    if (!KO_DIAG) return out;
+    for (var i = 0; i < KO_DIAG.items.length; i++) out.push({ kind: 'diag', item: KO_DIAG.items[i], answered: false });
+    return out;
+  }
+
+  function koRenderDiagQuestion(){
+    var r = state.koRound;
+    var it = r.qs[r.i];
+    var d = it.item;
+    $('ko-play-chip').textContent = '배치 진단';
+    $('ko-play-count').textContent = (r.i + 1) + ' / ' + r.qs.length;
+    koProgress(r.i, r.qs.length);
+    var kindName = d.kind === 'spell' ? '맞춤법' : (d.kind === 'vocab' ? '어휘' : (d.kind === 'dict' ? '받아쓰기' : '읽기'));
+    $('ko-prompt').textContent = '알고 있는 대로 골라 봐! 틀려도 괜찮아요.';
+    $('ko-stage').innerHTML =
+      '<div class="ko-vocab-card clay">' +
+        '<div class="ko-vocab-chips"><span class="ko-vocab-chip">' + kindName + '</span><span class="ko-vocab-level">' + (d.tier === 1 ? '1단계' : (d.tier === 2 ? '2단계' : '3단계')) + '</span></div>' +
+        '<p class="ko-vocab-stem">' + esc(d.stem) + '</p>' +
+      '</div>';
+    $('ko-choices').innerHTML = koVocabRenderChoices(d);
+    var fb = $('ko-feedback');
+    fb.className = 'feedback';
+    fb.innerHTML = '';
+    var btns = $('ko-choices').querySelectorAll('.ko-choice');
+    for (var b = 0; b < btns.length; b++){
+      btns[b].onclick = function(){ koDiagAnswer(parseInt(this.getAttribute('data-ko-i'), 10)); };
+    }
+    koHideNext();
+  }
+
+  function koDiagAnswer(idx){
+    var r = state.koRound;
+    if (!r || r.mode !== 'ko-diag') return;
+    var it = r.qs[r.i];
+    if (it.answered) return;
+    it.answered = true;
+    var d = it.item;
+    var picked = d.choices[idx];
+    var ok = (picked === d.answer);
+    var btns = $('ko-choices').querySelectorAll('.ko-choice');
+    for (var i = 0; i < btns.length; i++){
+      var v = d.choices[parseInt(btns[i].getAttribute('data-ko-i'), 10)];
+      btns[i].disabled = true;
+      if (v === d.answer) btns[i].classList.add('is-right');
+      else if (v === picked) btns[i].classList.add('is-wrong');
+    }
+    if (ok){ r.score++; popEn(true); } else { popEn(false); }
+    r.results.push({ id: d.id, kind: d.kind, ok: ok });
+    var fb = $('ko-feedback');
+    fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
+    fb.innerHTML = '<div class="fb-title">' + (ok ? '맞았어요!' : '아쉬워요! 정답은 <strong>' + esc(d.answer) + '</strong>') + '</div>' +
+      '<p class="fb-tip">' + esc(d.tip) + '</p>';
+    var last = (r.i === r.qs.length - 1);
+    koSetNext(last ? '결과 보기' : '다음 문제', koNextQuestion);
+  }
+
+  function koStartDiag(){
+    if (!KO_DIAG) return;
+    hideToast();
+    state.subject = 'ko';
+    state.screen = 'home';
+    state.maScreen = null;
+    state.enScreen = null;
+    state.koScreen = 'play';
+    state.koRound = { mode: 'ko-diag', qs: koDiagPickRound(), i: 0, score: 0, mistakes: [], results: [] };
+    if (!state.koRound.qs.length){ state.koScreen = null; renderToday(); return; }
+    showTab('today');
+    koRenderDiagQuestion();
+    syncScreens();
+    scrollTop();
+  }
+
+  function koDiagBand(correct, total){
+    var bandId = correct >= 9 ? 'st3' : (correct >= 5 ? 'st2' : 'st1');
+    var bands = (KO_DIAG && KO_DIAG.bands) || [];
+    for (var i = 0; i < bands.length; i++) if (bands[i].id === bandId) return bands[i];
+    return { id: bandId, band: bandId === 'st3' ? '어려움' : (bandId === 'st2' ? '보통' : '쉬움'), label: bandId === 'st3' ? '어려움 · 초2~3' : (bandId === 'st2' ? '보통 · 초1' : '쉬움 · 만5~6세'), sub: '' };
+  }
+
+  function koFinishDiag(r){
+    var correct = r.score, total = r.qs.length;
+    var b = koDiagBand(correct, total);
+    var perCat = { spell: { a: 0, c: 0 }, vocab: { a: 0, c: 0 }, read: { a: 0, c: 0 } };
+    for (var i = 0; i < r.results.length; i++){
+      var res = r.results[i];
+      var k = res.kind === 'spell' ? 'spell' : (res.kind === 'vocab' ? 'vocab' : 'read');
+      perCat[k].a++;
+      if (res.ok) perCat[k].c++;
+    }
+    var rec = {
+      band: b.band, bandId: b.id, label: b.label || b.band, sub: b.sub || '',
+      ts: Date.now(), correct: correct, total: total, perCat: perCat
+    };
+    try { localStorage.setItem(KEY_KO_PLACE, JSON.stringify(rec)); } catch (e) {}
+    addHistory({ mode: 'ko-diag', sub: 'ko', score: correct, total: total });
+    touchStreak();
+    state.koScreen = 'result';
+    koHideNext();
+    syncScreens();
+    var html = '<div class="result-card clay ko-result-card" id="ko-diag-result">' +
+      '<span class="chip ko-result-chip">배치 진단</span>' +
+      '<h2 class="ko-result-title">추천 단계: ' + esc(b.label || b.band) + '</h2>' +
+      '<div class="ko-result-score"><span class="score-big">' + correct + '</span><span class="score-total"> / ' + total + '</span></div>' +
+      '<p class="ko-result-msg">' + esc(b.sub || '') + '</p>' +
+      '<p class="ko-result-note">맞춤법 ' + perCat.spell.c + '/' + perCat.spell.a + ' · 어휘 ' + perCat.vocab.c + '/' + perCat.vocab.a + ' · 읽기·받아쓰기 ' + perCat.read.c + '/' + perCat.read.a + '</p>' +
+      '<p class="ko-result-note">이건 추천일 뿐이에요. 어떤 활동이든 원하는 대로 골라도 좋아요!</p>' +
+      '<div class="ko-result-actions">' +
+        '<button type="button" class="btn-primary" id="kores-home">국어 홈으로</button>' +
+        '<button type="button" class="btn-2" id="kores-again">다시 진단</button>' +
+      '</div>' +
+    '</div>';
+    $('ko-result').innerHTML = html;
+    if ($('kores-home')) $('kores-home').onclick = koQuit;
+    if ($('kores-again')) $('kores-again').onclick = koStartDiag;
+    scrollTop();
+  }
+
+  /* ======================================================================
+     공통: 다음 문제 · 결과 · 나가기
+     ====================================================================== */
+  function koNextQuestion(){
+    var r = state.koRound;
+    if (!r) return;
+    r.i++;
+    if (r.i >= r.qs.length){ koFinishRound(); return; }
+    if (r.mode === 'ko-dict') koRenderDictQuestion();
+    else if (r.mode === 'ko-vocab') koRenderVocabQuestion();
+    else if (r.mode === 'ko-diag') koRenderDiagQuestion();
+    scrollTop();
+  }
+
+  function koShowRoundResult(label, r){
+    state.koScreen = 'result';
+    koHideNext();
+    syncScreens();
+    var total = r.qs.length;
+    var score = r.score;
+    var pct = total ? Math.round(score / total * 100) : 0;
+    var msg = pct >= 100 ? '모두 맞혔어요! 정말 잘했어요.' : (pct >= 70 ? '잘했어요! 조금만 더 하면 완벽해요.' : '한 문제씩 천천히 다시 해 봐요.');
+    var html = '<div class="result-card clay ko-result-card">' +
+      '<span class="chip ko-result-chip">' + esc(label) + '</span>' +
+      '<h2 class="ko-result-title">한 판 끝!</h2>' +
+      '<div class="ko-result-score"><span class="score-big">' + score + '</span><span class="score-total"> / ' + total + '</span></div>' +
+      '<p class="ko-result-msg">' + esc(msg) + '</p>' +
+      '<div class="ko-result-actions">' +
+        '<button type="button" class="btn-primary" id="kores-home">국어 홈으로</button>' +
+        '<button type="button" class="btn-2" id="kores-again">한 번 더</button>' +
+      '</div>' +
+    '</div>';
+    $('ko-result').innerHTML = html;
+    if ($('kores-home')) $('kores-home').onclick = koQuit;
+    if ($('kores-again')) $('kores-again').onclick = function(){
+      if (r.mode === 'ko-dict') koStartDict();
+      else if (r.mode === 'ko-vocab') koStartVocab();
+      else if (r.mode === 'ko-diag') koStartDiag();
+    };
+    scrollTop();
+  }
+
+  function koFinishRound(){
+    var r = state.koRound;
+    if (!r) return;
+    koStopAudio();
+    if (r.mode === 'ko-dict'){
+      koDictStatsRoundDone();
+      addHistory({ mode: 'ko-dict', sub: 'ko', score: r.score, total: r.qs.length });
+      touchStreak();
+      koShowRoundResult('자모 받아쓰기', r);
+    } else if (r.mode === 'ko-vocab'){
+      koVocabStatsRoundDone();
+      addHistory({ mode: 'ko-vocab', sub: 'ko', score: r.score, total: r.qs.length });
+      touchStreak();
+      koShowRoundResult('어휘 관계', r);
+    } else if (r.mode === 'ko-diag'){
+      koFinishDiag(r);
+    }
+  }
+
+  function koQuit(){
+    koStopAudio();
+    koHideNext();
+    state.koRound = null;
+    state.koScreen = null;
+    renderToday();
+    scrollTop();
+  }
+
+  function koInitBindings(){
+    var qb = $('ko-btn-quit');
+    if (qb) qb.addEventListener('click', koQuit);
+  }
+
+  // 테스트 하네스가 자모 분해·데이터를 읽을 수 있게 열어 둔다 (읽기 전용, 민감정보 없음)
+  try {
+    if (window.CWQ_TEST){
+      window.CWQ_TEST.ko = {
+        decompose: koDecompose,
+        compose: koComposeChar,
+        CHO: KO_CHO, JUNG: KO_JUNG, JONG: KO_JONG,
+        tileOptions: koTileOptions,
+        vocab: KO_VOCAB, read: KO_READ, diag: KO_DIAG, audio: KO_AUDIO
+      };
+    }
+  } catch (e) {}
   function init(){
     var dockBtns = document.querySelectorAll('.dock-btn');
     for (var i = 0; i < dockBtns.length; i++){
@@ -8151,6 +9635,7 @@ button.subject-card:active{
     if ($('ma-btn-quit')) $('ma-btn-quit').addEventListener('click', quitMaRound);
     if ($('en-back')) $('en-back').addEventListener('click', backToHub);
     if ($('en-btn-quit')) $('en-btn-quit').addEventListener('click', quitEnRound);
+    koInitBindings();
 
     // 기기 영어 목소리 목록이 뒤늦게 올라오면(voiceschanged) 영어 홈의 비교 버튼을 다시 그린다.
     try {

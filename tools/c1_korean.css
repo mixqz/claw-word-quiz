@@ -1,0 +1,171 @@
+/* ==========================================================================
+   Phase C-1 — 국어 확장 (자모 타일 받아쓰기 · 어휘 관계 300 · 읽기 40편 · 배치 진단 12)
+   국어 홈 모드 카드 + 국어 활동 화면(#ko-play · #ko-result · #ko-readlist)만 다룬다.
+   기존 국어(맞춤법 1,000)·수학·영어 화면의 규칙은 건드리지 않는다.
+   ========================================================================== */
+.ko-mode-grid, .ko-modes{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 4px 0 18px; }
+.ko-mode-card{
+  display: flex; flex-direction: column; align-items: stretch; gap: 3px; width: 100%;
+  min-height: 56px; padding: 10px 14px; border: none; border-radius: 22px;
+  background: var(--card); color: var(--ink); font-family: inherit; text-align: left;
+  box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.ko-mode-card:active{ transform: translateY(2px); box-shadow: 0 2px 0 var(--edge); }
+.ko-mode-card.is-quiz{ background: #EAF3FF; box-shadow: 0 4px 0 #A9C4E8, 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
+.ko-mode-top{ display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ko-mode-top b{ font-family: var(--font-display); font-weight: 400; font-size: 19px; line-height: 1.2; }
+.ko-mode-n{ flex: none; font-size: 12px; font-weight: 800; color: #2F6DB5; background: #E4EEFF; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.ko-mode-sub{ font-size: 11.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.35; }
+.ko-mode-stat{ font-size: 11px; font-weight: 800; color: #7A5A2B; }
+@media (min-width: 720px){ .ko-mode-grid, .ko-modes{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 국어 활동 공용 */
+#ko-play, #ko-result, #ko-readlist{ width: 100%; }
+.ko-chip{ background: #E4EEFF; color: #2F5E9E; }
+.ko-choices{ gap: 8px; }
+
+/* 1) 자모 타일 받아쓰기 */
+.ko-dict-card{ display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.ko-dict-pic{ width: 92px; height: 92px; padding: 5px; border-radius: 22px; background: var(--frame); box-shadow: 0 4px 0 var(--frame-edge), inset 0 2px 0 var(--hi); flex: none; }
+.ko-dict-pic img{ width: 100%; height: 100%; border-radius: 16px; object-fit: cover; display: block; }
+.ko-dict-sent{ margin: 0; font-family: var(--font-body); font-weight: 800; font-size: clamp(16px, 4.6vw, 20px); line-height: 1.45; color: var(--ink); word-break: keep-all; }
+.ko-blank{ display: inline-block; min-width: 1.6em; padding: 0 4px; border-bottom: 3px solid #8C6A3B; color: #B5651D; font-family: var(--font-display); }
+.ko-audio-row{ display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; flex-wrap: nowrap; margin-top: 2px; }
+.ko-speaker-btn{
+  min-width: 0; min-height: 42px; height: 42px; padding: 4px 16px 4px 12px; border: none; border-radius: 999px;
+  background: #4F7FD0; color: #FFFFFF; font-family: var(--font-display); font-size: 16px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  box-shadow: 0 4px 0 #34589B, 0 8px 12px var(--shadow), inset 0 2px 0 rgba(255,255,255,.3);
+}
+.ko-speaker-btn svg{ width: 20px; height: 20px; display: block; }
+.ko-speaker-btn:active{ transform: translateY(2px); box-shadow: 0 2px 0 #34589B; }
+.ko-slow-btn{
+  min-height: 42px; height: 42px; padding: 4px 14px; border: none; border-radius: 999px;
+  background: var(--card-2); color: var(--ink); font-family: inherit; font-weight: 800; font-size: 12.5px;
+  box-shadow: 0 3px 0 var(--edge);
+}
+.ko-slow-btn:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.ko-dict-noaudio{ margin: 0; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.ko-syl-boxes{ display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 8px; }
+.ko-syl-box{ display: inline-flex; align-items: center; gap: 2px; padding: 5px 7px; border-radius: 16px; background: var(--frame); box-shadow: 0 3px 0 var(--frame-edge), inset 0 2px 0 var(--hi); }
+.ko-syl-box.is-active{ outline: 3px solid #4F7FD0; }
+.ko-syl-box.is-done{ background: #DDF2E4; box-shadow: 0 3px 0 #8FC0A0; }
+.ko-jamo-slot{ min-width: 28px; min-height: 34px; display: inline-flex; align-items: center; justify-content: center; padding: 2px 4px; border-radius: 9px; background: var(--card); font-family: var(--font-display); font-size: 24px; line-height: 1; color: var(--ink); }
+.ko-jamo-slot.slot-jong{ font-size: 19px; color: var(--ink-soft); }
+.ko-jamo-slot.is-wrong{ background: #FFE3E0; color: #B3261E; animation: koWobble .4s ease; }
+@keyframes koWobble{ 0%,100%{ transform: translateX(0); } 25%{ transform: translateX(-3px); } 75%{ transform: translateX(3px); } }
+.ko-tile-tray{ display: flex; flex-direction: column; gap: 5px; }
+.ko-tile-row{ display: flex; align-items: center; justify-content: center; gap: 6px; }
+.ko-tile-label{ flex: none; width: 46px; text-align: right; font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+.ko-tile{ min-width: 54px; min-height: 44px; padding: 4px 8px; border: none; border-radius: 14px; background: var(--card); color: var(--ink); font-family: var(--font-display); font-size: 23px; line-height: 1;
+  box-shadow: 0 3px 0 var(--edge), inset 0 2px 0 var(--hi); }
+.ko-tile:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.ko-tile.is-none{ font-family: var(--font-body); font-size: 12px; font-weight: 800; }
+.ko-tile.is-hint{ background: #FFF0B8; outline: 3px solid #E8A628; animation: koPulseHint 1s ease infinite; }
+@keyframes koPulseHint{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.06); } }
+.ko-dict-tools{ display: flex; justify-content: center; gap: 8px; margin-top: 6px; }
+.ko-tool-btn{ min-height: 40px; padding: 4px 14px; border: none; border-radius: 999px; background: var(--card-2); color: var(--ink); font-family: inherit; font-weight: 800; font-size: 12.5px; box-shadow: 0 3px 0 var(--edge); }
+.ko-tool-btn:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.ko-fb-audio{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+
+/* 2) 어휘 관계 · 4) 배치 진단 */
+.ko-vocab-card{ display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 22px; background: rgba(255,255,255,.35); }
+.ko-vocab-chips{ display: flex; align-items: center; gap: 6px; justify-content: center; }
+.ko-vocab-chip{ font-size: 11.5px; font-weight: 800; color: #2F5E4E; background: #DFF3EA; border-radius: 999px; padding: 2px 10px; }
+.ko-vocab-level{ font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+.ko-vocab-stem{ margin: 2px 0 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 6.4vw, 30px); line-height: 1.32; color: var(--ink); text-align: center; word-break: keep-all; }
+.ko-vocab-choices{ display: flex; flex-direction: column; gap: 8px; }
+.ko-choice{ display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 8px 14px; border: none; border-radius: 22px; background: var(--card); color: var(--ink); font-family: inherit; box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
+.ko-choice:active{ transform: translateY(2px); box-shadow: 0 2px 0 var(--edge); }
+.ko-choice-word{ font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 6.2vw, 30px); line-height: 1.2; }
+.ko-choice.is-right{ background: var(--ok-bg); color: var(--ok-ink); box-shadow: 0 4px 0 var(--ok-edge); }
+.ko-choice.is-wrong{ background: var(--no-bg); color: var(--no-ink); box-shadow: 0 4px 0 var(--no-edge); }
+.ko-choice:disabled{ opacity: 1; }
+
+/* 3) 읽기 40편 */
+.ko-read-article{ display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.ko-read-head{ display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.ko-read-level{ font-size: 11px; font-weight: 800; color: #6A45A0; background: #EFE6FB; border-radius: 999px; padding: 2px 9px; }
+.ko-read-title{ margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(20px, 5.6vw, 26px); line-height: 1.25; color: var(--ink); }
+.ko-read-sent{ margin: 0; font-family: var(--font-body); font-weight: 700; font-size: clamp(17px, 4.9vw, 22px); line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.ko-read-done{ width: 100%; min-height: 60px; padding: 10px 18px; border: none; border-radius: 24px; background: #2F8F6B; color: #FFFFFF; font-family: var(--font-display); font-size: clamp(22px, 6vw, 28px); box-shadow: 0 5px 0 #1F664C, 0 10px 14px var(--shadow), inset 0 2px 0 rgba(255,255,255,.28); }
+.ko-read-done:active{ transform: translateY(3px); box-shadow: 0 2px 0 #1F664C; }
+.ko-read-actions{ display: flex; gap: 8px; margin-top: 8px; }
+.ko-read-actions .btn-primary, .ko-read-actions .btn-2{ flex: 1; min-height: 48px; padding: 8px 10px; font-size: 15px; }
+
+#ko-readlist .ko-readlist-top{ display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.ko-readlist-sum{ display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 22px; margin: 8px 0 10px; }
+.ko-readlist-sum strong{ font-family: var(--font-display); font-weight: 400; font-size: 19px; }
+.ko-readlist-sum span{ font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.ko-read-filters{ display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ko-read-chip{ min-height: 40px; padding: 6px 14px; border: none; border-radius: 999px; background: var(--card-2); color: var(--ink); font-family: inherit; font-weight: 800; font-size: 12.5px; box-shadow: 0 3px 0 var(--edge); }
+.ko-read-chip.is-on{ background: #6A45A0; color: #FFFFFF; box-shadow: 0 3px 0 #472B70; }
+.ko-read-grid{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 16px; }
+@media (min-width: 720px){ .ko-read-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ko-read-card{ display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 10px 14px; border: none; border-radius: 20px; background: var(--card); color: var(--ink); font-family: inherit; text-align: left; box-shadow: 0 3px 0 var(--edge); }
+.ko-read-card:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.ko-read-card.is-read{ background: #EAF7EF; box-shadow: 0 3px 0 #9BC7A8; }
+.ko-read-card-top{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ko-read-card-title{ font-family: var(--font-display); font-weight: 400; font-size: 17px; }
+.ko-read-badge{ flex: none; font-size: 10.5px; font-weight: 800; border-radius: 999px; padding: 2px 8px; background: #EFE6FB; color: #6A45A0; }
+.ko-read-badge.lv-L1{ background: #DFF3EA; color: #2F5E4E; }
+.ko-read-badge.lv-L3{ background: #FFE9D6; color: #8A4A12; }
+.ko-read-card-meta{ font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+
+/* 결과 카드 · 기록 칩 */
+.ko-result-card{ display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 20px 16px; border-radius: 30px; margin-top: 6px; }
+.ko-result-chip{ font-size: 11.5px; font-weight: 800; color: #2F6DB5; background: #E4EEFF; border-radius: 999px; padding: 3px 10px; }
+.ko-result-title{ margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(22px, 6.4vw, 28px); line-height: 1.25; }
+.ko-result-score{ display: flex; align-items: baseline; gap: 4px; }
+.ko-result-score .score-big{ font-size: 62px; }
+.ko-result-score .score-total{ font-family: var(--font-display); font-size: 22px; color: var(--ink-soft); }
+.ko-result-msg{ margin: 0; font-size: 14px; font-weight: 800; color: var(--ink-soft); }
+.ko-result-note{ margin: 0; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.ko-result-actions{ display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 6px; }
+.ko-result-actions .btn-primary, .ko-result-actions .btn-2{ min-height: 50px; }
+.hist-list .chip.ko-dict-chip{ background: #E4EEFF; color: #2F5E9E; }
+.hist-list .chip.ko-vocab-chip2{ background: #DFF3EA; color: #2F5E4E; }
+.hist-list .chip.ko-read-chip2{ background: #EFE6FB; color: #6A45A0; }
+.hist-list .chip.ko-diag-chip{ background: #FFE9D6; color: #8A4A12; }
+
+/* 모바일 컴팩트 — 폰 폭(≤719px)에서 첫 화면에 들어오게 */
+@media (max-width: 719px){
+  body.ko-playing .brand{ display: none; }
+  body.ko-playing .shell{ padding-top: 8px; }
+  #ko-play .play-top{ margin-bottom: 4px; }
+  #ko-play .progress{ height: 10px; margin-bottom: 6px; }
+  #ko-play .quiz-grid{ gap: 6px; }
+  #ko-play .q-prompt{ margin-bottom: 4px; font-size: 15px; line-height: 1.3; }
+  #ko-stage .ko-dict-card{ gap: 4px; padding: 6px 10px; border-radius: 26px; }
+  #ko-stage .ko-dict-pic{ width: 66px; height: 66px; border-radius: 18px; padding: 4px; }
+  #ko-stage .ko-dict-sent{ font-size: clamp(15px, 4.4vw, 18px); line-height: 1.4; }
+  #ko-stage .ko-vocab-card{ padding: 8px 10px; border-radius: 20px; gap: 4px; }
+  #ko-stage .ko-vocab-stem{ font-size: clamp(19px, 5.4vw, 25px); }
+  #ko-stage .ko-read-article{ gap: 4px; padding: 8px 10px; border-radius: 22px; }
+  #ko-stage .ko-read-title{ font-size: clamp(18px, 5vw, 22px); }
+  #ko-stage .ko-read-sent{ font-size: clamp(15.5px, 4.4vw, 18px); line-height: 1.45; }
+  #ko-play .ko-syl-boxes{ gap: 4px; margin-bottom: 5px; }
+  #ko-play .ko-syl-box{ padding: 4px 5px; border-radius: 13px; gap: 1px; }
+  #ko-play .ko-jamo-slot{ min-width: 24px; min-height: 30px; font-size: 22px; padding: 1px 3px; }
+  #ko-play .ko-jamo-slot.slot-jong{ font-size: 17px; }
+  #ko-play .ko-tile-row{ gap: 5px; }
+  #ko-play .ko-tile{ min-width: 50px; min-height: 42px; padding: 3px 6px; font-size: 22px; border-radius: 13px; }
+  #ko-play .ko-tile-label{ width: 42px; font-size: 10.5px; }
+  #ko-play .ko-dict-tools{ margin-top: 4px; }
+  #ko-play .ko-tool-btn{ min-height: 38px; padding: 4px 12px; font-size: 12px; }
+  #ko-play .ko-vocab-choices{ gap: 6px; }
+  #ko-play .ko-choice{ min-height: clamp(46px, 8.2dvh, 56px); padding: 5px 12px; border-radius: 20px; }
+  #ko-play .ko-choice-word{ font-size: clamp(20px, 5.8vw, 26px); }
+  #ko-play .ko-read-done{ min-height: clamp(48px, 8.6dvh, 58px); font-size: clamp(20px, 5.6vw, 26px); border-radius: 22px; }
+  #ko-play .ko-read-actions{ margin-top: 6px; }
+  #ko-play .ko-read-actions .btn-primary, #ko-play .ko-read-actions .btn-2{ min-height: 44px; font-size: 14px; }
+  #ko-play .feedback{ margin-top: 8px; padding: 10px 12px; border-radius: 22px; }
+  #ko-play .feedback .fb-title{ font-size: 16px; }
+  #ko-play .feedback .fb-title strong{ font-size: 22px; }
+  #ko-play .feedback .fb-tip{ font-size: 12.5px; line-height: 1.4; }
+  #ko-stage .ko-audio-row{ margin-top: 0; }
+  #ko-stage .ko-speaker-btn{ height: 42px; min-height: 42px; padding: 4px 14px 4px 10px; font-size: 15px; }
+  #ko-stage .ko-slow-btn{ height: 42px; min-height: 42px; padding: 4px 12px; font-size: 12px; }
+  #ko-result .ko-result-card{ padding: 14px 12px; }
+  #ko-result .ko-result-score .score-big{ font-size: 54px; }
+}

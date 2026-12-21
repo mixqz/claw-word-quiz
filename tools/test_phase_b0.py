@@ -292,9 +292,9 @@ check('A1.11 en-audio-e1.js esprima syntax pass', en_syn is True, en_syn)
 check('A1.12 HTML loads en-audio-e1.js after math-engine.js and before the inline script',
       HTML.index('<script src="math-engine.js"></script>') < HTML.index('<script src="en-audio-e1.js"></script>')
       < HTML.index('<script>', HTML.index('<script src="en-audio-e1.js"></script>')))
-check('A1.13 exactly one <audio> tag: local relative en-sprite-e1.mp3, preload=auto',
-      HTML.count('<audio') == 1 and '<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">' in HTML
-      and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">'])
+check('A1.13 exactly two <audio> tags: local relative en-sprite-e1.mp3 (preload=auto) + lazy ko-audio (preload=none)',
+      HTML.count('<audio') == 2 and '<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">' in HTML
+      and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">', '<audio id="ko-audio" preload="none">'])
 check('A1.14 no base64-embedded audio payload (mp3 is a real file in the folder, not a data: URI)',
       'data:audio' not in HTML and 'data:audio' not in EN_JS)
 check('A1.15 zoom/Aoede voice metadata recorded', EN.get('voice') == 'Aoede' and EN.get('bitrateKbps') == 48)
@@ -411,8 +411,8 @@ runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in app_files
                     ('math-units.js', 'math-engine.js', 'en-audio-e1.js', 'en-sprite-e1.mp3'))
 print('  app files: %d · runtime bundle incl. mp3: %d bytes (%.2f MB)' % (len(app_files), runtime_bytes, runtime_bytes / 1024 / 1024))
 check('C1.7 runtime bundle incl. mp3 and E1 images still under 6.0 MB', runtime_bytes < int(6.0 * 1024 * 1024), runtime_bytes)
-check('C1.8 only stage sprites in the folder (E0~E6 + hw, no per-word mp3 files)',
-      sorted(f for f in app_files if f.endswith('.mp3')) == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3'], [f for f in app_files if f.endswith('.mp3')])
+check('C1.8 only sprites in the folder (English E0~E6 + hw, Korean dict/read; no per-word mp3 files)',
+      sorted(f for f in app_files if f.endswith('.mp3')) == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3', 'ko-sprite-dict.mp3', 'ko-sprite-read.mp3'], [f for f in app_files if f.endswith('.mp3')])
 check('C1.9 index has no <video> and no external <script src="http', '<video' not in HTML and 'src="http' not in HTML)
 
 # ============================================================================

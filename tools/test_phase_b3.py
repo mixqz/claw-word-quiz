@@ -343,11 +343,12 @@ for fn, sha in PROTECTED_SHA.items():
     got = hashlib.sha256(open(os.path.join(APP, fn), 'rb').read()).hexdigest()
     check('A6 protected %s byte-identical to B-4 baseline (%s…)' % (fn, sha[:8]), got == sha, got)
 mp3s = sorted(f for f in os.listdir(APP) if f.endswith('.mp3'))
-check('A7 exactly 8 stage sprites (e0..e6 + hw), no per-word mp3',
+check('A7 exactly 10 sprites (English e0..e6 + hw, Korean dict/read), no per-word mp3',
       mp3s == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3',
-               'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3'], mp3s)
-check('A8 HTML still has exactly one <audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">',
-      HTML.count('<audio') == 1 and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">'])
+               'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3',
+               'ko-sprite-dict.mp3', 'ko-sprite-read.mp3'], mp3s)
+check('A8 HTML has exactly two <audio> tags: en-audio (preload=auto) + lazy ko-audio (preload=none)',
+      HTML.count('<audio') == 2 and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">', '<audio id="ko-audio" preload="none">'])
 check('A9 no data:audio payloads (real mp3 files)',
       all('data:audio' not in x for x in (HTML, E4_JS, E5_JS, E6_JS, HW_JS)))
 total_sprite = s4 + s5 + s6 + sh
