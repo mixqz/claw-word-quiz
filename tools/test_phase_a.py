@@ -493,11 +493,11 @@ check('D1.2 storage is byte-identical to the 14-key fixture after load', raw0 ==
 check('D1.3 hub landing visible by default (subject null), ko/ma panels hidden',
       p.js('__byId("hub-home").hidden') is False and p.js('__byId("ko-home").hidden') is True and p.js('__byId("ma-home").hidden') is True)
 check('D1.4 3 subject cards (국어/수학/영어)', p.js('__qa("#subject-grid .subject-card").length') == 3)
-check('D1.5 Korean/math hub cards live; English card is now the live E0~E6 + 하트워드 (600단어) stage (Phase B-4)',
+check('D1.5 Korean/math hub cards live; English card is now the live E0~E6 + 하트워드 stage (Phase B-4)',
       p.js('!!__q(".subject-card[data-subject=\\"ko\\"]") && !!__q(".subject-card[data-subject=\\"ma\\"]")')
       and p.js('!!__q("button.subject-card[data-subject=\\"en\\"]")')
       and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None
-      and 'E0~E6 + 하트워드 · 600단어' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
+      and 'E0~E6 + 하트워드' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
 en_live = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip.is-live")')
 check('D1.6 English card previews E0~E6 (7 chips; all 7 live in Phase B-3) without broken links (no <a>)',
@@ -505,7 +505,9 @@ check('D1.6 English card previews E0~E6 (7 chips; all 7 live in Phase B-3) witho
       and len(en_live) == 7 and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
       and p.js('__qa("#hub-home a").length') == 0, en_chips)
 check('D1.7 hub shows Korean master 0/1000 from fixture + math 0/54',
-      '마스터 0 / 1000' in p.js('__texts("#subject-grid .subject-meta")[0]') and '0 / 54' in p.js('__texts("#subject-grid .subject-meta")[1]'))
+      '0' in p.js('__texts("#subject-grid .stat-row")[0]') and '1000' in p.js('__texts("#subject-grid .stat-row")[0]')
+      and '마스터' in p.js('__texts("#subject-grid .stat-row")[0]')
+      and '0' in p.js('__texts("#subject-grid .stat-row")[1]') and '54' in p.js('__texts("#subject-grid .stat-row")[1]'))
 band_chips = p.jsj('__texts("#hub-greet .band-chip")')
 check('D1.8 band chips: 만 5세 ~ 초3 (6) · default suggested 초1 without writing cwq_band',
       band_chips == ['만 5세', '만 6세', '만 7세', '초1', '초2', '초3'] and p.js('__q("#hub-greet .band-chip.is-on").textContent') == '초1'

@@ -881,7 +881,7 @@ pc = Page()
 check('T11.16 next-bar exists, hidden before answering; CSS pins it fixed above the dock',
       pc.js('!!__byId("next-bar")') is True and pc.js('__byId("next-bar").hidden') is True
       and re.search(r'\.next-bar\{[^}]*position:\s*fixed', HTML) is not None
-      and re.search(r'\.next-bar\{[^}]*bottom:\s*calc\(94px \+ env\(safe-area-inset-bottom', HTML) is not None
+      and re.search(r'\.next-bar\{[^}]*bottom:\s*calc\(10px \+ var\(--dock-h\)', HTML) is not None
       and 'z-index: 55' in HTML)
 pc.js('__click(".level-card[data-level=\\"easy\\"]")')
 check('T11.17 during play before answering, next-bar stays hidden', pc.js('__byId("next-bar").hidden') is True)
@@ -898,8 +898,11 @@ check('T11.19 next question hides & clears next-bar again',
 pc.js('__answer(false)')
 check('T11.20 wrong answer also shows fixed next-bar button',
       pc.js('__byId("next-bar").hidden') is False and pc.js('__q("#next-bar #btn-next")') is not None)
-check('T11.21 feedback show adds bottom room so the pinned button never hides the tip',
-      re.search(r'\.feedback\.show\{[^}]*margin-bottom:\s*56px', HTML) is not None)
+check('T11.21 feedback card is lifted above the pinned next-bar and dock so the tip stays readable',
+      '--dock-h' in HTML and '--nextbar-h' in HTML
+      and re.search(r'\.next-bar\{[^}]*bottom:\s*calc\(10px \+ var\(--dock-h\) \+ 10px', HTML) is not None)
+check('T11.21e revealFeedback helper exists and lifts the feedback card on show',
+      'function revealFeedback(' in HTML and 'revealFeedback(fb)' in HTML)
 check('T11.21b pinned bar only shows while the play screen is active (body.is-playing)',
       'body:not(.is-playing) .next-bar{ display: none !important; }' in HTML
       and pc.js('document.body.classList.contains("is-playing")') is True)

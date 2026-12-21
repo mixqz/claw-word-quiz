@@ -785,10 +785,12 @@ check('G1.1 load with Maxi 23 keys: zero localStorage writes, byte-identical', p
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
 check('G1.2 English home loads with zero writes and hub hidden', p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True and p.js('__writeLog()') == '[]')
 head = p.js('__text("#en-head")')
-check('G1.3 English home head: E0~E6 + 하트워드 · 600단어 + counts (알파벳 26 · E1 70 · E2 100 · E3 110 · E4 100 · E5 95 · E6 125 · 하트워드 220 · 소리·글자 64 · 쌍 528 · 문장 91)',
-      'E0~E6 + 하트워드 · 600단어' in head and '알파벳 26' in head and 'E1 70' in head and 'E2 100' in head and 'E3 110' in head
-      and 'E4 100' in head and 'E5 95' in head and 'E6 125' in head and '하트워드 220' in head
-      and '소리·글자 64' in head and '최소대립쌍 528쌍' in head and '문장 91' in head, head)
+stages_all = p.js('__text("#en-stages")')
+check('G1.3 English home head: E0~E6 + 하트워드 chip + stat row (600 · 220 · 64 · 528 · 91 · 26 · 1001) / stage cards carry per-stage counts (E1 70 · E2 100 · E3 110 · E4 100 · E5 95 · E6 125)',
+      'E0~E6 + 하트워드' in head
+      and all(x in head for x in ('600', '220', '64', '528', '91', '26', '1001',
+                                  '단어', '하트워드', '소리·글자', '최소대립쌍', '문장', '알파벳'))
+      and all(x in stages_all for x in ('CVC 70단어', 'CVC 100단어', '110단어', 'VCe 100단어', '95단어', '125단어')), head[:240])
 stages_txt = p.jsj('__texts("#en-stages .en-stage-card")')
 check('G1.4 stage picker shows 7 unlocked stages E0–E6 (E1 selected by default, aria-pressed true)',
       len(stages_txt) == 7 and all(p.js('!!__q("#en-stages [data-en-stage=\\"%s\\"]")' % s) for s in ('E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'))

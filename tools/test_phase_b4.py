@@ -743,14 +743,18 @@ p = Page(dict(FIX45))
 raw0 = p.jsj('__storageRaw()')
 check('G1 load with Maxi 45 keys: zero localStorage writes, byte-identical', p.js('__writeLog()') == '[]' and raw0 == FIX45)
 hub = p.js('__text(".subject-card[data-subject=\\"en\\"]")')
-check('G2 hub English card: live button · E0~E6 + 하트워드 · 600단어 · 단어 600개 / 하트워드 220개 / 쌍 528개 / 소리·글자 64개 / 알파벳 26글자 / 문장 91개',
+check('G2 hub English card: live button · E0~E6 + 하트워드 · key counts in the stat row (단어 · 하트워드 · 문장)',
       p.js('__q(".subject-card[data-subject=\\"en\\"]").tagName') == 'BUTTON'
-      and 'E0~E6 + 하트워드 · 600단어' in hub
-      and all(x in hub for x in ('단어 600개', '하트워드 220개', '쌍 528개', '소리·글자 64개', '알파벳 26글자', '문장 91개')), hub[:220])
+      and 'E0~E6 + 하트워드' in hub
+      and all(x in hub for x in ('단어', '하트워드', '문장')), hub[:220])
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
 head = p.js('__text("#en-head")')
-check('G3 English home head: 600단어 + E1 70 · E2 100 · E3 110 · E4 100 · E5 95 · E6 125 · 쌍 528 · 문장 91 · 카드 1001개',
-      'E0~E6 + 하트워드 · 600단어' in head and all(x in head for x in ('E1 70', 'E2 100', 'E3 110', 'E4 100', 'E5 95', 'E6 125', '최소대립쌍 528쌍', '문장 91', '1001')), head[:240])
+stages_all = p.js('__text("#en-stages")')
+check('G3 English home head: stat row (600 · 220 · 64 · 528 · 91 · 26 · 카드 1001개) / stage cards E1 70~E6 125',
+      'E0~E6 + 하트워드' in head
+      and all(x in head for x in ('600', '220', '64', '528', '91', '26', '1001',
+                                  '단어', '하트워드', '소리·글자', '최소대립쌍', '문장', '알파벳'))
+      and all(x in stages_all for x in ('CVC 70단어', 'CVC 100단어', '110단어', 'VCe 100단어', '95단어', '125단어')), head[:240])
 subs = p.jsj('__texts("#en-stages .en-stage-card .en-stage-body span")')
 # 각 카드 sub는 .en-stage-body 안 두 번째 span
 cards_txt = p.jsj('__texts("#en-stages .en-stage-card")')

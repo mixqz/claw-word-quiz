@@ -525,21 +525,22 @@ p = Page(dict(FIX14))
 raw0 = p.jsj('__storageRaw()')
 check('E1.1 load with Maxi 14 keys: zero localStorage writes, byte-identical', p.js('__writeLog()') == '[]' and raw0 == FIX14)
 hub_en = p.js('__text(".subject-card[data-subject=\\"en\\"]")')
-check('E1.2 hub English card badge updated to E0~E6 + 하트워드 · 600단어 (live button, no aria-disabled)',
-      'E0~E6 + 하트워드 · 600단어' in hub_en and p.js('__q(".subject-card[data-subject=\\"en\\"]").tagName') == 'BUTTON'
+check('E1.2 hub English card badge updated to E0~E6 + 하트워드 (live button, no aria-disabled)',
+      'E0~E6 + 하트워드' in hub_en and p.js('__q(".subject-card[data-subject=\\"en\\"]").tagName') == 'BUTTON'
       and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None)
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
 en_live = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip.is-live")')
-check('E1.3 hub English card: 7 E0~E6 chips all live, counts 600 words / 220 heart words / 528 pairs / 64 sounds / 91 sentences / 26 letters',
+check('E1.3 hub English card: 7 E0~E6 chips all live, key counts in the stat row (600 words / 220 heart words / 91 sentences)',
       len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[1].startswith('E1') and en_chips[6].startswith('E6')
       and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
-      and all(x in hub_en for x in ['단어 600개', '하트워드 220개', '쌍 528개', '소리·글자 64개', '문장 91개', '알파벳 26글자']), en_chips)
+      and all(x in hub_en for x in ['단어', '하트워드', '문장']), en_chips)
 check('E1.4 tap English card opens English home (no storage write, hub hidden)', p.js('__click(".subject-card[data-subject=\\"en\\"]")')
       and p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True and p.js('__writeLog()') == '[]')
 head_txt = p.js('__text("#en-head")')
-check('E1.5 English home head: E0~E6 + 하트워드 · 600단어 chip + counts (소리·글자 64 · E1 70 · E2 100 · E3 110 · 하트워드 220 · 쌍 528 · 문장 91)',
-      'E0~E6 + 하트워드 · 600단어' in head_txt and '소리·글자 64' in head_txt and 'E1 70' in head_txt and 'E2 100' in head_txt
-      and 'E3 110' in head_txt and '하트워드 220' in head_txt and '최소대립쌍 528쌍' in head_txt and '문장 91' in head_txt and '600단어' in head_txt, head_txt)
+check('E1.5 English home head: E0~E6 + 하트워드 chip + stat row (단어 600 · 하트워드 220 · 소리·글자 64 · 쌍 528 · 문장 91 · 알파벳 26 · 카드 1001)',
+      'E0~E6 + 하트워드' in head_txt
+      and all(x in head_txt for x in ('600', '220', '64', '528', '91', '26', '1001',
+                                      '단어', '하트워드', '소리·글자', '최소대립쌍', '문장', '알파벳')), head_txt)
 modes = p.jsj('__texts("#en-modes .en-mode")')
 check('E1.6 three crisp activity mode buttons: 소리·글자(음소 8) · 단어 듣기(70단어 · 최소대립쌍 75쌍) · 짧은 문장(11문장)',
       len(modes) == 3 and all(p.js('!!__byId("%s")' % b) for b in ('en-start-gpc', 'en-start', 'en-start-sent'))

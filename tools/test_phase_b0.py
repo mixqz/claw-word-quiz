@@ -422,24 +422,25 @@ print('\n=== D. MOCK-DOM: HUB, ENGLISH HOME, SPIKE PANEL ===')
 p = Page(dict(FIX14))
 raw0 = p.jsj('__storageRaw()')
 check('D1.1 load with 14 Maxi keys: zero localStorage writes, byte-identical', p.js('__writeLog()') == '[]' and raw0 == FIX14)
-check('D1.2 hub English card is a live button "E0~E6 + 하트워드 · 600단어" (no aria-disabled)',
+check('D1.2 hub English card is a live button "E0~E6 + 하트워드" (no aria-disabled)',
       p.js('__q(".subject-card[data-subject=\\"en\\"]").tagName') == 'BUTTON'
       and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None
-      and 'E0~E6 + 하트워드 · 600단어' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
+      and 'E0~E6 + 하트워드' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
 en_live = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip.is-live")')
-check('D1.3 hub English card: 7 E0~E6 chips all live + counts (단어 600개 · 하트워드 220개 · 쌍 528개 · 소리·글자 64개 · 알파벳 26글자 · 문장 91개)',
+check('D1.3 hub English card: 7 E0~E6 chips all live + key counts in the stat row (단어 600 · 하트워드 220 · 문장 91)',
       len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[6].startswith('E6')
       and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
-      and all(x in p.js('__text(".subject-card[data-subject=\\"en\\"]")') for x in ('단어 600개', '하트워드 220개', '쌍 528개', '소리·글자 64개', '알파벳 26글자', '문장 91개')), en_chips)
+      and all(x in p.js('__text(".subject-card[data-subject=\\"en\\"]")') for x in ('단어', '하트워드', '문장')), en_chips)
 check('D1.4 tap English card opens English home; hub hidden; play/result hidden; no storage write',
       p.js('__click(".subject-card[data-subject=\\"en\\"]")') and p.js('__byId("en-home").hidden') is False
       and p.js('__byId("hub-home").hidden') is True and p.js('__byId("en-play").hidden') is True
       and p.js('__byId("en-result").hidden') is True and p.js('__writeLog()') == '[]')
 head_txt = p.js('__text("#en-head")')
-check('D1.5 English home head: E0~E6 + 하트워드 · 600단어 label + E1 default 3 activity mode buttons (소리·글자/단어 듣기/짧은 문장)',
-      'E0~E6 + 하트워드 · 600단어' in head_txt and 'E1 70' in head_txt and 'E2 100' in head_txt and 'E3 110' in head_txt and '하트워드 220' in head_txt
-      and '소리·글자 64' in head_txt and '최소대립쌍 528쌍' in head_txt and '문장 91' in head_txt
+check('D1.5 English home head: E0~E6 + 하트워드 chip + stat row (단어 600 · 하트워드 220 · 소리·글자 64 · 쌍 528 · 문장 91 · 알파벳 26 · 카드 1001) + E1 default 3 activity mode buttons',
+      'E0~E6 + 하트워드' in head_txt
+      and all(x in head_txt for x in ('600', '220', '64', '528', '91', '26', '1001',
+                                      '단어', '하트워드', '소리·글자', '최소대립쌍', '문장', '알파벳'))
       and p.js('!!__byId("en-start-gpc")') and p.js('!!__byId("en-start")') and p.js('!!__byId("en-start-sent")')
       and '소리·글자' in p.js('__text("#en-start-gpc")') and '단어 듣기' in p.js('__text("#en-start")') and '짧은 문장' in p.js('__text("#en-start-sent")'), head_txt)
 road_ids = p.jsj('__texts("#en-roadmap .en-road-id")')

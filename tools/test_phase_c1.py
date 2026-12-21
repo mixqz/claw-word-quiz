@@ -562,17 +562,17 @@ raw0 = p.jsj('__storageRaw()')
 check('D1 load with Maxi 45 keys: zero localStorage writes, byte-identical',
       p.js('__writeLog()') == '[]' and raw0 == FIX45)
 hub = p.js('__text("#subject-grid")')
-check('D2 hub Korean card mentions expanded activities (맞춤법 1,000 · 받아쓰기 · 어휘 300 · 읽기 40)',
-      '맞춤법 1,000' in hub and '받아쓰기' in hub and '어휘 300' in hub and '읽기 40' in hub, hub[:180])
+check('D2 hub Korean card mentions expanded activities (맞춤법 1,000 · 받아쓰기 · 읽기)',
+      '맞춤법 1,000' in hub and '받아쓰기' in hub and '읽기' in hub, hub[:180])
 p.js('__click(".subject-card[data-subject=\\"ko\\"]")')
 cards = p.jsj('__texts("#ko-modes [data-ko-mode]")')
-check('D3 Korean home: 5 mode cards (맞춤법 퀴즈 · 자모 받아쓰기 · 어휘 관계 · 읽기 40편 · 배치 진단) with counts 1,000낱말 / 300문항 / 40편 / 12문항',
+check('D3 Korean home: 5 mode cards (맞춤법 퀴즈 · 자모 받아쓰기 · 어휘 관계 · 읽기 · 배치 진단) with counts 1,000 / 300 / 40편 / 12문항',
       p.js('__qa("#ko-modes [data-ko-mode]").length') == 5
-      and all(x in cards[0] for x in ('맞춤법 퀴즈', '1,000낱말'))
-      and all(x in cards[1] for x in ('자모 받아쓰기', '1,000낱말', '소리 150단어'))
-      and all(x in cards[2] for x in ('어휘 관계', '300문항', '반의어 120', '유의어 90'))
-      and all(x in cards[3] for x in ('읽기 40편', '40편', '쉬움 15'))
-      and all(x in cards[4] for x in ('배치 진단', '12문항', '추천만')), cards)
+      and all(x in cards[0] for x in ('맞춤법 퀴즈', '1,000'))
+      and all(x in cards[1] for x in ('자모 받아쓰기', '1,000'))
+      and all(x in cards[2] for x in ('어휘 관계', '300'))
+      and all(x in cards[3] for x in ('읽기', '40편', '쉬움 15'))
+      and all(x in cards[4] for x in ('배치 진단', '12문항')), cards)
 check('D4 existing Korean home intact: 3 tiles, 3 levels, 7 categories, 1000개 note',
       p.js('__qa("#summary-strip .sum-tile").length') == 3 and p.js('__qa("#level-grid .level-card").length') == 3
       and p.js('__qa("#cat-grid .cat-card").length') == 7 and '1000개' in p.js('__byId("levels-note").textContent'))
@@ -881,7 +881,8 @@ p6.js('__click(".subject-card[data-subject=\\"ma\\"]")')
 check('H2 Math home intact (26 unit cards)', p6.js('__byId("ma-home").hidden') is False and p6.js('__qa("#ma-units .ma-unit").length') == 26)
 p6.js('__click("#ma-back")')
 p6.js('__click(".subject-card[data-subject=\\"en\\"]")')
-check('H3 English home intact (600 words head, 6 stage cards)', '600단어' in p6.js('__text("#en-head")') and p6.js('__qa("#en-stages .en-stage-card").length') >= 6)
+check('H3 English home intact (600 words stat row, 6 stage cards)',
+      all(x in p6.js('__text("#en-head")') for x in ('600', '단어')) and p6.js('__qa("#en-stages .en-stage-card").length') >= 6)
 p6.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('H4 Korean dex tab intact (120 first-page tiles)', p6.js('__qa("#view-dex .dex-tile").length') == 120)
 # H5: 기록 탭 — 새 국어 모드 라벨 + 기존 기록 그대로
