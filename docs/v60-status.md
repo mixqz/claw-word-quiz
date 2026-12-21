@@ -84,4 +84,4 @@ mini-app `a0d3faf4-f2a5-449b-a14d-29e40917dc52` 「말랑 낱말 퀴즈」 · �
 - `mini-app update` 결과 `seen`: `poNP69PKlRJuhTSnkCRfcUoah4dPkIUS6qcKA9ARUvGk`
 - `mini-app pull` SHA-256: `1c7f82ca14e8234cdc75180fe4612542c34255955e93afdf029844c0d3b4d0ca` (= 로컬 `index.html` SHA-256 `1c7f82ca14e8234cdc75180fe4612542c34255955e93afdf029844c0d3b4d0ca`)
 - 배포 후 `state get`: 45키 전부 배포 전 값과 바이트 동일 (값 마커 `voNP69PKlRJuhTSnkCRfcUgEAAAAAAAAAPQ`)
-- Git 커밋: `TBD_COMMIT` — `feat: Phase C-1 — Korean dictation tiles, 300 vocab relations, 40 reading passages & placement` → `https://github.com/mixqz/claw-word-quiz` `main`
+- Git 커밋: `2d9784b9f8308c2c27baef9ed681a546f39480df` — `feat: Phase C-1 — Korean dictation tiles, 300 vocab relations, 40 reading passages & placement` → `https://github.com/mixqz/claw-word-quiz` `main`
