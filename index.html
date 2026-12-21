@@ -2438,7 +2438,6 @@ button.subject-card:active{
   box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi);
 }
 .ko-mode-card:active{ transform: translateY(2px); box-shadow: 0 2px 0 var(--edge); }
-.ko-mode-card.is-quiz{ background: #EAF3FF; box-shadow: 0 4px 0 #A9C4E8, 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
 .ko-mode-icon{
   flex: none; width: 38px; height: 38px; display: grid; place-items: center;
   border-radius: 13px; background: var(--card-2); color: var(--ink-soft);
@@ -2446,13 +2445,18 @@ button.subject-card:active{
   box-shadow: 0 3px 0 var(--edge), inset 0 2px 0 var(--hi);
 }
 .ko-mode-icon svg{ width: 21px; height: 21px; display: block; }
-.ko-mode-card.is-quiz .ko-mode-icon{ background: #D3E5FF; color: #2F6DB5; box-shadow: 0 3px 0 #A9C4E8, inset 0 2px 0 rgba(255,255,255,.5); }
 .ko-mode-body{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .ko-mode-top{ display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .ko-mode-top b{ font-family: var(--font-display); font-weight: 400; font-size: 18px; line-height: 1.2; }
 .ko-mode-n{ flex: none; font-size: 11.5px; font-weight: 800; color: #2F6DB5; background: #E4EEFF; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
 .ko-mode-sub{ font-size: 11.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.35; }
-.ko-mode-stat{ font-size: 11px; font-weight: 800; color: #7A5A2B; }
+.ko-mode-stat{ font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+.ko-mode-go{
+  flex: none; width: 26px; height: 26px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--card-2); color: var(--ink-soft);
+  box-shadow: 0 2px 0 var(--edge), inset 0 1px 0 var(--hi);
+}
+.ko-mode-go svg{ width: 14px; height: 14px; display: block; }
 @media (min-width: 560px){
   .ko-mode-grid, .ko-modes{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ko-modes .ko-mode-card:last-child{ grid-column: 1 / -1; }
@@ -2858,10 +2862,10 @@ button.subject-card:active{
         <button type="button" class="subject-back" id="ko-back">← 과목 고르기</button>
         <div class="summary-strip" id="summary-strip"></div>
 
-        <h3 class="section-title ko-modes-title">국어 활동 <span class="section-sub">받아쓰기 · 어휘 · 읽기 · 진단</span></h3>
+        <h3 class="section-title ko-modes-title">국어 활동 <span class="section-sub">누르면 바로 시작해요</span></h3>
         <div class="ko-modes" id="ko-modes"></div>
 
-        <h3 class="section-title">난이도별 한 판 <span class="section-sub">한 판 10문제 · 3~5분</span></h3>
+        <h3 class="section-title">맞춤법 퀴즈 · 난이도별 한 판 <span class="section-sub">한 판 10문제 · 3~5분</span></h3>
         <div class="level-grid" id="level-grid"></div>
 
         <h3 class="section-title" style="margin-top:22px">오류 유형 집중 모드 <span class="section-sub">헷갈리는 유형만 골라서</span></h3>
@@ -9029,6 +9033,15 @@ button.subject-card:active{
   }
 
   /* ---------- 국어 홈: 모드 카드 ---------- */
+  function koDefaultLevel(){
+    try {
+      var hist = listHistory();
+      for (var i = 0; i < hist.length; i++){
+        if (hist[i].sub === 'ko' && hist[i].mode === 'level' && LEVELS[hist[i].level]) return hist[i].level;
+      }
+    } catch (e) {}
+    return 'easy';
+  }
   function koRenderModes(){
     var box = $('ko-modes');
     if (!box) return;
@@ -9046,14 +9059,21 @@ button.subject-card:active{
     var vocabN = KO_VOCAB ? KO_VOCAB.counts.total : 0;
     var readN = KO_READ ? KO_READ.counts.total : 0;
     var diagN = KO_DIAG ? KO_DIAG.counts.total : 12;
+    var defLv = koDefaultLevel();
+    var quizBest = getBest(defLv);
+    var quizN = 0;
+    for (var qi = 0; qi < QUESTIONS.length; qi++){ if (QUESTIONS[qi].level === defLv) quizN++; }
+    var quizStat = LEVELS[defLv].name + ' 한 판 ' + Math.min(ROUND_SIZE, quizN) + '문제' +
+      (quizBest ? (' · 최고 ' + quizBest.score + '/' + quizBest.total) : ' · 아직 시작 전');
+    var go = '<span class="ko-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>';
     var html = '';
-    html += '<button type="button" class="ko-mode-card clay is-quiz" data-ko-mode="quiz">' +
+    html += '<button type="button" class="ko-mode-card clay" data-ko-mode="quiz">' +
       '<span class="ko-mode-icon" aria-hidden="true">' + ICON_KO_QUIZ + '</span>' +
       '<span class="ko-mode-body">' +
         '<span class="ko-mode-top"><b>맞춤법 퀴즈</b><span class="ko-mode-n">1,000</span></span>' +
         '<span class="ko-mode-sub">그림·문장 보고 낱말 고르기</span>' +
-        '<span class="ko-mode-stat">한 판 10문제 · 3~5분</span>' +
-      '</span>' +
+        '<span class="ko-mode-stat">' + quizStat + '</span>' +
+      '</span>' + go +
     '</button>';
     html += '<button type="button" class="ko-mode-card clay" data-ko-mode="dict">' +
       '<span class="ko-mode-icon" aria-hidden="true">' + ICON_KO_DICT + '</span>' +
@@ -9061,7 +9081,7 @@ button.subject-card:active{
         '<span class="ko-mode-top"><b>자모 받아쓰기</b><span class="ko-mode-n">1,000</span></span>' +
         '<span class="ko-mode-sub">초성·중성·종성 타일 조립</span>' +
         '<span class="ko-mode-stat">' + (dictStats.answered ? ('정답률 ' + Math.round((dictStats.correct || 0) / (dictStats.answered || 1) * 100) + '% · ' + (dictStats.answered || 0) + '낱말') : (audioN ? '소리 ' + audioN + '단어 · 아직 시작 전' : '그림과 문장으로 · 아직 시작 전')) + '</span>' +
-      '</span>' +
+      '</span>' + go +
     '</button>';
     html += '<button type="button" class="ko-mode-card clay" data-ko-mode="vocab">' +
       '<span class="ko-mode-icon" aria-hidden="true">' + ICON_KO_VOCAB + '</span>' +
@@ -9069,7 +9089,7 @@ button.subject-card:active{
         '<span class="ko-mode-top"><b>어휘 관계</b><span class="ko-mode-n">' + vocabN + '</span></span>' +
         '<span class="ko-mode-sub">반의어·유의어·포함 관계</span>' +
         '<span class="ko-mode-stat">' + (vocabStats.answered ? ('정답률 ' + Math.round((vocabStats.correct || 0) / (vocabStats.answered || 1) * 100) + '% · ' + (vocabStats.answered || 0) + '문항') : '아직 시작 전') + '</span>' +
-      '</span>' +
+      '</span>' + go +
     '</button>';
     html += '<button type="button" class="ko-mode-card clay" data-ko-mode="read">' +
       '<span class="ko-mode-icon" aria-hidden="true">' + ICON_KO_READ + '</span>' +
@@ -9077,7 +9097,7 @@ button.subject-card:active{
         '<span class="ko-mode-top"><b>읽기</b><span class="ko-mode-n">' + readN + '편</span></span>' +
         '<span class="ko-mode-sub">쉬움 15 · 보통 15 · 어려움 10</span>' +
         '<span class="ko-mode-stat">' + (rs.reads ? ('읽은 ' + rs.reads + '번' + (rs.answered ? ' · 정답률 ' + Math.round(rs.correct / rs.answered * 100) + '%' : '')) : '아직 시작 전') + '</span>' +
-      '</span>' +
+      '</span>' + go +
     '</button>';
     html += '<button type="button" class="ko-mode-card clay" data-ko-mode="diag">' +
       '<span class="ko-mode-icon" aria-hidden="true">' + ICON_KO_DIAG + '</span>' +
@@ -9085,7 +9105,7 @@ button.subject-card:active{
         '<span class="ko-mode-top"><b>배치 진단</b><span class="ko-mode-n">' + diagN + '문항</span></span>' +
         '<span class="ko-mode-sub">맞춤법·어휘·읽기 추천</span>' +
         '<span class="ko-mode-stat">' + (place && place.label ? ('추천: ' + esc(place.label)) : '아직 진단 전') + '</span>' +
-      '</span>' +
+      '</span>' + go +
     '</button>';
     box.innerHTML = html;
     var btns = box.querySelectorAll('[data-ko-mode]');
@@ -9095,15 +9115,7 @@ button.subject-card:active{
   }
 
   function koModeTap(mode){
-    if (mode === 'quiz'){
-      var lg = $('level-grid');
-      if (lg && lg.scrollIntoView){
-        try { lg.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
-      } else {
-        scrollTop();
-      }
-      return;
-    }
+    if (mode === 'quiz'){ startLevel(koDefaultLevel()); return; }
     if (mode === 'dict'){ koStartDict(); return; }
     if (mode === 'vocab'){ koStartVocab(); return; }
     if (mode === 'read'){ koOpenReadList(); return; }
