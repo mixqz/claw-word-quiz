@@ -77,7 +77,7 @@ mini-app `a0d3faf4-f2a5-449b-a14d-29e40917dc52` 「말랑 낱말 퀴즈」 · �
 - `mini-app update` → 페이지 `seen` 마커 **`poNP69PKlRJuhTSnkCRfcUifISuVrZ0avl3tgt9PZWlk`**, 업로드 38파일(페이지 1 + 폴더 37: 신규 `en-audio-e4/e5/e6/hw.js`·`en-imgdata-e456.js`·`en-sprite-e4/e5/e6/hw.mp3` 포함, docs 14파일은 형식 제한으로 제외).
 - `mini-app pull` SHA-256 **`ef62d63394e9ab0e501d54ab17a9d915c278055a68f9f7e8359e21b311294d7e`** = 로컬 `index.html`.
 - 배포 후 `mini-app state get`: 43키 전/후 완전 동일(`diff []`, `tools/state_after_phase_b3.json`).
-- GitHub 커밋 `__COMMIT__` (`feat: Phase B-3 — complete English phonics E4/E5/E6 + Dolch 220 heart words`) → `mixqz/claw-word-quiz` main.
+- GitHub 커밋 `160b982` (`feat: Phase B-3 — complete English phonics E4/E5/E6 + Dolch 220 heart words`) → `mixqz/claw-word-quiz` main.
 
 ## 실기기에서 아직 확인하지 못한 것 (Maxi 10초 체크)
 
