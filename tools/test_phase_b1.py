@@ -223,7 +223,7 @@ probe = json.loads(subprocess.run(
 st = probe['streams'][0]
 fmt = probe['format']
 mp3_dur = float(fmt['duration'])
-check('A1.1 en-sprite-e1.mp3 compact (100KB < size < 360KB)', 100000 < mp3_size < 360 * 1024, mp3_size)
+check('A1.1 en-sprite-e1.mp3 compact (100KB < size < 800KB; Phase B-4 appended 46 clips)', 100000 < mp3_size < 800 * 1024, mp3_size)
 check('A1.2 codec mp3 · mono · 22050Hz · ~48kbps', st['codec_name'] == 'mp3' and int(st['channels']) == 1
       and int(st['sample_rate']) == 22050 and 40000 < int(fmt['bit_rate']) < 56000, (st, fmt.get('bit_rate')))
 check('A1.3 file duration matches data duration (±0.05s)', abs(mp3_dur - EN['duration']) < 0.05, (mp3_dur, EN['duration']))
@@ -242,8 +242,8 @@ def rms_of(a, b):
 words = EN['words']
 phms = {p['letter']: p for p in EN['phonemes']}
 sents = {s['id']: s for s in EN['sentences']}
-check('A1.4 30 word clips + 8 phoneme cue clips + 5 sentence clips indexed',
-      len(words) == 30 and len(phms) == 8 and len(sents) == 5, (len(words), len(phms), len(sents)))
+check('A1.4 70 word clips + 8 phoneme cue clips + 11 sentence clips indexed',
+      len(words) == 70 and len(phms) == 8 and len(sents) == 11, (len(words), len(phms), len(sents)))
 
 all_clips = [('w:' + w, c['start'], c['end']) for w, c in words.items()] + \
             [('g:' + k, c['start'], c['end']) for k, c in phms.items()] + \
@@ -309,9 +309,12 @@ check('A1.17 Aoede voice metadata recorded', EN.get('voice') == 'Aoede' and EN.g
 # B. E1 완성 콘텐츠 데이터
 # ============================================================================
 print('\n=== B. E1 CONTENT DATA (30 words · 27 pairs · 8 phonemes · 5 sentences) ===')
-EXPECT30 = OLD_WORDS + ['mat', 'map', 'pan', 'pot', 'mop', 'top', 'box', 'fox', 'log', 'van', 'fan']
-check('B1.1 exactly 30 E1 words with zero duplicates (B-0 19 intact + 11 new a/i/o CVC)',
-      sorted(words) == sorted(EXPECT30) and len(set(EXPECT30)) == 30
+EXPECT30 = OLD_WORDS + ['mat', 'map', 'pan', 'pot', 'mop', 'top', 'box', 'fox', 'log', 'van', 'fan',
+                         'bat', 'fat', 'pat', 'rat', 'sat', 'lap', 'nap', 'tap', 'gap', 'can', 'man', 'ran', 'dad', 'sad', 'tag', 'ham',
+                         'fin', 'kid', 'lid', 'dim', 'tin', 'dip', 'hip', 'rip', 'sip', 'tip', 'bib', 'pit', 'rim',
+                         'dot', 'got', 'lot', 'rot', 'pop', 'hog', 'jog', 'pod', 'rob', 'sob', 'job']
+check('B1.1 exactly 70 E1 words with zero duplicates (B-0 19 + B-1 11 + B-4 40)',
+      sorted(words) == sorted(EXPECT30) and len(set(EXPECT30)) == 70
       and all(w in words for w in OLD_WORDS), sorted(set(EXPECT30) ^ set(words)))
 NEW11 = ['mat', 'map', 'pan', 'pot', 'mop', 'top', 'box', 'fox', 'log', 'van', 'fan']
 check('B1.11 the 11 new words are short-vowel a/i/o CVC words (no e/u)',
@@ -326,11 +329,11 @@ for w, info in words.items():
         cvc_bad.append('guide:' + w)
     if not str(info.get('ko', '')).strip() or not re.fullmatch(r'/[^/]+/', str(info.get('ipa', ''))):
         cvc_bad.append('ko/ipa:' + w)
-check('B1.2 all 30 words are CVC, vowel==middle letter, have Korean meaning, IPA and vowel guide', not cvc_bad, cvc_bad)
+check('B1.2 all 70 words are CVC, vowel==middle letter, have Korean meaning, IPA and vowel guide', not cvc_bad, cvc_bad)
 
 pairs = EN['pairs']
 pair_ids = [p['id'] for p in pairs]
-check('B1.4 27 valid minimal pairs with unique ids', len(pairs) == 27 and len(set(pair_ids)) == 27, pair_ids)
+check('B1.4 75 valid minimal pairs with unique ids (27 + B-4 48)', len(pairs) == 75 and len(set(pair_ids)) == 75, pair_ids)
 mp_bad = []
 for p in pairs:
     a, b = p['a'], p['b']
@@ -363,8 +366,8 @@ check('B1.7 all 11 B-0 pairs stay + 16 new crisp pairs (cat/mat, mat/map, box/fo
 
 qs = EN['questions']
 q_ids = [q['id'] for q in qs]
-check('B1.8 54 questions = both directions of all 27 pairs, unique ids and unique (target, other)',
-      len(qs) == 54 and len(set(q_ids)) == 54 and len({(q['target'], q['other']) for q in qs}) == 54)
+check('B1.8 150 questions = both directions of all 75 pairs, unique ids and unique (target, other)',
+      len(qs) == 150 and len(set(q_ids)) == 150 and len({(q['target'], q['other']) for q in qs}) == 150)
 q_bad = []
 pair_by_id = {p['id']: p for p in pairs}
 for q in qs:
@@ -402,7 +405,7 @@ check('B1.14 consonantGuide covers every consonant used in pairs with IPA',
 
 # 문장 5 — 탈코딩(엄격)
 SIGHT = {'a', 'the', 'is', 'on', 'in', 'has'}
-check('B1.15 5 short decodable sentences with unique ids', len(sents) == 5 and len(EN['sentences']) == 5)
+check('B1.15 11 short decodable sentences with unique ids (5 + B-4 6)', len(sents) == 11 and len(EN['sentences']) == 11)
 sent_bad = []
 for s in EN['sentences']:
     toks = s['text'].replace('.', '').split(' ')
@@ -471,8 +474,8 @@ check('C1.5 exactly 4 existing clay images reused: cat→mama_cat_v3 · bag→sc
       reused == {'cat': 'mama_cat_v3', 'bag': 'school_bag_v4', 'cup': 'tea_cup_v3', 'pig': 'pig'}, reused)
 check('C1.6 15 new clay images assigned to 15 words (11 new + hat/dog/cot/cap)', sorted(newed)
       == sorted(['mat', 'map', 'pan', 'pot', 'mop', 'top', 'box', 'fox', 'log', 'van', 'fan', 'hat', 'dog', 'cot', 'cap']), sorted(newed))
-check('C1.7 19 pictured words = 4 reused + 15 new; remaining 11 words are clay CVC letter cards (no img)',
-      len(reused) + len(newed) == 19 and len([w for w in words if not words[w].get('img')]) == 11,
+check('C1.7 19 pictured words = 4 reused + 15 new; remaining 51 words are clay CVC letter cards (no img; B-4 new words drawn as pattern cards)',
+      len(reused) + len(newed) == 19 and len([w for w in words if not words[w].get('img')]) == 51,
       (len(reused), len(newed), [w for w in words if not words[w].get('img')]))
 check('C1.8 no broken image ids referenced in en-audio-e1.js',
       all(k in img_keys or k in EN_IMG for k in re.findall(r'"img": "([^"]+)"', EN_JS)))
@@ -509,7 +512,7 @@ runtime_files = [f for f in app_files if f == 'index.html' or f.startswith('imgd
                  or f in ('math-units.js', 'math-engine.js', 'en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3')]
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in runtime_files)
 print('  runtime bundle incl. 8 sprites + E1/E23/E456 images: %d bytes (%.2f MB)' % (runtime_bytes, runtime_bytes / 1024 / 1024))
-check('D1.7 runtime bundle under 8.0 MB for 7 English stages + heart words', runtime_bytes < int(8.0 * 1024 * 1024), runtime_bytes)
+check('D1.7 runtime bundle under 11.0 MB for 600-word English stages + heart words', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
 check('D1.8 stage sprites only (en-sprite-e0..e6 + hw), no per-word mp3',
       sorted(f for f in app_files if f.endswith('.mp3')) == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3'], [f for f in app_files if f.endswith('.mp3')])
 check('D1.9 index has no <video> and no external script src', '<video' not in HTML and 'src="http' not in HTML)
@@ -522,27 +525,27 @@ p = Page(dict(FIX14))
 raw0 = p.jsj('__storageRaw()')
 check('E1.1 load with Maxi 14 keys: zero localStorage writes, byte-identical', p.js('__writeLog()') == '[]' and raw0 == FIX14)
 hub_en = p.js('__text(".subject-card[data-subject=\\"en\\"]")')
-check('E1.2 hub English card badge updated to E0~E6 + 하트워드 · 339단어 (live button, no aria-disabled)',
-      'E0~E6 + 하트워드 · 339단어' in hub_en and p.js('__q(".subject-card[data-subject=\\"en\\"]").tagName') == 'BUTTON'
+check('E1.2 hub English card badge updated to E0~E6 + 하트워드 · 600단어 (live button, no aria-disabled)',
+      'E0~E6 + 하트워드 · 600단어' in hub_en and p.js('__q(".subject-card[data-subject=\\"en\\"]").tagName') == 'BUTTON'
       and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None)
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
 en_live = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip.is-live")')
-check('E1.3 hub English card: 7 E0~E6 chips all live, counts 339 words / 220 heart words / 292 pairs / 64 sounds / 55 sentences / 26 letters',
+check('E1.3 hub English card: 7 E0~E6 chips all live, counts 600 words / 220 heart words / 528 pairs / 64 sounds / 91 sentences / 26 letters',
       len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[1].startswith('E1') and en_chips[6].startswith('E6')
       and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
-      and all(x in hub_en for x in ['단어 339개', '하트워드 220개', '쌍 292개', '소리·글자 64개', '문장 55개', '알파벳 26글자']), en_chips)
+      and all(x in hub_en for x in ['단어 600개', '하트워드 220개', '쌍 528개', '소리·글자 64개', '문장 91개', '알파벳 26글자']), en_chips)
 check('E1.4 tap English card opens English home (no storage write, hub hidden)', p.js('__click(".subject-card[data-subject=\\"en\\"]")')
       and p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True and p.js('__writeLog()') == '[]')
 head_txt = p.js('__text("#en-head")')
-check('E1.5 English home head: E0~E6 + 하트워드 · 339단어 chip + counts (소리·글자 64 · E1 30 · E2 60 · E3 60 · 하트워드 220 · 쌍 292 · 문장 55), no fake "600단어" promise',
-      'E0~E6 + 하트워드 · 339단어' in head_txt and '소리·글자 64' in head_txt and 'E1 30' in head_txt and 'E2 60' in head_txt
-      and 'E3 60' in head_txt and '하트워드 220' in head_txt and '최소대립쌍 292쌍' in head_txt and '문장 55' in head_txt and '600단어' not in head_txt, head_txt)
+check('E1.5 English home head: E0~E6 + 하트워드 · 600단어 chip + counts (소리·글자 64 · E1 70 · E2 100 · E3 110 · 하트워드 220 · 쌍 528 · 문장 91)',
+      'E0~E6 + 하트워드 · 600단어' in head_txt and '소리·글자 64' in head_txt and 'E1 70' in head_txt and 'E2 100' in head_txt
+      and 'E3 110' in head_txt and '하트워드 220' in head_txt and '최소대립쌍 528쌍' in head_txt and '문장 91' in head_txt and '600단어' in head_txt, head_txt)
 modes = p.jsj('__texts("#en-modes .en-mode")')
-check('E1.6 three crisp activity mode buttons: 소리·글자(음소 8) · 단어 듣기(30단어 · 최소대립쌍) · 짧은 문장(5문장)',
+check('E1.6 three crisp activity mode buttons: 소리·글자(음소 8) · 단어 듣기(70단어 · 최소대립쌍 75쌍) · 짧은 문장(11문장)',
       len(modes) == 3 and all(p.js('!!__byId("%s")' % b) for b in ('en-start-gpc', 'en-start', 'en-start-sent'))
       and '소리·글자' in modes[0] and '음소 8' in modes[0]
-      and '단어 듣기' in modes[1] and '30단어' in modes[1] and '최소대립쌍 27쌍' in modes[1] and '10문제' in modes[1]
-      and '짧은 문장' in modes[2] and '5문장' in modes[2], modes)
+      and '단어 듣기' in modes[1] and '70단어' in modes[1] and '최소대립쌍 75쌍' in modes[1] and '10문제' in modes[1]
+      and '짧은 문장' in modes[2] and '11문장' in modes[2], modes)
 road = p.jsj('__texts("#en-roadmap .en-road-tag")')
 stage_cards = p.jsj('__texts("#en-stages .en-stage-card .en-stage-id")')
 check('E1.7 roadmap: E0–E6 all unlocked in the stage picker (7 cards), curriculum-complete card instead of locked chips',
@@ -560,8 +563,8 @@ check('E1.9 drawer collapses back; B-0 diagnostic buttons still work when opened
       p.js('__byId("en-spike-panel").hidden') is True
       and p.js('__click("#en-spike-toggle")') and p.js('__click("#en-test-cat")')
       and abs(p.jsj('__plays()')[-1][0] - words['cat']['start']) < 1e-9
-      and p.js('__click("#en-test-diag")') and '단어 30개' in p.js('__text("#en-diag-out")')
-      and '음소 8개' in p.js('__text("#en-diag-out")') and '문장 5개' in p.js('__text("#en-diag-out")'))
+      and p.js('__click("#en-test-diag")') and '단어 70개' in p.js('__text("#en-diag-out")')
+      and '음소 8개' in p.js('__text("#en-diag-out")') and '문장 11개' in p.js('__text("#en-diag-out")'))
 p.js('__click("#en-spike-toggle")')
 
 # ============================================================================
@@ -730,8 +733,8 @@ check('H1.1 짧은 문장 opens 1 / 5, chip E1 문장, prompt asks to hear sente
       p.js('__byId("en-play-count").textContent') == '1 / 5' and p.js('__byId("en-play-chip").textContent') == 'E1 문장'
       and '문장을 듣고' in p.js('__byId("en-prompt").textContent'))
 sqs = p.jsj('__enState().enRound.qs')
-check('H1.2 round = all 5 sentences (unique sids); choices = the sentence minimal pair incl. answer',
-      len(sqs) == 5 and {q['sid'] for q in sqs} == set(sents)
+check('H1.2 round = 5 of the 11 sentences (unique sids); choices = the sentence minimal pair incl. answer',
+      len(sqs) == 5 and len({q['sid'] for q in sqs}) == 5 and {q['sid'] for q in sqs} <= set(sents)
       and all(q['type'] == 'sent' and q['answer'] in q['choices'] and len(q['choices']) == 2 for q in sqs))
 sq0 = p.jsj('__enQ()')
 check('H1.3 stage shows the sentence with a blank (___) and 다시 듣기 + 느리게 0.75x',
@@ -771,10 +774,11 @@ check('H1.9 sentence round result: 4 / 5, E1 문장 chip; stats bySkill sent (5/
       and stH['cwen_stats']['answered'] == 5 and stH['cwen_stats']['correct'] == 4
       and stH['cwen_stats']['bySkill'].get('sent') == {'a': 5, 'c': 4}
       and len(hh) == 1 and hh[0].get('mode') == 'en-sent', (stH.get('cwen_stats'), hh))
-check('H1.10 sentence round wrote cwen_card_en:s:<sid> for all 5 sentences (4 box 1 + 1 box 0)',
+drawn_sids = [q['sid'] for q in sqs]
+check('H1.10 sentence round wrote cwen_card_en:s:<sid> for the 5 drawn sentences (4 box 1 + 1 box 0)',
       len([k for k in stH if k.startswith('cwen_card_en:s:')]) == 5
-      and sorted(stH['cwen_card_en:s:' + k]['box'] for k in sents) == [0, 1, 1, 1, 1],
-      {k: stH['cwen_card_en:s:' + k]['box'] for k in sents})
+      and sorted(stH['cwen_card_en:s:' + k]['box'] for k in drawn_sids) == [0, 1, 1, 1, 1],
+      {k: stH['cwen_card_en:s:' + k]['box'] for k in drawn_sids})
 
 # ============================================================================
 # I. mock-DOM — 복습 탭 3과목 + 도크 배지 합계 + 영어 복습
@@ -879,8 +883,8 @@ check('J1.1 records keeps Korean parent summary selectors (7 prow, 2 weak-name, 
       and pJ.js('!!__byId("ma-records-block")') and pJ.js('!!__byId("en-records-block")')
       and pJ.jsj('__texts("#view-records .stat strong")') == ['3', '30', '53%'], pJ.jsj('__texts("#view-records .stat strong")'))
 enTxt = pJ.js('__text("#en-records-block")')
-check('J1.2 English summary (8 tracks): 2 mastered / 704 cards → 0%, 704 cards text, ring aria-label',
-      '8트랙 카드 704개(알파벳 26 · E1 43 · E2 88 · E3 82 · E4 75 · E5 71 · E6 99 · 하트 220)' in enTxt and pJ.js('__q("#en-records-block .ring-inner").textContent') == '0%'
+check('J1.2 English summary (8 tracks): 2 mastered / 1001 cards → 0%, 1001 cards text, ring aria-label',
+      '8트랙 카드 1001개(알파벳 26 · E1 89 · E2 134 · E3 138 · E4 121 · E5 117 · E6 156 · 하트 220)' in enTxt and pJ.js('__q("#en-records-block .ring-inner").textContent') == '0%'
       and '영어 전체 마스터율 0%' in pJ.js('__q("#en-records-block .ring").getAttribute("aria-label")')
       and '2개를 마스터' in enTxt and len(pJ.jsj('__texts("#en-records-block .en-stage-row")')) == 8, enTxt[:200])
 check('J1.3 English stats: 5 rounds / 40 answered / 75% accuracy (separate classes, not touching Korean .stat)',
@@ -950,7 +954,7 @@ pK.js('__click(".dock-btn[data-tab=\\"records\\"]")')
 check('K2.5 records: Korean summary shows 9 rounds, English block still shows 3 English rounds (separate)',
       pK.jsj('__texts("#view-records .stat strong")')[0] == '9'
       and pK.js('__qa("#en-records-block .en-hist-row").length') == 3
-      and '8트랙 카드 704개' in pK.js('__text("#en-records-block")'))
+      and '8트랙 카드 1001개' in pK.js('__text("#en-records-block")'))
 pK.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('K2.6 Korean dex tab still renders 1,000 words (120 first page, 451 real images)',
       pK.js('__qa("#view-dex .dex-tile").length') == 120)

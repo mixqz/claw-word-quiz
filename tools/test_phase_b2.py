@@ -89,8 +89,8 @@ FIX23 = json.load(open(os.path.join(TOOLS, 'state_before_phase_b2_values.json'),
 assert len(FIX23) == 23
 
 PROTECTED_SHA = {
-    'en-audio-e1.js': 'f132e42392e109d6452f1f1cafe8683efe75f0c5244a700fbbfe63480d3d755a',
-    'en-sprite-e1.mp3': '48a709016c4328b5c6887122e98b9518f4a87a23b128b9b888e1f457f1b69350',
+    'en-audio-e1.js': 'ebbb400ddb32ed9e8b6704fc782f50e376f8d4e1acfe1a8c3fdc148207307c39',
+    'en-sprite-e1.mp3': '4043a8f9c45d11ac76dbb5c6d76d0c3d2b5038526c0872c45a1aed33aa51537e',
     'en-imgdata-e1.js': '5a58ec815f33dc24b3dd7c9326ad7173f4d69a1c074eefb36234b995bca69d5c',
     'math-units.js': 'e045457e89aa437c0eeb023572e2a3f6a3ca5808473860e6f3a887ae10f62659',
     'math-engine.js': '97fd6a7d93071f19f26780c3f5ca29095318aa42b99a76343629a228b10eb4f0',
@@ -318,25 +318,25 @@ def check_sprite(tag, stage, data, idx, mp3name, lo, hi, n_words, n_extras, n_ph
 # ============================================================================
 print('\n=== A. AUDIO SPRITES E0/E2/E3 (26 letters · 111 clips · 82 clips) ===')
 size0, dur0, n0 = check_sprite('A1', 'E0', E0, IDX0, 'en-sprite-e0.mp3', 30000, 200 * 1024, 0, 0, 26, 0)
-size2, dur2, n2 = check_sprite('A2', 'E2', E2, IDX2, 'en-sprite-e2.mp3', 300 * 1024, 540 * 1024, 60, 23, 18, 10)
-size3, dur3, n3 = check_sprite('A3', 'E3', E3, IDX3, 'en-sprite-e3.mp3', 200 * 1024, 430 * 1024, 60, 0, 12, 10)
+size2, dur2, n2 = check_sprite('A2', 'E2', E2, IDX2, 'en-sprite-e2.mp3', 300 * 1024, 800 * 1024, 100, 23, 18, 16)
+size3, dur3, n3 = check_sprite('A3', 'E3', E3, IDX3, 'en-sprite-e3.mp3', 200 * 1024, 760 * 1024, 110, 0, 12, 16)
 check('A4.1 E0 = 26 phoneme cue clips', n0 == 26 and dur0 < 45, (n0, dur0))
-check('A4.2 E2 = 60 words + 23 extras + 18 phonemes + 10 sentences = 111 clips', n2 == 111 and dur2 < 150, (n2, dur2))
-check('A4.3 E3 = 60 words + 12 phonemes + 10 sentences = 82 clips', n3 == 82 and dur3 < 120, (n3, dur3))
+check('A4.2 E2 = 100 words + 23 extras + 18 phonemes + 16 sentences = 157 clips', n2 == 157 and dur2 < 220, (n2, dur2))
+check('A4.3 E3 = 110 words + 12 phonemes + 16 sentences = 138 clips', n3 == 138 and dur3 < 200, (n3, dur3))
 for fn, sha in PROTECTED_SHA.items():
     got = hashlib.sha256(open(os.path.join(APP, fn), 'rb').read()).hexdigest()
-    check('A5 protected %s byte-identical to B-1 (%s…)' % (fn, sha[:8]), got == sha, got)
+    check('A5 protected %s byte-identical to B-4 baseline (%s…)' % (fn, sha[:8]), got == sha, got)
 mp3s = sorted(f for f in os.listdir(APP) if f.endswith('.mp3'))
 check('A6 stage sprites only (e0..e6 + hw), no per-word mp3', mp3s == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3'], mp3s)
 check('A7 HTML still has exactly one <audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">',
       HTML.count('<audio') == 1 and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">'])
 check('A8 no data:audio payloads (real mp3 files)', all('data:audio' not in x for x in (HTML, E0_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS)))
-check('A9 E1 data untouched: 30 words / 8 phonemes / 5 sentences / 27 pairs / duration 48.285',
-      len(E1['words']) == 30 and len(E1['phonemes']) == 8 and len(E1['sentences']) == 5 and len(E1['pairs']) == 27
-      and abs(E1['duration'] - 48.285) < 1e-9)
+check('A9 E1 expanded in B-4: 70 words / 8 phonemes / 11 sentences / 75 pairs / duration 102.632',
+      len(E1['words']) == 70 and len(E1['phonemes']) == 8 and len(E1['sentences']) == 11 and len(E1['pairs']) == 75
+      and abs(E1['duration'] - 102.632) < 1e-9)
 total_sprite = size0 + size2 + size3 + os.path.getsize(os.path.join(APP, 'en-sprite-e1.mp3'))
 print('  sprites: e0 %d B / %.2fs · e2 %d B / %.2fs · e3 %d B / %.2fs · e1 290298 B' % (size0, dur0, size2, dur2, size3, dur3))
-check('A10 3 new sprites together well under 1.1MB', size0 + size2 + size3 < 1100 * 1024, size0 + size2 + size3)
+check('A10 3 sprites e0/e2/e3 together well under 1.8MB (B-4 appended)', size0 + size2 + size3 < 1800 * 1024, size0 + size2 + size3)
 
 # ============================================================================
 # B. E0 데이터
@@ -383,7 +383,7 @@ print('\n=== C. E2 DATA — 60 CVC WORDS (u·e) + 23 E1 PARTNERS ===')
 w2, x2 = E2['words'], E2['extras']
 all2 = dict(w2); all2.update(x2)
 e1_words = set(E1['words'])
-check('C1.1 60 E2 words, zero duplicates, none duplicated with E1', len(w2) == 60 and len(set(w2)) == 60 and not (set(w2) & e1_words), sorted(set(w2) & e1_words))
+check('C1.1 100 E2 words, zero duplicates, none duplicated with E1', len(w2) == 100 and len(set(w2)) == 100 and not (set(w2) & e1_words), sorted(set(w2) & e1_words))
 bad = []
 for w, info in w2.items():
     if not re.fullmatch(r'([a-z]{3}|qu[a-z]{2})', w):
@@ -398,10 +398,10 @@ for w, info in w2.items():
         bad.append(w + ':ko/ipa')
     if not (0 < info['start'] < info['end']):
         bad.append(w + ':time')
-check('C1.2 all 60 E2 words are short-vowel CVC (3 letters, vowel at vowelIdx), with ko/ipa/audio', not bad, bad)
-check('C1.3 E2 vowel mix covers u·e plus a·i·o review (u 18 · e 20 · i 15 · o4 · a3)',
-      sum(1 for w in w2.values() if w['vowel'] == 'u') == 18 and sum(1 for w in w2.values() if w['vowel'] == 'e') == 20
-      and sum(1 for w in w2.values() if w['vowel'] == 'i') == 15,
+check('C1.2 all 100 E2 words are short-vowel CVC (3 letters, vowel at vowelIdx), with ko/ipa/audio', not bad, bad)
+check('C1.3 E2 vowel mix covers u·e plus a·i·o review (u 28 · e 29 · i 23 · o 9 · a 11)',
+      sum(1 for w in w2.values() if w['vowel'] == 'u') == 28 and sum(1 for w in w2.values() if w['vowel'] == 'e') == 29
+      and sum(1 for w in w2.values() if w['vowel'] == 'i') == 23,
       {v: sum(1 for w in w2.values() if w['vowel'] == v) for v in 'aeiou'})
 check('C1.4 23 E1 partner extras — all real E1 words with ko/ipa/audio from the E2 sprite',
       len(x2) == 23 and all(w in e1_words for w in x2)
@@ -411,7 +411,7 @@ check('C1.5 extras are never counted as E2 words (en:gpc:/word lookup prefers E1
 
 pairs2 = E2['pairs']
 pids2 = [p['id'] for p in pairs2]
-check('C2.1 73 E2 pairs with unique ids (e2p01…)', len(pairs2) == 73 and len(set(pids2)) == 73 and pids2[0] == 'e2p01', len(pairs2))
+check('C2.1 114 E2 pairs with unique ids (e2p01…)', len(pairs2) == 114 and len(set(pids2)) == 114 and pids2[0] == 'e2p01', len(pairs2))
 mp_bad, cx_bad = [], []
 kind_count = {'minimal': 0, 'contrast': 0}
 for p in pairs2:
@@ -443,12 +443,12 @@ for p in pairs2:
             cx_bad.append(p['id'] + ':skill')
     if not p.get('skill') or not p.get('skillLabel'):
         mp_bad.append(p['id'] + ':skill')
-check('C2.2 every minimal pair differs in exactly 1 letter with matching diff/focus/rule (69 minimal)', not mp_bad and kind_count['minimal'] == 69, (mp_bad[:6], kind_count))
-check('C2.3 every contrast pair is a same-length sound-shape contrast with rule/skill (4 contrast)', not cx_bad and kind_count['contrast'] == 4, (cx_bad, kind_count))
+check('C2.2 every minimal pair differs in exactly 1 letter with matching diff/focus/rule (109 minimal)', not mp_bad and kind_count['minimal'] == 109, (mp_bad[:6], kind_count))
+check('C2.3 every contrast pair is a same-length sound-shape contrast with rule/skill (5 contrast)', not cx_bad and kind_count['contrast'] == 5, (cx_bad, kind_count))
 cov2 = set()
 for p in pairs2:
     cov2.add(p['a']); cov2.add(p['b'])
-check('C2.4 all 60 E2 words are covered by at least one pair', set(w2) <= cov2, sorted(set(w2) - cov2))
+check('C2.4 all 100 E2 words are covered by at least one pair', set(w2) <= cov2, sorted(set(w2) - cov2))
 pairset2 = {tuple(sorted((p['a'], p['b']))) for p in pairs2}
 need2 = [('cat', 'cut'), ('cot', 'cut'), ('hat', 'hut'), ('hot', 'hut'), ('bad', 'bud'), ('bed', 'bud'),
          ('bag', 'beg'), ('big', 'beg'), ('pig', 'peg'), ('mat', 'met'), ('pot', 'pet'), ('fan', 'fun'),
@@ -460,8 +460,8 @@ need2 = [('cat', 'cut'), ('cot', 'cut'), ('hat', 'hut'), ('hot', 'hut'), ('bad',
 check('C2.5 key u·e vowel pairs (cat/cut, net/nut, gum/gem, red/rod, leg/log, bun/bin …) + consonant pairs present',
       all(tuple(sorted(x)) in pairset2 for x in need2), [x for x in need2 if tuple(sorted(x)) not in pairset2])
 qs2 = E2['questions']
-check('C3.1 146 E2 questions = both directions of all 73 pairs, unique ids and unique (target, other)',
-      len(qs2) == 146 and len({q['id'] for q in qs2}) == 146 and len({(q['target'], q['other']) for q in qs2}) == 146)
+check('C3.1 228 E2 questions = both directions of all 114 pairs, unique ids and unique (target, other)',
+      len(qs2) == 228 and len({q['id'] for q in qs2}) == 228 and len({(q['target'], q['other']) for q in qs2}) == 228)
 pb2 = {p['id']: p for p in pairs2}
 qb = []
 for q in qs2:
@@ -520,7 +520,7 @@ for s in sents2:
         sb2.append(s['id'] + ':time')
     if s.get('skill') != 'E2:sent':
         sb2.append(s['id'] + ':skill')
-check('C5.1 10 E2 sentences with unique ids e2-1…e2-10', len(sents2) == 10 and [s['id'] for s in sents2] == ['e2-%d' % i for i in range(1, 11)])
+check('C5.1 16 E2 sentences with unique ids e2-1…e2-16', len(sents2) == 16 and [s['id'] for s in sents2] == ['e2-%d' % i for i in range(1, 17)])
 check('C5.2 sentences use strictly E2/E1 words + sight words (a/the/is/on/in/has/up); 9/10 answers are new E2 words; choices are a listed pair', not sb2 and sum(1 for s in sents2 if s['answer'] in w2) >= 9, (sb2[:8], [s['answer'] for s in sents2]))
 used_sight2 = set()
 for s in sents2:
@@ -532,7 +532,7 @@ check('C5.4 E2 round sizes: word 10 · gpc 10 · sent 10 · reviewMax 10 · slow
       and E2['gpcRoundSize'] == 10 and E2['sentRoundSize'] == 10 and E2['reviewMax'] == 10 and abs(E2['slowRate'] - 0.75) < 1e-9)
 check('C5.5 E2 skillLabels maps every pair/phoneme/sentence skill', all(p['skill'] in E2['skillLabels'] for p in pairs2)
       and all(('E2:gpc-' + k) in E2['skillLabels'] for k in mph2) and 'E2:sent' in E2['skillLabels'])
-check('C5.6 E2 data compact (< 90KB)', os.path.getsize(os.path.join(APP, 'en-audio-e2.js')) < 90 * 1024,
+check('C5.6 E2 data compact (< 130KB; B-4 100 words)', os.path.getsize(os.path.join(APP, 'en-audio-e2.js')) < 130 * 1024,
       os.path.getsize(os.path.join(APP, 'en-audio-e2.js')))
 
 # ============================================================================
@@ -540,8 +540,8 @@ check('C5.6 E2 data compact (< 90KB)', os.path.getsize(os.path.join(APP, 'en-aud
 # ============================================================================
 print('\n=== D. E3 DATA — 60 DIGRAPH & BLEND WORDS ===')
 w3 = E3['words']
-check('D1.1 60 E3 words, unique, none duplicated with E1 or E2 words/extras',
-      len(w3) == 60 and not (set(w3) & (e1_words | set(w2) | set(x2))), sorted(set(w3) & (e1_words | set(w2) | set(x2))))
+check('D1.1 110 E3 words, unique, none duplicated with E1 or E2 words/extras',
+      len(w3) == 110 and not (set(w3) & (e1_words | set(w2) | set(x2))), sorted(set(w3) & (e1_words | set(w2) | set(x2))))
 bad = []
 for w, info in w3.items():
     pat = info.get('pattern', '')
@@ -557,14 +557,14 @@ check('D1.2 every E3 word contains its taught digraph/blend pattern, has ko/ipa/
 pats3 = sorted({i['pattern'] for i in w3.values()})
 check('D1.3 E3 covers sh ch th ck ng wh + blends (st bl cl fl tr dr gr sp sw nd nt mp …)',
       {'sh', 'ch', 'th', 'ck', 'ng', 'wh'} <= set(pats3) and len(pats3) >= 15, pats3)
-check('D1.4 E3 digraph counts: sh 8 · ch 8 · th 9 · ck 8 · ng 7 · wh 4 · blends 16',
-      sum(1 for i in w3.values() if i['pattern'] == 'sh') == 8 and sum(1 for i in w3.values() if i['pattern'] == 'ch') == 8
-      and sum(1 for i in w3.values() if i['pattern'] == 'th') == 9 and sum(1 for i in w3.values() if i['pattern'] == 'ck') == 8
-      and sum(1 for i in w3.values() if i['pattern'] == 'ng') == 7 and sum(1 for i in w3.values() if i['pattern'] == 'wh') == 4)
+check('D1.4 E3 digraph counts: sh 14 · ch 14 · th 13 · ck 12 · ng 9 · wh 5 · blends 43',
+      sum(1 for i in w3.values() if i['pattern'] == 'sh') == 14 and sum(1 for i in w3.values() if i['pattern'] == 'ch') == 14
+      and sum(1 for i in w3.values() if i['pattern'] == 'th') == 13 and sum(1 for i in w3.values() if i['pattern'] == 'ck') == 12
+      and sum(1 for i in w3.values() if i['pattern'] == 'ng') == 9 and sum(1 for i in w3.values() if i['pattern'] == 'wh') == 5)
 
 pairs3 = E3['pairs']
 pids3 = [p['id'] for p in pairs3]
-check('D2.1 45 E3 pairs with unique ids (e3p01…)', len(pairs3) == 45 and len(set(pids3)) == 45 and pids3[0] == 'e3p01', len(pairs3))
+check('D2.1 87 E3 pairs with unique ids (e3p01…)', len(pairs3) == 87 and len(set(pids3)) == 87 and pids3[0] == 'e3p01', len(pairs3))
 kd3 = {'minimal': 0, 'contrast': 0}
 mp_bad, cx_bad = [], []
 for p in pairs3:
@@ -596,14 +596,14 @@ for p in pairs3:
             cx_bad.append(p['id'] + ':len')
         if not p.get('rule') or a not in p['rule'] or b not in p['rule']:
             cx_bad.append(p['id'] + ':rule')
-check('D2.2 every E3 minimal pair differs in exactly 1 letter; digraph focus has 2-letter chunk + guide (35 minimal)',
-      not mp_bad and kd3['minimal'] == 35, (mp_bad[:8], kd3))
-check('D2.3 every E3 contrast pair is same-length sound-shape contrast with rule/skill (10 contrast)',
-      not cx_bad and kd3['contrast'] == 10, (cx_bad, kd3))
+check('D2.2 every E3 minimal pair differs in exactly 1 letter; digraph focus has 2-letter chunk + guide (70 minimal)',
+      not mp_bad and kd3['minimal'] == 70, (mp_bad[:8], kd3))
+check('D2.3 every E3 contrast pair is same-length sound-shape contrast with rule/skill (17 contrast)',
+      not cx_bad and kd3['contrast'] == 17, (cx_bad, kd3))
 cov3 = set()
 for p in pairs3:
     cov3.add(p['a']); cov3.add(p['b'])
-check('D2.4 all 60 E3 words are covered by at least one pair', set(w3) <= cov3, sorted(set(w3) - cov3))
+check('D2.4 all 110 E3 words are covered by at least one pair', set(w3) <= cov3, sorted(set(w3) - cov3))
 pairset3 = {tuple(sorted((p['a'], p['b']))) for p in pairs3}
 need3 = [('ship', 'chip'), ('ship', 'shop'), ('ship', 'whip'), ('shop', 'chop'), ('chin', 'thin'), ('fish', 'dish'),
          ('sock', 'lock'), ('sock', 'rock'), ('ring', 'wing'), ('ring', 'king'), ('sing', 'song'), ('song', 'long'),
@@ -613,8 +613,8 @@ need3 = [('ship', 'chip'), ('ship', 'shop'), ('ship', 'whip'), ('shop', 'chop'),
 check('D2.5 plan pairs (ship/chip, shop/chop, thin/then, sock/lock, ring/wing, fish/dish …) + blend contrasts present',
       all(tuple(sorted(x)) in pairset3 for x in need3), [x for x in need3 if tuple(sorted(x)) not in pairset3])
 qs3 = E3['questions']
-check('D3.1 90 E3 questions = both directions of all 45 pairs, unique ids and unique (target, other)',
-      len(qs3) == 90 and len({q['id'] for q in qs3}) == 90 and len({(q['target'], q['other']) for q in qs3}) == 90)
+check('D3.1 174 E3 questions = both directions of all 87 pairs, unique ids and unique (target, other)',
+      len(qs3) == 174 and len({q['id'] for q in qs3}) == 174 and len({(q['target'], q['other']) for q in qs3}) == 174)
 pb3 = {p['id']: p for p in pairs3}
 qb3 = []
 for q in qs3:
@@ -666,7 +666,7 @@ for s in sents3:
         sb3.append(s['id'] + ':time')
     if s.get('skill') != 'E3:sent':
         sb3.append(s['id'] + ':skill')
-check('D5.1 10 E3 sentences with unique ids e3-1…e3-10', len(sents3) == 10 and [s['id'] for s in sents3] == ['e3-%d' % i for i in range(1, 11)])
+check('D5.1 16 E3 sentences with unique ids e3-1…e3-16', len(sents3) == 16 and [s['id'] for s in sents3] == ['e3-%d' % i for i in range(1, 17)])
 check('D5.2 sentences use strictly E3/E2/E1 words + sight words (a/the/is/on/in/has/up/can/we); choices are a listed pair', not sb3, sb3[:8])
 check('D5.3 E3 sentences practise digraph/blend words (ship, dish, sock, hand, frog, king, moth, bath, chick, grab)',
       sum(1 for s in sents3 if s['answer'] in w3) >= 8, [s['answer'] for s in sents3])
@@ -674,9 +674,9 @@ check('D5.4 E3 round sizes: word 10 · gpc 12 · sent 10 · reviewMax 10 · slow
       and E3['gpcRoundSize'] == 12 and E3['sentRoundSize'] == 10 and E3['reviewMax'] == 10 and abs(E3['slowRate'] - 0.75) < 1e-9)
 check('D5.5 E3 skillLabels maps every pair/phoneme/sentence skill', all(p['skill'] in E3['skillLabels'] for p in pairs3)
       and all(('E3:gpc-' + k) in E3['skillLabels'] for k in mph3) and 'E3:sent' in E3['skillLabels'])
-check('D5.6 E3 data compact (< 70KB)', os.path.getsize(os.path.join(APP, 'en-audio-e3.js')) < 70 * 1024,
+check('D5.6 E3 data compact (< 110KB; B-4 110 words)', os.path.getsize(os.path.join(APP, 'en-audio-e3.js')) < 110 * 1024,
       os.path.getsize(os.path.join(APP, 'en-audio-e3.js')))
-check('D6 total English word count = 150 (E1 30 + E2 60 + E3 60)', len(E1['words']) + len(w2) + len(w3) == 150)
+check('D6 total English word count = 280 (E1 70 + E2 100 + E3 110)', len(E1['words']) + len(w2) + len(w3) == 280)
 
 # ============================================================================
 # E. 그림 30장
@@ -760,7 +760,7 @@ runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in runtime_files
 print('  app files: %d (incl. docs %d) · runtime bundle: %d bytes (%.2f MB)' % (
     len(app_files), len([f for f in app_files if f.startswith('docs/')]), runtime_bytes, runtime_bytes / 1024 / 1024))
 check('F1.7 total mini-app folder file count well under 80', len(app_files) < 70, len(app_files))
-check('F1.8 runtime bundle under 8.0 MB for 7 stages + heart words', runtime_bytes < int(8.0 * 1024 * 1024), runtime_bytes)
+check('F1.8 runtime bundle under 11.0 MB for 600-word stages + heart words', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
 check('F1.9 only the stage sprites are mp3 (E0~E6 + hw)', sorted(f for f in app_files if f.endswith('.mp3')) == mp3s)
 check('F1.10 index has no <video> and no external script src', '<video' not in HTML and 'src="http' not in HTML)
 check('F1.11 script load order: e0 → e1 → e2 → e3 → e4 → e5 → e6 → hw → imgdata-e1 → e23 → e456 after math-engine, before inline',
@@ -785,10 +785,10 @@ check('G1.1 load with Maxi 23 keys: zero localStorage writes, byte-identical', p
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
 check('G1.2 English home loads with zero writes and hub hidden', p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True and p.js('__writeLog()') == '[]')
 head = p.js('__text("#en-head")')
-check('G1.3 English home head: E0~E6 + 하트워드 · 339단어 + counts (알파벳 26 · E1 30 · E2 60 · E3 60 · E4 60 · E5 55 · E6 74 · 하트워드 220 · 소리·글자 64 · 쌍 292 · 문장 55)',
-      'E0~E6 + 하트워드 · 339단어' in head and '알파벳 26' in head and 'E1 30' in head and 'E2 60' in head and 'E3 60' in head
-      and 'E4 60' in head and 'E5 55' in head and 'E6 74' in head and '하트워드 220' in head
-      and '소리·글자 64' in head and '최소대립쌍 292쌍' in head and '문장 55' in head, head)
+check('G1.3 English home head: E0~E6 + 하트워드 · 600단어 + counts (알파벳 26 · E1 70 · E2 100 · E3 110 · E4 100 · E5 95 · E6 125 · 하트워드 220 · 소리·글자 64 · 쌍 528 · 문장 91)',
+      'E0~E6 + 하트워드 · 600단어' in head and '알파벳 26' in head and 'E1 70' in head and 'E2 100' in head and 'E3 110' in head
+      and 'E4 100' in head and 'E5 95' in head and 'E6 125' in head and '하트워드 220' in head
+      and '소리·글자 64' in head and '최소대립쌍 528쌍' in head and '문장 91' in head, head)
 stages_txt = p.jsj('__texts("#en-stages .en-stage-card")')
 check('G1.4 stage picker shows 7 unlocked stages E0–E6 (E1 selected by default, aria-pressed true)',
       len(stages_txt) == 7 and all(p.js('!!__q("#en-stages [data-en-stage=\\"%s\\"]")' % s) for s in ('E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'))
@@ -796,11 +796,11 @@ check('G1.4 stage picker shows 7 unlocked stages E0–E6 (E1 selected by default
       and p.js('__q("#en-stages [data-en-stage=\\"E1\\"]").getAttribute("aria-pressed")') == 'true'
       and '선택됨' in stages_txt[1] and '마스터' in stages_txt[0], stages_txt)
 modes_e1 = p.jsj('__texts("#en-modes .en-mode")')
-check('G1.5 default E1 modes keep the 3 B-1 activities (소리·글자 음소 8 · 단어 듣기 30단어 최소대립쌍 27쌍 · 짧은 문장 5문장)',
+check('G1.5 default E1 modes keep the 3 B-1 activities (소리·글자 음소 8 · 단어 듣기 70단어 최소대립쌍 75쌍 · 짧은 문장 11문장)',
       len(modes_e1) == 3 and all(p.js('!!__byId("%s")' % b) for b in ('en-start-gpc', 'en-start', 'en-start-sent'))
       and '소리·글자' in modes_e1[0] and '음소 8' in modes_e1[0]
-      and '단어 듣기' in modes_e1[1] and '30단어' in modes_e1[1] and '최소대립쌍 27쌍' in modes_e1[1] and '10문제' in modes_e1[1]
-      and '짧은 문장' in modes_e1[2] and '5문장' in modes_e1[2], modes_e1)
+      and '단어 듣기' in modes_e1[1] and '70단어' in modes_e1[1] and '최소대립쌍 75쌍' in modes_e1[1] and '10문제' in modes_e1[1]
+      and '짧은 문장' in modes_e1[2] and '11문장' in modes_e1[2], modes_e1)
 road = p.jsj('__texts("#en-roadmap .en-road-tag")')
 check('G1.6 roadmap shows a single curriculum-complete card (no locked E4/E5/E6 chips anymore)',
       road == ['7단계 + 하트워드'] and p.js('__qa("#en-roadmap .en-road-card.is-done").length') == 1
@@ -816,16 +816,16 @@ check('G1.8 tap E0: two activities (알파벳 소리 짝짓기 · 첫소리 찾�
       and p.js('__writeLog()') == '[]', modes_e0)
 p.js('__click("#en-stages [data-en-stage=\\"E2\\"]")')
 modes_e2 = p.jsj('__texts("#en-modes .en-mode")')
-check('G1.9 tap E2: 3 activities (음소 18 · 60단어 최소대립쌍 73쌍 · 10문장), sprite en-sprite-e2.mp3',
+check('G1.9 tap E2: 3 activities (음소 18 · 100단어 최소대립쌍 114쌍 · 16문장), sprite en-sprite-e2.mp3',
       p.js('__enState().enStage') == 'E2' and len(modes_e2) == 3 and '음소 18' in modes_e2[0]
-      and '단어 듣기' in modes_e2[1] and '60단어' in modes_e2[1] and '최소대립쌍 73쌍' in modes_e2[1] and '10문제' in modes_e2[1]
-      and '짧은 문장' in modes_e2[2] and '10문장' in modes_e2[2]
+      and '단어 듣기' in modes_e2[1] and '100단어' in modes_e2[1] and '최소대립쌍 114쌍' in modes_e2[1] and '10문제' in modes_e2[1]
+      and '짧은 문장' in modes_e2[2] and '16문장' in modes_e2[2]
       and p.js('__audioSrc()') == 'en-sprite-e2.mp3', modes_e2)
 p.js('__click("#en-stages [data-en-stage=\\"E3\\"]")')
 modes_e3 = p.jsj('__texts("#en-modes .en-mode")')
-check('G1.10 tap E3: 3 activities (음소 12 · 60단어 최소대립쌍 45쌍 · 10문장), sprite en-sprite-e3.mp3',
+check('G1.10 tap E3: 3 activities (음소 12 · 110단어 최소대립쌍 87쌍 · 16문장), sprite en-sprite-e3.mp3',
       p.js('__enState().enStage') == 'E3' and len(modes_e3) == 3 and '음소 12' in modes_e3[0]
-      and '60단어' in modes_e3[1] and '최소대립쌍 45쌍' in modes_e3[1] and '10문장' in modes_e3[2]
+      and '110단어' in modes_e3[1] and '최소대립쌍 87쌍' in modes_e3[1] and '16문장' in modes_e3[2]
       and p.js('__audioSrc()') == 'en-sprite-e3.mp3', modes_e3)
 p.js('__click("#en-stages [data-en-stage=\\"E2\\"]")')
 p.js('__click("#en-spike-toggle")')
@@ -833,8 +833,8 @@ check('G1.11 audio check drawer collapsed by default · toggles open without wri
       p.js('__byId("en-spike-panel").hidden') is False
       and p.js('__click("#en-test-diag")')
       and 'E2' in p.js('__text("#en-diag-out")') and 'en-sprite-e2.mp3' in p.js('__text("#en-diag-out")')
-      and '단어 60개' in p.js('__text("#en-diag-out")') and '음소 18개' in p.js('__text("#en-diag-out")')
-      and '문장 10개' in p.js('__text("#en-diag-out")') and '전체 7단계' in p.js('__text("#en-diag-out")') and '하트워드' in p.js('__text("#en-diag-out")')
+      and '단어 100개' in p.js('__text("#en-diag-out")') and '음소 18개' in p.js('__text("#en-diag-out")')
+      and '문장 16개' in p.js('__text("#en-diag-out")') and '전체 7단계' in p.js('__text("#en-diag-out")') and '하트워드' in p.js('__text("#en-diag-out")')
       and p.js('__writeLog()') == '[]')
 p.js('__click("#en-spike-toggle")')
 p.js('__click("#en-stages [data-en-stage=\\"E1\\"]")')
@@ -1014,8 +1014,8 @@ p.js('__click("#en-start-sent")')
 check('J3.1 E2 짧은 문장 opens 1 / 10, chip E2 문장', p.js('__byId("en-play-count").textContent') == '1 / 10'
       and p.js('__byId("en-play-chip").textContent') == 'E2 문장')
 sq2 = p.jsj('__enState().enRound.qs')
-check('J3.2 all 10 E2 sentences (unique e2 sids); choices = the sentence pair incl. answer',
-      len(sq2) == 10 and {q['sid'] for q in sq2} == {s['id'] for s in E2['sentences']}
+check('J3.2 10 of the 16 E2 sentences (unique e2 sids); choices = the sentence pair incl. answer',
+      len(sq2) == 10 and len({q['sid'] for q in sq2}) == 10 and {q['sid'] for q in sq2} <= {s['id'] for s in E2['sentences']}
       and all(q['type'] == 'sent' and q['stage'] == 'E2' and q['answer'] in q['choices'] for q in sq2))
 sq20 = p.jsj('__enQ()')
 check('J3.3 stage shows the sentence with a blank; auto-play whole sentence clip from E2 sprite (tag sent:<sid>)',
@@ -1092,9 +1092,9 @@ p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
 p.js('__click("#en-start-sent")')
 sq3 = p.jsj('__enState().enRound.qs')
-check('K3.1 E3 짧은 문장 opens 1 / 10 chip E3 문장; all 10 E3 sentences (e3 sids); auto-play E3 sentence clip',
+check('K3.1 E3 짧은 문장 opens 1 / 10 chip E3 문장; 10 of the 16 E3 sentences (e3 sids); auto-play E3 sentence clip',
       p.js('__byId("en-play-chip").textContent') == 'E3 문장' and len(sq3) == 10
-      and {q['sid'] for q in sq3} == {s['id'] for s in E3['sentences']}
+      and len({q['sid'] for q in sq3}) == 10 and {q['sid'] for q in sq3} <= {s['id'] for s in E3['sentences']}
       and p.js('CWQ_TEST.enLastPlay().word') == 'sent:' + sq3[0]['sid']
       and p.jsj('__plays()')[-1][2] == 'en-sprite-e3.mp3')
 for i in range(10):
@@ -1236,16 +1236,16 @@ seedM['cwq_history_%d' % (nowM - 30000)] = json.dumps({'mode': 'en-sent', 'sub':
 pM = Page(seedM)
 pM.js('__click(".dock-btn[data-tab=\\"records\\"]")')
 enTxt = pM.js('__text("#en-records-block")')
-check('M1.1 records summary: 8트랙 카드 704개(알파벳 26 · E1 43 · E2 88 · E3 82 · E4 75 · E5 71 · E6 99 · 하트 220) · 2개 마스터 · ring 0% · aria label',
-      '8트랙 카드 704개(알파벳 26 · E1 43 · E2 88 · E3 82 · E4 75 · E5 71 · E6 99 · 하트 220)' in enTxt
+check('M1.1 records summary: 8트랙 카드 1001개(알파벳 26 · E1 89 · E2 134 · E3 138 · E4 121 · E5 117 · E6 156 · 하트 220) · 2개 마스터 · ring 0% · aria label',
+      '8트랙 카드 1001개(알파벳 26 · E1 89 · E2 134 · E3 138 · E4 121 · E5 117 · E6 156 · 하트 220)' in enTxt
       and pM.js('__q("#en-records-block .ring-inner").textContent') == '0%'
       and '영어 전체 마스터율 0%' in pM.js('__q("#en-records-block .ring").getAttribute("aria-label")')
       and '2개를 마스터' in enTxt, enTxt[:220])
 rows = pM.jsj('__texts("#en-records-block .en-stage-row")')
-check('M1.2 per-stage mastery rows (8 tracks): E0 1/26 (4%) · E1 1/43 (2%) · E2 0/88 · E3 0/82 · E4 0/75 · E5 0/71 · E6 0/99 · ♥ 0/220',
-      len(rows) == 8 and '1 / 26 (4%)' in rows[0] and '1 / 43 (2%)' in rows[1]
-      and '0 / 88 (0%)' in rows[2] and '0 / 82 (0%)' in rows[3] and '0 / 75 (0%)' in rows[4]
-      and '0 / 71 (0%)' in rows[5] and '0 / 99 (0%)' in rows[6] and '0 / 220 (0%)' in rows[7], rows)
+check('M1.2 per-stage mastery rows (8 tracks): E0 1/26 (4%) · E1 1/89 (1%) · E2 0/134 · E3 0/138 · E4 0/121 · E5 0/117 · E6 0/156 · ♥ 0/220',
+      len(rows) == 8 and '1 / 26 (4%)' in rows[0] and '1 / 89 (1%)' in rows[1]
+      and '0 / 134 (0%)' in rows[2] and '0 / 138 (0%)' in rows[3] and '0 / 121 (0%)' in rows[4]
+      and '0 / 117 (0%)' in rows[5] and '0 / 156 (0%)' in rows[6] and '0 / 220 (0%)' in rows[7], rows)
 weak = pM.jsj('__texts("#en-records-block .en-weak-name")')
 check('M1.3 weak skill TOP 2 uses merged stage skill labels: a ↔ u (25%, E2) then sh ↔ ch (50%, E3); zero-attempt ignored',
       len(weak) == 2 and 'a ↔ u' in weak[0] and '25%' in weak[0] and 'sh ↔ ch' in weak[1] and '50%' in weak[1], weak)
@@ -1347,10 +1347,10 @@ check('N2.3 Korean round finishes; cwq_stats advances from fixture (rounds 9, an
       and all(rawN2[k] == rawB[k] for k in rawB if k.startswith('cwen_'))
       and all(rawN2[k] == FIX23[k] for k in FIX23 if k.startswith('cwq_history_')))
 pN.js('__click(".dock-btn[data-tab=\\"records\\"]")')
-check('N2.4 records: Korean summary 9 rounds, English block still 5 rounds · 8트랙 카드 704개',
+check('N2.4 records: Korean summary 9 rounds, English block still 5 rounds · 8트랙 카드 1001개',
       pN.jsj('__texts("#view-records .stat strong")')[0] == '9'
       and pN.js('__qa("#en-records-block .en-hist-row").length') == 5
-      and '8트랙 카드 704개' in pN.js('__text("#en-records-block")'))
+      and '8트랙 카드 1001개' in pN.js('__text("#en-records-block")'))
 pN.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('N2.5 Korean dex tab still renders 1,000 words (120 first page)', pN.js('__qa("#view-dex .dex-tile").length') == 120)
 pN.js('__click(".dock-btn[data-tab=\\"today\\"]"); __click(".subject-card[data-subject=\\"ma\\"]")')

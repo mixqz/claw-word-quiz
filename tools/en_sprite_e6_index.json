@@ -5,7 +5,7 @@
  "sampleRate": 22050,
  "channels": 1,
  "bitrateKbps": 32,
- "duration": 97.233,
+ "duration": 167.512,
  "gap": 0.4,
  "lead": 0.12,
  "tail": 0.25,
@@ -527,6 +527,363 @@
    "dur": 0.53,
    "speechStart": 40.25,
    "speechEnd": 40.73
+  },
+  "seed": {
+   "start": 97.633,
+   "end": 98.486,
+   "dur": 0.853,
+   "speechStart": 0.0,
+   "speechEnd": 0.723
+  },
+  "need": {
+   "start": 98.886,
+   "end": 99.649,
+   "dur": 0.763,
+   "speechStart": 1.551,
+   "speechEnd": 2.184
+  },
+  "keep": {
+   "start": 100.049,
+   "end": 100.836,
+   "dur": 0.787,
+   "speechStart": 2.955,
+   "speechEnd": 3.612
+  },
+  "deep": {
+   "start": 101.236,
+   "end": 102.058,
+   "dur": 0.822,
+   "speechStart": 4.305,
+   "speechEnd": 4.996
+  },
+  "sweep": {
+   "start": 102.458,
+   "end": 103.294,
+   "dur": 0.836,
+   "speechStart": 5.639,
+   "speechEnd": 6.345
+  },
+  "meat": {
+   "start": 103.694,
+   "end": 104.346,
+   "dur": 0.653,
+   "speechStart": 7.145,
+   "speechEnd": 7.667
+  },
+  "team": {
+   "start": 104.746,
+   "end": 105.474,
+   "dur": 0.727,
+   "speechStart": 8.577,
+   "speechEnd": 9.174
+  },
+  "dream": {
+   "start": 105.874,
+   "end": 106.699,
+   "dur": 0.826,
+   "speechStart": 9.924,
+   "speechEnd": 10.62
+  },
+  "cream": {
+   "start": 107.099,
+   "end": 107.876,
+   "dur": 0.777,
+   "speechStart": 11.406,
+   "speechEnd": 12.053
+  },
+  "heat": {
+   "start": 108.276,
+   "end": 108.945,
+   "dur": 0.668,
+   "speechStart": 12.881,
+   "speechEnd": 13.419
+  },
+  "main": {
+   "start": 109.345,
+   "end": 110.071,
+   "dur": 0.727,
+   "speechStart": 14.291,
+   "speechEnd": 14.888
+  },
+  "pain": {
+   "start": 110.471,
+   "end": 111.184,
+   "dur": 0.713,
+   "speechStart": 15.656,
+   "speechEnd": 16.239
+  },
+  "brain": {
+   "start": 111.584,
+   "end": 112.277,
+   "dur": 0.692,
+   "speechStart": 17.068,
+   "speechEnd": 17.63
+  },
+  "chain": {
+   "start": 112.677,
+   "end": 113.441,
+   "dur": 0.764,
+   "speechStart": 18.373,
+   "speechEnd": 19.007
+  },
+  "sail": {
+   "start": 113.841,
+   "end": 114.592,
+   "dur": 0.751,
+   "speechStart": 19.722,
+   "speechEnd": 20.343
+  },
+  "may": {
+   "start": 114.992,
+   "end": 115.704,
+   "dur": 0.712,
+   "speechStart": 21.201,
+   "speechEnd": 21.782
+  },
+  "hay": {
+   "start": 116.104,
+   "end": 116.78,
+   "dur": 0.676,
+   "speechStart": 22.589,
+   "speechEnd": 23.135
+  },
+  "stay": {
+   "start": 117.18,
+   "end": 118.007,
+   "dur": 0.827,
+   "speechStart": 23.874,
+   "speechEnd": 24.571
+  },
+  "toad": {
+   "start": 118.407,
+   "end": 119.089,
+   "dur": 0.682,
+   "speechStart": 25.522,
+   "speechEnd": 26.074
+  },
+  "toast": {
+   "start": 119.489,
+   "end": 120.233,
+   "dur": 0.745,
+   "speechStart": 26.905,
+   "speechEnd": 27.519
+  },
+  "roast": {
+   "start": 120.633,
+   "end": 121.365,
+   "dur": 0.732,
+   "speechStart": 28.227,
+   "speechEnd": 28.829
+  },
+  "grow": {
+   "start": 121.765,
+   "end": 122.531,
+   "dur": 0.766,
+   "speechStart": 29.495,
+   "speechEnd": 30.131
+  },
+  "crow": {
+   "start": 122.931,
+   "end": 123.659,
+   "dur": 0.729,
+   "speechStart": 30.913,
+   "speechEnd": 31.511
+  },
+  "blow": {
+   "start": 124.059,
+   "end": 124.752,
+   "dur": 0.693,
+   "speechStart": 32.353,
+   "speechEnd": 32.916
+  },
+  "town": {
+   "start": 125.152,
+   "end": 125.872,
+   "dur": 0.721,
+   "speechStart": 33.758,
+   "speechEnd": 34.348
+  },
+  "brown": {
+   "start": 126.272,
+   "end": 127.029,
+   "dur": 0.757,
+   "speechStart": 35.131,
+   "speechEnd": 35.758
+  },
+  "crown": {
+   "start": 127.429,
+   "end": 128.206,
+   "dur": 0.777,
+   "speechStart": 36.466,
+   "speechEnd": 37.114
+  },
+  "soon": {
+   "start": 128.606,
+   "end": 129.273,
+   "dur": 0.666,
+   "speechStart": 37.804,
+   "speechEnd": 38.42
+  },
+  "pool": {
+   "start": 129.673,
+   "end": 130.283,
+   "dur": 0.61,
+   "speechStart": 0.0,
+   "speechEnd": 0.48
+  },
+  "tool": {
+   "start": 130.683,
+   "end": 131.337,
+   "dur": 0.654,
+   "speechStart": 1.432,
+   "speechEnd": 1.956
+  },
+  "cook": {
+   "start": 131.737,
+   "end": 132.794,
+   "dur": 1.057,
+   "speechStart": 2.329,
+   "speechEnd": 3.256
+  },
+  "wood": {
+   "start": 133.194,
+   "end": 133.843,
+   "dur": 0.649,
+   "speechStart": 4.175,
+   "speechEnd": 4.694
+  },
+  "mouth": {
+   "start": 134.243,
+   "end": 134.968,
+   "dur": 0.725,
+   "speechStart": 5.6,
+   "speechEnd": 6.195
+  },
+  "shout": {
+   "start": 135.368,
+   "end": 136.087,
+   "dur": 0.719,
+   "speechStart": 6.986,
+   "speechEnd": 7.575
+  },
+  "round": {
+   "start": 136.487,
+   "end": 137.193,
+   "dur": 0.706,
+   "speechStart": 8.487,
+   "speechEnd": 9.063
+  },
+  "sound": {
+   "start": 137.593,
+   "end": 138.359,
+   "dur": 0.766,
+   "speechStart": 9.839,
+   "speechEnd": 10.475
+  },
+  "join": {
+   "start": 138.759,
+   "end": 139.495,
+   "dur": 0.736,
+   "speechStart": 11.285,
+   "speechEnd": 11.891
+  },
+  "fault": {
+   "start": 139.895,
+   "end": 140.599,
+   "dur": 0.704,
+   "speechStart": 12.738,
+   "speechEnd": 13.312
+  },
+  "jaw": {
+   "start": 140.999,
+   "end": 141.638,
+   "dur": 0.639,
+   "speechStart": 14.126,
+   "speechEnd": 14.635
+  },
+  "law": {
+   "start": 142.038,
+   "end": 142.654,
+   "dur": 0.616,
+   "speechStart": 15.596,
+   "speechEnd": 16.081
+  },
+  "flew": {
+   "start": 143.054,
+   "end": 143.667,
+   "dur": 0.613,
+   "speechStart": 16.959,
+   "speechEnd": 17.442
+  },
+  "blew": {
+   "start": 144.067,
+   "end": 144.634,
+   "dur": 0.568,
+   "speechStart": 18.393,
+   "speechEnd": 18.831
+  },
+  "clue": {
+   "start": 145.034,
+   "end": 145.622,
+   "dur": 0.588,
+   "speechStart": 19.695,
+   "speechEnd": 20.153
+  },
+  "sight": {
+   "start": 146.022,
+   "end": 146.707,
+   "dur": 0.685,
+   "speechStart": 20.909,
+   "speechEnd": 21.464
+  },
+  "might": {
+   "start": 147.107,
+   "end": 147.699,
+   "dur": 0.592,
+   "speechStart": 22.36,
+   "speechEnd": 22.822
+  },
+  "fight": {
+   "start": 148.099,
+   "end": 148.725,
+   "dur": 0.625,
+   "speechStart": 23.638,
+   "speechEnd": 24.134
+  },
+  "bright": {
+   "start": 149.125,
+   "end": 149.719,
+   "dur": 0.595,
+   "speechStart": 24.984,
+   "speechEnd": 25.449
+  },
+  "know": {
+   "start": 150.119,
+   "end": 150.681,
+   "dur": 0.562,
+   "speechStart": 26.269,
+   "speechEnd": 26.701
+  },
+  "knock": {
+   "start": 151.081,
+   "end": 151.706,
+   "dur": 0.624,
+   "speechStart": 27.641,
+   "speechEnd": 28.135
+  },
+  "wrist": {
+   "start": 152.106,
+   "end": 152.736,
+   "dur": 0.63,
+   "speechStart": 29.055,
+   "speechEnd": 29.555
+  },
+  "climb": {
+   "start": 153.136,
+   "end": 153.764,
+   "dur": 0.629,
+   "speechStart": 30.38,
+   "speechEnd": 30.878
   }
  },
  "order": {
@@ -604,7 +961,58 @@
    "wrap",
    "lamb",
    "comb",
-   "thumb"
+   "thumb",
+   "seed",
+   "need",
+   "keep",
+   "deep",
+   "sweep",
+   "meat",
+   "team",
+   "dream",
+   "cream",
+   "heat",
+   "main",
+   "pain",
+   "brain",
+   "chain",
+   "sail",
+   "may",
+   "hay",
+   "stay",
+   "toad",
+   "toast",
+   "roast",
+   "grow",
+   "crow",
+   "blow",
+   "town",
+   "brown",
+   "crown",
+   "soon",
+   "pool",
+   "tool",
+   "cook",
+   "wood",
+   "mouth",
+   "shout",
+   "round",
+   "sound",
+   "join",
+   "fault",
+   "jaw",
+   "law",
+   "flew",
+   "blew",
+   "clue",
+   "sight",
+   "might",
+   "fight",
+   "bright",
+   "know",
+   "knock",
+   "wrist",
+   "climb"
   ],
   "extras": [
    "ship",
@@ -624,7 +1032,13 @@
    "e6-7",
    "e6-8",
    "e6-9",
-   "e6-10"
+   "e6-10",
+   "e6-11",
+   "e6-12",
+   "e6-13",
+   "e6-14",
+   "e6-15",
+   "e6-16"
   ],
   "phonemes": [
    "ee",
@@ -758,6 +1172,48 @@
    "dur": 1.027,
    "speechStart": 23.993,
    "speechEnd": 24.96
+  },
+  "e6-11": {
+   "start": 154.164,
+   "end": 156.341,
+   "dur": 2.177,
+   "speechStart": 32.043,
+   "speechEnd": 34.061
+  },
+  "e6-12": {
+   "start": 156.741,
+   "end": 158.669,
+   "dur": 1.927,
+   "speechStart": 35.06,
+   "speechEnd": 36.827
+  },
+  "e6-13": {
+   "start": 159.069,
+   "end": 161.01,
+   "dur": 1.941,
+   "speechStart": 37.785,
+   "speechEnd": 39.565
+  },
+  "e6-14": {
+   "start": 161.41,
+   "end": 162.818,
+   "dur": 1.409,
+   "speechStart": 40.411,
+   "speechEnd": 41.66
+  },
+  "e6-15": {
+   "start": 163.218,
+   "end": 165.129,
+   "dur": 1.911,
+   "speechStart": 42.669,
+   "speechEnd": 44.42
+  },
+  "e6-16": {
+   "start": 165.529,
+   "end": 167.262,
+   "dur": 1.732,
+   "speechStart": 45.378,
+   "speechEnd": 47.05
   }
  },
  "phonemes": {

@@ -5,7 +5,7 @@
  "sampleRate": 22050,
  "channels": 1,
  "bitrateKbps": 32,
- "duration": 119.239,
+ "duration": 171.232,
  "gap": 0.4,
  "lead": 0.12,
  "tail": 0.25,
@@ -429,6 +429,286 @@
    "dur": 0.695,
    "speechStart": 40.355,
    "speechEnd": 41.0
+  },
+  "dug": {
+   "start": 119.639,
+   "end": 120.268,
+   "dur": 0.629,
+   "speechStart": 0.0,
+   "speechEnd": 0.499
+  },
+  "tug": {
+   "start": 120.668,
+   "end": 121.292,
+   "dur": 0.624,
+   "speechStart": 1.383,
+   "speechEnd": 1.877
+  },
+  "gun": {
+   "start": 121.692,
+   "end": 122.21,
+   "dur": 0.518,
+   "speechStart": 2.931,
+   "speechEnd": 3.319
+  },
+  "gut": {
+   "start": 122.61,
+   "end": 123.1,
+   "dur": 0.491,
+   "speechStart": 4.39,
+   "speechEnd": 4.751
+  },
+  "jut": {
+   "start": 123.5,
+   "end": 124.003,
+   "dur": 0.503,
+   "speechStart": 5.802,
+   "speechEnd": 6.175
+  },
+  "hub": {
+   "start": 124.403,
+   "end": 124.949,
+   "dur": 0.546,
+   "speechStart": 7.221,
+   "speechEnd": 7.637
+  },
+  "rub": {
+   "start": 125.349,
+   "end": 125.901,
+   "dur": 0.552,
+   "speechStart": 8.591,
+   "speechEnd": 9.013
+  },
+  "sum": {
+   "start": 126.301,
+   "end": 126.883,
+   "dur": 0.582,
+   "speechStart": 9.949,
+   "speechEnd": 10.4
+  },
+  "hum": {
+   "start": 127.283,
+   "end": 127.816,
+   "dur": 0.533,
+   "speechStart": 11.397,
+   "speechEnd": 11.8
+  },
+  "pug": {
+   "start": 128.216,
+   "end": 128.73,
+   "dur": 0.514,
+   "speechStart": 12.781,
+   "speechEnd": 13.166
+  },
+  "den": {
+   "start": 129.13,
+   "end": 129.672,
+   "dur": 0.542,
+   "speechStart": 14.219,
+   "speechEnd": 14.631
+  },
+  "bet": {
+   "start": 130.072,
+   "end": 130.552,
+   "dur": 0.48,
+   "speechStart": 15.636,
+   "speechEnd": 15.985
+  },
+  "led": {
+   "start": 130.952,
+   "end": 131.592,
+   "dur": 0.641,
+   "speechStart": 16.854,
+   "speechEnd": 17.365
+  },
+  "wed": {
+   "start": 131.992,
+   "end": 132.492,
+   "dur": 0.5,
+   "speechStart": 18.293,
+   "speechEnd": 18.662
+  },
+  "keg": {
+   "start": 132.892,
+   "end": 133.585,
+   "dur": 0.693,
+   "speechStart": 19.41,
+   "speechEnd": 19.973
+  },
+  "hem": {
+   "start": 133.985,
+   "end": 134.524,
+   "dur": 0.539,
+   "speechStart": 20.835,
+   "speechEnd": 21.244
+  },
+  "elf": {
+   "start": 134.924,
+   "end": 135.471,
+   "dur": 0.547,
+   "speechStart": 22.163,
+   "speechEnd": 22.581
+  },
+  "elk": {
+   "start": 135.871,
+   "end": 136.38,
+   "dur": 0.508,
+   "speechStart": 23.39,
+   "speechEnd": 23.769
+  },
+  "end": {
+   "start": 136.78,
+   "end": 137.31,
+   "dur": 0.53,
+   "speechStart": 24.638,
+   "speechEnd": 25.038
+  },
+  "did": {
+   "start": 137.71,
+   "end": 138.161,
+   "dur": 0.452,
+   "speechStart": 25.926,
+   "speechEnd": 26.248
+  },
+  "rid": {
+   "start": 138.561,
+   "end": 139.055,
+   "dur": 0.494,
+   "speechStart": 27.103,
+   "speechEnd": 27.467
+  },
+  "jig": {
+   "start": 139.455,
+   "end": 139.953,
+   "dur": 0.498,
+   "speechStart": 28.264,
+   "speechEnd": 28.632
+  },
+  "rig": {
+   "start": 140.353,
+   "end": 140.788,
+   "dur": 0.435,
+   "speechStart": 29.425,
+   "speechEnd": 29.81
+  },
+  "him": {
+   "start": 141.188,
+   "end": 141.739,
+   "dur": 0.55,
+   "speechStart": 0.0,
+   "speechEnd": 0.42
+  },
+  "rib": {
+   "start": 142.139,
+   "end": 142.76,
+   "dur": 0.621,
+   "speechStart": 1.264,
+   "speechEnd": 1.756
+  },
+  "lit": {
+   "start": 143.16,
+   "end": 143.803,
+   "dur": 0.644,
+   "speechStart": 2.461,
+   "speechEnd": 2.974
+  },
+  "hid": {
+   "start": 144.203,
+   "end": 144.812,
+   "dur": 0.608,
+   "speechStart": 3.608,
+   "speechEnd": 4.086
+  },
+  "bob": {
+   "start": 145.212,
+   "end": 145.813,
+   "dur": 0.602,
+   "speechStart": 4.747,
+   "speechEnd": 5.219
+  },
+  "cob": {
+   "start": 146.213,
+   "end": 146.964,
+   "dur": 0.751,
+   "speechStart": 5.716,
+   "speechEnd": 6.336
+  },
+  "mob": {
+   "start": 147.364,
+   "end": 148.009,
+   "dur": 0.644,
+   "speechStart": 6.906,
+   "speechEnd": 7.421
+  },
+  "cod": {
+   "start": 148.409,
+   "end": 148.962,
+   "dur": 0.553,
+   "speechStart": 8.059,
+   "speechEnd": 8.482
+  },
+  "bog": {
+   "start": 149.362,
+   "end": 149.879,
+   "dur": 0.518,
+   "speechStart": 9.251,
+   "speechEnd": 9.639
+  },
+  "lab": {
+   "start": 150.279,
+   "end": 150.924,
+   "dur": 0.645,
+   "speechStart": 10.335,
+   "speechEnd": 10.85
+  },
+  "cab": {
+   "start": 151.324,
+   "end": 152.05,
+   "dur": 0.726,
+   "speechStart": 11.424,
+   "speechEnd": 12.02
+  },
+  "pad": {
+   "start": 152.45,
+   "end": 153.088,
+   "dur": 0.639,
+   "speechStart": 12.606,
+   "speechEnd": 13.115
+  },
+  "lad": {
+   "start": 153.488,
+   "end": 154.048,
+   "dur": 0.56,
+   "speechStart": 13.718,
+   "speechEnd": 14.148
+  },
+  "had": {
+   "start": 154.448,
+   "end": 154.992,
+   "dur": 0.543,
+   "speechStart": 14.823,
+   "speechEnd": 15.237
+  },
+  "nag": {
+   "start": 155.392,
+   "end": 156.074,
+   "dur": 0.682,
+   "speechStart": 15.96,
+   "speechEnd": 16.512
+  },
+  "rag": {
+   "start": 156.474,
+   "end": 157.155,
+   "dur": 0.681,
+   "speechStart": 17.138,
+   "speechEnd": 17.689
+  },
+  "wag": {
+   "start": 157.555,
+   "end": 158.085,
+   "dur": 0.53,
+   "speechStart": 18.302,
+   "speechEnd": 18.703
   }
  },
  "order": {
@@ -492,7 +772,47 @@
    "rod",
    "jam",
    "yak",
-   "wax"
+   "wax",
+   "dug",
+   "tug",
+   "gun",
+   "gut",
+   "jut",
+   "hub",
+   "rub",
+   "sum",
+   "hum",
+   "pug",
+   "den",
+   "bet",
+   "led",
+   "wed",
+   "keg",
+   "hem",
+   "elf",
+   "elk",
+   "end",
+   "did",
+   "rid",
+   "jig",
+   "rig",
+   "him",
+   "rib",
+   "lit",
+   "hid",
+   "bob",
+   "cob",
+   "mob",
+   "cod",
+   "bog",
+   "lab",
+   "cab",
+   "pad",
+   "lad",
+   "had",
+   "nag",
+   "rag",
+   "wag"
   ],
   "extras": [
    "cat",
@@ -549,7 +869,13 @@
    "e2-7",
    "e2-8",
    "e2-9",
-   "e2-10"
+   "e2-10",
+   "e2-11",
+   "e2-12",
+   "e2-13",
+   "e2-14",
+   "e2-15",
+   "e2-16"
   ]
  },
  "extras": {
@@ -913,6 +1239,48 @@
    "dur": 1.35,
    "speechStart": 35.9,
    "speechEnd": 37.19
+  },
+  "e2-11": {
+   "start": 158.485,
+   "end": 160.242,
+   "dur": 1.757,
+   "speechStart": 19.396,
+   "speechEnd": 20.993
+  },
+  "e2-12": {
+   "start": 160.642,
+   "end": 162.383,
+   "dur": 1.741,
+   "speechStart": 21.762,
+   "speechEnd": 23.343
+  },
+  "e2-13": {
+   "start": 162.783,
+   "end": 164.574,
+   "dur": 1.791,
+   "speechStart": 24.086,
+   "speechEnd": 25.716
+  },
+  "e2-14": {
+   "start": 164.974,
+   "end": 166.791,
+   "dur": 1.817,
+   "speechStart": 26.368,
+   "speechEnd": 28.025
+  },
+  "e2-15": {
+   "start": 167.191,
+   "end": 168.95,
+   "dur": 1.759,
+   "speechStart": 28.774,
+   "speechEnd": 30.373
+  },
+  "e2-16": {
+   "start": 169.35,
+   "end": 170.982,
+   "dur": 1.632,
+   "speechStart": 31.138,
+   "speechEnd": 32.71
   }
  }
 }

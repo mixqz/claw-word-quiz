@@ -95,13 +95,13 @@ assert len(FIX43) == 43
 
 PROTECTED_SHA = {
     'en-audio-e0.js': 'b60eefe64844753596c970e4528b32823c91e66252cd74cc33971ed6834fa1c6',
-    'en-audio-e1.js': 'f132e42392e109d6452f1f1cafe8683efe75f0c5244a700fbbfe63480d3d755a',
-    'en-audio-e2.js': '5c979d27f49d842066f9188ef1cb4f9d054f62dfa7055060cfef6f785dff3298',
-    'en-audio-e3.js': 'd7e0e6229eadafa8e95b3535451ed03ae7e1c34f1ee6641e694eab6bb8d742c4',
+    'en-audio-e1.js': 'ebbb400ddb32ed9e8b6704fc782f50e376f8d4e1acfe1a8c3fdc148207307c39',
+    'en-audio-e2.js': 'db5a603a44981997504f563dedbd3d19a94f803dab30d4184374964278ad021f',
+    'en-audio-e3.js': '37f3ec0a8615ce47f552d69f68b83b41aeb1c6e3df0479a4a9fe006a2c23933f',
     'en-sprite-e0.mp3': '1cb4a466066aa517ad20e5cd650e6a722542c8dd906b67f52048a0a3e139d681',
-    'en-sprite-e1.mp3': '48a709016c4328b5c6887122e98b9518f4a87a23b128b9b888e1f457f1b69350',
-    'en-sprite-e2.mp3': 'd4a8ac576ae12f8b920591b7916cd1dedf131c30a124b7cfc28679f763e7c20d',
-    'en-sprite-e3.mp3': '9015038554f095f869a511bb45fd5bd4f2f573b3ab7e2f6ad630456943419644',
+    'en-sprite-e1.mp3': '4043a8f9c45d11ac76dbb5c6d76d0c3d2b5038526c0872c45a1aed33aa51537e',
+    'en-sprite-e2.mp3': '35c925e866e2fa20251dff4aa51e9f47474149a3c7a7a04a672705d995169fa2',
+    'en-sprite-e3.mp3': 'a7783ed2ad820b399aa2190d8d72afb5c2ddc063813b0c81b55b9e15df7a1273',
     'en-imgdata-e1.js': '5a58ec815f33dc24b3dd7c9326ad7173f4d69a1c074eefb36234b995bca69d5c',
     'en-imgdata-e23.js': '595b0fa376747d745468078f3493dac41592df951c01f1bd405d75bf1da794fe',
     'math-units.js': 'e045457e89aa437c0eeb023572e2a3f6a3ca5808473860e6f3a887ae10f62659',
@@ -331,17 +331,17 @@ def check_sprite(tag, stage, data, idx, mp3name, lo, hi, n_words, n_extras, n_ph
 # A. 스프라이트 무결성
 # ============================================================================
 print('\n=== A. AUDIO SPRITES E4/E5/E6/HW ===')
-s4, d4, n4 = check_sprite('A1', 'E4', E4, IDX4, 'en-sprite-e4.mp3', 250 * 1024, 560 * 1024, 60, 20, 5, 10)
-s5, d5, n5 = check_sprite('A2', 'E5', E5, IDX5, 'en-sprite-e5.mp3', 220 * 1024, 480 * 1024, 55, 11, 6, 10)
-s6, d6, n6 = check_sprite('A3', 'E6', E6, IDX6, 'en-sprite-e6.mp3', 240 * 1024, 520 * 1024, 74, 6, 15, 10)
+s4, d4, n4 = check_sprite('A1', 'E4', E4, IDX4, 'en-sprite-e4.mp3', 250 * 1024, 720 * 1024, 100, 20, 5, 16)
+s5, d5, n5 = check_sprite('A2', 'E5', E5, IDX5, 'en-sprite-e5.mp3', 220 * 1024, 720 * 1024, 95, 11, 6, 16)
+s6, d6, n6 = check_sprite('A3', 'E6', E6, IDX6, 'en-sprite-e6.mp3', 240 * 1024, 800 * 1024, 125, 6, 15, 16)
 sh, dh, nh = check_sprite('A4', 'HW', HW, IDXH, 'en-sprite-hw.mp3', 600 * 1024, 1200 * 1024, 220, 0, 0, 0)
-check('A5.1 E4 = 60 words + 20 extras + 10 sentences = 90 clips', n4 == 90 and d4 < 130, (n4, d4))
-check('A5.2 E5 = 55 words + 11 extras + 10 sentences = 76 clips', n5 == 76 and d5 < 120, (n5, d5))
-check('A5.3 E6 = 74 words + 6 extras + 10 sentences = 90 clips', n6 == 90 and d6 < 130, (n6, d6))
+check('A5.1 E4 = 100 words + 20 extras + 16 sentences = 136 clips', n4 == 136 and d4 < 190, (n4, d4))
+check('A5.2 E5 = 95 words + 11 extras + 16 sentences = 122 clips', n5 == 122 and d5 < 180, (n5, d5))
+check('A5.3 E6 = 125 words + 6 extras + 16 sentences = 147 clips', n6 == 147 and d6 < 200, (n6, d6))
 check('A5.4 HW = 220 heart word clips', nh == 220 and dh < 260, (nh, dh))
 for fn, sha in PROTECTED_SHA.items():
     got = hashlib.sha256(open(os.path.join(APP, fn), 'rb').read()).hexdigest()
-    check('A6 protected %s byte-identical to B-2 (%s…)' % (fn, sha[:8]), got == sha, got)
+    check('A6 protected %s byte-identical to B-4 baseline (%s…)' % (fn, sha[:8]), got == sha, got)
 mp3s = sorted(f for f in os.listdir(APP) if f.endswith('.mp3'))
 check('A7 exactly 8 stage sprites (e0..e6 + hw), no per-word mp3',
       mp3s == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3',
@@ -352,10 +352,10 @@ check('A9 no data:audio payloads (real mp3 files)',
       all('data:audio' not in x for x in (HTML, E4_JS, E5_JS, E6_JS, HW_JS)))
 total_sprite = s4 + s5 + s6 + sh
 print('  new sprites: e4 %d B / %.2fs · e5 %d B / %.2fs · e6 %d B / %.2fs · hw %d B / %.2fs' % (s4, d4, s5, d5, s6, d6, sh, dh))
-check('A10 4 new sprites together under 2.2MB', total_sprite < 2200 * 1024, total_sprite)
-check('A11 E1 data untouched: 30 words / 8 phonemes / 5 sentences / 27 pairs / duration 48.285',
-      len(E1['words']) == 30 and len(E1['phonemes']) == 8 and len(E1['sentences']) == 5 and len(E1['pairs']) == 27
-      and abs(E1['duration'] - 48.285) < 1e-9)
+check('A10 4 sprites e4/e5/e6/hw together under 3.0MB (B-4 appended)', total_sprite < 3000 * 1024, total_sprite)
+check('A11 E1 expanded in B-4: 70 words / 8 phonemes / 11 sentences / 75 pairs / duration 102.632',
+      len(E1['words']) == 70 and len(E1['phonemes']) == 8 and len(E1['sentences']) == 11 and len(E1['pairs']) == 75
+      and abs(E1['duration'] - 102.632) < 1e-9)
 
 # ============================================================================
 # B/C/D. E4 · E5 · E6 데이터
@@ -484,8 +484,8 @@ def validate_stage(tag, data, expect_words, expect_patterns, expect_pairs, expec
             phb.append(k + ':time')
     check('%s.14 every phoneme has IPA/hint/desc/cue/cueKo/cue-span/skill/audio' % tag, not phb, phb)
     sents = data['sentences']
-    check('%s.15 10 sentences with ids %s-1…%s-10' % (tag, sl, sl),
-          len(sents) == 10 and [s['id'] for s in sents] == ['%s-%d' % (sl, i) for i in range(1, 11)])
+    check('%s.15 16 sentences with ids %s-1…%s-16' % (tag, sl, sl),
+          len(sents) == 16 and [s['id'] for s in sents] == ['%s-%d' % (sl, i) for i in range(1, 17)])
     sb = []
     for s in sents:
         toks = s['text'].replace('.', '').split(' ')
@@ -521,8 +521,8 @@ SIGHT5 = SIGHT4 | {'I'}
 SIGHT6 = SIGHT5 | {'with', 'I'}
 
 print('\n=== B. E4 DATA — MAGIC E (60 words) ===')
-all4 = validate_stage('B', E4, 60, {'a_e': 21, 'i_e': 16, 'o_e': 13, 'u_e': 8, 'e_e': 2},
-                      (54, 108, 20), {'magic': 20, 'minimal': 29, 'contrast': 5}, 5, prev_all, SIGHT4,
+all4 = validate_stage('B', E4, 100, {'a_e': 33, 'i_e': 28, 'o_e': 22, 'u_e': 14, 'e_e': 3},
+                      (79, 158, 20), {'magic': 20, 'minimal': 53, 'contrast': 6}, 5, prev_all, SIGHT4,
                       [('cap', 'cape'), ('tap', 'tape'), ('can', 'cane'), ('mad', 'made'), ('man', 'mane'), ('plan', 'plane'),
                        ('pin', 'pine'), ('kit', 'kite'), ('bit', 'bite'), ('hid', 'hide'), ('fin', 'fine'), ('hop', 'hope'),
                        ('rob', 'robe'), ('not', 'note'), ('rod', 'rode'), ('tub', 'tube'), ('cub', 'cube'), ('cut', 'cute'),
@@ -539,8 +539,8 @@ check('B.22 E4 paired magic rule mentions short vowel and long vowel e.g. cap/ca
       any(p['kind'] == 'magic' and p['a'] == 'cap' and '/æ/' in p['rule'] and '/eɪ/' in p['rule'] and 'e는 소리가 없어요' in p['rule'] for p in E4['pairs']))
 
 print('\n=== C. E5 DATA — R-CONTROLLED (55 words) ===')
-all5 = validate_stage('C', E5, 55, {'ar': 18, 'or': 12, 'ore': 4, 'er': 6, 'ir': 7, 'ur': 8},
-                      (45, 90, 11), {'minimal': 19, 'contrast': 26}, 6, prev_all | set(E4['words']) | set(E4['extras']), SIGHT5,
+all5 = validate_stage('C', E5, 95, {'ar': 27, 'or': 19, 'ore': 10, 'er': 10, 'ir': 15, 'ur': 14},
+                      (83, 166, 11), {'minimal': 46, 'contrast': 37}, 6, prev_all | set(E4['words']) | set(E4['extras']), SIGHT5,
                       [('car', 'cat'), ('barn', 'ban'), ('fork', 'fox'), ('corn', 'cone'), ('bird', 'bed'), ('burn', 'bun'),
                        ('turn', 'ten'), ('farm', 'fan'), ('park', 'pack'), ('star', 'stir'), ('fur', 'for'), ('card', 'cord'),
                        ('farm', 'form'), ('short', 'shirt'), ('part', 'port'), ('skirt', 'shirt'), ('nurse', 'purse')])
@@ -552,10 +552,10 @@ check('C.21 E5 r-guide: er/ir/ur share /ɜr/ and explain; patternKind r for all'
       and all(E5['patternKind'][k] == 'r' for k in ('ar', 'or', 'ore', 'er', 'ir', 'ur')))
 
 print('\n=== D. E6 DATA — VOWEL TEAMS · DIPHTHONGS · SILENT LETTERS (74 words) ===')
-all6 = validate_stage('D', E6, 74, {'ee': 6, 'ea': 6, 'ou': 5, 'ai': 4, 'ay': 4, 'oa': 4, 'ow_o': 4, 'oo_l': 4, 'ow_a': 4,
-                                    'aw': 4, 'igh': 4, 'oo_s': 3, 'oi': 3, 'oy': 3, 'ue': 3, 'kn': 3, 'mb': 3, 'au': 2,
-                                    'ew': 2, 'wr': 2, 'ui': 1},
-                      (48, 96, 6), {'minimal': 16, 'contrast': 32}, 15,
+all6 = validate_stage('D', E6, 125, {'ee': 11, 'ea': 11, 'ou': 9, 'ai': 9, 'ay': 7, 'oa': 7, 'ow_o': 7, 'oo_l': 7, 'ow_a': 7,
+                                    'aw': 6, 'igh': 8, 'oo_s': 5, 'oi': 4, 'oy': 3, 'ue': 4, 'kn': 5, 'mb': 4, 'au': 3,
+                                    'ew': 4, 'wr': 3, 'ui': 1},
+                      (90, 180, 6), {'minimal': 47, 'contrast': 43}, 15,
                       prev_all | set(E4['words']) | set(E4['extras']) | set(E5['words']) | set(E5['extras']), SIGHT6,
                       [('ship', 'sheep'), ('sheep', 'sleep'), ('feet', 'foot'), ('tea', 'sea'), ('read', 'red'), ('rain', 'train'),
                        ('play', 'tray'), ('boat', 'cot'), ('snow', 'show'), ('book', 'look'), ('look', 'lock'), ('house', 'mouse'),
@@ -570,8 +570,8 @@ check('D.21 silent letters kn/wr/mb are patternKind silent and desc says the let
 check('D.22 E6 team guide covers ee ea ai ay oa ow_o ow_a oo_l oo_s ou oi oy au aw ew ue ui igh (IPA+desc)',
       all(E6['patternGuide'].get(k, {}).get('ipa') and E6['patternGuide'].get(k, {}).get('desc')
           for k in ('ee', 'ea', 'ai', 'ay', 'oa', 'ow_o', 'ow_a', 'oo_l', 'oo_s', 'ou', 'oi', 'oy', 'au', 'aw', 'ew', 'ue', 'ui', 'igh')))
-check('D.23 total English phonics words = 339 (E1 30 + E2 60 + E3 60 + E4 60 + E5 55 + E6 74)',
-      len(E1['words']) + len(E2['words']) + len(E3['words']) + len(E4['words']) + len(E5['words']) + len(E6['words']) == 339)
+check('D.23 total English phonics words = 600 (E1 70 + E2 100 + E3 110 + E4 100 + E5 95 + E6 125)',
+      len(E1['words']) + len(E2['words']) + len(E3['words']) + len(E4['words']) + len(E5['words']) + len(E6['words']) == 600)
 
 print('\n=== E. DOLCH 220 HEART WORDS ===')
 hw_id = HW['file']
@@ -694,7 +694,7 @@ runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in runtime_files
 print('  app files: %d (incl. docs %d) · runtime bundle: %d bytes (%.2f MB) · new sprites %.2f MB' % (
     len(app_files), len([f for f in app_files if f.startswith('docs/')]), runtime_bytes, runtime_bytes / 1024 / 1024, total_sprite / 1024 / 1024))
 check('G1.7 total mini-app folder file count well under 80', len(app_files) < 70, len(app_files))
-check('G1.8 runtime bundle under 8.0 MB (index+data+images+8 sprites)', runtime_bytes < int(8.0 * 1024 * 1024), runtime_bytes)
+check('G1.8 runtime bundle under 11.0 MB (index+data+images+8 sprites)', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
 check('G1.9 only the 8 stage sprites are mp3', sorted(f for f in app_files if f.endswith('.mp3')) == mp3s)
 check('G1.10 index has no <video> and no external script src', '<video' not in HTML and 'src="http' not in HTML)
 check('G1.11 script order: e0→e1→e2→e3→e4→e5→e6→hw→imgdata-e1→e23→e456 after math-engine, before inline',
@@ -717,9 +717,9 @@ check('H1.1 load with Maxi 43 keys: zero localStorage writes, byte-identical', p
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
 check('H1.2 English home loads with zero writes and hub hidden', p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True and p.js('__writeLog()') == '[]')
 head = p.js('__text("#en-head")')
-check('H1.3 head: E0~E6 + 하트워드 · 339단어 · counts incl 하트워드 220 · 소리·글자 64 · 쌍 292 · 문장 55',
-      'E0~E6 + 하트워드 · 339단어' in head and '하트워드 220' in head and '소리·글자 64' in head and '최소대립쌍 292쌍' in head and '문장 55' in head
-      and 'E4 60' in head and 'E5 55' in head and 'E6 74' in head, head)
+check('H1.3 head: E0~E6 + 하트워드 · 600단어 · counts incl 하트워드 220 · 소리·글자 64 · 쌍 528 · 문장 91',
+      'E0~E6 + 하트워드 · 600단어' in head and '하트워드 220' in head and '소리·글자 64' in head and '최소대립쌍 528쌍' in head and '문장 91' in head
+      and 'E4 100' in head and 'E5 95' in head and 'E6 125' in head, head)
 stages_txt = p.jsj('__texts("#en-stages .en-stage-card")')
 check('H1.4 stage picker shows 7 unlocked stages E0–E6 (E1 default selected)',
       len(stages_txt) == 7 and all(p.js('!!__q("#en-stages [data-en-stage=\\"%s\\"]")' % s) for s in ('E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'))
@@ -747,21 +747,21 @@ check('H1.8 tapping a browse word plays its HW sprite clip (said → en-sprite-h
       and p.js('CWQ_TEST.enLastPlay().stage') == 'HW' and p.js('__writeLog()') == '[]', pls[-1:])
 p.js('__click("#en-stages [data-en-stage=\\"E4\\"]")')
 modes_e4 = p.jsj('__texts("#en-modes .en-mode")')
-check('H1.9 tap E4: 3 activities (음소 5 · 60단어 최소대립쌍 54쌍 · 10문장), sprite en-sprite-e4.mp3, zero writes',
+check('H1.9 tap E4: 3 activities (음소 5 · 100단어 최소대립쌍 79쌍 · 16문장), sprite en-sprite-e4.mp3, zero writes',
       p.js('__enState().enStage') == 'E4' and len(modes_e4) == 3 and '음소 5' in modes_e4[0]
-      and '단어 듣기' in modes_e4[1] and '60단어' in modes_e4[1] and '최소대립쌍 54쌍' in modes_e4[1]
-      and '짧은 문장' in modes_e4[2] and '10문장' in modes_e4[2] and p.js('__audioSrc()') == 'en-sprite-e4.mp3'
+      and '단어 듣기' in modes_e4[1] and '100단어' in modes_e4[1] and '최소대립쌍 79쌍' in modes_e4[1]
+      and '짧은 문장' in modes_e4[2] and '16문장' in modes_e4[2] and p.js('__audioSrc()') == 'en-sprite-e4.mp3'
       and p.js('__writeLog()') == '[]', modes_e4)
 p.js('__click("#en-stages [data-en-stage=\\"E5\\"]")')
 modes_e5 = p.jsj('__texts("#en-modes .en-mode")')
-check('H1.10 tap E5: 3 activities (음소 6 · 55단어 최소대립쌍 45쌍 · 10문장), sprite en-sprite-e5.mp3',
-      p.js('__enState().enStage') == 'E5' and '음소 6' in modes_e5[0] and '55단어' in modes_e5[1] and '최소대립쌍 45쌍' in modes_e5[1]
-      and '10문장' in modes_e5[2] and p.js('__audioSrc()') == 'en-sprite-e5.mp3', modes_e5)
+check('H1.10 tap E5: 3 activities (음소 6 · 95단어 최소대립쌍 83쌍 · 16문장), sprite en-sprite-e5.mp3',
+      p.js('__enState().enStage') == 'E5' and '음소 6' in modes_e5[0] and '95단어' in modes_e5[1] and '최소대립쌍 83쌍' in modes_e5[1]
+      and '16문장' in modes_e5[2] and p.js('__audioSrc()') == 'en-sprite-e5.mp3', modes_e5)
 p.js('__click("#en-stages [data-en-stage=\\"E6\\"]")')
 modes_e6 = p.jsj('__texts("#en-modes .en-mode")')
-check('H1.11 tap E6: 3 activities (음소 15 · 74단어 최소대립쌍 48쌍 · 10문장), sprite en-sprite-e6.mp3',
-      p.js('__enState().enStage') == 'E6' and '음소 15' in modes_e6[0] and '74단어' in modes_e6[1] and '최소대립쌍 48쌍' in modes_e6[1]
-      and '10문장' in modes_e6[2] and p.js('__audioSrc()') == 'en-sprite-e6.mp3', modes_e6)
+check('H1.11 tap E6: 3 activities (음소 15 · 125단어 최소대립쌍 90쌍 · 16문장), sprite en-sprite-e6.mp3',
+      p.js('__enState().enStage') == 'E6' and '음소 15' in modes_e6[0] and '125단어' in modes_e6[1] and '최소대립쌍 90쌍' in modes_e6[1]
+      and '16문장' in modes_e6[2] and p.js('__audioSrc()') == 'en-sprite-e6.mp3', modes_e6)
 
 # ============================================================================
 # I. E4 활동
@@ -821,8 +821,8 @@ p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
 p.js('__click("#en-start-sent")')
 sq4 = p.jsj('__enState().enRound.qs')
-check('I1.8 E4 짧은 문장: all 10 E4 sentences, chip E4 문장, auto-play E4 sentence clip',
-      len(sq4) == 10 and {q['sid'] for q in sq4} == {s['id'] for s in E4['sentences']}
+check('I1.8 E4 짧은 문장: 10 of the 16 E4 sentences, chip E4 문장, auto-play E4 sentence clip',
+      len(sq4) == 10 and len({q['sid'] for q in sq4}) == 10 and {q['sid'] for q in sq4} <= {s['id'] for s in E4['sentences']}
       and p.js('__byId("en-play-chip").textContent') == 'E4 문장'
       and p.js('CWQ_TEST.enLastPlay().word') == 'sent:' + sq4[0]['sid'] and p.jsj('__plays()')[-1][2] == 'en-sprite-e4.mp3')
 for i in range(10):
@@ -882,7 +882,7 @@ p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
 p.js('__click("#en-start-sent")')
 sq5 = p.jsj('__enState().enRound.qs')
-check('J1.7 E5 짧은 문장: all 10 E5 sentences, chip E5 문장, sprite e5', len(sq5) == 10 and {q['sid'] for q in sq5} == {s['id'] for s in E5['sentences']}
+check('J1.7 E5 짧은 문장: 10 of the 16 E5 sentences, chip E5 문장, sprite e5', len(sq5) == 10 and len({q['sid'] for q in sq5}) == 10 and {q['sid'] for q in sq5} <= {s['id'] for s in E5['sentences']}
       and p.js('__byId("en-play-chip").textContent') == 'E5 문장' and p.jsj('__plays()')[-1][2] == 'en-sprite-e5.mp3')
 for i in range(10):
     p.js('__enPickQ(__enQ(), true); __enNext()')
@@ -941,7 +941,7 @@ p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
 p.js('__click("#en-start-sent")')
 sq6 = p.jsj('__enState().enRound.qs')
-check('K1.7 E6 짧은 문장: all 10 E6 sentences, chip E6 문장, sprite e6', len(sq6) == 10 and {q['sid'] for q in sq6} == {s['id'] for s in E6['sentences']}
+check('K1.7 E6 짧은 문장: 10 of the 16 E6 sentences, chip E6 문장, sprite e6', len(sq6) == 10 and len({q['sid'] for q in sq6}) == 10 and {q['sid'] for q in sq6} <= {s['id'] for s in E6['sentences']}
       and p.js('__byId("en-play-chip").textContent') == 'E6 문장' and p.jsj('__plays()')[-1][2] == 'en-sprite-e6.mp3')
 for i in range(10):
     p.js('__enPickQ(__enQ(), true); __enNext()')
@@ -1164,13 +1164,13 @@ pN = Page(seedN)
 pN.js('__click(".dock-btn[data-tab=\\"records\\"]")')
 enTxt = pN.js('__text("#en-records-block")')
 mastered_seed = 2 + sum(1 for k in FIX43 if k.startswith('cwen_card_') and json.loads(FIX43[k]).get('box') == 5)
-check('N1.1 records summary: 8트랙 카드 704개(알파벳 26 · E1 43 · E2 88 · E3 82 · E4 75 · E5 71 · E6 99 · 하트 220) · 마스터 %d개' % mastered_seed,
-      '8트랙 카드 704개(알파벳 26 · E1 43 · E2 88 · E3 82 · E4 75 · E5 71 · E6 99 · 하트 220)' in enTxt and ('%d개를 마스터' % mastered_seed) in enTxt, enTxt[:220])
+check('N1.1 records summary: 8트랙 카드 1001개(알파벳 26 · E1 89 · E2 134 · E3 138 · E4 121 · E5 117 · E6 156 · 하트 220) · 마스터 %d개' % mastered_seed,
+      '8트랙 카드 1001개(알파벳 26 · E1 89 · E2 134 · E3 138 · E4 121 · E5 117 · E6 156 · 하트 220)' in enTxt and ('%d개를 마스터' % mastered_seed) in enTxt, enTxt[:220])
 rows = pN.jsj('__texts("#en-records-block .en-stage-row")')
-check('N1.2 per-track mastery rows = 8: E0 0/26 · E1 0/43 · E2 0/88 · E3 0/82 · E4 1/75 · E5 1/71 · E6 0/99 · ♥ 0/220',
-      len(rows) == 8 and '0 / 26 (0%)' in rows[0] and '0 / 43 (0%)' in rows[1] and '0 / 88 (0%)' in rows[2]
-      and '0 / 82 (0%)' in rows[3] and '1 / 75 (1%)' in rows[4] and '1 / 71 (1%)' in rows[5]
-      and '0 / 99 (0%)' in rows[6] and '0 / 220 (0%)' in rows[7], rows)
+check('N1.2 per-track mastery rows = 8: E0 0/26 · E1 0/89 · E2 0/134 · E3 0/138 · E4 1/121 · E5 1/117 · E6 0/156 · ♥ 0/220',
+      len(rows) == 8 and '0 / 26 (0%)' in rows[0] and '0 / 89 (0%)' in rows[1] and '0 / 134 (0%)' in rows[2]
+      and '0 / 138 (0%)' in rows[3] and '1 / 121 (1%)' in rows[4] and '1 / 117 (1%)' in rows[5]
+      and '0 / 156 (0%)' in rows[6] and '0 / 220 (0%)' in rows[7], rows)
 weak = pN.jsj('__texts("#en-records-block .en-weak-name")')
 check('N1.3 weak skill TOP 2 uses new stage labels: c ↔ b (0%, E4 consonant) then a_e 매직 E (25%, E4 magic)',
       len(weak) == 2 and 'c ↔ b' in weak[0] and '0%' in weak[0] and 'a_e 매직 E' in weak[1] and '25%' in weak[1], weak)
@@ -1246,8 +1246,8 @@ check('O2.3 Korean round finishes; English cwen_* keys untouched by Korean round
       pO.js('__byId("screen-result").hidden') is False and all(rawO2[k] == rawB[k] for k in rawB if k.startswith('cwen_'))
       and any(v.get('sub') == 'ko' for k, v in stO2.items() if k.startswith('cwq_history_') and k not in rawB))
 pO.js('__click(".dock-btn[data-tab=\\"records\\"]")')
-check('O2.4 records: English block shows 5 rounds (1 existing + 4 new) · 8트랙 카드 704개',
-      pO.js('__qa("#en-records-block .en-hist-row").length') == 5 and '8트랙 카드 704개' in pO.js('__text("#en-records-block")'), (pO.js('__qa("#en-records-block .en-hist-row").length'), pO.js('__text("#en-records-block")')[:200]))
+check('O2.4 records: English block shows 5 rounds (1 existing + 4 new) · 8트랙 카드 1001개',
+      pO.js('__qa("#en-records-block .en-hist-row").length') == 5 and '8트랙 카드 1001개' in pO.js('__text("#en-records-block")'), (pO.js('__qa("#en-records-block .en-hist-row").length'), pO.js('__text("#en-records-block")')[:200]))
 pO.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('O2.5 Korean dex tab still renders 1,000 words (120 first page)', pO.js('__qa("#view-dex .dex-tile").length') == 120)
 pO.js('__click(".dock-btn[data-tab=\\"today\\"]"); __click(".subject-card[data-subject=\\"ma\\"]")')

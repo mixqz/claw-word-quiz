@@ -5,7 +5,7 @@
  "sampleRate": 22050,
  "channels": 1,
  "bitrateKbps": 32,
- "duration": 99.895,
+ "duration": 152.159,
  "gap": 0.4,
  "lead": 0.12,
  "tail": 0.25,
@@ -429,6 +429,286 @@
    "dur": 0.517,
    "speechStart": 40.323,
    "speechEnd": 40.79
+  },
+  "came": {
+   "start": 100.295,
+   "end": 100.938,
+   "dur": 0.643,
+   "speechStart": 0.0,
+   "speechEnd": 0.513
+  },
+  "same": {
+   "start": 101.338,
+   "end": 102.062,
+   "dur": 0.724,
+   "speechStart": 1.266,
+   "speechEnd": 1.86
+  },
+  "fame": {
+   "start": 102.462,
+   "end": 103.241,
+   "dur": 0.779,
+   "speechStart": 2.56,
+   "speechEnd": 3.209
+  },
+  "tame": {
+   "start": 103.641,
+   "end": 104.443,
+   "dur": 0.802,
+   "speechStart": 3.942,
+   "speechEnd": 4.613
+  },
+  "date": {
+   "start": 104.843,
+   "end": 105.5,
+   "dur": 0.657,
+   "speechStart": 5.336,
+   "speechEnd": 5.864
+  },
+  "hate": {
+   "start": 105.9,
+   "end": 106.496,
+   "dur": 0.596,
+   "speechStart": 6.604,
+   "speechEnd": 7.07
+  },
+  "mate": {
+   "start": 106.896,
+   "end": 107.498,
+   "dur": 0.602,
+   "speechStart": 7.884,
+   "speechEnd": 8.356
+  },
+  "gave": {
+   "start": 107.898,
+   "end": 108.622,
+   "dur": 0.723,
+   "speechStart": 9.124,
+   "speechEnd": 9.717
+  },
+  "cave": {
+   "start": 109.022,
+   "end": 109.664,
+   "dur": 0.643,
+   "speechStart": 10.422,
+   "speechEnd": 10.934
+  },
+  "case": {
+   "start": 110.064,
+   "end": 110.864,
+   "dur": 0.8,
+   "speechStart": 11.612,
+   "speechEnd": 12.282
+  },
+  "vase": {
+   "start": 111.264,
+   "end": 111.911,
+   "dur": 0.646,
+   "speechStart": 13.041,
+   "speechEnd": 13.557
+  },
+  "maze": {
+   "start": 112.311,
+   "end": 113.006,
+   "dur": 0.696,
+   "speechStart": 14.335,
+   "speechEnd": 14.901
+  },
+  "dive": {
+   "start": 113.406,
+   "end": 114.109,
+   "dur": 0.703,
+   "speechStart": 15.73,
+   "speechEnd": 16.302
+  },
+  "hive": {
+   "start": 114.509,
+   "end": 115.126,
+   "dur": 0.617,
+   "speechStart": 17.054,
+   "speechEnd": 17.542
+  },
+  "mine": {
+   "start": 115.526,
+   "end": 116.191,
+   "dur": 0.665,
+   "speechStart": 18.368,
+   "speechEnd": 18.904
+  },
+  "ripe": {
+   "start": 116.591,
+   "end": 117.167,
+   "dur": 0.576,
+   "speechStart": 19.689,
+   "speechEnd": 20.135
+  },
+  "pipe": {
+   "start": 117.567,
+   "end": 118.114,
+   "dur": 0.547,
+   "speechStart": 20.885,
+   "speechEnd": 21.302
+  },
+  "wipe": {
+   "start": 118.514,
+   "end": 119.088,
+   "dur": 0.573,
+   "speechStart": 22.018,
+   "speechEnd": 22.462
+  },
+  "pile": {
+   "start": 119.488,
+   "end": 120.095,
+   "dur": 0.607,
+   "speechStart": 23.236,
+   "speechEnd": 23.713
+  },
+  "mile": {
+   "start": 120.495,
+   "end": 121.044,
+   "dur": 0.549,
+   "speechStart": 24.475,
+   "speechEnd": 24.894
+  },
+  "mice": {
+   "start": 121.444,
+   "end": 122.087,
+   "dur": 0.643,
+   "speechStart": 25.694,
+   "speechEnd": 26.207
+  },
+  "nice": {
+   "start": 122.487,
+   "end": 123.086,
+   "dur": 0.599,
+   "speechStart": 26.938,
+   "speechEnd": 27.407
+  },
+  "white": {
+   "start": 123.486,
+   "end": 124.044,
+   "dur": 0.558,
+   "speechStart": 28.149,
+   "speechEnd": 28.577
+  },
+  "while": {
+   "start": 124.444,
+   "end": 125.003,
+   "dur": 0.559,
+   "speechStart": 29.276,
+   "speechEnd": 29.704
+  },
+  "joke": {
+   "start": 125.403,
+   "end": 125.977,
+   "dur": 0.574,
+   "speechStart": 30.499,
+   "speechEnd": 30.943
+  },
+  "woke": {
+   "start": 126.377,
+   "end": 126.951,
+   "dur": 0.574,
+   "speechStart": 31.704,
+   "speechEnd": 32.148
+  },
+  "poke": {
+   "start": 127.351,
+   "end": 127.886,
+   "dur": 0.536,
+   "speechStart": 32.885,
+   "speechEnd": 33.291
+  },
+  "stone": {
+   "start": 128.286,
+   "end": 129.027,
+   "dur": 0.74,
+   "speechStart": 34.016,
+   "speechEnd": 34.626
+  },
+  "stove": {
+   "start": 129.427,
+   "end": 130.161,
+   "dur": 0.734,
+   "speechStart": 35.312,
+   "speechEnd": 35.917
+  },
+  "smoke": {
+   "start": 130.561,
+   "end": 131.257,
+   "dur": 0.696,
+   "speechStart": 36.581,
+   "speechEnd": 37.147
+  },
+  "spoke": {
+   "start": 131.657,
+   "end": 132.384,
+   "dur": 0.727,
+   "speechStart": 37.734,
+   "speechEnd": 38.331
+  },
+  "those": {
+   "start": 132.784,
+   "end": 133.482,
+   "dur": 0.698,
+   "speechStart": 39.1,
+   "speechEnd": 39.668
+  },
+  "chose": {
+   "start": 133.882,
+   "end": 134.533,
+   "dur": 0.65,
+   "speechStart": 40.382,
+   "speechEnd": 40.902
+  },
+  "June": {
+   "start": 134.933,
+   "end": 135.506,
+   "dur": 0.573,
+   "speechStart": 41.66,
+   "speechEnd": 42.104
+  },
+  "dune": {
+   "start": 135.906,
+   "end": 136.477,
+   "dur": 0.571,
+   "speechStart": 42.843,
+   "speechEnd": 43.284
+  },
+  "fume": {
+   "start": 136.877,
+   "end": 137.456,
+   "dur": 0.579,
+   "speechStart": 44.023,
+   "speechEnd": 44.472
+  },
+  "rule": {
+   "start": 137.856,
+   "end": 138.403,
+   "dur": 0.547,
+   "speechStart": 45.208,
+   "speechEnd": 45.625
+  },
+  "rude": {
+   "start": 138.803,
+   "end": 139.37,
+   "dur": 0.568,
+   "speechStart": 46.374,
+   "speechEnd": 46.812
+  },
+  "fuse": {
+   "start": 139.77,
+   "end": 140.444,
+   "dur": 0.674,
+   "speechStart": 47.527,
+   "speechEnd": 48.071
+  },
+  "theme": {
+   "start": 140.844,
+   "end": 141.427,
+   "dur": 0.583,
+   "speechStart": 48.783,
+   "speechEnd": 49.236
   }
  },
  "order": {
@@ -492,7 +772,47 @@
    "huge",
    "use",
    "these",
-   "eve"
+   "eve",
+   "came",
+   "same",
+   "fame",
+   "tame",
+   "date",
+   "hate",
+   "mate",
+   "gave",
+   "cave",
+   "case",
+   "vase",
+   "maze",
+   "dive",
+   "hive",
+   "mine",
+   "ripe",
+   "pipe",
+   "wipe",
+   "pile",
+   "mile",
+   "mice",
+   "nice",
+   "white",
+   "while",
+   "joke",
+   "woke",
+   "poke",
+   "stone",
+   "stove",
+   "smoke",
+   "spoke",
+   "those",
+   "chose",
+   "June",
+   "dune",
+   "fume",
+   "rule",
+   "rude",
+   "fuse",
+   "theme"
   ],
   "extras": [
    "cap",
@@ -526,7 +846,13 @@
    "e4-7",
    "e4-8",
    "e4-9",
-   "e4-10"
+   "e4-10",
+   "e4-11",
+   "e4-12",
+   "e4-13",
+   "e4-14",
+   "e4-15",
+   "e4-16"
   ],
   "phonemes": [
    "a_e",
@@ -748,6 +1074,48 @@
    "dur": 1.525,
    "speechStart": 39.845,
    "speechEnd": 41.31
+  },
+  "e4-11": {
+   "start": 141.827,
+   "end": 143.242,
+   "dur": 1.415,
+   "speechStart": 50.028,
+   "speechEnd": 51.283
+  },
+  "e4-12": {
+   "start": 143.642,
+   "end": 144.843,
+   "dur": 1.2,
+   "speechStart": 52.274,
+   "speechEnd": 53.314
+  },
+  "e4-13": {
+   "start": 145.243,
+   "end": 147.037,
+   "dur": 1.794,
+   "speechStart": 54.174,
+   "speechEnd": 55.808
+  },
+  "e4-14": {
+   "start": 147.437,
+   "end": 148.885,
+   "dur": 1.449,
+   "speechStart": 56.648,
+   "speechEnd": 57.937
+  },
+  "e4-15": {
+   "start": 149.285,
+   "end": 150.548,
+   "dur": 1.262,
+   "speechStart": 58.819,
+   "speechEnd": 59.921
+  },
+  "e4-16": {
+   "start": 150.948,
+   "end": 151.909,
+   "dur": 0.962,
+   "speechStart": 60.748,
+   "speechEnd": 61.65
   }
  },
  "phonemes": {

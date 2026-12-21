@@ -493,11 +493,11 @@ check('D1.2 storage is byte-identical to the 14-key fixture after load', raw0 ==
 check('D1.3 hub landing visible by default (subject null), ko/ma panels hidden',
       p.js('__byId("hub-home").hidden') is False and p.js('__byId("ko-home").hidden') is True and p.js('__byId("ma-home").hidden') is True)
 check('D1.4 3 subject cards (국어/수학/영어)', p.js('__qa("#subject-grid .subject-card").length') == 3)
-check('D1.5 Korean/math hub cards live; English card is now the live E0~E6 + 하트워드 (339단어) stage (Phase B-3)',
+check('D1.5 Korean/math hub cards live; English card is now the live E0~E6 + 하트워드 (600단어) stage (Phase B-4)',
       p.js('!!__q(".subject-card[data-subject=\\"ko\\"]") && !!__q(".subject-card[data-subject=\\"ma\\"]")')
       and p.js('!!__q("button.subject-card[data-subject=\\"en\\"]")')
       and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None
-      and 'E0~E6 + 하트워드 · 339단어' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
+      and 'E0~E6 + 하트워드 · 600단어' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
 en_live = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip.is-live")')
 check('D1.6 English card previews E0~E6 (7 chips; all 7 live in Phase B-3) without broken links (no <a>)',

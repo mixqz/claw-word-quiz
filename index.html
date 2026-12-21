@@ -5621,7 +5621,7 @@ button.subject-card:active{
           '<span class="subject-glyph glyph-en" aria-hidden="true">Aa</span>' +
           '<span class="subject-info">' +
             '<span class="subject-top"><span class="subject-name">영어</span><span class="subject-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
-            '<span class="subject-desc">E0~E6 + 하트워드 · 339단어 — 파닉스 완주!</span>' +
+            '<span class="subject-desc">E0~E6 + 하트워드 · 600단어 — 파닉스 완주!</span>' +
             '<span class="en-row">' + enHtml + '</span>' +
             '<span class="subject-meta">단어 ' + (enAllH ? enAllH.words : enWordsN) + '개 · 하트워드 ' + (enAllH ? enAllH.hw : 0) + '개 · 쌍 ' + (enAllH ? enAllH.pairs : 0) + '개 · 소리·글자 ' + (enAllH ? enAllH.phonemes : 0) + '개 · 알파벳 ' + (enAllH ? enAllH.letters : 0) + '글자 · 문장 ' + (enAllH ? enAllH.sentences : 0) + '개' + (enStatsV && enStatsV.answered ? (' · ' + enStatsV.rounds + '판 ' + Math.round(enStatsV.correct / enStatsV.answered * 100) + '%') : ' · 아직 시작 전') + (enDueH > 0 ? (' · 복습 ' + enDueH + '개') : '') + '</span>' +
           '</span>' +
@@ -6325,8 +6325,8 @@ button.subject-card:active{
   }
 
   /* ======================================================================
-     Phase B-3 — 영어 파닉스 E0~E6 + Dolch 220 하트워드 (완주)
-     - E0 알파벳 26글자 · E1 CVC 30단어 · E2 u·e 60단어 · E3 이중자음 60단어 · E4 매직 E 60단어 · E5 R-조절 55단어 · E6 모음팀·묵음 74단어
+     Phase B-4 — 영어 파닉스 E0~E6 · 600단어 + Dolch 220 하트워드 (보강 완료)
+     - E0 알파벳 26글자 · E1 CVC 70단어 · E2 u·e 100단어 · E3 이중자음·블렌드 110단어 · E4 매직 E 100단어 · E5 R-조절 95단어 · E6 모음팀·묵음 125단어 = 600단어 · 문장 91
      - 하트워드(Dolch 220 사이트워드): Pre-Primer 40 · Primer 52 · Grade 1 41 · Grade 2 46 · Grade 3 41 (모두 오디오 en-sprite-hw.mp3)
      - 오디오: 스테이지별 스프라이트 1개 (en-sprite-e0/e1/e2/e3/e4/e5/e6/hw.mp3)
        오디오 요소 1개 — 단계를 고를 때만 src 를 바꾼다(처음엔 E1만 미리 불러 둔다).
@@ -6343,12 +6343,12 @@ button.subject-card:active{
   var EN_GROUP_ORDER = ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'HW'];
   var EN_STAGE_CARDS = [
     { id: 'E0', name: '알파벳 소리·음운', sub: 'A–Z 26글자 · 소리 짝짓기 · 첫소리' },
-    { id: 'E1', name: '단모음 a·i·o', sub: 'CVC 30단어 · 음소 8 · 문장 5' },
-    { id: 'E2', name: '단모음 u·e + 자음', sub: 'CVC 60단어 · 음소 18 · 문장 10' },
-    { id: 'E3', name: '이중자음·연속자음', sub: '60단어 · 음소 12 · 문장 10' },
-    { id: 'E4', name: '매직 E (무음 e)', sub: 'VCe 60단어 · 짝꿍 20 · 음소 5 · 문장 10' },
-    { id: 'E5', name: 'R-조절 모음', sub: 'ar·or·er·ir·ur 55단어 · 음소 6 · 문장 10' },
-    { id: 'E6', name: '모음팀·이중모음·묵음', sub: 'ee·ea·ai·oa·oo·igh·kn·wr·mb 74단어 · 음소 15 · 문장 10' }
+    { id: 'E1', name: '단모음 a·i·o', sub: 'CVC 70단어 · 음소 8 · 문장 11' },
+    { id: 'E2', name: '단모음 u·e + 자음', sub: 'CVC 100단어 · 음소 18 · 문장 16' },
+    { id: 'E3', name: '이중자음·연속자음', sub: '110단어 · 음소 12 · 문장 16' },
+    { id: 'E4', name: '매직 E (무음 e)', sub: 'VCe 100단어 · 짝꿍 20 · 음소 5 · 문장 16' },
+    { id: 'E5', name: 'R-조절 모음', sub: 'ar·or·er·ir·ur 95단어 · 음소 6 · 문장 16' },
+    { id: 'E6', name: '모음팀·이중모음·묵음', sub: 'ee·ea·ai·oa·oo·igh·kn·wr·mb 125단어 · 음소 15 · 문장 16' }
   ];
 
   var enAudioEl = null;
@@ -6971,6 +6971,9 @@ button.subject-card:active{
     var dueN = enDueItems(enCards).length;
     var pct = counts.total ? Math.round(mastered / counts.total * 100) : 0;
     var slowLabel = enSlow ? ('느리게 (' + (cur ? cur.slowRate : 0.75) + 'x)') : '보통 (1.0x)';
+    var w1 = counts.stages.E1 ? counts.stages.E1.words : 0;
+    var w2 = counts.stages.E2 ? counts.stages.E2.words : 0;
+    var w3 = counts.stages.E3 ? counts.stages.E3.words : 0;
     var w4 = counts.stages.E4 ? counts.stages.E4.words : 0;
     var w5 = counts.stages.E5 ? counts.stages.E5.words : 0;
     var w6 = counts.stages.E6 ? counts.stages.E6.words : 0;
@@ -6979,7 +6982,7 @@ button.subject-card:active{
       '<div class="en-head-card clay">' +
         '<div class="en-head-top">' +
           '<div><h2 class="en-head-title">영어 파닉스 <span class="chip en-pilot-chip">E0~E6 + 하트워드 · ' + counts.words + '단어</span></h2>' +
-          '<p class="en-head-sub">E0 알파벳 ' + counts.letters + ' · E1 30 · E2 60 · E3 60 · E4 ' + w4 + ' · E5 ' + w5 + ' · E6 ' + w6 + '단어 · 하트워드 ' + counts.hw + ' · 소리·글자 ' + counts.phonemes + ' · 최소대립쌍 ' + counts.pairs + '쌍 · 문장 ' + counts.sentences + '</p></div>' +
+          '<p class="en-head-sub">E0 알파벳 ' + counts.letters + ' · E1 ' + w1 + ' · E2 ' + w2 + ' · E3 ' + w3 + ' · E4 ' + w4 + ' · E5 ' + w5 + ' · E6 ' + w6 + '단어 · 하트워드 ' + counts.hw + ' · 소리·글자 ' + counts.phonemes + ' · 최소대립쌍 ' + counts.pairs + '쌍 · 문장 ' + counts.sentences + '</p></div>' +
         '</div>' +
         '<p class="en-head-meta">' + (st.answered ? ('지금까지 ' + st.rounds + '판 · ' + st.answered + '문제 · 정답률 ' + acc + '% · 영어 마스터 ' + mastered + '/' + counts.total + ' (' + pct + '%)') : ('영어 카드 ' + counts.total + '개(파닉스 ' + (counts.total - counts.hw) + ' · 하트워드 ' + counts.hw + ') · 아직 시작 전이에요')) + (dueN ? (' · 복습 ' + dueN + '개 대기') : '') + '</p>' +
       '</div>';
