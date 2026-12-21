@@ -538,9 +538,10 @@ check('E1.4 tap English card opens English home (no storage write, hub hidden)',
       and p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True and p.js('__writeLog()') == '[]')
 head_txt = p.js('__text("#en-head")')
 check('E1.5 English home head: E0~E6 + 하트워드 chip + stat row (단어 600 · 하트워드 220 · 소리·글자 64 · 쌍 528 · 문장 91 · 알파벳 26 · 카드 1001)',
-      'E0~E6 + 하트워드' in head_txt
-      and all(x in head_txt for x in ('600', '220', '64', '528', '91', '26', '1001',
-                                      '단어', '하트워드', '소리·글자', '최소대립쌍', '문장', '알파벳')), head_txt)
+      'E0~E6 + 하트워드' in p.js('__text("[data-testid=\\"en-badge\\"]")')
+      and all(p.js('__q("[data-stat-row=\\"en-head\\"] [data-stat=\\"%s\\"] b").textContent' % k) == v
+              for k, v in (('words', '600'), ('hw', '220'), ('phonemes', '64'), ('pairs', '528'), ('sentences', '91'), ('letters', '26')))
+      and '1001' in head_txt, head_txt)
 modes = p.jsj('__texts("#en-modes .en-mode")')
 check('E1.6 three crisp activity mode buttons: 소리·글자(음소 8) · 단어 듣기(70단어 · 최소대립쌍 75쌍) · 짧은 문장(11문장)',
       len(modes) == 3 and all(p.js('!!__byId("%s")' % b) for b in ('en-start-gpc', 'en-start', 'en-start-sent'))

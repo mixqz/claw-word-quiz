@@ -438,9 +438,14 @@ check('D1.4 tap English card opens English home; hub hidden; play/result hidden;
       and p.js('__byId("en-result").hidden') is True and p.js('__writeLog()') == '[]')
 head_txt = p.js('__text("#en-head")')
 check('D1.5 English home head: E0~E6 + 하트워드 chip + stat row (단어 600 · 하트워드 220 · 소리·글자 64 · 쌍 528 · 문장 91 · 알파벳 26 · 카드 1001) + E1 default 3 activity mode buttons',
-      'E0~E6 + 하트워드' in head_txt
-      and all(x in head_txt for x in ('600', '220', '64', '528', '91', '26', '1001',
-                                      '단어', '하트워드', '소리·글자', '최소대립쌍', '문장', '알파벳'))
+      'E0~E6 + 하트워드' in p.js('__text("[data-testid=\\"en-badge\\"]")')
+      and p.js('__q("[data-stat-row=\\"en-head\\"] [data-stat=\\"words\\"] b").textContent') == '600'
+      and p.js('__q("[data-stat-row=\\"en-head\\"] [data-stat=\\"hw\\"] b").textContent') == '220'
+      and p.js('__q("[data-stat-row=\\"en-head\\"] [data-stat=\\"phonemes\\"] b").textContent') == '64'
+      and p.js('__q("[data-stat-row=\\"en-head\\"] [data-stat=\\"pairs\\"] b").textContent') == '528'
+      and p.js('__q("[data-stat-row=\\"en-head\\"] [data-stat=\\"sentences\\"] b").textContent') == '91'
+      and p.js('__q("[data-stat-row=\\"en-head\\"] [data-stat=\\"letters\\"] b").textContent') == '26'
+      and '1001' in head_txt
       and p.js('!!__byId("en-start-gpc")') and p.js('!!__byId("en-start")') and p.js('!!__byId("en-start-sent")')
       and '소리·글자' in p.js('__text("#en-start-gpc")') and '단어 듣기' in p.js('__text("#en-start")') and '짧은 문장' in p.js('__text("#en-start-sent")'), head_txt)
 road_ids = p.jsj('__texts("#en-roadmap .en-road-id")')

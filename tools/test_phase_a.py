@@ -504,16 +504,20 @@ check('D1.6 English card previews E0~E6 (7 chips; all 7 live in Phase B-3) witho
       len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[6].startswith('E6')
       and len(en_live) == 7 and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
       and p.js('__qa("#hub-home a").length') == 0, en_chips)
-check('D1.7 hub shows Korean master 0/1000 from fixture + math 0/54',
-      '0' in p.js('__texts("#subject-grid .stat-row")[0]') and '1000' in p.js('__texts("#subject-grid .stat-row")[0]')
-      and '마스터' in p.js('__texts("#subject-grid .stat-row")[0]')
-      and '0' in p.js('__texts("#subject-grid .stat-row")[1]') and '54' in p.js('__texts("#subject-grid .stat-row")[1]'))
+check('D1.7 hub shows Korean master 0/1000 from fixture + math 0/54 (stable data-stat selectors)',
+      p.js('__q("#subject-grid [data-stat-row=\\"ko\\"] [data-stat=\\"mastered\\"] b").textContent') == '0'
+      and p.js('__q("#subject-grid [data-stat-row=\\"ko\\"] [data-stat=\\"total\\"] b").textContent') == '1000'
+      and p.js('__q("#subject-grid [data-stat-row=\\"ma\\"] [data-stat=\\"mastered\\"] b").textContent') == '0'
+      and p.js('__q("#subject-grid [data-stat-row=\\"ma\\"] [data-stat=\\"total\\"] b").textContent') == '54'
+      and '마스터' in p.js('__texts("#subject-grid .stat-row")[0]'))
 band_chips = p.jsj('__texts("#hub-greet .band-chip")')
 check('D1.8 band chips: 만 5세 ~ 초3 (6) · default suggested 초1 without writing cwq_band',
       band_chips == ['만 5세', '만 6세', '만 7세', '초1', '초2', '초3'] and p.js('__q("#hub-greet .band-chip.is-on").textContent') == '초1'
       and 'cwq_band' not in raw0, band_chips)
 check('D1.9 daily cap indicator shown (g1 default 15분), no countdown timer anywhere',
-      '15분 기준' in p.js('__text("#hub-today")') and '타이머로 재촉하지 않아요' in p.js('__text("#hub-today")')
+      p.js('!!__q("#hub-today [data-testid=\\"cap-note\\"]")')
+      and '15분 기준' in p.js('__text("#hub-today [data-testid=\\"cap-note\\"]")')
+      and '타이머로 재촉하지 않아요' in p.js('__text("#hub-today [data-testid=\\"cap-note\\"]")')
       and 'setInterval' not in INLINE and 'countdown' not in INLINE.lower())
 check('D1.10 tapping the English card opens the E1 home with zero storage writes',
       p.js('__click(".subject-card[data-subject=\\"en\\"]")') is True
