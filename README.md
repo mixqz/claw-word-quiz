@@ -101,7 +101,7 @@ E1(30단어) 위에 **E0 알파벳 소리·음운(26글자)**, **E2 단모음 u�
 - **파일/용량**: `index.html` 628,245B · `en-audio-e1` 58,657B · `e2` 109,597B · `e3` 92,377B · `e4` 94,995B · `e5` 96,306B · `e6` 110,503B · 런타임 합계 **8,942,234B (8.53MB)** · 앱 폴더 53파일(docs 15 포함, 80 한도) · 업로드 38파일 · 외부 URL 0.
 - **저장**: 새 키 종류 없음 — 기존 `cwen_*` + 공용 `cwq_history_<ts>`(`sub:'en'`) + `cwq_streak` 규칙 그대로. 배포 전/후 Maxi 의 45키 전부 바이트 동일.
 - **자산**: `speech` 10회(Aoede — e1x1·e1x2·e2x1·e2x2·e3x1·e3x2·e4x1·e5x1·e6x1·e6x2, 신규 297항목: 단어 261 + 문장 36) + `images` 0회.
-- **테스트**: `tools/test_v40.py` 214/214 · `tools/test_phase_a.py` 120/120 · `tools/test_phase_b0.py` 111/111 · `tools/test_phase_b1.py` 130/130 · `tools/test_phase_b2.py` 203/203 · `tools/test_phase_b3.py` 245/245 · **`tools/test_phase_b4.py` 82/82**
+- **테스트**: `tools/test_v40.py` 210/210 · `tools/test_phase_a.py` 120/120 · `tools/test_phase_b0.py` 111/111 · `tools/test_phase_b1.py` 130/130 · `tools/test_phase_b2.py` 203/203 · `tools/test_phase_b3.py` 245/245 · **`tools/test_phase_b4.py` 82/82**
 - **모바일 레이아웃**: Playwright headless Chromium 360×640·390×720·412×780 에서 E1~E6 × (소리·글자/단어/문장) + 하트워드 전 모드 · 모든 문제 `scrollHeight == clientHeight`(**0px 스크롤**), 선택지 아래 여백 최소 86.7px(360×640)
 - **배포**: `seen` 마커 `poNP69PKlRJuhTSnkCRfcUiFG5AqGiE-aqxFiMva_pL8` · pull SHA-256 `6be51a92c368f46fde2590539d1683466aa787904af04824fefdb87527683a5b` · 커밋 `d94567e`
 - 자세한 상태: `docs/v55-status.md`

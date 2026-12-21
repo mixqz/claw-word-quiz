@@ -39,7 +39,7 @@ mini-app `a0d3faf4-f2a5-449b-a14d-29e40917dc52` 「말랑 낱말 퀴즈」 · �
 
 ## 검증
 
-- `python3 test_v40.py` — **214 / 214 통과** (무수정)
+- `python3 test_v40.py` — **210 / 210 통과** (무수정)
 - `python3 test_phase_a.py` — **120 / 120** (허브 600단어 라벨만 갱신)
 - `python3 test_phase_b0.py` — **111 / 111** (E1 70단어·75쌍·150문항·문장 11 등 의도 라벨/한도 갱신)
 - `python3 test_phase_b1.py` — **130 / 130** (같은 갱신, 8트랙 1001카드)
