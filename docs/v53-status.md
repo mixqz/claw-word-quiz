@@ -51,8 +51,10 @@ mini-app `a0d3faf4-f2a5-449b-a14d-29e40917dc52` 「말랑 낱말 퀴즈」 · �
 ## 배포 기록
 
 - 배포 전 스냅숏: `tools/state_before_phase_b2.json` — **23키** (Maxi 원래 14키 + E1 파일럿에서 생긴 `cwen_card_en:w:` 8개(bed·bug·cap·dog·hat·pig·pin·set) + `cwen_stats` 1판 10/10).
-- `mini-app update` → 새 페이지 `seen` 마커는 배포 결과 참고. `mini-app pull` SHA-256 = 로컬 `index.html` 일치 확인.
-- 배포 후 `mini-app state get`: 23키 전/후 완전 동일(`tools/state_after_phase_b2.json`).
+- `mini-app update` → 페이지 `seen` 마커 **`poNP69PKlRJuhTSnkCRfcUq5HEw0TYUPApJ9YhmS86So`**, 폴더 28파일 + 페이지 1 = 29파일 업로드(신규 `en-audio-e0.js`·`en-audio-e2.js`·`en-audio-e3.js`·`en-imgdata-e23.js`·`en-sprite-e0.mp3`·`en-sprite-e2.mp3`·`en-sprite-e3.mp3` 포함, docs 14파일은 형식 제한으로 제외).
+- `mini-app pull` SHA-256 **`2c1b4ceb7d86abb0ca5d840b6a31dc71c078a0c2bf2652299205e3d57e2febd9`** = 로컬 `index.html`.
+- 배포 후 `mini-app state get`: 23키 전/후 완전 동일(`diff []`, `tools/state_after_phase_b2.json`).
+- GitHub 커밋 **`b9c80a5`** (`feat: Phase B-2 — English phonics E0/E2/E3 (letters, CVC u/e, digraphs & blends)`) → `mixqz/claw-word-quiz` main.
 
 ## 실기기에서 아직 확인하지 못한 것 (Maxi 10초 체크)
 
