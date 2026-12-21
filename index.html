@@ -2348,6 +2348,51 @@ button.subject-card:active{
   #en-play .en-first-choice .en-choice-word{ font-size: clamp(24px, 7.4vw, 32px); }
 }
 
+
+/* ==========================================================================
+   Phase B-3 — 매직 E · R-조절 · 모음팀·묵음 패턴 강조 · 하트워드 220
+   ========================================================================== */
+.en-focus.v-magic{ background: #2E7D8C; color: #FFFFFF; }
+.en-focus.silent-e{ background: #C3CAD6; color: #39414F; }
+.en-focus.r-focus{ background: #B5651D; color: #FFFFFF; }
+.en-focus.t-focus{ background: #A63C7A; color: #FFFFFF; }
+.en-focus.s-focus{ background: #5D6470; color: #FFFFFF; }
+.silent-letter{ opacity: .45; text-decoration: line-through; }
+.hw-word .hw-heart{ color: #D6336C; text-decoration: underline wavy #F08CAE; text-underline-offset: 3px; }
+.en-hw-wrap{ padding: 14px; border-radius: 26px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px; }
+.en-hw-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.en-hw-head b{ font-family: var(--font-display); font-weight: 400; font-size: 19px; }
+.en-hw-badge{ font-size: 11px; font-weight: 800; color: #B0245A; background: #FFE3EC; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.en-hw-meta{ margin: 0; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.en-hw-levels{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; }
+.en-hw-level{ display: flex; align-items: center; gap: 8px; width: 100%; min-height: 50px; padding: 7px 12px; border: none; border-radius: 18px; background: var(--card-2); color: var(--ink); font-family: inherit; text-align: left; box-shadow: 0 3px 0 var(--edge); }
+.en-hw-level:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.en-hw-level b{ font-family: var(--font-display); font-weight: 400; font-size: 16px; white-space: nowrap; }
+.en-hw-level span{ flex: 1; min-width: 0; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+.en-hw-level .en-hw-level-go{ flex: none; font-weight: 800; color: var(--ink-soft); }
+@media (min-width: 720px){ .en-hw-levels{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.en-hw-list-wrap{ border-radius: 18px; background: var(--card-2); padding: 8px 11px; }
+.en-hw-list-wrap summary{ cursor: pointer; font-size: 13px; font-weight: 800; color: var(--ink); list-style: none; }
+.en-hw-list-wrap summary span{ font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+.en-hw-list-head{ margin: 12px 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 15px; }
+.en-hw-list-head span{ font-family: var(--font-body); font-size: 11px; font-weight: 700; color: var(--ink-soft); }
+.en-hw-list{ display: flex; flex-wrap: wrap; gap: 6px; }
+.en-hw-item{ display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 44px; padding: 5px 10px; border: none; border-radius: 14px; background: var(--card); color: var(--ink); font-family: inherit; text-align: left; box-shadow: 0 2px 0 var(--edge); }
+.en-hw-item:active{ transform: translateY(1px); box-shadow: 0 1px 0 var(--edge); }
+.en-hw-item .en-word{ font-size: 19px; }
+.en-hw-tip{ font-size: 10px; font-weight: 700; color: var(--ink-soft); max-width: 190px; line-height: 1.3; }
+.en-hw-qcard{ display: flex; flex-direction: column; align-items: center; gap: 2px; margin: 2px 0 4px; }
+.en-hw-qbadge{ font-family: var(--font-display); font-size: 22px; color: #B0245A; line-height: 1.15; }
+.en-hw-choice .en-choice-word{ font-size: clamp(22px, 6.8vw, 30px); letter-spacing: .3px; }
+.en-stage-row-bar.is-hw i{ background: #D6336C; }
+.en-road-card.is-done{ box-shadow: 0 4px 0 #35706E, 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
+.en-road-card.is-done .en-road-id{ background: #4E9A92; color: #FFFFFF; box-shadow: 0 3px 0 #35706E; }
+.hw-ctx{ color: #B0245A; }
+@media (max-width: 719px){
+  #en-stage .en-hw-qcard{ margin: 0; }
+  #en-stage .en-hw-qbadge{ font-size: clamp(18px, 5.6vw, 24px); }
+}
+
 </style>
 </head>
 <body>
@@ -2393,6 +2438,7 @@ button.subject-card:active{
         <div id="en-head"></div>
         <div id="en-stages"></div>
         <div id="en-modes"></div>
+        <div id="en-hw"></div>
         <div id="en-roadmap"></div>
         <div id="en-spike"></div>
       </div>
@@ -2541,8 +2587,13 @@ button.subject-card:active{
 <script src="en-audio-e1.js"></script>
 <script src="en-audio-e2.js"></script>
 <script src="en-audio-e3.js"></script>
+<script src="en-audio-e4.js"></script>
+<script src="en-audio-e5.js"></script>
+<script src="en-audio-e6.js"></script>
+<script src="en-audio-hw.js"></script>
 <script src="en-imgdata-e1.js"></script>
 <script src="en-imgdata-e23.js"></script>
+<script src="en-imgdata-e456.js"></script>
 <script>
 (function(){
   'use strict';
@@ -2555,8 +2606,14 @@ button.subject-card:active{
   var EN_E0 = window.CWEN_E0 || null;      // 영어 E0 알파벳 26글자 (en-audio-e0.js)
   var EN_E2 = window.CWEN_E2 || null;      // 영어 E2 단모음 u·e + 나머지 자음 (en-audio-e2.js)
   var EN_E3 = window.CWEN_E3 || null;      // 영어 E3 이중자음·연속자음 (en-audio-e3.js)
+  var EN_E4 = window.CWEN_E4 || null;      // 영어 E4 매직 E (en-audio-e4.js)
+  var EN_E5 = window.CWEN_E5 || null;      // 영어 E5 R-조절 모음 (en-audio-e5.js)
+  var EN_E6 = window.CWEN_E6 || null;      // 영어 E6 모음팀·이중모음·묵음 (en-audio-e6.js)
+  var EN_HW = window.CWEN_HW || null;      // Dolch 220 하트워드 (en-audio-hw.js)
   var EN_IMG23 = window.CWQ_EN_IMG23 || {}; // 영어 E2·E3 신규 클레이 그림 30장 (en-imgdata-e23.js)
   for (var _enik in EN_IMG23) if (Object.prototype.hasOwnProperty.call(EN_IMG23, _enik)) EN_IMG[_enik] = EN_IMG23[_enik];
+  var EN_IMG456 = window.CWQ_EN_IMG456 || {}; // 영어 E4·E5·E6 신규 클레이 그림 36장 (en-imgdata-e456.js)
+  for (var _enik2 in EN_IMG456) if (Object.prototype.hasOwnProperty.call(EN_IMG456, _enik2)) EN_IMG[_enik2] = EN_IMG456[_enik2];
 
   /* ============ 크기와 저장 규칙 ============ */
   var ROUND_SIZE = 10;       // 한 판에 뽑는 문제 수 (낱말이 더 적으면 있는 만큼)
@@ -3881,7 +3938,7 @@ button.subject-card:active{
           continue;
         }
         if (v.sub === 'en'){
-          var em = (v.mode === 'en-gpc' || v.mode === 'en-sent' || v.mode === 'en-review' || v.mode === 'en-first') ? v.mode : 'en-word';
+          var em = (v.mode === 'en-gpc' || v.mode === 'en-sent' || v.mode === 'en-review' || v.mode === 'en-first' || v.mode === 'en-hw') ? v.mode : 'en-word';
           arr.push({
             key: k,
             t: +v.t || 0,
@@ -3975,7 +4032,7 @@ button.subject-card:active{
     subject: null,    // null(허브) | 'ko' | 'ma' | 'en'
     maScreen: null,   // null | 'play' | 'result' (수학)
     enScreen: null,   // null | 'play' | 'result' (영어)
-    enStage: 'E1',    // E0 | E1 | E2 | E3 (영어 단계 고르기 · 저장하지 않음)
+    enStage: 'E1',    // E0 | E1 | E2 | E3 | E4 | E5 | E6 (영어 단계 고르기 · 저장하지 않음)
     round: null,
     maRound: null,
     maResult: null,
@@ -5544,7 +5601,7 @@ button.subject-card:active{
     var maPct = maSkillTotal ? Math.round(maMastered / maSkillTotal * 100) : 0;
     var enHtml = '';
     for (var e = 0; e < MA.en.length; e++){
-      enHtml += '<span class="en-chip' + ((MA.en[e].id === 'E0' || MA.en[e].id === 'E1' || MA.en[e].id === 'E2' || MA.en[e].id === 'E3') ? ' is-live' : '') + '">' + esc(MA.en[e].id) + ' ' + esc(MA.en[e].name) + '</span>';
+      enHtml += '<span class="en-chip is-live">' + esc(MA.en[e].id) + ' ' + esc(MA.en[e].name) + '</span>';
     }
     var enWordsN = 0, enDoneN = 0, enAllH = null;
     var enStatsV = EN ? enStats() : null;
@@ -5564,9 +5621,9 @@ button.subject-card:active{
           '<span class="subject-glyph glyph-en" aria-hidden="true">Aa</span>' +
           '<span class="subject-info">' +
             '<span class="subject-top"><span class="subject-name">영어</span><span class="subject-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
-            '<span class="subject-desc">E0~E3 열림 · 150단어 — 알파벳 · CVC · 이중자음·블렌드</span>' +
+            '<span class="subject-desc">E0~E6 + 하트워드 · 339단어 — 파닉스 완주!</span>' +
             '<span class="en-row">' + enHtml + '</span>' +
-            '<span class="subject-meta">단어 ' + (enAllH ? enAllH.words : enWordsN) + '개 · 쌍 ' + (enAllH ? enAllH.pairs : 0) + '개 · 소리·글자 ' + (enAllH ? enAllH.phonemes : 0) + '개 · 알파벳 ' + (enAllH ? enAllH.letters : 0) + '글자 · 문장 ' + (enAllH ? enAllH.sentences : 0) + '개' + (enStatsV && enStatsV.answered ? (' · ' + enStatsV.rounds + '판 ' + Math.round(enStatsV.correct / enStatsV.answered * 100) + '%') : ' · 아직 시작 전') + (enDueH > 0 ? (' · 복습 ' + enDueH + '개') : '') + '</span>' +
+            '<span class="subject-meta">단어 ' + (enAllH ? enAllH.words : enWordsN) + '개 · 하트워드 ' + (enAllH ? enAllH.hw : 0) + '개 · 쌍 ' + (enAllH ? enAllH.pairs : 0) + '개 · 소리·글자 ' + (enAllH ? enAllH.phonemes : 0) + '개 · 알파벳 ' + (enAllH ? enAllH.letters : 0) + '글자 · 문장 ' + (enAllH ? enAllH.sentences : 0) + '개' + (enStatsV && enStatsV.answered ? (' · ' + enStatsV.rounds + '판 ' + Math.round(enStatsV.correct / enStatsV.answered * 100) + '%') : ' · 아직 시작 전') + (enDueH > 0 ? (' · 복습 ' + enDueH + '개') : '') + '</span>' +
           '</span>' +
         '</button>';
     } else {
@@ -6268,33 +6325,30 @@ button.subject-card:active{
   }
 
   /* ======================================================================
-     Phase B-2 — 영어 파닉스 E0 · E1 · E2 · E3
-     - E0 알파벳 26글자 (소리 짝짓기 · 첫소리 찾기)
-     - E1 단모음 a·i·o CVC 30단어 · 음소 8 · 문장 5 (B-1 그대로)
-     - E2 단모음 u·e + 나머지 자음 60단어 · 음소 18 · 문장 10
-     - E3 이중자음·연속자음 60단어 · 음소 12 · 문장 10
-     - 오디오: 스테이지별 스프라이트 1개 (en-sprite-e0/e1/e2/e3.mp3)
+     Phase B-3 — 영어 파닉스 E0~E6 + Dolch 220 하트워드 (완주)
+     - E0 알파벳 26글자 · E1 CVC 30단어 · E2 u·e 60단어 · E3 이중자음 60단어 · E4 매직 E 60단어 · E5 R-조절 55단어 · E6 모음팀·묵음 74단어
+     - 하트워드(Dolch 220 사이트워드): Pre-Primer 40 · Primer 52 · Grade 1 41 · Grade 2 46 · Grade 3 41 (모두 오디오 en-sprite-hw.mp3)
+     - 오디오: 스테이지별 스프라이트 1개 (en-sprite-e0/e1/e2/e3/e4/e5/e6/hw.mp3)
        오디오 요소 1개 — 단계를 고를 때만 src 를 바꾼다(처음엔 E1만 미리 불러 둔다).
-     - 저장: cwen_card_* (en:l:<letter> · en:w:<word> · en:gpc:<letter> · en:s:<sid>)
-       cwen_stats · cwq_history_<ts> sub:'en' stage:'E0~E3'
+     - 저장: cwen_card_* (en:l:<letter> · en:w:<word> · en:gpc:<key> · en:s:<sid> · en:hw:<word>)
+       cwen_stats · cwq_history_<ts> sub:'en' stage:'E0~E6'|'HW'
        기존 국어·수학 키(cwq_*·cwma_*)의 이름·형식·값은 그대로 둔다.
      - 기기 Web Speech(en-US)는 비교용 버튼으로만 (영어 목소리가 있을 때만)
      ====================================================================== */
 
   var ICON_SPEAKER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>';
 
-  var EN_STAGES = { E0: EN_E0, E1: EN, E2: EN_E2, E3: EN_E3 };
-  var EN_STAGE_ORDER = ['E0', 'E1', 'E2', 'E3'];
+  var EN_STAGES = { E0: EN_E0, E1: EN, E2: EN_E2, E3: EN_E3, E4: EN_E4, E5: EN_E5, E6: EN_E6 };
+  var EN_STAGE_ORDER = ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'];
+  var EN_GROUP_ORDER = ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'HW'];
   var EN_STAGE_CARDS = [
     { id: 'E0', name: '알파벳 소리·음운', sub: 'A–Z 26글자 · 소리 짝짓기 · 첫소리' },
     { id: 'E1', name: '단모음 a·i·o', sub: 'CVC 30단어 · 음소 8 · 문장 5' },
     { id: 'E2', name: '단모음 u·e + 자음', sub: 'CVC 60단어 · 음소 18 · 문장 10' },
-    { id: 'E3', name: '이중자음·연속자음', sub: '60단어 · 음소 12 · 문장 10' }
-  ];
-  var EN_LOCKED = [
-    { id: 'E4', name: 'Magic E (VCe)', ex: 'cake · kite' },
-    { id: 'E5', name: 'R-controlled', ex: 'car · bird' },
-    { id: 'E6', name: '모음팀·이중모음·묵음', ex: 'rain · night' }
+    { id: 'E3', name: '이중자음·연속자음', sub: '60단어 · 음소 12 · 문장 10' },
+    { id: 'E4', name: '매직 E (무음 e)', sub: 'VCe 60단어 · 짝꿍 20 · 음소 5 · 문장 10' },
+    { id: 'E5', name: 'R-조절 모음', sub: 'ar·or·er·ir·ur 55단어 · 음소 6 · 문장 10' },
+    { id: 'E6', name: '모음팀·이중모음·묵음', sub: 'ee·ea·ai·oa·oo·igh·kn·wr·mb 74단어 · 음소 15 · 문장 10' }
   ];
 
   var enAudioEl = null;
@@ -6311,7 +6365,10 @@ button.subject-card:active{
   var EN_JOSA = { l: '은', m: '은', n: '은', r: '은' };
   function enJosa(ch){ return EN_JOSA[String(ch || '').toLowerCase()] || '는'; }
 
-  function enStageData(stageId){ return (EN_STAGES && EN_STAGES[stageId]) || null; }
+  function enStageData(stageId){
+    if (stageId === 'HW') return EN_HW || null;
+    return (EN_STAGES && EN_STAGES[stageId]) || null;
+  }
   function enCurStageId(){ return (state.enStage && enStageData(state.enStage)) ? state.enStage : 'E1'; }
   function enCurStage(){ return enStageData(enCurStageId()) || EN; }
   function enAudio(){ if (!enAudioEl) enAudioEl = $('en-audio'); return enAudioEl; }
@@ -6422,6 +6479,74 @@ button.subject-card:active{
     if (CWQ_IMG[id]) return CWQ_IMG[id];
     return null;
   }
+  function enHwInfo(word){
+    if (EN_HW && EN_HW.words && EN_HW.words[word]) return EN_HW.words[word];
+    return null;
+  }
+  function enPatternGuide(pkey){
+    var st = enCurStage();
+    for (var i = 0; i < EN_STAGE_ORDER.length; i++){
+      var st2 = EN_STAGES[EN_STAGE_ORDER[i]];
+      if (st2 && st2.patternGuide && st2.patternGuide[pkey]) return st2.patternGuide[pkey];
+    }
+    return null;
+  }
+  // 하트워드: 하트로 표시한 까다로운 글자 강조
+  function enHeartHtml(word, heart, big){
+    var out = '<span class="en-word hw-word' + (big ? ' is-big' : '') + '">';
+    for (var i = 0; i < word.length; i++){
+      var ch = word.charAt(i);
+      if (heart && heart.indexOf(i) >= 0) out += '<span class="hw-heart">' + esc(ch) + '</span>';
+      else out += '<span class="en-plain">' + esc(ch) + '</span>';
+    }
+    return out + '</span>';
+  }
+  // E4(매직 E)·E5(R-조절)·E6(모음팀·묵음) 패턴 글자 강조
+  function enPatternWordHtml(word, wi, big){
+    var out = '<span class="en-word' + (big ? ' is-big' : '') + '">';
+    var vi = wi.vowelIdx;
+    var pl = wi.patternLen || 1;
+    var i = 0;
+    while (i < word.length){
+      if (i === vi){
+        if (wi.pk === 'magic'){
+          out += '<span class="en-focus v-magic">' + esc(word.charAt(i)) + '</span>';
+          i += 1;
+        } else {
+          var chunk = word.slice(vi, vi + pl);
+          var cls = wi.pk === 'r' ? 'r-focus' : (wi.pk === 'silent' ? 's-focus' : 't-focus');
+          var inner = '';
+          for (var k = 0; k < chunk.length; k++){
+            var sil = (wi.pkey === 'kn' || wi.pkey === 'wr') ? (k === 0) : (wi.pkey === 'mb' ? (k === 1) : false);
+            inner += sil ? ('<span class="silent-letter">' + esc(chunk.charAt(k)) + '</span>') : esc(chunk.charAt(k));
+          }
+          out += '<span class="en-focus ' + cls + '">' + inner + '</span>';
+          i = vi + pl;
+        }
+      } else if (wi.pk === 'magic' && i === wi.eIdx){
+        out += '<span class="en-focus silent-e">' + esc(word.charAt(i)) + '</span>';
+        i += 1;
+      } else {
+        out += '<span class="en-plain">' + esc(word.charAt(i)) + '</span>';
+        i += 1;
+      }
+    }
+    return out + '</span>';
+  }
+  // 낱말 카드 표시: 패턴 단어(E4~E6)는 패턴 강조, 그 외는 이전 방식(diff/focus)
+  function enWordCard(word, focusKind, diff, focusLen, big){
+    var wi = enWordInfo(word) || {};
+    if (wi.pkey && wi.pk && (focusKind === 'magic' || focusKind === 'pattern' || focusKind === 'contrast')){
+      return enPatternWordHtml(word, wi, big);
+    }
+    if (focusKind === 'magic' || focusKind === 'pattern'){
+      var vi = (wi.vowelIdx !== undefined && wi.vowelIdx >= 0) ? wi.vowelIdx : String(word).search(/[aeiou]/);
+      if (vi >= 0) return enWordHtml(word, vi, big, 'vowel', 1);
+      return enWordHtml(word, -1, big, '', 0);
+    }
+    if (diff >= 0) return enWordHtml(word, diff, big, focusKind, focusLen);
+    return enWordHtml(word, -1, big, '', 0);
+  }
   function enDigraphGuide(key){
     if (EN_E3 && EN_E3.digraphGuide && EN_E3.digraphGuide[key]) return EN_E3.digraphGuide[key];
     return null;
@@ -6431,6 +6556,7 @@ button.subject-card:active{
       var st = EN_STAGES[EN_STAGE_ORDER[i]];
       if (st && st.skillLabels && st.skillLabels[sk]) return st.skillLabels[sk];
     }
+    if (EN_HW && EN_HW.skillLabels && EN_HW.skillLabels[sk]) return EN_HW.skillLabels[sk];
     return sk;
   }
 
@@ -6564,8 +6690,19 @@ button.subject-card:active{
     return { total: nw + np + ns, words: nw, phonemes: np, sentences: ns, letters: 0,
              pairs: (st.pairs ? st.pairs.length : 0) };
   }
+  function enHwCounts(){
+    if (!EN_HW || !EN_HW.words) return { total: 0, words: 0 };
+    var n = 0;
+    for (var w in EN_HW.words) if (Object.prototype.hasOwnProperty.call(EN_HW.words, w)) n++;
+    return { total: n, words: n };
+  }
+  function enGroupTotal(id){
+    if (id === 'HW') return enHwCounts().total;
+    var c = enStageCounts(id);
+    return c.total;
+  }
   function enAllCounts(){
-    var out = { total: 0, words: 0, phonemes: 0, sentences: 0, letters: 0, pairs: 0, stages: {} };
+    var out = { total: 0, words: 0, phonemes: 0, sentences: 0, letters: 0, pairs: 0, hw: 0, stages: {} };
     for (var i = 0; i < EN_STAGE_ORDER.length; i++){
       var id = EN_STAGE_ORDER[i];
       var c = enStageCounts(id);
@@ -6573,6 +6710,9 @@ button.subject-card:active{
       out.total += c.total; out.words += c.words; out.phonemes += c.phonemes;
       out.sentences += c.sentences; out.letters += c.letters; out.pairs += c.pairs;
     }
+    var hc = enHwCounts();
+    out.hw = hc.total;
+    out.total += hc.total;
     return out;
   }
 
@@ -6595,7 +6735,8 @@ button.subject-card:active{
     }
     lines.push('스프라이트: ' + (st ? (st.stage + ' · ' + st.file + dur + ' · 단어 ' + nw + '개 · 음소 ' + nph + '개 · 문장 ' + ns + '개 · ' + st.voice + ' · ' + st.bitrateKbps + 'kbps') : '없음'));
     var all = enAllCounts();
-    lines.push('전체 4단계: E0 알파벳 ' + all.letters + '글자 · 단어 ' + all.words + '개 · 소리·글자 ' + all.phonemes + '개 · 문장 ' + all.sentences + '개 · 최소대립쌍 ' + all.pairs + '쌍');
+    lines.push('전체 7단계: E0 알파벳 ' + all.letters + '글자 · 단어 ' + all.words + '개 · 소리·글자 ' + all.phonemes + '개 · 문장 ' + all.sentences + '개 · 최소대립쌍 ' + all.pairs + '쌍');
+    lines.push('하트워드: ' + (EN_HW ? ('Dolch 220 · ' + EN_HW.file + ' · ' + all.hw + '단어') : '없음'));
     if (EN_HAS_TTS){
       var vs = enVoices();
       lines.push('Web Speech: 있음 · 영어 목소리 ' + vs.length + '개' + (vs.length ? (' (' + vs[0].name + ')') : ''));
@@ -6653,6 +6794,11 @@ button.subject-card:active{
       var sid = id.slice(5);
       var sf = enFindSentence(sid);
       if (sf) return { type: 'sent', key: sid, id: id, stage: sf.stage };
+      return null;
+    }
+    if (id.indexOf('en:hw:') === 0){
+      var hw = id.slice(6);
+      if (enHwInfo(hw)) return { type: 'hw', key: hw, id: id, stage: 'HW' };
       return null;
     }
     return null;
@@ -6749,6 +6895,69 @@ button.subject-card:active{
     renderEnHome();
   }
 
+  function enHwSectionHtml(enCards){
+    if (!EN_HW) return '';
+    var mastered = 0, due = 0;
+    var total = EN_HW.order ? EN_HW.order.length : 0;
+    var perLevel = {};
+    for (var lv = 0; lv < EN_HW.levels.length; lv++) perLevel[EN_HW.levels[lv].id] = { m: 0, t: 0 };
+    for (var id in enCards){
+      if (!Object.prototype.hasOwnProperty.call(enCards, id)) continue;
+      if (id.indexOf('en:hw:') !== 0) continue;
+      var ci = enParseCardId(id);
+      if (!ci || ci.type !== 'hw') continue;
+      var inf = enHwInfo(ci.key);
+      if (!inf) continue;
+      if (enCards[id].box === 5) mastered++;
+      if (enCards[id].due <= Date.now()) due++;
+    }
+    for (var w in EN_HW.words){
+      if (!Object.prototype.hasOwnProperty.call(EN_HW.words, w)) continue;
+      var wi = EN_HW.words[w];
+      if (!perLevel[wi.level]) perLevel[wi.level] = { m: 0, t: 0 };
+      perLevel[wi.level].t++;
+      var c = enCards['en:hw:' + w];
+      if (c && c.box === 5) perLevel[wi.level].m++;
+    }
+    var h = '<h3 class="section-title">하트워드 <span class="section-sub">Dolch 220 사이트워드 · 자주 나오는 낱말을 통째로 익혀요</span></h3>' +
+      '<div class="en-hw-wrap clay" id="en-hw-card">' +
+        '<div class="en-hw-head"><b>하트워드 220</b><span class="en-hw-badge">♥ = 까다로운 글자</span></div>' +
+        '<p class="en-hw-meta">마스터 ' + mastered + ' / ' + total + ' · 오늘 복습 ' + due + '개 · 오디오 ' + total + '단어</p>' +
+        '<div class="en-mode-grid">' +
+          '<button type="button" class="en-mode clay" id="en-start-hw">' +
+            '<span class="en-mode-glyph g-hw" aria-hidden="true">♥</span>' +
+            '<span class="en-mode-body"><b>하트워드 듣고 고르기</b><span>' + total + '단어 전체 섞기 · ' + (EN_HW.roundSize || 10) + '문제</span></span>' +
+            '<span class="en-mode-go" aria-hidden="true">→</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="en-hw-levels">';
+    for (var li = 0; li < EN_HW.levels.length; li++){
+      var L = EN_HW.levels[li];
+      var pl = perLevel[L.id] || { m: 0, t: 0 };
+      h += '<button type="button" class="en-hw-level clay" data-hw-level="' + L.id + '">' +
+        '<b>' + esc(L.name) + '</b><span>' + esc(L.ko) + ' · ' + pl.t + '단어 · 마스터 ' + pl.m + '/' + pl.t + '</span>' +
+        '<span class="en-hw-level-go" aria-hidden="true">→</span></button>';
+    }
+    h += '</div>' +
+      '<details class="en-hw-list-wrap" id="en-hw-list-wrap">' +
+        '<summary>220단어 전체 목록 보기 <span>(낱말을 누르면 소리가 나요)</span></summary>';
+    for (var lj = 0; lj < EN_HW.levels.length; lj++){
+      var L2 = EN_HW.levels[lj];
+      h += '<h4 class="en-hw-list-head">' + esc(L2.name) + ' <span>' + esc(L2.ko) + ' · ' + L2.count + '단어</span></h4><div class="en-hw-list">';
+      for (var oi = 0; oi < EN_HW.order.length; oi++){
+        var w2 = EN_HW.order[oi];
+        var wf = EN_HW.words[w2];
+        if (wf.level !== L2.id) continue;
+        h += '<button type="button" class="en-hw-item" data-hw-word="' + esc(w2) + '" aria-label="' + esc(w2) + ' 소리 듣기">' +
+          enHeartHtml(w2, wf.heart, false) + '<span class="en-hw-tip">' + esc(wf.tip) + '</span></button>';
+      }
+      h += '</div>';
+    }
+    h += '</details></div>';
+    return h;
+  }
+
+
   function renderEnHome(){
     if (!EN || !$('en-head')) return;
     var st = enStats();
@@ -6762,18 +6971,21 @@ button.subject-card:active{
     var dueN = enDueItems(enCards).length;
     var pct = counts.total ? Math.round(mastered / counts.total * 100) : 0;
     var slowLabel = enSlow ? ('느리게 (' + (cur ? cur.slowRate : 0.75) + 'x)') : '보통 (1.0x)';
+    var w4 = counts.stages.E4 ? counts.stages.E4.words : 0;
+    var w5 = counts.stages.E5 ? counts.stages.E5.words : 0;
+    var w6 = counts.stages.E6 ? counts.stages.E6.words : 0;
 
     $('en-head').innerHTML =
       '<div class="en-head-card clay">' +
         '<div class="en-head-top">' +
-          '<div><h2 class="en-head-title">영어 파닉스 <span class="chip en-pilot-chip">4단계 열림 · ' + counts.words + '단어</span></h2>' +
-          '<p class="en-head-sub">E0 알파벳 ' + counts.letters + ' · E1 30단어 · E2 60단어 · E3 60단어 · 소리·글자 ' + counts.phonemes + ' · 최소대립쌍 ' + counts.pairs + '쌍 · 문장 ' + counts.sentences + '</p></div>' +
+          '<div><h2 class="en-head-title">영어 파닉스 <span class="chip en-pilot-chip">E0~E6 + 하트워드 · ' + counts.words + '단어</span></h2>' +
+          '<p class="en-head-sub">E0 알파벳 ' + counts.letters + ' · E1 30 · E2 60 · E3 60 · E4 ' + w4 + ' · E5 ' + w5 + ' · E6 ' + w6 + '단어 · 하트워드 ' + counts.hw + ' · 소리·글자 ' + counts.phonemes + ' · 최소대립쌍 ' + counts.pairs + '쌍 · 문장 ' + counts.sentences + '</p></div>' +
         '</div>' +
-        '<p class="en-head-meta">' + (st.answered ? ('지금까지 ' + st.rounds + '판 · ' + st.answered + '문제 · 정답률 ' + acc + '% · 영어 마스터 ' + mastered + '/' + counts.total + ' (' + pct + '%)') : ('영어 카드 ' + counts.total + '개 · 아직 시작 전이에요')) + (dueN ? (' · 복습 ' + dueN + '개 대기') : '') + '</p>' +
+        '<p class="en-head-meta">' + (st.answered ? ('지금까지 ' + st.rounds + '판 · ' + st.answered + '문제 · 정답률 ' + acc + '% · 영어 마스터 ' + mastered + '/' + counts.total + ' (' + pct + '%)') : ('영어 카드 ' + counts.total + '개(파닉스 ' + (counts.total - counts.hw) + ' · 하트워드 ' + counts.hw + ') · 아직 시작 전이에요')) + (dueN ? (' · 복습 ' + dueN + '개 대기') : '') + '</p>' +
       '</div>';
 
     if ($('en-stages')){
-      var sh = '<h3 class="section-title">단계 고르기 <span class="section-sub">E0~E3 열림 · 누르면 활동이 바뀌어요</span></h3><div class="en-stage-grid">';
+      var sh = '<h3 class="section-title">단계 고르기 <span class="section-sub">E0~E6 7단계 열림 · 누르면 활동이 바뀌어요</span></h3><div class="en-stage-grid">';
       for (var si = 0; si < EN_STAGE_CARDS.length; si++){
         var sc = EN_STAGE_CARDS[si];
         if (!EN_STAGES[sc.id]) continue;
@@ -6825,7 +7037,7 @@ button.subject-card:active{
           '<div class="en-mode-grid">' +
             '<button type="button" class="en-mode clay" id="en-start-gpc">' +
               '<span class="en-mode-glyph g-gpc" aria-hidden="true">/a/</span>' +
-              '<span class="en-mode-body"><b>소리·글자</b><span>음소 ' + nPh + ' · 첫소리를 듣고 글자 고르기</span></span>' +
+              '<span class="en-mode-body"><b>소리·글자</b><span>음소 ' + nPh + ' · 소리를 듣고 글자 고르기</span></span>' +
               '<span class="en-mode-go" aria-hidden="true">→</span>' +
             '</button>' +
             '<button type="button" class="en-mode clay" id="en-start">' +
@@ -6842,17 +7054,19 @@ button.subject-card:active{
       }
     }
 
-    var rm = '<h3 class="section-title">다음 단계 로드맵 <span class="section-sub">E4~E6는 다음 단계에서 열려요</span></h3><div class="en-road-grid">';
-    for (var ri = 0; ri < EN_LOCKED.length; ri++){
-      var rs = EN_LOCKED[ri];
-      rm += '<div class="en-road-card is-next" aria-disabled="true">' +
-        '<span class="en-road-id">' + rs.id + '</span>' +
-        '<span class="en-road-body"><b>' + esc(rs.name) + '</b><span>' + esc(rs.ex) + '</span></span>' +
-        '<span class="en-road-tag">다음 단계에서 열려요</span>' +
-      '</div>';
+    if ($('en-hw')) $('en-hw').innerHTML = enHwSectionHtml(enCards);
+
+    if ($('en-roadmap')){
+      $('en-roadmap').innerHTML =
+        '<h3 class="section-title">영어 커리큘럼 <span class="section-sub">파닉스 7단계 + 하트워드 220 — 모두 열렸어요</span></h3>' +
+        '<div class="en-road-grid">' +
+          '<div class="en-road-card is-done" id="en-road-done">' +
+            '<span class="en-road-id">★</span>' +
+            '<span class="en-road-body"><b>파닉스 사다리 완성!</b><span>E0 알파벳 → E1~E3 CVC·이중자음 → E4 매직 E → E5 R-조절 → E6 모음팀·묵음 + 하트워드 220</span></span>' +
+            '<span class="en-road-tag">7단계 + 하트워드</span>' +
+          '</div>' +
+        '</div>';
     }
-    rm += '</div>';
-    $('en-roadmap').innerHTML = rm;
 
     var ttsBtn = enHasEnVoice() ? '<button type="button" class="en-spike-btn" id="en-test-tts">Web Speech 비교 (en-US · 비교용)</button>' : '';
     $('en-spike').innerHTML =
@@ -6876,6 +7090,15 @@ button.subject-card:active{
     if ($('en-start-gpc')) $('en-start-gpc').onclick = function(){ if (curStage === 'E0') startEnE0GpcRound(); else startEnGpcRound(curStage); };
     if ($('en-start-first')) $('en-start-first').onclick = startEnE0FirstRound;
     if ($('en-start-sent')) $('en-start-sent').onclick = function(){ startEnSentRound(curStage); };
+    if ($('en-start-hw')) $('en-start-hw').onclick = function(){ startEnHwRound(null); };
+    var hwLv = $('en-hw') ? $('en-hw').querySelectorAll('[data-hw-level]') : [];
+    for (var hl = 0; hl < hwLv.length; hl++){
+      hwLv[hl].onclick = function(){ startEnHwRound(this.getAttribute('data-hw-level')); };
+    }
+    var hwItems = $('en-hw') ? $('en-hw').querySelectorAll('[data-hw-word]') : [];
+    for (var hi = 0; hi < hwItems.length; hi++){
+      hwItems[hi].onclick = function(){ enPlayWord(this.getAttribute('data-hw-word'), { slow: enSlow }, 'HW'); };
+    }
     if ($('en-spike-toggle')) $('en-spike-toggle').onclick = function(){
       enSpikeOpen = !enSpikeOpen;
       renderEnHome();
@@ -6911,7 +7134,7 @@ button.subject-card:active{
     if (!qs || !qs.length) return;
     enStopAll();
     cfg = cfg || {};
-    state.enRound = { mode: cfg.mode || 'word', chip: cfg.chip || 'E1', stage: cfg.stage || 'E1', qs: qs, i: 0, score: 0, mistakes: [], results: [], locked: false, done: false };
+    state.enRound = { mode: cfg.mode || 'word', chip: cfg.chip || 'E1', stage: cfg.stage || 'E1', hwLevel: cfg.hwLevel || null, qs: qs, i: 0, score: 0, mistakes: [], results: [], locked: false, done: false };
     state.subject = 'en';
     state.screen = 'home';
     state.maScreen = null;
@@ -6961,7 +7184,7 @@ button.subject-card:active{
       shuffle(others);
       var choices = [ph.letter, others[0], others[1], others[2]];
       shuffle(choices);
-      qs.push({ type: 'gpc', stage: stageId, letter: ph.letter, answer: ph.letter, ipa: ph.ipa, hint: ph.hint, desc: ph.desc, cue: ph.cue, cueKo: ph.cueKo, cuePos: ph.cuePos || 'start', choices: choices, skill: ph.skill, skillLabel: ph.label });
+      qs.push({ type: 'gpc', stage: stageId, letter: ph.letter, answer: ph.letter, ipa: ph.ipa, hint: ph.hint, desc: ph.desc, cue: ph.cue, cueKo: ph.cueKo, cuePos: ph.cuePos || 'start', cueStart: ph.cueStart, cueLen: ph.cueLen, pkey: ph.pkey, choices: choices, skill: ph.skill, skillLabel: ph.label });
     }
     launchEnRound(qs, { mode: 'gpc', stage: stageId, chip: stageId + ' 소리·글자', prompt: '첫소리를 듣고, 맞는 글자를 골라 봐!' });
   }
@@ -7025,6 +7248,46 @@ button.subject-card:active{
     launchEnRound(qs, { mode: 'sent', stage: stageId, chip: stageId + ' 문장', prompt: '문장을 듣고, 빈칸에 들어갈 낱말을 골라 봐!' });
   }
 
+  // 하트워드(Dolch 220) — 소리를 듣고 맞는 철자 고르기 (같은 단계·비슷한 길이 3개 오답)
+  function enMakeHwQuestion(word, info){
+    var pool = [];
+    if (EN_HW && EN_HW.order){
+      for (var i = 0; i < EN_HW.order.length; i++){
+        var w = EN_HW.order[i];
+        if (w === word) continue;
+        var inf = EN_HW.words[w];
+        if (!inf) continue;
+        pool.push({ w: w, score: (inf.level === info.level ? 0 : 4) + Math.abs(w.length - word.length) });
+      }
+    }
+    pool.sort(function(a, b){ return a.score - b.score; });
+    var near = pool.slice(0, Math.max(8, Math.min(pool.length, 14)));
+    shuffle(near);
+    var choices = [word];
+    for (var k = 0; k < near.length && choices.length < 4; k++) choices.push(near[k].w);
+    shuffle(choices);
+    return { type: 'hw', stage: 'HW', target: word, answer: word, choices: choices,
+             heart: info.heart || [], tip: info.tip || '', level: info.level, levelName: info.levelName,
+             skill: info.skill, skillLabel: info.levelName + ' 하트워드' };
+  }
+
+  function startEnHwRound(levelId){
+    if (!EN_HW || !EN_HW.order) return;
+    var pool = [];
+    for (var i = 0; i < EN_HW.order.length; i++){
+      var w = EN_HW.order[i];
+      var inf = EN_HW.words[w];
+      if (!levelId || inf.level === levelId) pool.push(w);
+    }
+    if (!pool.length) return;
+    shuffle(pool);
+    var n = Math.min(EN_HW.roundSize || 10, pool.length);
+    var qs = [];
+    for (var j = 0; j < n; j++) qs.push(enMakeHwQuestion(pool[j], EN_HW.words[pool[j]]));
+    var chip = levelId ? (EN_HW.words[pool[0]].levelName + ' 하트워드') : '하트워드 220';
+    launchEnRound(qs, { mode: 'hw', stage: 'HW', hwLevel: levelId || null, chip: chip, prompt: '소리를 듣고, 맞는 낱말을 골라 봐!' });
+  }
+
   function startEnMistakes(res){
     if (!res || !res.mistakes.length) return;
     var qs = [];
@@ -7070,7 +7333,7 @@ button.subject-card:active{
       shuffle(others);
       var ch = [f.ph.letter, others[0], others[1], others[2]];
       shuffle(ch);
-      return { type: 'gpc', stage: f.stage, letter: f.ph.letter, answer: f.ph.letter, ipa: f.ph.ipa, hint: f.ph.hint, desc: f.ph.desc, cue: f.ph.cue, cueKo: f.ph.cueKo, cuePos: f.ph.cuePos || 'start', choices: ch, skill: f.ph.skill, skillLabel: f.ph.label };
+      return { type: 'gpc', stage: f.stage, letter: f.ph.letter, answer: f.ph.letter, ipa: f.ph.ipa, hint: f.ph.hint, desc: f.ph.desc, cue: f.ph.cue, cueKo: f.ph.cueKo, cuePos: f.ph.cuePos || 'start', cueStart: f.ph.cueStart, cueLen: f.ph.cueLen, pkey: f.ph.pkey, choices: ch, skill: f.ph.skill, skillLabel: f.ph.label };
     }
     if (info.type === 'sent'){
       var sf = enFindSentence(info.key);
@@ -7079,6 +7342,11 @@ button.subject-card:active{
       var c2 = Math.random() < 0.5 ? [s.choices[0], s.choices[1]] : [s.choices[1], s.choices[0]];
       var st2 = enStageData(sf.stage);
       return { type: 'sent', stage: sf.stage, sid: s.id, sentence: s.text, display: s.display, answer: s.answer, choices: c2, ko: s.ko, skill: s.skill, skillLabel: (st2.skillLabels && st2.skillLabels[s.skill]) || '짧은 문장' };
+    }
+    if (info.type === 'hw'){
+      var hwi = enHwInfo(info.key);
+      if (!hwi) return null;
+      return enMakeHwQuestion(info.key, hwi);
     }
     return null;
   }
@@ -7119,6 +7387,7 @@ button.subject-card:active{
     if (t === 'gpc') return q.letter;
     if (t === 'first') return q.cue;
     if (t === 'sent') return q.answer;
+    if (t === 'hw') return q.target;
     return q.target;
   }
   function enPlayQuestion(q, opts){
@@ -7130,13 +7399,15 @@ button.subject-card:active{
     }
     if (t === 'first') return enPlayLetter(q.letter, opts);
     if (t === 'sent') return enPlaySentence(q.sid, opts, q.stage);
+    if (t === 'hw') return enPlayWord(q.target, opts, 'HW');
     return enPlayWord(q.target, opts, q.stage);
   }
   function enQPrompt(q){
     var t = enQType(q);
-    if (t === 'gpc') return '첫소리를 듣고, 맞는 글자를 골라 봐!';
+    if (t === 'gpc') return (q && (q.stage === 'E4' || q.stage === 'E5' || q.stage === 'E6')) ? '소리를 듣고, 맞는 글자를 골라 봐!' : '첫소리를 듣고, 맞는 글자를 골라 봐!';
     if (t === 'first') return '글자의 소리를 듣고, 맞는 낱말을 골라 봐!';
     if (t === 'sent') return '문장을 듣고, 빈칸에 들어갈 낱말을 골라 봐!';
+    if (t === 'hw') return '소리를 듣고, 맞는 낱말의 철자를 골라 봐!';
     return '소리를 듣고, 맞는 철자를 골라 봐!';
   }
   function enGpcChoiceText(q, ch){
@@ -7164,19 +7435,21 @@ button.subject-card:active{
     var stageInner = '';
     if (qt === 'sent') stageInner += '<p class="en-sent-text" id="en-sent-text">' + sentenceHtml(item.display) + '</p>';
     if (qt === 'first') stageInner += '<div class="en-first-card" id="en-first-card"><span class="en-first-letter">' + esc(String(item.letter).toUpperCase() + ' ' + item.letter) + '</span><span class="en-first-note">이 글자로 시작하는 낱말은?</span></div>';
-    var hint = qt === 'gpc' ? '첫소리를 귀 기울여 듣고, 맞는 글자를 골라 보세요' :
+    if (qt === 'hw') stageInner += '<div class="en-hw-qcard" id="en-hw-qcard"><span class="en-hw-qbadge">♥ ' + esc(item.levelName || '하트워드') + ' 하트워드</span><span class="en-first-note">들은 낱말의 철자를 골라 봐요</span></div>';
+    var hint = qt === 'gpc' ? ((item.stage === 'E4' || item.stage === 'E5' || item.stage === 'E6') ? '가운데 소리를 귀 기울여 듣고, 맞는 글자를 골라 보세요' : '첫소리를 귀 기울여 듣고, 맞는 글자를 골라 보세요') :
                qt === 'first' ? '글자를 보고, 그 소리를 귀 기울여 들어서 맞는 낱말을 골라 보세요' :
                qt === 'sent' ? '문장을 듣고, 빈칸에 들어갈 낱말을 골라 보세요' :
+               qt === 'hw' ? '하트워드 소리를 듣고, 맞는 철자를 골라 보세요' :
                '소리를 귀 기울여 듣고, 맞는 철자를 골라 보세요';
     $('en-stage').innerHTML =
       '<div class="en-stage clay" id="en-frame">' +
         stageInner +
         '<div class="en-stage-btns">' +
           '<button type="button" class="en-speaker-btn" id="en-play-word" aria-label="소리 다시 듣기">' + ICON_SPEAKER + '<span>다시 듣기</span></button>' +
-          '<button type="button" class="en-slow" id="en-play-slow">🐢 느리게 ' + (st.slowRate || 0.75) + 'x</button>' +
-          ttsBtn +
+          '<button type="button" class="en-slow" id="en-play-slow">느리게 ' + (st.slowRate || 0.75) + 'x</button>' +
         '</div>' +
         '<p class="en-stage-hint">' + hint + '</p>' +
+        ttsBtn +
       '</div>';
     $('en-play-word').onclick = function(){ enPlayQuestion(item, { slow: false }); };
     if ($('en-play-slow')) $('en-play-slow').onclick = function(){ enPlayQuestion(item, { slow: true }); };
@@ -7190,7 +7463,7 @@ button.subject-card:active{
     for (var i = 0; i < item.choices.length; i++){
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'choice en-choice clay' + (qt === 'gpc' ? ' en-gpc-choice' : '') + (qt === 'first' ? ' en-first-choice' : '');
+      b.className = 'choice en-choice clay' + (qt === 'gpc' ? ' en-gpc-choice' : '') + (qt === 'first' ? ' en-first-choice' : '') + (qt === 'hw' ? ' en-hw-choice' : '');
       var w = document.createElement('span');
       w.className = 'en-choice-word' + (qt === 'gpc' ? ' en-gpc-letter' : '');
       w.textContent = qt === 'gpc' ? enGpcChoiceText(item, item.choices[i]) : item.choices[i];
@@ -7266,16 +7539,31 @@ button.subject-card:active{
     return out;
   }
 
-  // cue 단어에서 해당 글자(첫소리 cue는 첫 글자, 끝소리 cue(x·ck·ng)는 마지막 글자)를 소리 색으로 강조
-  function enCueHtml(cue, pos){
+  // cue 단어에서 해당 글자(패턴 조각)를 소리 색으로 강조 — E4 매직 E는 모음 + 무음 e
+  function enCueHtml(cue, pos, chunk){
     var s = String(cue);
-    var idx = (pos === 'end') ? s.length - 1 : 0;
-    var ch = s.charAt(idx);
-    var isV = !!EN.vowelGuide[ch];
-    var before = s.slice(0, idx), after = s.slice(idx + 1);
+    chunk = chunk ? String(chunk) : '';
+    if (chunk && chunk.indexOf('_') > 0){
+      var v = chunk.charAt(0);
+      var vi = s.indexOf(v);
+      var ei = (s.charAt(s.length - 1) === 'e' && vi >= 0) ? s.length - 1 : -1;
+      var mid = (ei > vi) ? s.slice(vi + 1, ei) : s.slice(vi + 1);
+      return '<span class="en-word">' +
+        (vi > 0 ? '<span class="en-plain">' + esc(s.slice(0, vi)) + '</span>' : '') +
+        '<span class="en-focus v-magic">' + esc(v) + '</span>' +
+        (mid ? '<span class="en-plain">' + esc(mid) + '</span>' : '') +
+        (ei > vi ? '<span class="en-focus silent-e">' + esc(s.charAt(ei)) + '</span>' : '') +
+      '</span>';
+    }
+    var idx = -1, len = 1;
+    if (chunk && s.indexOf(chunk) >= 0){ idx = s.indexOf(chunk); len = chunk.length; }
+    if (idx < 0){ idx = (pos === 'end') ? s.length - 1 : 0; len = 1; }
+    var seg = s.slice(idx, idx + len);
+    var isV = seg.length === 1 && !!EN.vowelGuide[seg];
+    var before = s.slice(0, idx), after = s.slice(idx + len);
     return '<span class="en-word">' +
       (before ? '<span class="en-plain">' + esc(before) + '</span>' : '') +
-      '<span class="en-focus ' + (isV ? ('v-' + ch) : 'c-focus') + '">' + esc(ch) + '</span>' +
+      '<span class="en-focus ' + (seg.length > 1 ? 'd-focus' : (isV ? ('v-' + seg) : 'c-focus')) + '">' + esc(seg) + '</span>' +
       (after ? '<span class="en-plain">' + esc(after) + '</span>' : '') +
     '</span>';
   }
@@ -7307,6 +7595,7 @@ button.subject-card:active{
     if (qt === 'gpc') cardId = (item.stage === 'E0') ? ('en:l:' + item.letter) : ('en:gpc:' + item.letter);
     else if (qt === 'first') cardId = 'en:l:' + item.letter;
     else if (qt === 'sent') cardId = 'en:s:' + item.sid;
+    else if (qt === 'hw') cardId = 'en:hw:' + item.target;
     else cardId = 'en:w:' + item.target;
     enRecordCard(cardId, ok);
     r.results.push({ type: qt, target: answer, skill: item.skill, ok: ok });
@@ -7342,15 +7631,15 @@ button.subject-card:active{
       else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(letterDisp) + '</strong> — ' + esc(item.ipa) + '</div>';
       html += '<div class="en-fb-word"><span class="en-word is-big"><span class="en-focus ' + cls + '">' + esc(letterDisp) + '</span></span>' +
         '<span class="en-fb-ipa">' + esc(item.ipa) + '</span><span class="en-fb-ko">' + esc(item.hint) + ' 소리</span></div>';
-      html += '<div class="en-cue-row"><span class="en-cue-word">' + enCueHtml(item.cue, item.cuePos) + '</span><span class="en-res-ko">' + esc(item.cueKo) + ' · ' + (item.cuePos === 'end' ? '끝소리' : '첫소리') + '</span></div>';
-      html += '<div><span class="fb-rule">' + esc(letterDisp) + enJosa(item.letter) + ' ' + esc(item.ipa) + ' 소리예요 — ' + esc(item.cue) + '(' + esc(item.cueKo) + ')의 ' + (item.cuePos === 'end' ? '마지막' : '첫') + '소리에서 들어 봤어요!</span></div>';
+      html += '<div class="en-cue-row"><span class="en-cue-word">' + enCueHtml(item.cue, item.cuePos, item.letter) + '</span><span class="en-res-ko">' + esc(item.cueKo) + ' · ' + (item.cuePos === 'end' ? '끝소리' : (item.cuePos === 'mid' ? '가운데 소리' : '첫소리')) + '</span></div>';
+      html += '<div><span class="fb-rule">' + esc(letterDisp) + enJosa(item.letter) + ' ' + esc(item.ipa) + ' 소리예요 — ' + esc(item.cue) + '(' + esc(item.cueKo) + ')의 ' + (item.cuePos === 'end' ? '마지막' : (item.cuePos === 'mid' ? '가운데' : '첫')) + '소리에서 들어 봤어요!</span></div>';
       html += '<p class="fb-tip">' + esc(item.desc) + (ok ? '' : (' 고른 ' + esc(isE0 ? (String(picked).toUpperCase() + ' ' + picked) : picked) + '의 소리와 비교해 보세요.')) + '</p>';
     } else if (qt === 'first'){
       var L = item.letter;
       var up = String(L).toUpperCase() + ' ' + L;
       if (ok) html += '<div class="fb-title">딩동댕! <strong>' + esc(item.cue) + '</strong> — ' + esc(item.cueKo) + '</div>';
       else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(item.cue) + '</strong> — ' + esc(item.cueKo) + '</div>';
-      html += '<div class="en-fb-word"><span class="en-cue-word">' + enCueHtml(item.cue, item.cuePos) + '</span>' +
+      html += '<div class="en-fb-word"><span class="en-cue-word">' + enCueHtml(item.cue, item.cuePos, item.letter) + '</span>' +
         '<span class="en-fb-ipa">' + esc(item.ipa) + '</span><span class="en-fb-ko">' + esc(item.hint) + ' 소리</span></div>';
       html += '<div><span class="fb-rule">' + esc(up) + enJosa(L) + ' ' + esc(item.ipa) + ' 소리예요 — ' + esc(item.cue) + '(' + esc(item.cueKo) + ')의 ' + (item.cuePos === 'end' ? '마지막' : '첫') + '소리에서 들어 봤어요!</span></div>';
       html += '<p class="fb-tip">' + esc(item.desc) + (ok ? '' : (' 고른 ' + esc(picked) + '과 소리를 비교해 보세요.')) + '</p>';
@@ -7362,6 +7651,13 @@ button.subject-card:active{
       html += '<div class="en-fb-word"><span class="en-fb-ipa">' + esc(tw.ipa) + '</span><span class="en-fb-ko">' + esc(item.ko) + '</span></div>';
       html += '<div><span class="fb-rule">빈칸에는 <strong>' + esc(item.answer) + '</strong> — ' + esc(tw.ko) + ' (' + esc(tw.ipa) + '). 문장을 천천히 다시 들어 봐요!</span></div>';
       html += '<p class="fb-tip">' + (ok ? '문장 속에서 낱말을 잘 찾았어요!' : ('고른 ' + esc(picked) + ' 대신 ' + esc(item.answer) + enJosa(item.answer.slice(-1)) + ' 들어가야 문장이 자연스러워요.')) + '</p>';
+    } else if (qt === 'hw') {
+      if (ok) html += '<div class="fb-title">딩동댕! <strong>' + esc(item.target) + '</strong></div>';
+      else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(item.target) + '</strong></div>';
+      html += '<div class="en-fb-word">' + enHeartHtml(item.target, item.heart, true) +
+        '<span class="en-fb-ko">' + esc(item.levelName || '하트워드') + ' 하트워드</span></div>';
+      html += '<div><span class="fb-rule">' + esc(item.tip) + '</span></div>';
+      html += '<p class="fb-tip">' + (ok ? '하트로 표시한 글자를 잘 기억했어요!' : ('고른 ' + esc(picked) + ' 대신 ' + esc(item.target) + '의 철자를 다시 들어 봐요.')) + '</p>';
     } else {
       var tw2 = enWordInfo(item.target) || { ko: '', ipa: '' };
       var vg = EN.vowelGuide || {};
@@ -7369,9 +7665,10 @@ button.subject-card:active{
       var och = item.other.charAt(item.diff);
       var focusKind = item.focus || '';
       var focusLen = item.focusLen || (focusKind === 'digraph' ? 2 : 1);
+      var wiPat = !!(tw2.pkey && tw2.pk && (focusKind === 'magic' || focusKind === 'pattern' || focusKind === 'contrast'));
       if (ok) html += '<div class="fb-title">딩동댕! <strong>' + esc(item.target) + '</strong> — ' + esc(tw2.ko) + '</div>';
       else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(item.target) + '</strong> — ' + esc(tw2.ko) + '</div>';
-      html += '<div class="en-fb-word">' + enWordHtml(item.target, item.diff, true, focusKind, focusLen) +
+      html += '<div class="en-fb-word">' + enWordCard(item.target, focusKind, item.diff, focusLen, true) +
         '<span class="en-fb-ipa">' + esc(tw2.ipa) + '</span>' +
         '<span class="en-fb-ko">' + esc(tw2.ko) + '</span></div>';
       var src = enImgSrc(tw2.img);
@@ -7380,7 +7677,11 @@ button.subject-card:active{
       }
       html += '<div><span class="fb-rule">' + esc(item.rule) + '</span></div>';
       var guide;
-      if (item.kind === 'contrast' || focusKind === 'contrast'){
+      if (wiPat){
+        var pg = enPatternGuide(tw2.pkey);
+        guide = (pg && pg.desc) ? pg.desc : '소리를 한 번 더 들어 보며 패턴을 기억해 봐요.';
+        if (!ok && tw2.ko) guide += ' ' + tw2.ko + ' — ' + item.target + '.';
+      } else if (item.kind === 'contrast' || focusKind === 'contrast'){
         guide = '두 낱말을 한 번 더 들어 보며 소리의 차이를 비교해 봐요.';
       } else if (focusKind === 'digraph'){
         var da = enDigraphGuide(item.target.substr(item.diff, focusLen)) || { ipa: '', hint: '' };
@@ -7440,7 +7741,7 @@ button.subject-card:active{
     enSaveRoundStats(r);
     addHistory({ mode: 'en-' + r.mode, sub: 'en', stage: r.stage || 'E1', score: score, total: total });
     touchStreak();
-    var res = { mode: r.mode, chip: r.chip, stage: r.stage || 'E1', score: score, total: total, mistakes: r.mistakes.slice() };
+    var res = { mode: r.mode, chip: r.chip, stage: r.stage || 'E1', hwLevel: r.hwLevel || null, score: score, total: total, mistakes: r.mistakes.slice() };
     state.enResult = res;
     state.enRound = null;
     enStopAll();
@@ -7465,7 +7766,7 @@ button.subject-card:active{
     var pips = '';
     for (var i = 0; i < res.total; i++) pips += '<span class="pip' + (i < res.score ? ' is-on' : '') + '"></span>';
     var detail = '';
-    var missHead = (res.mode === 'gpc') ? '이번에 틀린 소리·글자' : (res.mode === 'sent' ? '이번에 틀린 문장' : (res.mode === 'first' ? '이번에 틀린 낱말' : '이번에 틀린 단어'));
+    var missHead = (res.mode === 'gpc') ? '이번에 틀린 소리·글자' : (res.mode === 'sent' ? '이번에 틀린 문장' : (res.mode === 'first' ? '이번에 틀린 낱말' : (res.mode === 'hw' ? '이번에 틀린 하트워드' : '이번에 틀린 단어')));
     if (res.mistakes.length){
       var rows = '';
       for (var m = 0; m < res.mistakes.length; m++){
@@ -7489,12 +7790,17 @@ button.subject-card:active{
             '<div class="en-res-word"><span class="en-res-ko">' + esc(it.sentence) + '</span>' +
             '<span class="en-res-ko">' + esc(it.answer) + ' — ' + esc(it.ko || '') + '</span></div>' +
             '<span class="res-mist-tag">다시 들어요</span></div>';
+        } else if (mt === 'hw'){
+          rows += '<div class="res-mist">' +
+            '<div class="en-res-word">' + enHeartHtml(it.target, it.heart, false) +
+            '<span class="en-res-ko">' + esc(it.tip || '') + '</span></div>' +
+            '<span class="res-mist-tag">다시 들어요</span></div>';
         } else {
           var w = enWordInfo(it.target) || { ko: '', ipa: '' };
           var srcw = enImgSrc(w.img);
           var pic = srcw ? '<img src="' + srcw + '" alt="" width="44" height="44">' : '';
           rows += '<div class="res-mist">' + pic +
-            '<div class="en-res-word">' + enWordHtml(it.target, it.diff, false, it.focus, it.focusLen) +
+            '<div class="en-res-word">' + enWordCard(it.target, it.focus, it.diff, it.focusLen, false) +
             '<span class="en-res-ko">' + esc(w.ko) + ' ' + esc(w.ipa || '') + '</span></div>' +
             '<span class="res-mist-tag">다시 들어요</span></div>';
         }
@@ -7526,7 +7832,8 @@ button.subject-card:active{
       if (res.mode === 'gpc'){ if (stg === 'E0') startEnE0GpcRound(); else startEnGpcRound(stg); }
       else if (res.mode === 'first') startEnE0FirstRound();
       else if (res.mode === 'sent') startEnSentRound(stg);
-      else if (res.mode === 'review'){ if (enDueItems().length) startEnReview(); else startEnWordRound(stg === 'MIX' ? 'E1' : stg); }
+      else if (res.mode === 'hw') startEnHwRound(res.hwLevel || null);
+      else if (res.mode === 'review'){ if (enDueItems().length) startEnReview(); else startEnWordRound((stg === 'MIX' || stg === 'HW') ? 'E1' : stg); }
       else startEnWordRound(stg);
     };
     $('enres-home').onclick = function(){ state.enResult = null; state.enScreen = null; state.subject = 'en'; renderToday(); syncScreens(); scrollTop(); };
@@ -7538,6 +7845,7 @@ button.subject-card:active{
     if (!info) return '영어';
     if (info.type === 'letter'){ var L = enFindLetter(info.key); return L ? (String(info.key).toUpperCase() + ' ' + info.key) : info.key; }
     if (info.type === 'word') return info.key;
+    if (info.type === 'hw') return info.key;
     if (info.type === 'gpc'){ var ph = enFindPhoneme(info.key); return ph ? (ph.ph.letter + ' ' + ph.ph.ipa) : info.key; }
     var sf = enFindSentence(info.key);
     return sf ? ('문장 ' + sf.s.no) : info.key;
@@ -7545,7 +7853,7 @@ button.subject-card:active{
 
   function enSrsCardHtml(it, now){
     var info = it.info;
-    var title, sub, chipLabel, pic;
+    var title, sub, chipLabel, pic, titleRaw = null;
     if (info.type === 'letter'){
       var L = enFindLetter(info.key);
       var up = String(info.key).toUpperCase();
@@ -7568,6 +7876,13 @@ button.subject-card:active{
       sub = ph.cue + '(' + ph.cueKo + ') ' + (ph.cuePos === 'end' ? '끝소리' : '첫소리');
       chipLabel = (f.stage || 'E1') + ' 소리·글자';
       pic = '<div class="srs-pic"><span class="srs-ctx en-ctx-tile">' + esc(ph.letter) + '</span></div>';
+    } else if (info.type === 'hw'){
+      var hwi = enHwInfo(info.key) || { heart: [], tip: '' };
+      title = info.key;
+      titleRaw = enHeartHtml(info.key, hwi.heart, false);
+      sub = (hwi.levelName || '하트워드') + ' · ' + (hwi.tip || '');
+      chipLabel = '하트워드';
+      pic = '<div class="srs-pic"><span class="srs-ctx en-ctx-tile hw-ctx">♥</span></div>';
     } else {
       var sf = enFindSentence(info.key);
       var s = sf.s;
@@ -7583,7 +7898,7 @@ button.subject-card:active{
     return '<article class="srs-card clay en-srs-card">' +
       pic +
       '<div class="srs-body">' +
-        '<div class="srs-words"><span class="en-srs-title">' + esc(title) + '</span></div>' +
+        '<div class="srs-words"><span class="en-srs-title">' + (titleRaw !== null ? titleRaw : esc(title)) + '</span></div>' +
         '<span class="srs-rule">' + esc(sub) + '</span>' +
         '<p class="srs-status' + statusCls + '">' + esc(enCardStatusText(it.card, now)) + '</p>' +
       '</div>' +
@@ -7598,7 +7913,7 @@ button.subject-card:active{
     if (!EN) return '';
     var ids = Object.keys(enCards);
     var learning = 0, master = 0, learnList = [];
-    var perStage = { E0: 0, E1: 0, E2: 0, E3: 0 };
+    var perStage = { E0: 0, E1: 0, E2: 0, E3: 0, E4: 0, E5: 0, E6: 0, HW: 0 };
     for (var i = 0; i < ids.length; i++){
       var c = enCards[ids[i]];
       if (c.box === 5) master++;
@@ -7627,7 +7942,7 @@ button.subject-card:active{
     return '<section class="ma-srs-group en-srs-group" id="en-review-block">' +
       '<div class="ma-srs-head"><h2 class="page-title">영어 복습</h2><span class="count-pill ma-count en-count">' + ids.length + '개 카드</span></div>' +
       '<p class="ma-srs-meta">익히는 중 ' + learning + '개 · 마스터 ' + master + '개 · 지금 복습 ' + dueN + '개</p>' +
-      '<p class="ma-srs-meta en-srs-stages">E0 ' + perStage.E0 + ' · E1 ' + perStage.E1 + ' · E2 ' + perStage.E2 + ' · E3 ' + perStage.E3 + ' 카드</p>' +
+      '<p class="ma-srs-meta en-srs-stages">E0 ' + perStage.E0 + ' · E1 ' + perStage.E1 + ' · E2 ' + perStage.E2 + ' · E3 ' + perStage.E3 + ' · E4 ' + perStage.E4 + ' · E5 ' + perStage.E5 + ' · E6 ' + perStage.E6 + ' · 하트 ' + perStage.HW + ' 카드</p>' +
       '<div class="review-cta clay">' +
         '<div class="review-cta-text"><strong>' + (dueN > 0 ? '지금 복습할 영어 카드가 ' + dueN + '개 있어요' : '지금 복습할 영어 카드가 없어요') + '</strong><span>' + sub + '</span></div>' +
         '<button type="button" class="btn-primary" id="btn-en-review-all"' + (dueN === 0 ? ' disabled' : '') + '>영어 복습 시작하기' + (dueN > 0 ? ' (' + roundN + '문제)' : '') + '</button>' +
@@ -7677,6 +7992,7 @@ button.subject-card:active{
     if (mode === 'en-sent') return '짧은 문장';
     if (mode === 'en-first') return '첫소리 찾기';
     if (mode === 'en-review') return '영어 복습';
+    if (mode === 'en-hw') return '하트워드';
     return '단어 듣기';
   }
   function enHistChip(it){
@@ -7689,8 +8005,11 @@ button.subject-card:active{
     var counts = enAllCounts();
     var totalCards = counts.total;
     var mastered = 0, learning = 0, dueN = 0;
-    var perStage = { E0: { m: 0, t: 0 }, E1: { m: 0, t: 0 }, E2: { m: 0, t: 0 }, E3: { m: 0, t: 0 } };
-    for (var sid in perStage) perStage[sid].t = counts.stages[sid] ? counts.stages[sid].total : 0;
+    var perStage = {};
+    for (var gi = 0; gi < EN_GROUP_ORDER.length; gi++){
+      var gid = EN_GROUP_ORDER[gi];
+      perStage[gid] = { m: 0, t: enGroupTotal(gid) };
+    }
     for (var id in cards){
       if (!Object.prototype.hasOwnProperty.call(cards, id)) continue;
       var c = cards[id];
@@ -7726,12 +8045,12 @@ button.subject-card:active{
     }
 
     var stageRows = '';
-    for (var sri = 0; sri < EN_STAGE_ORDER.length; sri++){
-      var sc = EN_STAGE_ORDER[sri];
+    for (var sri = 0; sri < EN_GROUP_ORDER.length; sri++){
+      var sc = EN_GROUP_ORDER[sri];
       var ps = perStage[sc];
       var sp = ps.t ? Math.round(ps.m / ps.t * 100) : 0;
-      stageRows += '<div class="en-stage-row"><span class="en-stage-row-id">' + sc + '</span>' +
-        '<span class="en-stage-row-bar"><i style="width:' + sp + '%"></i></span>' +
+      stageRows += '<div class="en-stage-row"><span class="en-stage-row-id">' + (sc === 'HW' ? '♥' : sc) + '</span>' +
+        '<span class="en-stage-row-bar' + (sc === 'HW' ? ' is-hw' : '') + '"><i style="width:' + sp + '%"></i></span>' +
         '<span class="en-stage-row-n">' + ps.m + ' / ' + ps.t + ' (' + sp + '%)</span></div>';
     }
 
@@ -7754,10 +8073,10 @@ button.subject-card:active{
     return '<div class="en-records-block" id="en-records-block">' +
       '<div class="parent-card clay en-parent-card">' +
         '<div class="parent-top">' +
-          '<div class="ring en-ring" style="--pct:' + masterPct + '%" role="img" aria-label="영어 4단계 마스터율 ' + masterPct + '%"><span class="ring-inner">' + masterPct + '%</span></div>' +
+          '<div class="ring en-ring" style="--pct:' + masterPct + '%" role="img" aria-label="영어 전체 마스터율 ' + masterPct + '%"><span class="ring-inner">' + masterPct + '%</span></div>' +
           '<div>' +
             '<strong>영어 파닉스 요약</strong>' +
-            '<p>4단계 카드 ' + totalCards + '개(알파벳 ' + counts.letters + ' · E1 ' + (counts.stages.E1 ? counts.stages.E1.total : 0) + ' · E2 ' + (counts.stages.E2 ? counts.stages.E2.total : 0) + ' · E3 ' + (counts.stages.E3 ? counts.stages.E3.total : 0) + ') 중 <b>' + mastered + '개</b>를 마스터했어요. 익히는 중 ' + learning + '개 · 오늘 복습 ' + dueN + '개.</p>' +
+            '<p>8트랙 카드 ' + totalCards + '개(알파벳 ' + counts.letters + ' · E1 ' + (counts.stages.E1 ? counts.stages.E1.total : 0) + ' · E2 ' + (counts.stages.E2 ? counts.stages.E2.total : 0) + ' · E3 ' + (counts.stages.E3 ? counts.stages.E3.total : 0) + ' · E4 ' + (counts.stages.E4 ? counts.stages.E4.total : 0) + ' · E5 ' + (counts.stages.E5 ? counts.stages.E5.total : 0) + ' · E6 ' + (counts.stages.E6 ? counts.stages.E6.total : 0) + ' · 하트 ' + counts.hw + ') 중 <b>' + mastered + '개</b>를 마스터했어요. 익히는 중 ' + learning + '개 · 오늘 복습 ' + dueN + '개.</p>' +
             '<div class="en-stage-rows">' + stageRows + '</div>' +
           '</div>' +
         '</div>' +

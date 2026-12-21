@@ -1,0 +1,855 @@
+{
+ "file": "en-sprite-e6.mp3",
+ "stage": "E6",
+ "voice": "Aoede",
+ "sampleRate": 22050,
+ "channels": 1,
+ "bitrateKbps": 32,
+ "duration": 97.233,
+ "gap": 0.4,
+ "lead": 0.12,
+ "tail": 0.25,
+ "words": {
+  "bee": {
+   "start": 0.12,
+   "end": 0.634,
+   "dur": 0.514,
+   "speechStart": 0.0,
+   "speechEnd": 0.384
+  },
+  "tree": {
+   "start": 1.034,
+   "end": 1.592,
+   "dur": 0.559,
+   "speechStart": 1.149,
+   "speechEnd": 1.578
+  },
+  "feet": {
+   "start": 1.992,
+   "end": 2.682,
+   "dur": 0.69,
+   "speechStart": 2.266,
+   "speechEnd": 2.826
+  },
+  "green": {
+   "start": 3.082,
+   "end": 3.699,
+   "dur": 0.617,
+   "speechStart": 3.48,
+   "speechEnd": 3.967
+  },
+  "sleep": {
+   "start": 4.099,
+   "end": 4.794,
+   "dur": 0.695,
+   "speechStart": 4.5,
+   "speechEnd": 5.064
+  },
+  "sheep": {
+   "start": 5.194,
+   "end": 5.823,
+   "dur": 0.629,
+   "speechStart": 5.673,
+   "speechEnd": 6.173
+  },
+  "leaf": {
+   "start": 6.223,
+   "end": 6.86,
+   "dur": 0.637,
+   "speechStart": 6.849,
+   "speechEnd": 7.356
+  },
+  "tea": {
+   "start": 7.26,
+   "end": 7.786,
+   "dur": 0.526,
+   "speechStart": 8.045,
+   "speechEnd": 8.442
+  },
+  "sea": {
+   "start": 8.186,
+   "end": 8.816,
+   "dur": 0.63,
+   "speechStart": 9.098,
+   "speechEnd": 9.597
+  },
+  "read": {
+   "start": 9.216,
+   "end": 9.804,
+   "dur": 0.588,
+   "speechStart": 10.27,
+   "speechEnd": 10.728
+  },
+  "eat": {
+   "start": 10.204,
+   "end": 10.731,
+   "dur": 0.527,
+   "speechStart": 11.445,
+   "speechEnd": 11.842
+  },
+  "seat": {
+   "start": 11.131,
+   "end": 11.742,
+   "dur": 0.611,
+   "speechStart": 12.466,
+   "speechEnd": 12.947
+  },
+  "rain": {
+   "start": 12.142,
+   "end": 12.723,
+   "dur": 0.581,
+   "speechStart": 13.606,
+   "speechEnd": 14.057
+  },
+  "train": {
+   "start": 13.123,
+   "end": 13.722,
+   "dur": 0.599,
+   "speechStart": 14.681,
+   "speechEnd": 15.15
+  },
+  "tail": {
+   "start": 14.122,
+   "end": 14.666,
+   "dur": 0.544,
+   "speechStart": 15.774,
+   "speechEnd": 16.188
+  },
+  "nail": {
+   "start": 15.066,
+   "end": 15.636,
+   "dur": 0.57,
+   "speechStart": 16.773,
+   "speechEnd": 17.214
+  },
+  "play": {
+   "start": 16.036,
+   "end": 16.558,
+   "dur": 0.521,
+   "speechStart": 17.865,
+   "speechEnd": 18.256
+  },
+  "day": {
+   "start": 16.958,
+   "end": 17.474,
+   "dur": 0.516,
+   "speechStart": 18.913,
+   "speechEnd": 19.299
+  },
+  "tray": {
+   "start": 17.874,
+   "end": 18.421,
+   "dur": 0.547,
+   "speechStart": 19.994,
+   "speechEnd": 20.411
+  },
+  "way": {
+   "start": 18.821,
+   "end": 19.291,
+   "dur": 0.47,
+   "speechStart": 21.084,
+   "speechEnd": 21.424
+  },
+  "boat": {
+   "start": 19.691,
+   "end": 20.23,
+   "dur": 0.539,
+   "speechStart": 22.194,
+   "speechEnd": 22.603
+  },
+  "coat": {
+   "start": 20.63,
+   "end": 21.181,
+   "dur": 0.551,
+   "speechStart": 23.255,
+   "speechEnd": 23.676
+  },
+  "road": {
+   "start": 21.581,
+   "end": 22.132,
+   "dur": 0.551,
+   "speechStart": 24.271,
+   "speechEnd": 24.692
+  },
+  "goat": {
+   "start": 22.532,
+   "end": 23.102,
+   "dur": 0.57,
+   "speechStart": 25.312,
+   "speechEnd": 25.752
+  },
+  "snow": {
+   "start": 23.502,
+   "end": 24.14,
+   "dur": 0.638,
+   "speechStart": 26.268,
+   "speechEnd": 26.776
+  },
+  "bowl": {
+   "start": 24.54,
+   "end": 25.044,
+   "dur": 0.504,
+   "speechStart": 27.397,
+   "speechEnd": 27.771
+  },
+  "show": {
+   "start": 25.444,
+   "end": 26.028,
+   "dur": 0.584,
+   "speechStart": 28.315,
+   "speechEnd": 28.769
+  },
+  "slow": {
+   "start": 26.428,
+   "end": 27.095,
+   "dur": 0.667,
+   "speechStart": 29.332,
+   "speechEnd": 29.869
+  },
+  "moon": {
+   "start": 27.495,
+   "end": 28.122,
+   "dur": 0.628,
+   "speechStart": 30.447,
+   "speechEnd": 30.945
+  },
+  "spoon": {
+   "start": 28.522,
+   "end": 29.246,
+   "dur": 0.724,
+   "speechStart": 31.354,
+   "speechEnd": 31.947
+  },
+  "food": {
+   "start": 29.646,
+   "end": 30.25,
+   "dur": 0.604,
+   "speechStart": 32.445,
+   "speechEnd": 32.918
+  },
+  "room": {
+   "start": 30.65,
+   "end": 31.214,
+   "dur": 0.564,
+   "speechStart": 33.458,
+   "speechEnd": 33.892
+  },
+  "book": {
+   "start": 31.614,
+   "end": 32.178,
+   "dur": 0.564,
+   "speechStart": 34.418,
+   "speechEnd": 34.852
+  },
+  "foot": {
+   "start": 32.578,
+   "end": 33.186,
+   "dur": 0.608,
+   "speechStart": 35.351,
+   "speechEnd": 35.829
+  },
+  "look": {
+   "start": 33.586,
+   "end": 34.178,
+   "dur": 0.592,
+   "speechStart": 36.368,
+   "speechEnd": 36.83
+  },
+  "cloud": {
+   "start": 34.578,
+   "end": 35.161,
+   "dur": 0.583,
+   "speechStart": 37.372,
+   "speechEnd": 37.825
+  },
+  "house": {
+   "start": 35.561,
+   "end": 36.158,
+   "dur": 0.597,
+   "speechStart": 38.303,
+   "speechEnd": 38.85
+  },
+  "mouse": {
+   "start": 36.558,
+   "end": 37.332,
+   "dur": 0.775,
+   "speechStart": 0.0,
+   "speechEnd": 0.645
+  },
+  "out": {
+   "start": 37.732,
+   "end": 38.353,
+   "dur": 0.621,
+   "speechStart": 1.352,
+   "speechEnd": 1.843
+  },
+  "loud": {
+   "start": 38.753,
+   "end": 39.509,
+   "dur": 0.756,
+   "speechStart": 2.605,
+   "speechEnd": 3.232
+  },
+  "cow": {
+   "start": 39.909,
+   "end": 40.555,
+   "dur": 0.645,
+   "speechStart": 4.047,
+   "speechEnd": 4.562
+  },
+  "how": {
+   "start": 40.955,
+   "end": 41.57,
+   "dur": 0.616,
+   "speechStart": 5.344,
+   "speechEnd": 5.83
+  },
+  "now": {
+   "start": 41.97,
+   "end": 42.66,
+   "dur": 0.69,
+   "speechStart": 6.583,
+   "speechEnd": 7.142
+  },
+  "down": {
+   "start": 43.06,
+   "end": 43.756,
+   "dur": 0.696,
+   "speechStart": 7.831,
+   "speechEnd": 8.397
+  },
+  "coin": {
+   "start": 44.156,
+   "end": 44.81,
+   "dur": 0.654,
+   "speechStart": 9.129,
+   "speechEnd": 9.653
+  },
+  "oil": {
+   "start": 45.21,
+   "end": 45.785,
+   "dur": 0.575,
+   "speechStart": 10.424,
+   "speechEnd": 10.87
+  },
+  "soil": {
+   "start": 46.185,
+   "end": 46.951,
+   "dur": 0.765,
+   "speechStart": 11.541,
+   "speechEnd": 12.176
+  },
+  "boy": {
+   "start": 47.351,
+   "end": 47.905,
+   "dur": 0.554,
+   "speechStart": 12.879,
+   "speechEnd": 13.303
+  },
+  "toy": {
+   "start": 48.305,
+   "end": 49.135,
+   "dur": 0.831,
+   "speechStart": 13.862,
+   "speechEnd": 14.563
+  },
+  "joy": {
+   "start": 49.535,
+   "end": 50.186,
+   "dur": 0.651,
+   "speechStart": 15.071,
+   "speechEnd": 15.592
+  },
+  "haul": {
+   "start": 50.586,
+   "end": 51.232,
+   "dur": 0.646,
+   "speechStart": 16.197,
+   "speechEnd": 16.713
+  },
+  "sauce": {
+   "start": 51.632,
+   "end": 52.439,
+   "dur": 0.807,
+   "speechStart": 17.219,
+   "speechEnd": 17.896
+  },
+  "saw": {
+   "start": 52.839,
+   "end": 53.544,
+   "dur": 0.705,
+   "speechStart": 18.355,
+   "speechEnd": 18.93
+  },
+  "paw": {
+   "start": 53.944,
+   "end": 54.507,
+   "dur": 0.563,
+   "speechStart": 19.548,
+   "speechEnd": 19.981
+  },
+  "draw": {
+   "start": 54.907,
+   "end": 55.555,
+   "dur": 0.648,
+   "speechStart": 20.608,
+   "speechEnd": 21.126
+  },
+  "straw": {
+   "start": 55.955,
+   "end": 56.713,
+   "dur": 0.758,
+   "speechStart": 21.595,
+   "speechEnd": 22.223
+  },
+  "new": {
+   "start": 57.113,
+   "end": 57.74,
+   "dur": 0.627,
+   "speechStart": 22.865,
+   "speechEnd": 23.362
+  },
+  "few": {
+   "start": 58.14,
+   "end": 58.848,
+   "dur": 0.707,
+   "speechStart": 23.874,
+   "speechEnd": 24.451
+  },
+  "blue": {
+   "start": 59.248,
+   "end": 59.889,
+   "dur": 0.642,
+   "speechStart": 24.987,
+   "speechEnd": 25.499
+  },
+  "glue": {
+   "start": 60.289,
+   "end": 61.058,
+   "dur": 0.768,
+   "speechStart": 25.991,
+   "speechEnd": 26.629
+  },
+  "fruit": {
+   "start": 61.458,
+   "end": 62.146,
+   "dur": 0.688,
+   "speechStart": 27.028,
+   "speechEnd": 27.587
+  },
+  "true": {
+   "start": 62.546,
+   "end": 63.212,
+   "dur": 0.666,
+   "speechStart": 28.06,
+   "speechEnd": 28.596
+  },
+  "night": {
+   "start": 63.612,
+   "end": 64.263,
+   "dur": 0.65,
+   "speechStart": 29.132,
+   "speechEnd": 29.653
+  },
+  "light": {
+   "start": 64.663,
+   "end": 65.418,
+   "dur": 0.756,
+   "speechStart": 30.109,
+   "speechEnd": 30.735
+  },
+  "right": {
+   "start": 65.818,
+   "end": 66.468,
+   "dur": 0.65,
+   "speechStart": 31.263,
+   "speechEnd": 31.783
+  },
+  "high": {
+   "start": 66.868,
+   "end": 67.511,
+   "dur": 0.643,
+   "speechStart": 32.263,
+   "speechEnd": 32.776
+  },
+  "knee": {
+   "start": 67.911,
+   "end": 68.493,
+   "dur": 0.581,
+   "speechStart": 33.331,
+   "speechEnd": 33.782
+  },
+  "knife": {
+   "start": 68.893,
+   "end": 69.573,
+   "dur": 0.68,
+   "speechStart": 34.325,
+   "speechEnd": 34.875
+  },
+  "knot": {
+   "start": 69.973,
+   "end": 70.595,
+   "dur": 0.622,
+   "speechStart": 35.366,
+   "speechEnd": 35.858
+  },
+  "write": {
+   "start": 70.995,
+   "end": 71.601,
+   "dur": 0.606,
+   "speechStart": 36.387,
+   "speechEnd": 36.863
+  },
+  "wrap": {
+   "start": 72.001,
+   "end": 72.638,
+   "dur": 0.637,
+   "speechStart": 37.362,
+   "speechEnd": 37.868
+  },
+  "lamb": {
+   "start": 73.038,
+   "end": 73.695,
+   "dur": 0.657,
+   "speechStart": 38.365,
+   "speechEnd": 38.893
+  },
+  "comb": {
+   "start": 74.095,
+   "end": 74.705,
+   "dur": 0.611,
+   "speechStart": 39.328,
+   "speechEnd": 39.809
+  },
+  "thumb": {
+   "start": 75.105,
+   "end": 75.635,
+   "dur": 0.53,
+   "speechStart": 40.25,
+   "speechEnd": 40.73
+  }
+ },
+ "order": {
+  "words": [
+   "bee",
+   "tree",
+   "feet",
+   "green",
+   "sleep",
+   "sheep",
+   "leaf",
+   "tea",
+   "sea",
+   "read",
+   "eat",
+   "seat",
+   "rain",
+   "train",
+   "tail",
+   "nail",
+   "play",
+   "day",
+   "tray",
+   "way",
+   "boat",
+   "coat",
+   "road",
+   "goat",
+   "snow",
+   "bowl",
+   "show",
+   "slow",
+   "moon",
+   "spoon",
+   "food",
+   "room",
+   "book",
+   "foot",
+   "look",
+   "cloud",
+   "house",
+   "mouse",
+   "out",
+   "loud",
+   "cow",
+   "how",
+   "now",
+   "down",
+   "coin",
+   "oil",
+   "soil",
+   "boy",
+   "toy",
+   "joy",
+   "haul",
+   "sauce",
+   "saw",
+   "paw",
+   "draw",
+   "straw",
+   "new",
+   "few",
+   "blue",
+   "glue",
+   "fruit",
+   "true",
+   "night",
+   "light",
+   "right",
+   "high",
+   "knee",
+   "knife",
+   "knot",
+   "write",
+   "wrap",
+   "lamb",
+   "comb",
+   "thumb"
+  ],
+  "extras": [
+   "ship",
+   "red",
+   "cot",
+   "lock",
+   "not",
+   "lamp"
+  ],
+  "sentences": [
+   "e6-1",
+   "e6-2",
+   "e6-3",
+   "e6-4",
+   "e6-5",
+   "e6-6",
+   "e6-7",
+   "e6-8",
+   "e6-9",
+   "e6-10"
+  ],
+  "phonemes": [
+   "ee",
+   "ea",
+   "ai",
+   "ay",
+   "oa",
+   "ow",
+   "oo",
+   "ou",
+   "oi",
+   "oy",
+   "aw",
+   "igh",
+   "kn",
+   "wr",
+   "mb"
+  ]
+ },
+ "extras": {
+  "ship": {
+   "start": 76.035,
+   "end": 76.72,
+   "dur": 0.685,
+   "speechStart": 0.0,
+   "speechEnd": 0.555
+  },
+  "red": {
+   "start": 77.12,
+   "end": 77.706,
+   "dur": 0.586,
+   "speechStart": 1.193,
+   "speechEnd": 1.648
+  },
+  "cot": {
+   "start": 78.106,
+   "end": 78.825,
+   "dur": 0.719,
+   "speechStart": 2.226,
+   "speechEnd": 2.815
+  },
+  "lock": {
+   "start": 79.225,
+   "end": 79.858,
+   "dur": 0.634,
+   "speechStart": 3.455,
+   "speechEnd": 3.959
+  },
+  "not": {
+   "start": 80.258,
+   "end": 80.87,
+   "dur": 0.612,
+   "speechStart": 4.537,
+   "speechEnd": 5.018
+  },
+  "lamp": {
+   "start": 81.27,
+   "end": 81.806,
+   "dur": 0.536,
+   "speechStart": 5.584,
+   "speechEnd": 5.99
+  }
+ },
+ "sentences": {
+  "e6-1": {
+   "start": 82.206,
+   "end": 83.432,
+   "dur": 1.226,
+   "speechStart": 7.441,
+   "speechEnd": 8.507
+  },
+  "e6-2": {
+   "start": 83.832,
+   "end": 85.238,
+   "dur": 1.406,
+   "speechStart": 9.367,
+   "speechEnd": 10.613
+  },
+  "e6-3": {
+   "start": 85.638,
+   "end": 86.922,
+   "dur": 1.284,
+   "speechStart": 11.487,
+   "speechEnd": 12.611
+  },
+  "e6-4": {
+   "start": 87.322,
+   "end": 88.25,
+   "dur": 0.928,
+   "speechStart": 13.544,
+   "speechEnd": 14.313
+  },
+  "e6-5": {
+   "start": 88.65,
+   "end": 89.669,
+   "dur": 1.018,
+   "speechStart": 15.214,
+   "speechEnd": 16.073
+  },
+  "e6-6": {
+   "start": 90.069,
+   "end": 91.445,
+   "dur": 1.376,
+   "speechStart": 16.969,
+   "speechEnd": 18.184
+  },
+  "e6-7": {
+   "start": 91.845,
+   "end": 92.797,
+   "dur": 0.952,
+   "speechStart": 18.994,
+   "speechEnd": 19.786
+  },
+  "e6-8": {
+   "start": 93.197,
+   "end": 94.091,
+   "dur": 0.895,
+   "speechStart": 20.707,
+   "speechEnd": 21.442
+  },
+  "e6-9": {
+   "start": 94.491,
+   "end": 95.556,
+   "dur": 1.065,
+   "speechStart": 22.241,
+   "speechEnd": 23.146
+  },
+  "e6-10": {
+   "start": 95.956,
+   "end": 96.983,
+   "dur": 1.027,
+   "speechStart": 23.993,
+   "speechEnd": 24.96
+  }
+ },
+ "phonemes": {
+  "ee": {
+   "start": 1.034,
+   "end": 1.592,
+   "dur": 0.559,
+   "alias": "words:tree"
+  },
+  "ea": {
+   "start": 6.223,
+   "end": 6.86,
+   "dur": 0.637,
+   "alias": "words:leaf"
+  },
+  "ai": {
+   "start": 12.142,
+   "end": 12.723,
+   "dur": 0.581,
+   "alias": "words:rain"
+  },
+  "ay": {
+   "start": 16.036,
+   "end": 16.558,
+   "dur": 0.521,
+   "alias": "words:play"
+  },
+  "oa": {
+   "start": 19.691,
+   "end": 20.23,
+   "dur": 0.539,
+   "alias": "words:boat"
+  },
+  "ow": {
+   "start": 39.909,
+   "end": 40.555,
+   "dur": 0.645,
+   "alias": "words:cow"
+  },
+  "oo": {
+   "start": 27.495,
+   "end": 28.122,
+   "dur": 0.628,
+   "alias": "words:moon"
+  },
+  "ou": {
+   "start": 34.578,
+   "end": 35.161,
+   "dur": 0.583,
+   "alias": "words:cloud"
+  },
+  "oi": {
+   "start": 44.156,
+   "end": 44.81,
+   "dur": 0.654,
+   "alias": "words:coin"
+  },
+  "oy": {
+   "start": 47.351,
+   "end": 47.905,
+   "dur": 0.554,
+   "alias": "words:boy"
+  },
+  "aw": {
+   "start": 52.839,
+   "end": 53.544,
+   "dur": 0.705,
+   "alias": "words:saw"
+  },
+  "igh": {
+   "start": 63.612,
+   "end": 64.263,
+   "dur": 0.65,
+   "alias": "words:night"
+  },
+  "kn": {
+   "start": 67.911,
+   "end": 68.493,
+   "dur": 0.581,
+   "alias": "words:knee"
+  },
+  "wr": {
+   "start": 70.995,
+   "end": 71.601,
+   "dur": 0.606,
+   "alias": "words:write"
+  },
+  "mb": {
+   "start": 74.095,
+   "end": 74.705,
+   "dur": 0.611,
+   "alias": "words:comb"
+  }
+ }
+}

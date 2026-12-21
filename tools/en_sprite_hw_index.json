@@ -1,0 +1,1778 @@
+{
+ "file": "en-sprite-hw.mp3",
+ "stage": "HW",
+ "voice": "Aoede",
+ "sampleRate": 22050,
+ "channels": 1,
+ "bitrateKbps": 32,
+ "duration": 217.395,
+ "gap": 0.4,
+ "lead": 0.12,
+ "tail": 0.25,
+ "words": {
+  "a": {
+   "start": 0.12,
+   "end": 0.617,
+   "dur": 0.497,
+   "speechStart": 0.0,
+   "speechEnd": 0.367
+  },
+  "and": {
+   "start": 1.017,
+   "end": 1.614,
+   "dur": 0.597,
+   "speechStart": 1.344,
+   "speechEnd": 1.811
+  },
+  "away": {
+   "start": 2.014,
+   "end": 2.557,
+   "dur": 0.543,
+   "speechStart": 2.79,
+   "speechEnd": 3.202
+  },
+  "big": {
+   "start": 2.957,
+   "end": 3.426,
+   "dur": 0.469,
+   "speechStart": 4.229,
+   "speechEnd": 4.568
+  },
+  "blue": {
+   "start": 3.826,
+   "end": 4.26,
+   "dur": 0.434,
+   "speechStart": 5.534,
+   "speechEnd": 5.838
+  },
+  "can": {
+   "start": 4.66,
+   "end": 5.219,
+   "dur": 0.56,
+   "speechStart": 6.786,
+   "speechEnd": 7.216
+  },
+  "come": {
+   "start": 5.619,
+   "end": 6.061,
+   "dur": 0.442,
+   "speechStart": 8.191,
+   "speechEnd": 8.503
+  },
+  "down": {
+   "start": 6.461,
+   "end": 6.981,
+   "dur": 0.52,
+   "speechStart": 9.467,
+   "speechEnd": 9.858
+  },
+  "find": {
+   "start": 7.381,
+   "end": 7.913,
+   "dur": 0.531,
+   "speechStart": 10.943,
+   "speechEnd": 11.345
+  },
+  "for": {
+   "start": 8.313,
+   "end": 8.77,
+   "dur": 0.457,
+   "speechStart": 12.366,
+   "speechEnd": 12.693
+  },
+  "funny": {
+   "start": 9.17,
+   "end": 9.707,
+   "dur": 0.538,
+   "speechStart": 13.744,
+   "speechEnd": 14.152
+  },
+  "go": {
+   "start": 10.107,
+   "end": 10.56,
+   "dur": 0.453,
+   "speechStart": 15.033,
+   "speechEnd": 15.356
+  },
+  "help": {
+   "start": 10.96,
+   "end": 11.474,
+   "dur": 0.514,
+   "speechStart": 16.34,
+   "speechEnd": 16.724
+  },
+  "here": {
+   "start": 11.874,
+   "end": 12.315,
+   "dur": 0.44,
+   "speechStart": 17.635,
+   "speechEnd": 17.945
+  },
+  "I": {
+   "start": 12.715,
+   "end": 13.194,
+   "dur": 0.479,
+   "speechStart": 18.876,
+   "speechEnd": 19.225
+  },
+  "in": {
+   "start": 13.594,
+   "end": 13.997,
+   "dur": 0.403,
+   "speechStart": 20.243,
+   "speechEnd": 20.516
+  },
+  "is": {
+   "start": 14.397,
+   "end": 14.926,
+   "dur": 0.529,
+   "speechStart": 21.463,
+   "speechEnd": 21.861
+  },
+  "it": {
+   "start": 15.326,
+   "end": 15.727,
+   "dur": 0.401,
+   "speechStart": 22.823,
+   "speechEnd": 23.094
+  },
+  "jump": {
+   "start": 16.127,
+   "end": 16.641,
+   "dur": 0.514,
+   "speechStart": 23.996,
+   "speechEnd": 24.38
+  },
+  "little": {
+   "start": 17.041,
+   "end": 17.483,
+   "dur": 0.442,
+   "speechStart": 25.351,
+   "speechEnd": 25.663
+  },
+  "look": {
+   "start": 17.883,
+   "end": 18.403,
+   "dur": 0.52,
+   "speechStart": 26.566,
+   "speechEnd": 26.955
+  },
+  "make": {
+   "start": 18.803,
+   "end": 19.282,
+   "dur": 0.48,
+   "speechStart": 27.872,
+   "speechEnd": 28.221
+  },
+  "me": {
+   "start": 19.682,
+   "end": 20.126,
+   "dur": 0.444,
+   "speechStart": 29.119,
+   "speechEnd": 29.433
+  },
+  "my": {
+   "start": 20.526,
+   "end": 20.99,
+   "dur": 0.464,
+   "speechStart": 30.401,
+   "speechEnd": 30.736
+  },
+  "not": {
+   "start": 21.39,
+   "end": 21.905,
+   "dur": 0.515,
+   "speechStart": 31.696,
+   "speechEnd": 32.081
+  },
+  "one": {
+   "start": 22.305,
+   "end": 22.744,
+   "dur": 0.438,
+   "speechStart": 33.01,
+   "speechEnd": 33.319
+  },
+  "play": {
+   "start": 23.144,
+   "end": 23.563,
+   "dur": 0.419,
+   "speechStart": 34.25,
+   "speechEnd": 34.539
+  },
+  "red": {
+   "start": 23.963,
+   "end": 24.409,
+   "dur": 0.446,
+   "speechStart": 35.463,
+   "speechEnd": 35.78
+  },
+  "run": {
+   "start": 24.809,
+   "end": 25.277,
+   "dur": 0.468,
+   "speechStart": 36.732,
+   "speechEnd": 37.07
+  },
+  "said": {
+   "start": 25.677,
+   "end": 26.174,
+   "dur": 0.497,
+   "speechStart": 38.006,
+   "speechEnd": 38.373
+  },
+  "see": {
+   "start": 26.574,
+   "end": 27.109,
+   "dur": 0.535,
+   "speechStart": 39.226,
+   "speechEnd": 39.631
+  },
+  "the": {
+   "start": 27.509,
+   "end": 27.825,
+   "dur": 0.316,
+   "speechStart": 40.614,
+   "speechEnd": 40.88
+  },
+  "three": {
+   "start": 28.225,
+   "end": 28.892,
+   "dur": 0.667,
+   "speechStart": 0.0,
+   "speechEnd": 0.537
+  },
+  "to": {
+   "start": 29.292,
+   "end": 29.753,
+   "dur": 0.461,
+   "speechStart": 1.532,
+   "speechEnd": 1.863
+  },
+  "two": {
+   "start": 30.153,
+   "end": 30.615,
+   "dur": 0.462,
+   "speechStart": 2.883,
+   "speechEnd": 3.215
+  },
+  "up": {
+   "start": 31.015,
+   "end": 31.533,
+   "dur": 0.517,
+   "speechStart": 4.045,
+   "speechEnd": 4.432
+  },
+  "we": {
+   "start": 31.933,
+   "end": 32.524,
+   "dur": 0.592,
+   "speechStart": 5.248,
+   "speechEnd": 5.709
+  },
+  "where": {
+   "start": 32.924,
+   "end": 33.537,
+   "dur": 0.613,
+   "speechStart": 6.51,
+   "speechEnd": 6.992
+  },
+  "yellow": {
+   "start": 33.937,
+   "end": 34.533,
+   "dur": 0.596,
+   "speechStart": 7.729,
+   "speechEnd": 8.195
+  },
+  "you": {
+   "start": 34.933,
+   "end": 35.407,
+   "dur": 0.474,
+   "speechStart": 8.952,
+   "speechEnd": 9.296
+  },
+  "all": {
+   "start": 35.807,
+   "end": 36.403,
+   "dur": 0.596,
+   "speechStart": 10.122,
+   "speechEnd": 10.588
+  },
+  "am": {
+   "start": 36.803,
+   "end": 37.196,
+   "dur": 0.393,
+   "speechStart": 11.349,
+   "speechEnd": 11.612
+  },
+  "are": {
+   "start": 37.596,
+   "end": 38.143,
+   "dur": 0.546,
+   "speechStart": 12.368,
+   "speechEnd": 12.784
+  },
+  "at": {
+   "start": 38.543,
+   "end": 39.122,
+   "dur": 0.58,
+   "speechStart": 13.505,
+   "speechEnd": 13.954
+  },
+  "ate": {
+   "start": 39.522,
+   "end": 40.003,
+   "dur": 0.481,
+   "speechStart": 14.705,
+   "speechEnd": 15.055
+  },
+  "be": {
+   "start": 40.403,
+   "end": 40.839,
+   "dur": 0.437,
+   "speechStart": 15.832,
+   "speechEnd": 16.139
+  },
+  "black": {
+   "start": 41.239,
+   "end": 41.788,
+   "dur": 0.549,
+   "speechStart": 16.885,
+   "speechEnd": 17.304
+  },
+  "brown": {
+   "start": 42.188,
+   "end": 42.752,
+   "dur": 0.563,
+   "speechStart": 18.048,
+   "speechEnd": 18.481
+  },
+  "but": {
+   "start": 43.152,
+   "end": 43.754,
+   "dur": 0.602,
+   "speechStart": 19.188,
+   "speechEnd": 19.661
+  },
+  "came": {
+   "start": 44.154,
+   "end": 44.699,
+   "dur": 0.545,
+   "speechStart": 20.248,
+   "speechEnd": 20.663
+  },
+  "did": {
+   "start": 45.099,
+   "end": 45.523,
+   "dur": 0.424,
+   "speechStart": 21.415,
+   "speechEnd": 21.709
+  },
+  "do": {
+   "start": 45.923,
+   "end": 46.382,
+   "dur": 0.459,
+   "speechStart": 22.572,
+   "speechEnd": 22.901
+  },
+  "eat": {
+   "start": 46.782,
+   "end": 47.23,
+   "dur": 0.448,
+   "speechStart": 23.733,
+   "speechEnd": 24.051
+  },
+  "four": {
+   "start": 47.63,
+   "end": 48.218,
+   "dur": 0.588,
+   "speechStart": 24.783,
+   "speechEnd": 25.241
+  },
+  "get": {
+   "start": 48.618,
+   "end": 49.039,
+   "dur": 0.421,
+   "speechStart": 25.922,
+   "speechEnd": 26.213
+  },
+  "good": {
+   "start": 49.439,
+   "end": 49.876,
+   "dur": 0.437,
+   "speechStart": 26.985,
+   "speechEnd": 27.293
+  },
+  "have": {
+   "start": 50.276,
+   "end": 50.848,
+   "dur": 0.572,
+   "speechStart": 28.034,
+   "speechEnd": 28.476
+  },
+  "he": {
+   "start": 51.248,
+   "end": 51.738,
+   "dur": 0.49,
+   "speechStart": 29.178,
+   "speechEnd": 29.538
+  },
+  "into": {
+   "start": 52.138,
+   "end": 52.767,
+   "dur": 0.629,
+   "speechStart": 30.286,
+   "speechEnd": 30.785
+  },
+  "like": {
+   "start": 53.167,
+   "end": 53.684,
+   "dur": 0.517,
+   "speechStart": 31.488,
+   "speechEnd": 31.875
+  },
+  "must": {
+   "start": 54.084,
+   "end": 54.668,
+   "dur": 0.584,
+   "speechStart": 32.557,
+   "speechEnd": 33.012
+  },
+  "new": {
+   "start": 55.068,
+   "end": 55.573,
+   "dur": 0.505,
+   "speechStart": 33.699,
+   "speechEnd": 34.073
+  },
+  "no": {
+   "start": 55.973,
+   "end": 56.436,
+   "dur": 0.463,
+   "speechStart": 34.843,
+   "speechEnd": 35.176
+  },
+  "now": {
+   "start": 56.836,
+   "end": 57.241,
+   "dur": 0.405,
+   "speechStart": 35.895,
+   "speechEnd": 36.25
+  },
+  "on": {
+   "start": 57.641,
+   "end": 58.272,
+   "dur": 0.631,
+   "speechStart": 0.0,
+   "speechEnd": 0.501
+  },
+  "our": {
+   "start": 58.672,
+   "end": 59.439,
+   "dur": 0.768,
+   "speechStart": 1.252,
+   "speechEnd": 1.889
+  },
+  "out": {
+   "start": 59.839,
+   "end": 60.42,
+   "dur": 0.581,
+   "speechStart": 2.496,
+   "speechEnd": 2.947
+  },
+  "please": {
+   "start": 60.82,
+   "end": 61.526,
+   "dur": 0.706,
+   "speechStart": 3.635,
+   "speechEnd": 4.211
+  },
+  "pretty": {
+   "start": 61.926,
+   "end": 62.466,
+   "dur": 0.54,
+   "speechStart": 5.0,
+   "speechEnd": 5.41
+  },
+  "ran": {
+   "start": 62.866,
+   "end": 63.557,
+   "dur": 0.691,
+   "speechStart": 6.185,
+   "speechEnd": 6.746
+  },
+  "ride": {
+   "start": 63.957,
+   "end": 64.639,
+   "dur": 0.682,
+   "speechStart": 7.491,
+   "speechEnd": 8.043
+  },
+  "saw": {
+   "start": 65.039,
+   "end": 65.761,
+   "dur": 0.721,
+   "speechStart": 8.862,
+   "speechEnd": 9.453
+  },
+  "say": {
+   "start": 66.161,
+   "end": 66.867,
+   "dur": 0.706,
+   "speechStart": 10.195,
+   "speechEnd": 10.771
+  },
+  "she": {
+   "start": 67.267,
+   "end": 67.929,
+   "dur": 0.662,
+   "speechStart": 11.521,
+   "speechEnd": 12.053
+  },
+  "so": {
+   "start": 68.329,
+   "end": 69.004,
+   "dur": 0.675,
+   "speechStart": 12.809,
+   "speechEnd": 13.355
+  },
+  "soon": {
+   "start": 69.404,
+   "end": 70.123,
+   "dur": 0.718,
+   "speechStart": 14.117,
+   "speechEnd": 14.706
+  },
+  "that": {
+   "start": 70.523,
+   "end": 71.191,
+   "dur": 0.668,
+   "speechStart": 15.557,
+   "speechEnd": 16.095
+  },
+  "there": {
+   "start": 71.591,
+   "end": 72.174,
+   "dur": 0.583,
+   "speechStart": 16.915,
+   "speechEnd": 17.368
+  },
+  "they": {
+   "start": 72.574,
+   "end": 73.076,
+   "dur": 0.502,
+   "speechStart": 18.19,
+   "speechEnd": 18.562
+  },
+  "this": {
+   "start": 73.476,
+   "end": 74.113,
+   "dur": 0.637,
+   "speechStart": 19.415,
+   "speechEnd": 19.922
+  },
+  "too": {
+   "start": 74.513,
+   "end": 75.056,
+   "dur": 0.543,
+   "speechStart": 20.709,
+   "speechEnd": 21.122
+  },
+  "under": {
+   "start": 75.456,
+   "end": 76.066,
+   "dur": 0.609,
+   "speechStart": 21.942,
+   "speechEnd": 22.422
+  },
+  "want": {
+   "start": 76.466,
+   "end": 77.187,
+   "dur": 0.721,
+   "speechStart": 23.119,
+   "speechEnd": 23.711
+  },
+  "was": {
+   "start": 77.587,
+   "end": 78.279,
+   "dur": 0.692,
+   "speechStart": 24.415,
+   "speechEnd": 24.977
+  },
+  "well": {
+   "start": 78.679,
+   "end": 79.283,
+   "dur": 0.604,
+   "speechStart": 25.668,
+   "speechEnd": 26.143
+  },
+  "went": {
+   "start": 79.683,
+   "end": 80.313,
+   "dur": 0.63,
+   "speechStart": 26.942,
+   "speechEnd": 27.442
+  },
+  "what": {
+   "start": 80.713,
+   "end": 81.352,
+   "dur": 0.639,
+   "speechStart": 28.178,
+   "speechEnd": 28.687
+  },
+  "white": {
+   "start": 81.752,
+   "end": 82.324,
+   "dur": 0.572,
+   "speechStart": 29.422,
+   "speechEnd": 29.865
+  },
+  "who": {
+   "start": 82.724,
+   "end": 83.302,
+   "dur": 0.579,
+   "speechStart": 30.476,
+   "speechEnd": 30.925
+  },
+  "will": {
+   "start": 83.702,
+   "end": 84.289,
+   "dur": 0.587,
+   "speechStart": 31.696,
+   "speechEnd": 32.153
+  },
+  "with": {
+   "start": 84.689,
+   "end": 85.27,
+   "dur": 0.581,
+   "speechStart": 32.784,
+   "speechEnd": 33.235
+  },
+  "yes": {
+   "start": 85.67,
+   "end": 86.311,
+   "dur": 0.641,
+   "speechStart": 33.889,
+   "speechEnd": 34.4
+  },
+  "after": {
+   "start": 86.711,
+   "end": 87.311,
+   "dur": 0.6,
+   "speechStart": 35.171,
+   "speechEnd": 35.641
+  },
+  "again": {
+   "start": 87.711,
+   "end": 88.354,
+   "dur": 0.642,
+   "speechStart": 36.481,
+   "speechEnd": 36.994
+  },
+  "an": {
+   "start": 88.754,
+   "end": 89.296,
+   "dur": 0.543,
+   "speechStart": 37.721,
+   "speechEnd": 38.134
+  },
+  "any": {
+   "start": 89.696,
+   "end": 90.103,
+   "dur": 0.407,
+   "speechStart": 38.863,
+   "speechEnd": 39.22
+  },
+  "as": {
+   "start": 90.503,
+   "end": 91.337,
+   "dur": 0.834,
+   "speechStart": 0.0,
+   "speechEnd": 0.704
+  },
+  "ask": {
+   "start": 91.737,
+   "end": 92.419,
+   "dur": 0.682,
+   "speechStart": 1.511,
+   "speechEnd": 2.063
+  },
+  "by": {
+   "start": 92.819,
+   "end": 93.477,
+   "dur": 0.658,
+   "speechStart": 2.878,
+   "speechEnd": 3.406
+  },
+  "could": {
+   "start": 93.877,
+   "end": 94.422,
+   "dur": 0.545,
+   "speechStart": 4.293,
+   "speechEnd": 4.709
+  },
+  "every": {
+   "start": 94.822,
+   "end": 95.423,
+   "dur": 0.601,
+   "speechStart": 5.566,
+   "speechEnd": 6.037
+  },
+  "fly": {
+   "start": 95.823,
+   "end": 96.501,
+   "dur": 0.678,
+   "speechStart": 6.809,
+   "speechEnd": 7.357
+  },
+  "from": {
+   "start": 96.901,
+   "end": 97.468,
+   "dur": 0.567,
+   "speechStart": 8.201,
+   "speechEnd": 8.638
+  },
+  "give": {
+   "start": 97.868,
+   "end": 98.619,
+   "dur": 0.751,
+   "speechStart": 9.523,
+   "speechEnd": 10.143
+  },
+  "going": {
+   "start": 99.019,
+   "end": 99.741,
+   "dur": 0.721,
+   "speechStart": 10.86,
+   "speechEnd": 11.452
+  },
+  "had": {
+   "start": 100.141,
+   "end": 100.801,
+   "dur": 0.661,
+   "speechStart": 12.215,
+   "speechEnd": 12.746
+  },
+  "has": {
+   "start": 101.201,
+   "end": 101.884,
+   "dur": 0.682,
+   "speechStart": 13.616,
+   "speechEnd": 14.168
+  },
+  "her": {
+   "start": 102.284,
+   "end": 102.837,
+   "dur": 0.554,
+   "speechStart": 15.05,
+   "speechEnd": 15.474
+  },
+  "him": {
+   "start": 103.237,
+   "end": 103.699,
+   "dur": 0.461,
+   "speechStart": 16.466,
+   "speechEnd": 16.797
+  },
+  "his": {
+   "start": 104.099,
+   "end": 104.742,
+   "dur": 0.644,
+   "speechStart": 17.711,
+   "speechEnd": 18.225
+  },
+  "how": {
+   "start": 105.142,
+   "end": 105.743,
+   "dur": 0.6,
+   "speechStart": 19.094,
+   "speechEnd": 19.564
+  },
+  "just": {
+   "start": 106.143,
+   "end": 106.828,
+   "dur": 0.685,
+   "speechStart": 20.366,
+   "speechEnd": 20.921
+  },
+  "know": {
+   "start": 107.228,
+   "end": 107.754,
+   "dur": 0.526,
+   "speechStart": 21.731,
+   "speechEnd": 22.128
+  },
+  "let": {
+   "start": 108.154,
+   "end": 108.696,
+   "dur": 0.543,
+   "speechStart": 23.063,
+   "speechEnd": 23.475
+  },
+  "live": {
+   "start": 109.096,
+   "end": 109.75,
+   "dur": 0.654,
+   "speechStart": 24.416,
+   "speechEnd": 24.939
+  },
+  "may": {
+   "start": 110.15,
+   "end": 110.741,
+   "dur": 0.591,
+   "speechStart": 25.826,
+   "speechEnd": 26.287
+  },
+  "of": {
+   "start": 111.141,
+   "end": 111.753,
+   "dur": 0.612,
+   "speechStart": 27.107,
+   "speechEnd": 27.589
+  },
+  "old": {
+   "start": 112.153,
+   "end": 112.81,
+   "dur": 0.657,
+   "speechStart": 28.417,
+   "speechEnd": 28.944
+  },
+  "once": {
+   "start": 113.21,
+   "end": 113.88,
+   "dur": 0.67,
+   "speechStart": 29.785,
+   "speechEnd": 30.325
+  },
+  "open": {
+   "start": 114.28,
+   "end": 114.888,
+   "dur": 0.608,
+   "speechStart": 31.092,
+   "speechEnd": 31.569
+  },
+  "over": {
+   "start": 115.288,
+   "end": 115.897,
+   "dur": 0.609,
+   "speechStart": 32.35,
+   "speechEnd": 32.829
+  },
+  "put": {
+   "start": 116.297,
+   "end": 116.792,
+   "dur": 0.495,
+   "speechStart": 33.694,
+   "speechEnd": 34.06
+  },
+  "round": {
+   "start": 117.192,
+   "end": 117.814,
+   "dur": 0.621,
+   "speechStart": 34.928,
+   "speechEnd": 35.419
+  },
+  "some": {
+   "start": 118.214,
+   "end": 118.835,
+   "dur": 0.621,
+   "speechStart": 36.193,
+   "speechEnd": 36.684
+  },
+  "stop": {
+   "start": 119.235,
+   "end": 119.847,
+   "dur": 0.612,
+   "speechStart": 37.455,
+   "speechEnd": 37.938
+  },
+  "take": {
+   "start": 120.247,
+   "end": 120.845,
+   "dur": 0.598,
+   "speechStart": 38.729,
+   "speechEnd": 39.197
+  },
+  "thank": {
+   "start": 121.245,
+   "end": 121.809,
+   "dur": 0.564,
+   "speechStart": 40.009,
+   "speechEnd": 40.443
+  },
+  "them": {
+   "start": 122.209,
+   "end": 122.647,
+   "dur": 0.438,
+   "speechStart": 41.222,
+   "speechEnd": 41.61
+  },
+  "then": {
+   "start": 123.047,
+   "end": 123.658,
+   "dur": 0.611,
+   "speechStart": 0.0,
+   "speechEnd": 0.481
+  },
+  "think": {
+   "start": 124.058,
+   "end": 124.601,
+   "dur": 0.543,
+   "speechStart": 1.72,
+   "speechEnd": 2.134
+  },
+  "walk": {
+   "start": 125.001,
+   "end": 125.664,
+   "dur": 0.663,
+   "speechStart": 3.019,
+   "speechEnd": 3.552
+  },
+  "were": {
+   "start": 126.064,
+   "end": 126.609,
+   "dur": 0.545,
+   "speechStart": 4.5,
+   "speechEnd": 4.915
+  },
+  "when": {
+   "start": 127.009,
+   "end": 127.606,
+   "dur": 0.597,
+   "speechStart": 5.928,
+   "speechEnd": 6.395
+  },
+  "always": {
+   "start": 128.006,
+   "end": 128.838,
+   "dur": 0.832,
+   "speechStart": 7.256,
+   "speechEnd": 7.958
+  },
+  "around": {
+   "start": 129.238,
+   "end": 130.01,
+   "dur": 0.772,
+   "speechStart": 8.669,
+   "speechEnd": 9.311
+  },
+  "because": {
+   "start": 130.41,
+   "end": 131.172,
+   "dur": 0.762,
+   "speechStart": 10.15,
+   "speechEnd": 10.782
+  },
+  "been": {
+   "start": 131.572,
+   "end": 132.17,
+   "dur": 0.597,
+   "speechStart": 11.716,
+   "speechEnd": 12.183
+  },
+  "before": {
+   "start": 132.57,
+   "end": 133.237,
+   "dur": 0.668,
+   "speechStart": 13.083,
+   "speechEnd": 13.621
+  },
+  "best": {
+   "start": 133.637,
+   "end": 134.196,
+   "dur": 0.558,
+   "speechStart": 14.577,
+   "speechEnd": 15.005
+  },
+  "both": {
+   "start": 134.596,
+   "end": 135.165,
+   "dur": 0.57,
+   "speechStart": 15.954,
+   "speechEnd": 16.393
+  },
+  "buy": {
+   "start": 135.565,
+   "end": 136.072,
+   "dur": 0.507,
+   "speechStart": 17.306,
+   "speechEnd": 17.683
+  },
+  "call": {
+   "start": 136.472,
+   "end": 136.995,
+   "dur": 0.523,
+   "speechStart": 18.573,
+   "speechEnd": 18.966
+  },
+  "cold": {
+   "start": 137.395,
+   "end": 138.01,
+   "dur": 0.615,
+   "speechStart": 19.87,
+   "speechEnd": 20.355
+  },
+  "does": {
+   "start": 138.41,
+   "end": 139.009,
+   "dur": 0.599,
+   "speechStart": 21.259,
+   "speechEnd": 21.729
+  },
+  "don't": {
+   "start": 139.409,
+   "end": 139.978,
+   "dur": 0.569,
+   "speechStart": 22.525,
+   "speechEnd": 22.964
+  },
+  "fast": {
+   "start": 140.378,
+   "end": 141.1,
+   "dur": 0.721,
+   "speechStart": 23.795,
+   "speechEnd": 24.386
+  },
+  "first": {
+   "start": 141.5,
+   "end": 142.179,
+   "dur": 0.68,
+   "speechStart": 25.13,
+   "speechEnd": 25.679
+  },
+  "five": {
+   "start": 142.579,
+   "end": 143.198,
+   "dur": 0.618,
+   "speechStart": 26.42,
+   "speechEnd": 26.908
+  },
+  "found": {
+   "start": 143.598,
+   "end": 144.21,
+   "dur": 0.612,
+   "speechStart": 27.721,
+   "speechEnd": 28.203
+  },
+  "gave": {
+   "start": 144.61,
+   "end": 145.225,
+   "dur": 0.615,
+   "speechStart": 29.048,
+   "speechEnd": 29.533
+  },
+  "goes": {
+   "start": 145.625,
+   "end": 146.243,
+   "dur": 0.618,
+   "speechStart": 30.314,
+   "speechEnd": 30.802
+  },
+  "green": {
+   "start": 146.643,
+   "end": 147.255,
+   "dur": 0.612,
+   "speechStart": 31.572,
+   "speechEnd": 32.054
+  },
+  "its": {
+   "start": 147.655,
+   "end": 148.223,
+   "dur": 0.568,
+   "speechStart": 32.852,
+   "speechEnd": 33.289
+  },
+  "made": {
+   "start": 148.623,
+   "end": 149.203,
+   "dur": 0.581,
+   "speechStart": 34.109,
+   "speechEnd": 34.56
+  },
+  "many": {
+   "start": 149.603,
+   "end": 150.143,
+   "dur": 0.539,
+   "speechStart": 35.371,
+   "speechEnd": 35.781
+  },
+  "off": {
+   "start": 150.543,
+   "end": 151.098,
+   "dur": 0.555,
+   "speechStart": 36.615,
+   "speechEnd": 37.04
+  },
+  "or": {
+   "start": 151.498,
+   "end": 152.01,
+   "dur": 0.512,
+   "speechStart": 37.874,
+   "speechEnd": 38.256
+  },
+  "pull": {
+   "start": 152.41,
+   "end": 152.935,
+   "dur": 0.525,
+   "speechStart": 39.114,
+   "speechEnd": 39.508
+  },
+  "read": {
+   "start": 153.335,
+   "end": 153.941,
+   "dur": 0.606,
+   "speechStart": 40.345,
+   "speechEnd": 40.821
+  },
+  "right": {
+   "start": 154.341,
+   "end": 154.907,
+   "dur": 0.567,
+   "speechStart": 41.633,
+   "speechEnd": 42.15
+  },
+  "sing": {
+   "start": 155.307,
+   "end": 155.958,
+   "dur": 0.651,
+   "speechStart": 0.0,
+   "speechEnd": 0.521
+  },
+  "sit": {
+   "start": 156.358,
+   "end": 157.172,
+   "dur": 0.814,
+   "speechStart": 1.236,
+   "speechEnd": 1.92
+  },
+  "sleep": {
+   "start": 157.572,
+   "end": 158.256,
+   "dur": 0.685,
+   "speechStart": 2.603,
+   "speechEnd": 3.157
+  },
+  "tell": {
+   "start": 158.656,
+   "end": 159.284,
+   "dur": 0.628,
+   "speechStart": 3.967,
+   "speechEnd": 4.465
+  },
+  "their": {
+   "start": 159.684,
+   "end": 160.278,
+   "dur": 0.594,
+   "speechStart": 5.474,
+   "speechEnd": 5.938
+  },
+  "these": {
+   "start": 160.678,
+   "end": 161.37,
+   "dur": 0.691,
+   "speechStart": 6.912,
+   "speechEnd": 7.473
+  },
+  "those": {
+   "start": 161.77,
+   "end": 162.429,
+   "dur": 0.659,
+   "speechStart": 8.357,
+   "speechEnd": 8.886
+  },
+  "upon": {
+   "start": 162.829,
+   "end": 163.473,
+   "dur": 0.644,
+   "speechStart": 9.781,
+   "speechEnd": 10.295
+  },
+  "us": {
+   "start": 163.873,
+   "end": 164.581,
+   "dur": 0.708,
+   "speechStart": 11.051,
+   "speechEnd": 11.63
+  },
+  "use": {
+   "start": 164.981,
+   "end": 165.642,
+   "dur": 0.661,
+   "speechStart": 12.521,
+   "speechEnd": 13.052
+  },
+  "very": {
+   "start": 166.042,
+   "end": 166.651,
+   "dur": 0.609,
+   "speechStart": 14.027,
+   "speechEnd": 14.506
+  },
+  "wash": {
+   "start": 167.051,
+   "end": 167.684,
+   "dur": 0.633,
+   "speechStart": 15.436,
+   "speechEnd": 15.939
+  },
+  "which": {
+   "start": 168.084,
+   "end": 168.611,
+   "dur": 0.526,
+   "speechStart": 16.855,
+   "speechEnd": 17.252
+  },
+  "why": {
+   "start": 169.011,
+   "end": 169.575,
+   "dur": 0.564,
+   "speechStart": 18.194,
+   "speechEnd": 18.628
+  },
+  "wish": {
+   "start": 169.975,
+   "end": 170.469,
+   "dur": 0.494,
+   "speechStart": 19.565,
+   "speechEnd": 19.929
+  },
+  "work": {
+   "start": 170.869,
+   "end": 171.372,
+   "dur": 0.502,
+   "speechStart": 20.843,
+   "speechEnd": 21.215
+  },
+  "would": {
+   "start": 171.772,
+   "end": 172.246,
+   "dur": 0.474,
+   "speechStart": 22.12,
+   "speechEnd": 22.464
+  },
+  "write": {
+   "start": 172.646,
+   "end": 173.219,
+   "dur": 0.573,
+   "speechStart": 23.391,
+   "speechEnd": 23.834
+  },
+  "your": {
+   "start": 173.619,
+   "end": 174.196,
+   "dur": 0.577,
+   "speechStart": 24.678,
+   "speechEnd": 25.125
+  },
+  "about": {
+   "start": 174.596,
+   "end": 175.287,
+   "dur": 0.691,
+   "speechStart": 26.01,
+   "speechEnd": 26.571
+  },
+  "better": {
+   "start": 175.687,
+   "end": 176.211,
+   "dur": 0.524,
+   "speechStart": 27.45,
+   "speechEnd": 27.844
+  },
+  "bring": {
+   "start": 176.611,
+   "end": 177.098,
+   "dur": 0.487,
+   "speechStart": 28.742,
+   "speechEnd": 29.099
+  },
+  "carry": {
+   "start": 177.498,
+   "end": 178.138,
+   "dur": 0.64,
+   "speechStart": 29.863,
+   "speechEnd": 30.373
+  },
+  "clean": {
+   "start": 178.538,
+   "end": 179.153,
+   "dur": 0.615,
+   "speechStart": 31.197,
+   "speechEnd": 31.683
+  },
+  "cut": {
+   "start": 179.553,
+   "end": 180.264,
+   "dur": 0.711,
+   "speechStart": 32.424,
+   "speechEnd": 33.006
+  },
+  "done": {
+   "start": 180.664,
+   "end": 181.121,
+   "dur": 0.457,
+   "speechStart": 33.928,
+   "speechEnd": 34.255
+  },
+  "draw": {
+   "start": 181.521,
+   "end": 182.018,
+   "dur": 0.496,
+   "speechStart": 35.194,
+   "speechEnd": 35.56
+  },
+  "drink": {
+   "start": 182.418,
+   "end": 183.075,
+   "dur": 0.657,
+   "speechStart": 36.354,
+   "speechEnd": 36.882
+  },
+  "eight": {
+   "start": 183.475,
+   "end": 184.103,
+   "dur": 0.628,
+   "speechStart": 37.676,
+   "speechEnd": 38.174
+  },
+  "fall": {
+   "start": 184.503,
+   "end": 184.948,
+   "dur": 0.446,
+   "speechStart": 39.067,
+   "speechEnd": 39.383
+  },
+  "far": {
+   "start": 185.348,
+   "end": 185.818,
+   "dur": 0.47,
+   "speechStart": 40.249,
+   "speechEnd": 40.589
+  },
+  "full": {
+   "start": 186.218,
+   "end": 186.588,
+   "dur": 0.37,
+   "speechStart": 41.49,
+   "speechEnd": 41.81
+  },
+  "got": {
+   "start": 186.988,
+   "end": 187.719,
+   "dur": 0.731,
+   "speechStart": 0.0,
+   "speechEnd": 0.601
+  },
+  "grow": {
+   "start": 188.119,
+   "end": 188.758,
+   "dur": 0.639,
+   "speechStart": 1.63,
+   "speechEnd": 2.138
+  },
+  "hold": {
+   "start": 189.158,
+   "end": 189.95,
+   "dur": 0.792,
+   "speechStart": 2.995,
+   "speechEnd": 3.657
+  },
+  "hot": {
+   "start": 190.35,
+   "end": 191.108,
+   "dur": 0.758,
+   "speechStart": 4.511,
+   "speechEnd": 5.14
+  },
+  "hurt": {
+   "start": 191.508,
+   "end": 192.192,
+   "dur": 0.684,
+   "speechStart": 6.021,
+   "speechEnd": 6.575
+  },
+  "if": {
+   "start": 192.592,
+   "end": 193.176,
+   "dur": 0.584,
+   "speechStart": 7.54,
+   "speechEnd": 7.994
+  },
+  "keep": {
+   "start": 193.576,
+   "end": 194.122,
+   "dur": 0.546,
+   "speechStart": 8.855,
+   "speechEnd": 9.272
+  },
+  "kind": {
+   "start": 194.522,
+   "end": 195.395,
+   "dur": 0.873,
+   "speechStart": 10.05,
+   "speechEnd": 10.793
+  },
+  "laugh": {
+   "start": 195.795,
+   "end": 196.556,
+   "dur": 0.761,
+   "speechStart": 11.602,
+   "speechEnd": 12.233
+  },
+  "light": {
+   "start": 196.956,
+   "end": 197.684,
+   "dur": 0.728,
+   "speechStart": 13.025,
+   "speechEnd": 13.624
+  },
+  "long": {
+   "start": 198.084,
+   "end": 198.77,
+   "dur": 0.685,
+   "speechStart": 14.435,
+   "speechEnd": 14.99
+  },
+  "much": {
+   "start": 199.17,
+   "end": 199.86,
+   "dur": 0.691,
+   "speechStart": 15.845,
+   "speechEnd": 16.406
+  },
+  "myself": {
+   "start": 200.26,
+   "end": 201.157,
+   "dur": 0.897,
+   "speechStart": 17.225,
+   "speechEnd": 17.991
+  },
+  "never": {
+   "start": 201.557,
+   "end": 202.242,
+   "dur": 0.686,
+   "speechStart": 18.794,
+   "speechEnd": 19.35
+  },
+  "only": {
+   "start": 202.642,
+   "end": 203.282,
+   "dur": 0.64,
+   "speechStart": 20.256,
+   "speechEnd": 20.766
+  },
+  "own": {
+   "start": 203.682,
+   "end": 204.268,
+   "dur": 0.585,
+   "speechStart": 21.636,
+   "speechEnd": 22.091
+  },
+  "pick": {
+   "start": 204.668,
+   "end": 205.232,
+   "dur": 0.565,
+   "speechStart": 23.003,
+   "speechEnd": 23.438
+  },
+  "seven": {
+   "start": 205.632,
+   "end": 206.316,
+   "dur": 0.683,
+   "speechStart": 24.241,
+   "speechEnd": 24.794
+  },
+  "shall": {
+   "start": 206.716,
+   "end": 207.436,
+   "dur": 0.72,
+   "speechStart": 25.543,
+   "speechEnd": 26.133
+  },
+  "show": {
+   "start": 207.836,
+   "end": 208.497,
+   "dur": 0.661,
+   "speechStart": 26.935,
+   "speechEnd": 27.467
+  },
+  "six": {
+   "start": 208.897,
+   "end": 209.684,
+   "dur": 0.787,
+   "speechStart": 28.28,
+   "speechEnd": 28.937
+  },
+  "small": {
+   "start": 210.084,
+   "end": 210.818,
+   "dur": 0.734,
+   "speechStart": 29.619,
+   "speechEnd": 30.223
+  },
+  "start": {
+   "start": 211.218,
+   "end": 212.08,
+   "dur": 0.862,
+   "speechStart": 31.001,
+   "speechEnd": 31.733
+  },
+  "ten": {
+   "start": 212.48,
+   "end": 213.018,
+   "dur": 0.538,
+   "speechStart": 32.564,
+   "speechEnd": 32.972
+  },
+  "today": {
+   "start": 213.418,
+   "end": 213.993,
+   "dur": 0.575,
+   "speechStart": 33.791,
+   "speechEnd": 34.236
+  },
+  "together": {
+   "start": 214.393,
+   "end": 215.093,
+   "dur": 0.7,
+   "speechStart": 35.104,
+   "speechEnd": 35.675
+  },
+  "try": {
+   "start": 215.493,
+   "end": 216.266,
+   "dur": 0.773,
+   "speechStart": 36.374,
+   "speechEnd": 37.017
+  },
+  "warm": {
+   "start": 216.666,
+   "end": 217.145,
+   "dur": 0.479,
+   "speechStart": 37.901,
+   "speechEnd": 38.33
+  }
+ },
+ "order": {
+  "words": [
+   "a",
+   "and",
+   "away",
+   "big",
+   "blue",
+   "can",
+   "come",
+   "down",
+   "find",
+   "for",
+   "funny",
+   "go",
+   "help",
+   "here",
+   "I",
+   "in",
+   "is",
+   "it",
+   "jump",
+   "little",
+   "look",
+   "make",
+   "me",
+   "my",
+   "not",
+   "one",
+   "play",
+   "red",
+   "run",
+   "said",
+   "see",
+   "the",
+   "three",
+   "to",
+   "two",
+   "up",
+   "we",
+   "where",
+   "yellow",
+   "you",
+   "all",
+   "am",
+   "are",
+   "at",
+   "ate",
+   "be",
+   "black",
+   "brown",
+   "but",
+   "came",
+   "did",
+   "do",
+   "eat",
+   "four",
+   "get",
+   "good",
+   "have",
+   "he",
+   "into",
+   "like",
+   "must",
+   "new",
+   "no",
+   "now",
+   "on",
+   "our",
+   "out",
+   "please",
+   "pretty",
+   "ran",
+   "ride",
+   "saw",
+   "say",
+   "she",
+   "so",
+   "soon",
+   "that",
+   "there",
+   "they",
+   "this",
+   "too",
+   "under",
+   "want",
+   "was",
+   "well",
+   "went",
+   "what",
+   "white",
+   "who",
+   "will",
+   "with",
+   "yes",
+   "after",
+   "again",
+   "an",
+   "any",
+   "as",
+   "ask",
+   "by",
+   "could",
+   "every",
+   "fly",
+   "from",
+   "give",
+   "going",
+   "had",
+   "has",
+   "her",
+   "him",
+   "his",
+   "how",
+   "just",
+   "know",
+   "let",
+   "live",
+   "may",
+   "of",
+   "old",
+   "once",
+   "open",
+   "over",
+   "put",
+   "round",
+   "some",
+   "stop",
+   "take",
+   "thank",
+   "them",
+   "then",
+   "think",
+   "walk",
+   "were",
+   "when",
+   "always",
+   "around",
+   "because",
+   "been",
+   "before",
+   "best",
+   "both",
+   "buy",
+   "call",
+   "cold",
+   "does",
+   "don't",
+   "fast",
+   "first",
+   "five",
+   "found",
+   "gave",
+   "goes",
+   "green",
+   "its",
+   "made",
+   "many",
+   "off",
+   "or",
+   "pull",
+   "read",
+   "right",
+   "sing",
+   "sit",
+   "sleep",
+   "tell",
+   "their",
+   "these",
+   "those",
+   "upon",
+   "us",
+   "use",
+   "very",
+   "wash",
+   "which",
+   "why",
+   "wish",
+   "work",
+   "would",
+   "write",
+   "your",
+   "about",
+   "better",
+   "bring",
+   "carry",
+   "clean",
+   "cut",
+   "done",
+   "draw",
+   "drink",
+   "eight",
+   "fall",
+   "far",
+   "full",
+   "got",
+   "grow",
+   "hold",
+   "hot",
+   "hurt",
+   "if",
+   "keep",
+   "kind",
+   "laugh",
+   "light",
+   "long",
+   "much",
+   "myself",
+   "never",
+   "only",
+   "own",
+   "pick",
+   "seven",
+   "shall",
+   "show",
+   "six",
+   "small",
+   "start",
+   "ten",
+   "today",
+   "together",
+   "try",
+   "warm"
+  ]
+ }
+}

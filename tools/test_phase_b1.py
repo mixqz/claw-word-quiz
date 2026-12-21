@@ -57,7 +57,14 @@ EN_E0_JS = open(os.path.join(APP, 'en-audio-e0.js'), encoding='utf-8').read()
 EN_E2_JS = open(os.path.join(APP, 'en-audio-e2.js'), encoding='utf-8').read()
 EN_E3_JS = open(os.path.join(APP, 'en-audio-e3.js'), encoding='utf-8').read()
 EN_IMG23_JS = open(os.path.join(APP, 'en-imgdata-e23.js'), encoding='utf-8').read()
-MATHJS = [UNITS_JS, ENG_JS, EN_E0_JS, EN_JS, EN_E2_JS, EN_E3_JS, EN_IMG_JS, EN_IMG23_JS]
+EN_E4_JS = open(os.path.join(APP, 'en-audio-e4.js'), encoding='utf-8').read()
+EN_E5_JS = open(os.path.join(APP, 'en-audio-e5.js'), encoding='utf-8').read()
+EN_E6_JS = open(os.path.join(APP, 'en-audio-e6.js'), encoding='utf-8').read()
+EN_HW_JS = open(os.path.join(APP, 'en-audio-hw.js'), encoding='utf-8').read()
+EN_IMG456_JS = open(os.path.join(APP, 'en-imgdata-e456.js'), encoding='utf-8').read()
+MATHJS = [UNITS_JS, ENG_JS, EN_E0_JS, EN_JS, EN_E2_JS, EN_E3_JS, EN_E4_JS, EN_E5_JS, EN_E6_JS, EN_HW_JS, EN_IMG_JS, EN_IMG23_JS, EN_IMG456_JS]
+# 테스트 시계 고정 (2026-12-21 16:15 KST — FIX14/FIX23 응답 시점): 시간이 흘러도 기한 기반 픽스처가 흔들리지 않게
+PINNED_NOW = 1797837300000
 
 # ---- CWEN_AUDIO / CWQ_EN_IMG (quickjs 컨텍스트) ----
 EC = quickjs.Context()
@@ -172,6 +179,7 @@ class Page:
         self.ctx.eval(MOCKDOM)
         self.ctx.eval('__loadBody(' + json.dumps(BODY) + ');')
         self.ctx.eval(STUBS.replace('__DUR__', str(EN['duration'])))
+        self.ctx.eval('Date.now = function(){ return %d; };' % PINNED_NOW)
         for s in IMGDATA:
             self.ctx.eval(s)
         for s in MATHJS:
@@ -200,7 +208,7 @@ def check(name, cond, detail=''):
 
 
 def now_ms():
-    return int(datetime.datetime.now().timestamp() * 1000)
+    return PINNED_NOW
 
 
 # ============================================================================
@@ -498,12 +506,12 @@ print('  app files: %d (incl. docs %d)' % (len(app_files), len([f for f in app_f
 check('D1.6 total mini-app folder file count well under 80', len(app_files) < 60, len(app_files))
 runtime_files = [f for f in app_files if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-')
                  or (f.startswith('en-audio-') and f.endswith('.js'))
-                 or f in ('math-units.js', 'math-engine.js', 'en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3')]
+                 or f in ('math-units.js', 'math-engine.js', 'en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3')]
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in runtime_files)
-print('  runtime bundle incl. 4 sprites + E1/E23 images: %d bytes (%.2f MB)' % (runtime_bytes, runtime_bytes / 1024 / 1024))
-check('D1.7 runtime bundle under 5.0 MB for 4 English stages', runtime_bytes < int(5.0 * 1024 * 1024), runtime_bytes)
-check('D1.8 exactly 4 stage sprites (en-sprite-e0/e1/e2/e3.mp3), no per-word mp3',
-      sorted(f for f in app_files if f.endswith('.mp3')) == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3'], [f for f in app_files if f.endswith('.mp3')])
+print('  runtime bundle incl. 8 sprites + E1/E23/E456 images: %d bytes (%.2f MB)' % (runtime_bytes, runtime_bytes / 1024 / 1024))
+check('D1.7 runtime bundle under 8.0 MB for 7 English stages + heart words', runtime_bytes < int(8.0 * 1024 * 1024), runtime_bytes)
+check('D1.8 stage sprites only (en-sprite-e0..e6 + hw), no per-word mp3',
+      sorted(f for f in app_files if f.endswith('.mp3')) == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3'], [f for f in app_files if f.endswith('.mp3')])
 check('D1.9 index has no <video> and no external script src', '<video' not in HTML and 'src="http' not in HTML)
 
 # ============================================================================
@@ -514,21 +522,21 @@ p = Page(dict(FIX14))
 raw0 = p.jsj('__storageRaw()')
 check('E1.1 load with Maxi 14 keys: zero localStorage writes, byte-identical', p.js('__writeLog()') == '[]' and raw0 == FIX14)
 hub_en = p.js('__text(".subject-card[data-subject=\\"en\\"]")')
-check('E1.2 hub English card badge updated to E0~E3 열림 · 150단어 (live button, no aria-disabled)',
-      'E0~E3 열림 · 150단어' in hub_en and p.js('__q(".subject-card[data-subject=\\"en\\"]").tagName') == 'BUTTON'
+check('E1.2 hub English card badge updated to E0~E6 + 하트워드 · 339단어 (live button, no aria-disabled)',
+      'E0~E6 + 하트워드 · 339단어' in hub_en and p.js('__q(".subject-card[data-subject=\\"en\\"]").tagName') == 'BUTTON'
       and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None)
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
 en_live = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip.is-live")')
-check('E1.3 hub English card: 7 E0~E6 chips (E0–E3 live, E4–E6 roadmap), counts 150 words / 145 pairs / 38 sounds / 25 sentences / 26 letters',
+check('E1.3 hub English card: 7 E0~E6 chips all live, counts 339 words / 220 heart words / 292 pairs / 64 sounds / 55 sentences / 26 letters',
       len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[1].startswith('E1') and en_chips[6].startswith('E6')
-      and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3']
-      and all(x in hub_en for x in ['단어 150개', '쌍 145개', '소리·글자 38개', '문장 25개', '알파벳 26글자']), en_chips)
+      and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
+      and all(x in hub_en for x in ['단어 339개', '하트워드 220개', '쌍 292개', '소리·글자 64개', '문장 55개', '알파벳 26글자']), en_chips)
 check('E1.4 tap English card opens English home (no storage write, hub hidden)', p.js('__click(".subject-card[data-subject=\\"en\\"]")')
       and p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True and p.js('__writeLog()') == '[]')
 head_txt = p.js('__text("#en-head")')
-check('E1.5 English home head: 4단계 열림 · 150단어 chip + counts (소리·글자 38 · E1 30단어 · 쌍 145 · 문장 25), no fake "600단어" promise',
-      '4단계 열림 · 150단어' in head_txt and '소리·글자 38' in head_txt and 'E1 30단어' in head_txt and 'E2 60단어' in head_txt
-      and 'E3 60단어' in head_txt and '최소대립쌍 145쌍' in head_txt and '문장 25' in head_txt and '600단어' not in head_txt, head_txt)
+check('E1.5 English home head: E0~E6 + 하트워드 · 339단어 chip + counts (소리·글자 64 · E1 30 · E2 60 · E3 60 · 하트워드 220 · 쌍 292 · 문장 55), no fake "600단어" promise',
+      'E0~E6 + 하트워드 · 339단어' in head_txt and '소리·글자 64' in head_txt and 'E1 30' in head_txt and 'E2 60' in head_txt
+      and 'E3 60' in head_txt and '하트워드 220' in head_txt and '최소대립쌍 292쌍' in head_txt and '문장 55' in head_txt and '600단어' not in head_txt, head_txt)
 modes = p.jsj('__texts("#en-modes .en-mode")')
 check('E1.6 three crisp activity mode buttons: 소리·글자(음소 8) · 단어 듣기(30단어 · 최소대립쌍) · 짧은 문장(5문장)',
       len(modes) == 3 and all(p.js('!!__byId("%s")' % b) for b in ('en-start-gpc', 'en-start', 'en-start-sent'))
@@ -537,8 +545,8 @@ check('E1.6 three crisp activity mode buttons: 소리·글자(음소 8) · 단�
       and '짧은 문장' in modes[2] and '5문장' in modes[2], modes)
 road = p.jsj('__texts("#en-roadmap .en-road-tag")')
 stage_cards = p.jsj('__texts("#en-stages .en-stage-card .en-stage-id")')
-check('E1.7 roadmap: E0–E3 unlocked in the stage picker, E4–E6 remain locked roadmap chips ("다음 단계에서 열려요")',
-      road == ['다음 단계에서 열려요', '다음 단계에서 열려요', '다음 단계에서 열려요'] and stage_cards == ['E0', 'E1', 'E2', 'E3']
+check('E1.7 roadmap: E0–E6 all unlocked in the stage picker (7 cards), curriculum-complete card instead of locked chips',
+      road == ['7단계 + 하트워드'] and stage_cards == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
       and p.js('__q("#en-stages .en-stage-card.is-sel").getAttribute("data-en-stage")') == 'E1', (road, stage_cards))
 check('E1.8 audio check drawer is collapsed by default (panel hidden, aria-expanded=false) and toggles open/closed without storage writes',
       p.js('__byId("en-spike-panel").hidden') is True
@@ -871,10 +879,10 @@ check('J1.1 records keeps Korean parent summary selectors (7 prow, 2 weak-name, 
       and pJ.js('!!__byId("ma-records-block")') and pJ.js('!!__byId("en-records-block")')
       and pJ.jsj('__texts("#view-records .stat strong")') == ['3', '30', '53%'], pJ.jsj('__texts("#view-records .stat strong")'))
 enTxt = pJ.js('__text("#en-records-block")')
-check('J1.2 English summary (4 stages): 2 mastered / 239 cards → 1%, 239 cards text, ring aria-label',
-      '4단계 카드 239개(알파벳 26 · E1 43 · E2 88 · E3 82)' in enTxt and pJ.js('__q("#en-records-block .ring-inner").textContent') == '1%'
-      and '영어 4단계 마스터율 1%' in pJ.js('__q("#en-records-block .ring").getAttribute("aria-label")')
-      and '2개를 마스터' in enTxt and len(pJ.jsj('__texts("#en-records-block .en-stage-row")')) == 4, enTxt[:200])
+check('J1.2 English summary (8 tracks): 2 mastered / 704 cards → 0%, 704 cards text, ring aria-label',
+      '8트랙 카드 704개(알파벳 26 · E1 43 · E2 88 · E3 82 · E4 75 · E5 71 · E6 99 · 하트 220)' in enTxt and pJ.js('__q("#en-records-block .ring-inner").textContent') == '0%'
+      and '영어 전체 마스터율 0%' in pJ.js('__q("#en-records-block .ring").getAttribute("aria-label")')
+      and '2개를 마스터' in enTxt and len(pJ.jsj('__texts("#en-records-block .en-stage-row")')) == 8, enTxt[:200])
 check('J1.3 English stats: 5 rounds / 40 answered / 75% accuracy (separate classes, not touching Korean .stat)',
       pJ.jsj('__texts("#en-records-block .en-stat strong")') == ['5', '40', '75%'],
       pJ.jsj('__texts("#en-records-block .en-stat strong")'))
@@ -942,7 +950,7 @@ pK.js('__click(".dock-btn[data-tab=\\"records\\"]")')
 check('K2.5 records: Korean summary shows 9 rounds, English block still shows 3 English rounds (separate)',
       pK.jsj('__texts("#view-records .stat strong")')[0] == '9'
       and pK.js('__qa("#en-records-block .en-hist-row").length') == 3
-      and '4단계 카드 239개' in pK.js('__text("#en-records-block")'))
+      and '8트랙 카드 704개' in pK.js('__text("#en-records-block")'))
 pK.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('K2.6 Korean dex tab still renders 1,000 words (120 first page, 451 real images)',
       pK.js('__qa("#view-dex .dex-tile").length') == 120)

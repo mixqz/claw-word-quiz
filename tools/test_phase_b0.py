@@ -53,7 +53,12 @@ INLINE = inline_scripts[0]
 IMGDATA_FILES = sorted((f for f in os.listdir(APP) if f.startswith('imgdata-') and f.endswith('.js')),
                        key=lambda x: int(x.split('-')[1].split('.')[0]))
 IMGDATA = [open(os.path.join(APP, f), encoding='utf-8').read() for f in IMGDATA_FILES]
-MATHJS = [UNITS_JS, ENG_JS, EN_E0_JS, EN_JS, EN_E2_JS, EN_E3_JS, EN_IMG_JS, EN_IMG23_JS]
+EN_E4_JS = open(os.path.join(APP, 'en-audio-e4.js'), encoding='utf-8').read()
+EN_E5_JS = open(os.path.join(APP, 'en-audio-e5.js'), encoding='utf-8').read()
+EN_E6_JS = open(os.path.join(APP, 'en-audio-e6.js'), encoding='utf-8').read()
+EN_HW_JS = open(os.path.join(APP, 'en-audio-hw.js'), encoding='utf-8').read()
+EN_IMG456_JS = open(os.path.join(APP, 'en-imgdata-e456.js'), encoding='utf-8').read()
+MATHJS = [UNITS_JS, ENG_JS, EN_E0_JS, EN_JS, EN_E2_JS, EN_E3_JS, EN_E4_JS, EN_E5_JS, EN_E6_JS, EN_HW_JS, EN_IMG_JS, EN_IMG23_JS, EN_IMG456_JS]
 
 # ---- CWEN_AUDIO 데이터 (quickjs 컨텍스트) ----
 EC = quickjs.Context()
@@ -401,8 +406,8 @@ runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in app_files
                     ('math-units.js', 'math-engine.js', 'en-audio-e1.js', 'en-sprite-e1.mp3'))
 print('  app files: %d · runtime bundle incl. mp3: %d bytes (%.2f MB)' % (len(app_files), runtime_bytes, runtime_bytes / 1024 / 1024))
 check('C1.7 runtime bundle incl. mp3 and E1 images still under 4.0 MB', runtime_bytes < int(4.0 * 1024 * 1024), runtime_bytes)
-check('C1.8 only 4 stage sprites in the folder (en-sprite-e0/e1/e2/e3.mp3, no per-word mp3 files)',
-      sorted(f for f in app_files if f.endswith('.mp3')) == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3'], [f for f in app_files if f.endswith('.mp3')])
+check('C1.8 only stage sprites in the folder (E0~E6 + hw, no per-word mp3 files)',
+      sorted(f for f in app_files if f.endswith('.mp3')) == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3'], [f for f in app_files if f.endswith('.mp3')])
 check('C1.9 index has no <video> and no external <script src="http', '<video' not in HTML and 'src="http' not in HTML)
 
 # ============================================================================
@@ -412,35 +417,35 @@ print('\n=== D. MOCK-DOM: HUB, ENGLISH HOME, SPIKE PANEL ===')
 p = Page(dict(FIX14))
 raw0 = p.jsj('__storageRaw()')
 check('D1.1 load with 14 Maxi keys: zero localStorage writes, byte-identical', p.js('__writeLog()') == '[]' and raw0 == FIX14)
-check('D1.2 hub English card is a live button "E0~E3 열림 · 150단어" (no aria-disabled)',
+check('D1.2 hub English card is a live button "E0~E6 + 하트워드 · 339단어" (no aria-disabled)',
       p.js('__q(".subject-card[data-subject=\\"en\\"]").tagName') == 'BUTTON'
       and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None
-      and 'E0~E3 열림 · 150단어' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
+      and 'E0~E6 + 하트워드 · 339단어' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
 en_live = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip.is-live")')
-check('D1.3 hub English card: 7 E0~E6 chips with E0–E3 live + counts (단어 150개 · 쌍 145개 · 소리·글자 38개 · 알파벳 26글자 · 문장 25개)',
+check('D1.3 hub English card: 7 E0~E6 chips all live + counts (단어 339개 · 하트워드 220개 · 쌍 292개 · 소리·글자 64개 · 알파벳 26글자 · 문장 55개)',
       len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[6].startswith('E6')
-      and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3']
-      and all(x in p.js('__text(".subject-card[data-subject=\\"en\\"]")') for x in ('단어 150개', '쌍 145개', '소리·글자 38개', '알파벳 26글자', '문장 25개')), en_chips)
+      and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
+      and all(x in p.js('__text(".subject-card[data-subject=\\"en\\"]")') for x in ('단어 339개', '하트워드 220개', '쌍 292개', '소리·글자 64개', '알파벳 26글자', '문장 55개')), en_chips)
 check('D1.4 tap English card opens English home; hub hidden; play/result hidden; no storage write',
       p.js('__click(".subject-card[data-subject=\\"en\\"]")') and p.js('__byId("en-home").hidden') is False
       and p.js('__byId("hub-home").hidden') is True and p.js('__byId("en-play").hidden') is True
       and p.js('__byId("en-result").hidden') is True and p.js('__writeLog()') == '[]')
 head_txt = p.js('__text("#en-head")')
-check('D1.5 English home head: 4단계 열림 · 150단어 label + E1 default 3 activity mode buttons (소리·글자/단어 듣기/짧은 문장)',
-      '4단계 열림 · 150단어' in head_txt and 'E1 30단어' in head_txt and 'E2 60단어' in head_txt and 'E3 60단어' in head_txt
-      and '소리·글자 38' in head_txt and '최소대립쌍 145쌍' in head_txt and '문장 25' in head_txt
+check('D1.5 English home head: E0~E6 + 하트워드 · 339단어 label + E1 default 3 activity mode buttons (소리·글자/단어 듣기/짧은 문장)',
+      'E0~E6 + 하트워드 · 339단어' in head_txt and 'E1 30' in head_txt and 'E2 60' in head_txt and 'E3 60' in head_txt and '하트워드 220' in head_txt
+      and '소리·글자 64' in head_txt and '최소대립쌍 292쌍' in head_txt and '문장 55' in head_txt
       and p.js('!!__byId("en-start-gpc")') and p.js('!!__byId("en-start")') and p.js('!!__byId("en-start-sent")')
       and '소리·글자' in p.js('__text("#en-start-gpc")') and '단어 듣기' in p.js('__text("#en-start")') and '짧은 문장' in p.js('__text("#en-start-sent")'), head_txt)
 road_ids = p.jsj('__texts("#en-roadmap .en-road-id")')
-check('D1.6 roadmap chips E4–E6 (3 locked cards "다음 단계에서 열려요") while stage picker E0–E3 is live',
-      road_ids == ['E4', 'E5', 'E6']
-      and p.js('__qa("#en-roadmap .en-road-card.is-next").length') == 3
-      and all('다음 단계에서 열려요' in t for t in p.jsj('__texts("#en-roadmap .en-road-card")'))
-      and p.js('__qa("#en-stages .en-stage-card").length') == 4
+check('D1.6 roadmap shows curriculum-complete card (no locked roadmaps) while stage picker E0–E6 (7) is live',
+      road_ids == ['★']
+      and p.js('__qa("#en-roadmap .en-road-card.is-next").length') == 0
+      and p.js('__qa("#en-roadmap .en-road-card.is-done").length') == 1
+      and p.js('__qa("#en-stages .en-stage-card").length') == 7
       and p.js('__q("#en-stages .en-stage-card.is-sel").getAttribute("data-en-stage")') == 'E1', road_ids)
-check('D1.7 roadmap heading says E4~E6 open in the next step',
-      'E4~E6는 다음 단계에서 열려요' in p.js('__text("#en-roadmap")'))
+check('D1.7 roadmap heading says all 7 stages + heart words are open',
+      '파닉스 7단계 + 하트워드 220' in p.js('__text("#en-roadmap")'))
 spike_btns = ['en-test-cat', 'en-test-jump', 'en-test-rate', 'en-test-diag']
 check('D1.8 spike panel has all 4 test buttons (개별 cat · 점프 cat→cot→pin→pen · 속도 · 진단) and no TTS button without speechSynthesis',
       all(p.js('!!__byId("%s")' % b) for b in spike_btns)
@@ -695,8 +700,8 @@ check('E1.34 영어 홈으로 -> en-home visible, play/result hidden, stats line
       p.js('__byId("en-home").hidden') is False and p.js('__byId("en-play").hidden') is True
       and p.js('__byId("en-result").hidden') is True
       and '지금까지 3판 · 22문제 · 정답률 91%' in p.js('__text("#en-head")'), p.js('__text("#en-head")'))
-check('E1.35 English home keeps 4 spike buttons + roadmap (E4–E6) + stage picker after returning', p.js('!!__byId("en-test-cat")')
-      and p.js('__qa("#en-roadmap .en-road-card").length') == 3 and p.js('__qa("#en-stages .en-stage-card").length') == 4)
+check('E1.35 English home keeps 4 spike buttons + curriculum-complete card + stage picker (7) after returning', p.js('!!__byId("en-test-cat")')
+      and p.js('__qa("#en-roadmap .en-road-card").length') == 1 and p.js('__qa("#en-stages .en-stage-card").length') == 7)
 # --- 그만두기(중도 포기) ---
 p.js('__click("#en-start")')
 p.js('__enPick(true)')
