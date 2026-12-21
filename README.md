@@ -136,7 +136,7 @@ E1(30단어) 위에 **E0 알파벳 소리·음운(26글자)**, **E2 단모음 u�
 - **파일/용량**: `index.html` 758,950B · 런타임 합계 **10,939,788B (10.433MiB)** (11.0MiB 여유 594,548B · 10.6MiB 기준 여유 175,117B) · 앱 폴더 62파일(docs 18 포함, 80 한도) · 업로드 44파일 · 0 new images · 0 new audio · 외부 URL 0.
 - **테스트**: `tools/test_v40.py` 212/212 · `test_phase_a.py` 120/120 · `test_phase_b0.py` 111/111 · `test_phase_b1.py` 130/130 · `test_phase_b2.py` 203/203 · `test_phase_b3.py` 245/245 · `test_phase_b4.py` 82/82 · `test_phase_c1.py` 101/101 · **`tools/test_phase_d.py` 73/73**
 - **모바일 레이아웃**: Playwright headless Chromium 360×640·390×720·412×780 — 기록 탭(보호자 확인 · 주간 리포트 · 아이 프로필 · 추가/편집 폼 · 삭제 확인 · 백업/복사 · 불러오기 미리보기/확인)과 허브 아이 칩 **가로 넘침 0px · 44px 미만 터치 대상 0 · 실제 Blob 내려받기 `mallang-backup-2026-12-21.json` 성공**.
-- **배포**: `seen` 마커 `poNP69PKlRJuhTSnkCRfcUt8j8D5ndk63t5FxtZcYIys` · pull SHA-256 `796c6e7095458b68848277c1ebc9ed8af3811d56bcbaa15e646513f4d3c620d0` · 배포 전후 52키 바이트 동일 · 커밋 `<커밋 SHA>`
+- **배포**: `seen` 마커 `poNP69PKlRJuhTSnkCRfcUt8j8D5ndk63t5FxtZcYIys` · pull SHA-256 `796c6e7095458b68848277c1ebc9ed8af3811d56bcbaa15e646513f4d3c620d0` · 배포 전후 52키 바이트 동일 · 커밋 `ea74d80`
 - 자세한 상태: `docs/v61-status.md`
 
 ## 핵심 기능

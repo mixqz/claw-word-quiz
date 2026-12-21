@@ -69,4 +69,4 @@ mini-app `a0d3faf4-f2a5-449b-a14d-29e40917dc52` 「말랑 낱말 퀴즈」 · �
 - `mini-app pull` SHA-256: `796c6e7095458b68848277c1ebc9ed8af3811d56bcbaa15e646513f4d3c620d0` (= 로컬 `index.html` 758,950B SHA-256)
 - 배포 후 `state get`: 52키 전부 배포 직전 값과 바이트 동일 (값 마커 `voNP69PKlRJuhTSnkCRfcUgEAAAAAAAAASA`)
 - **용량**: `index.html` 758,950B · 런타임 합계 **10,939,788B (10.433MiB)** — 11.0MiB 한도 여유 594,548B, 10.6MiB 기준 여유 175,117B · 앱 폴더 62파일(docs 18 포함, 80 한도) · 업로드 44파일 · 외부 URL 0.
-- Git 커밋: `<커밋 SHA>` — `feat: Phase D — parent weekly dashboard, multi-child profiles & JSON backup` → `https://github.com/mixqz/claw-word-quiz` `main`
+- Git 커밋: `ea74d80ef8b3a8fa32ff59409153fdbfff01880d` — `feat: Phase D — parent weekly dashboard, multi-child profiles & JSON backup` → `https://github.com/mixqz/claw-word-quiz` `main`
