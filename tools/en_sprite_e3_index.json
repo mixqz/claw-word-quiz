@@ -1,0 +1,682 @@
+{
+ "file": "en-sprite-e3.mp3",
+ "stage": "E3",
+ "voice": "Aoede",
+ "sampleRate": 22050,
+ "channels": 1,
+ "bitrateKbps": 32,
+ "duration": 86.27,
+ "gap": 0.4,
+ "lead": 0.12,
+ "tail": 0.25,
+ "words": {
+  "ship": {
+   "start": 0.12,
+   "end": 0.724,
+   "dur": 0.604,
+   "speechStart": 0.0,
+   "speechEnd": 0.474
+  },
+  "shop": {
+   "start": 1.124,
+   "end": 1.961,
+   "dur": 0.837,
+   "speechStart": 1.17,
+   "speechEnd": 1.877
+  },
+  "fish": {
+   "start": 2.361,
+   "end": 3.045,
+   "dur": 0.684,
+   "speechStart": 2.394,
+   "speechEnd": 2.949
+  },
+  "dish": {
+   "start": 3.445,
+   "end": 3.983,
+   "dur": 0.538,
+   "speechStart": 3.705,
+   "speechEnd": 4.113
+  },
+  "wash": {
+   "start": 4.383,
+   "end": 5.107,
+   "dur": 0.723,
+   "speechStart": 4.811,
+   "speechEnd": 5.404
+  },
+  "wish": {
+   "start": 5.507,
+   "end": 6.153,
+   "dur": 0.646,
+   "speechStart": 6.085,
+   "speechEnd": 6.602
+  },
+  "shell": {
+   "start": 6.553,
+   "end": 7.209,
+   "dur": 0.657,
+   "speechStart": 7.189,
+   "speechEnd": 7.716
+  },
+  "brush": {
+   "start": 7.609,
+   "end": 8.219,
+   "dur": 0.609,
+   "speechStart": 8.491,
+   "speechEnd": 8.97
+  },
+  "chin": {
+   "start": 8.619,
+   "end": 9.16,
+   "dur": 0.541,
+   "speechStart": 9.578,
+   "speechEnd": 9.989
+  },
+  "chop": {
+   "start": 9.56,
+   "end": 10.103,
+   "dur": 0.543,
+   "speechStart": 10.647,
+   "speechEnd": 11.06
+  },
+  "chip": {
+   "start": 10.503,
+   "end": 11.01,
+   "dur": 0.507,
+   "speechStart": 11.714,
+   "speechEnd": 12.091
+  },
+  "chick": {
+   "start": 11.41,
+   "end": 11.951,
+   "dur": 0.541,
+   "speechStart": 12.762,
+   "speechEnd": 13.173
+  },
+  "chest": {
+   "start": 12.351,
+   "end": 13.095,
+   "dur": 0.744,
+   "speechStart": 13.73,
+   "speechEnd": 14.344
+  },
+  "chess": {
+   "start": 13.495,
+   "end": 14.112,
+   "dur": 0.617,
+   "speechStart": 14.894,
+   "speechEnd": 15.381
+  },
+  "lunch": {
+   "start": 14.512,
+   "end": 15.138,
+   "dur": 0.626,
+   "speechStart": 16.009,
+   "speechEnd": 16.505
+  },
+  "bunch": {
+   "start": 15.538,
+   "end": 16.081,
+   "dur": 0.543,
+   "speechStart": 17.121,
+   "speechEnd": 17.533
+  },
+  "thin": {
+   "start": 16.481,
+   "end": 16.967,
+   "dur": 0.486,
+   "speechStart": 18.202,
+   "speechEnd": 18.558
+  },
+  "then": {
+   "start": 17.367,
+   "end": 17.887,
+   "dur": 0.52,
+   "speechStart": 19.267,
+   "speechEnd": 19.657
+  },
+  "this": {
+   "start": 18.287,
+   "end": 18.912,
+   "dur": 0.625,
+   "speechStart": 20.386,
+   "speechEnd": 20.881
+  },
+  "with": {
+   "start": 19.312,
+   "end": 19.853,
+   "dur": 0.541,
+   "speechStart": 21.504,
+   "speechEnd": 21.915
+  },
+  "bath": {
+   "start": 20.253,
+   "end": 20.803,
+   "dur": 0.55,
+   "speechStart": 22.623,
+   "speechEnd": 23.043
+  },
+  "path": {
+   "start": 21.203,
+   "end": 22.069,
+   "dur": 0.866,
+   "speechStart": 23.35,
+   "speechEnd": 24.086
+  },
+  "math": {
+   "start": 22.469,
+   "end": 23.059,
+   "dur": 0.59,
+   "speechStart": 24.665,
+   "speechEnd": 25.124
+  },
+  "moth": {
+   "start": 23.459,
+   "end": 24.031,
+   "dur": 0.573,
+   "speechStart": 25.725,
+   "speechEnd": 26.167
+  },
+  "thick": {
+   "start": 24.431,
+   "end": 25.016,
+   "dur": 0.585,
+   "speechStart": 26.743,
+   "speechEnd": 27.197
+  },
+  "duck": {
+   "start": 25.416,
+   "end": 25.871,
+   "dur": 0.455,
+   "speechStart": 27.913,
+   "speechEnd": 28.238
+  },
+  "sock": {
+   "start": 26.271,
+   "end": 26.881,
+   "dur": 0.61,
+   "speechStart": 28.877,
+   "speechEnd": 29.357
+  },
+  "lock": {
+   "start": 27.281,
+   "end": 27.847,
+   "dur": 0.566,
+   "speechStart": 29.995,
+   "speechEnd": 30.431
+  },
+  "rock": {
+   "start": 28.247,
+   "end": 28.83,
+   "dur": 0.583,
+   "speechStart": 31.092,
+   "speechEnd": 31.545
+  },
+  "back": {
+   "start": 29.23,
+   "end": 29.629,
+   "dur": 0.398,
+   "speechStart": 32.182,
+   "speechEnd": 32.53
+  },
+  "pack": {
+   "start": 30.029,
+   "end": 30.567,
+   "dur": 0.538,
+   "speechStart": 0.0,
+   "speechEnd": 0.408
+  },
+  "pick": {
+   "start": 30.967,
+   "end": 31.389,
+   "dur": 0.421,
+   "speechStart": 1.166,
+   "speechEnd": 1.458
+  },
+  "peck": {
+   "start": 31.789,
+   "end": 32.29,
+   "dur": 0.501,
+   "speechStart": 2.285,
+   "speechEnd": 2.656
+  },
+  "ring": {
+   "start": 32.69,
+   "end": 33.208,
+   "dur": 0.518,
+   "speechStart": 3.467,
+   "speechEnd": 3.855
+  },
+  "king": {
+   "start": 33.608,
+   "end": 34.033,
+   "dur": 0.426,
+   "speechStart": 4.605,
+   "speechEnd": 4.9
+  },
+  "wing": {
+   "start": 34.433,
+   "end": 34.92,
+   "dur": 0.487,
+   "speechStart": 5.668,
+   "speechEnd": 6.025
+  },
+  "sing": {
+   "start": 35.32,
+   "end": 35.871,
+   "dur": 0.551,
+   "speechStart": 6.682,
+   "speechEnd": 7.103
+  },
+  "song": {
+   "start": 36.271,
+   "end": 36.813,
+   "dur": 0.542,
+   "speechStart": 7.779,
+   "speechEnd": 8.191
+  },
+  "long": {
+   "start": 37.213,
+   "end": 37.789,
+   "dur": 0.576,
+   "speechStart": 8.863,
+   "speechEnd": 9.309
+  },
+  "hang": {
+   "start": 38.189,
+   "end": 38.616,
+   "dur": 0.426,
+   "speechStart": 10.024,
+   "speechEnd": 10.321
+  },
+  "when": {
+   "start": 39.016,
+   "end": 39.455,
+   "dur": 0.44,
+   "speechStart": 11.177,
+   "speechEnd": 11.487
+  },
+  "whip": {
+   "start": 39.855,
+   "end": 40.476,
+   "dur": 0.621,
+   "speechStart": 12.199,
+   "speechEnd": 12.69
+  },
+  "which": {
+   "start": 40.876,
+   "end": 41.502,
+   "dur": 0.626,
+   "speechStart": 13.418,
+   "speechEnd": 13.914
+  },
+  "whisk": {
+   "start": 41.902,
+   "end": 42.467,
+   "dur": 0.565,
+   "speechStart": 14.542,
+   "speechEnd": 14.977
+  },
+  "frog": {
+   "start": 42.867,
+   "end": 43.447,
+   "dur": 0.58,
+   "speechStart": 15.625,
+   "speechEnd": 16.075
+  },
+  "crab": {
+   "start": 43.847,
+   "end": 44.392,
+   "dur": 0.545,
+   "speechStart": 16.752,
+   "speechEnd": 17.167
+  },
+  "grab": {
+   "start": 44.792,
+   "end": 45.329,
+   "dur": 0.537,
+   "speechStart": 17.865,
+   "speechEnd": 18.273
+  },
+  "drum": {
+   "start": 45.729,
+   "end": 46.208,
+   "dur": 0.479,
+   "speechStart": 18.957,
+   "speechEnd": 19.306
+  },
+  "flag": {
+   "start": 46.608,
+   "end": 47.116,
+   "dur": 0.507,
+   "speechStart": 20.073,
+   "speechEnd": 20.45
+  },
+  "star": {
+   "start": 47.516,
+   "end": 48.099,
+   "dur": 0.583,
+   "speechStart": 21.111,
+   "speechEnd": 21.565
+  },
+  "stop": {
+   "start": 48.499,
+   "end": 49.096,
+   "dur": 0.597,
+   "speechStart": 22.27,
+   "speechEnd": 22.737
+  },
+  "swim": {
+   "start": 49.496,
+   "end": 50.035,
+   "dur": 0.539,
+   "speechStart": 23.445,
+   "speechEnd": 23.854
+  },
+  "desk": {
+   "start": 50.435,
+   "end": 50.918,
+   "dur": 0.483,
+   "speechStart": 24.634,
+   "speechEnd": 24.987
+  },
+  "tent": {
+   "start": 51.318,
+   "end": 51.775,
+   "dur": 0.457,
+   "speechStart": 25.683,
+   "speechEnd": 26.01
+  },
+  "lamp": {
+   "start": 52.175,
+   "end": 52.682,
+   "dur": 0.507,
+   "speechStart": 26.671,
+   "speechEnd": 27.048
+  },
+  "nest": {
+   "start": 53.082,
+   "end": 53.657,
+   "dur": 0.575,
+   "speechStart": 27.741,
+   "speechEnd": 28.186
+  },
+  "hand": {
+   "start": 54.057,
+   "end": 54.611,
+   "dur": 0.555,
+   "speechStart": 28.805,
+   "speechEnd": 29.229
+  },
+  "milk": {
+   "start": 55.011,
+   "end": 55.534,
+   "dur": 0.522,
+   "speechStart": 29.953,
+   "speechEnd": 30.345
+  },
+  "jump": {
+   "start": 55.934,
+   "end": 56.383,
+   "dur": 0.449,
+   "speechStart": 31.052,
+   "speechEnd": 31.371
+  },
+  "gift": {
+   "start": 56.783,
+   "end": 57.241,
+   "dur": 0.457,
+   "speechStart": 32.123,
+   "speechEnd": 32.53
+  }
+ },
+ "order": {
+  "words": [
+   "ship",
+   "shop",
+   "fish",
+   "dish",
+   "wash",
+   "wish",
+   "shell",
+   "brush",
+   "chin",
+   "chop",
+   "chip",
+   "chick",
+   "chest",
+   "chess",
+   "lunch",
+   "bunch",
+   "thin",
+   "then",
+   "this",
+   "with",
+   "bath",
+   "path",
+   "math",
+   "moth",
+   "thick",
+   "duck",
+   "sock",
+   "lock",
+   "rock",
+   "back",
+   "pack",
+   "pick",
+   "peck",
+   "ring",
+   "king",
+   "wing",
+   "sing",
+   "song",
+   "long",
+   "hang",
+   "when",
+   "whip",
+   "which",
+   "whisk",
+   "frog",
+   "crab",
+   "grab",
+   "drum",
+   "flag",
+   "star",
+   "stop",
+   "swim",
+   "desk",
+   "tent",
+   "lamp",
+   "nest",
+   "hand",
+   "milk",
+   "jump",
+   "gift"
+  ],
+  "phonemes": [
+   "sh",
+   "ch",
+   "th",
+   "ck",
+   "ng",
+   "wh",
+   "st",
+   "dr",
+   "fl",
+   "tr",
+   "gr",
+   "sw"
+  ],
+  "sentences": [
+   "e3-1",
+   "e3-2",
+   "e3-3",
+   "e3-4",
+   "e3-5",
+   "e3-6",
+   "e3-7",
+   "e3-8",
+   "e3-9",
+   "e3-10"
+  ]
+ },
+ "phonemes": {
+  "sh": {
+   "start": 57.641,
+   "end": 58.348,
+   "dur": 0.707,
+   "speechStart": 0.0,
+   "speechEnd": 0.577
+  },
+  "ch": {
+   "start": 58.748,
+   "end": 59.372,
+   "dur": 0.624,
+   "speechStart": 1.257,
+   "speechEnd": 1.751
+  },
+  "th": {
+   "start": 59.772,
+   "end": 60.415,
+   "dur": 0.643,
+   "speechStart": 2.455,
+   "speechEnd": 2.968
+  },
+  "ck": {
+   "start": 60.815,
+   "end": 61.296,
+   "dur": 0.481,
+   "speechStart": 3.829,
+   "speechEnd": 4.179
+  },
+  "ng": {
+   "start": 61.696,
+   "end": 62.227,
+   "dur": 0.532,
+   "speechStart": 4.98,
+   "speechEnd": 5.381
+  },
+  "wh": {
+   "start": 62.627,
+   "end": 63.2,
+   "dur": 0.573,
+   "speechStart": 6.21,
+   "speechEnd": 6.653
+  },
+  "st": {
+   "start": 63.6,
+   "end": 64.297,
+   "dur": 0.698,
+   "speechStart": 7.418,
+   "speechEnd": 7.986
+  },
+  "dr": {
+   "start": 64.697,
+   "end": 65.23,
+   "dur": 0.533,
+   "speechStart": 8.773,
+   "speechEnd": 9.176
+  },
+  "fl": {
+   "start": 65.63,
+   "end": 66.293,
+   "dur": 0.663,
+   "speechStart": 9.897,
+   "speechEnd": 10.431
+  },
+  "tr": {
+   "start": 66.693,
+   "end": 67.281,
+   "dur": 0.588,
+   "speechStart": 11.212,
+   "speechEnd": 11.67
+  },
+  "gr": {
+   "start": 67.681,
+   "end": 68.352,
+   "dur": 0.671,
+   "speechStart": 12.382,
+   "speechEnd": 12.923
+  },
+  "sw": {
+   "start": 68.752,
+   "end": 69.377,
+   "dur": 0.625,
+   "speechStart": 13.593,
+   "speechEnd": 14.087
+  }
+ },
+ "sentences": {
+  "e3-1": {
+   "start": 69.777,
+   "end": 70.881,
+   "dur": 1.104,
+   "speechStart": 14.946,
+   "speechEnd": 15.891
+  },
+  "e3-2": {
+   "start": 71.281,
+   "end": 72.558,
+   "dur": 1.277,
+   "speechStart": 16.662,
+   "speechEnd": 17.778
+  },
+  "e3-3": {
+   "start": 72.958,
+   "end": 74.214,
+   "dur": 1.256,
+   "speechStart": 18.552,
+   "speechEnd": 19.648
+  },
+  "e3-4": {
+   "start": 74.614,
+   "end": 75.866,
+   "dur": 1.253,
+   "speechStart": 20.464,
+   "speechEnd": 21.557
+  },
+  "e3-5": {
+   "start": 76.266,
+   "end": 77.577,
+   "dur": 1.31,
+   "speechStart": 22.373,
+   "speechEnd": 23.524
+  },
+  "e3-6": {
+   "start": 77.977,
+   "end": 79.072,
+   "dur": 1.096,
+   "speechStart": 24.349,
+   "speechEnd": 25.284
+  },
+  "e3-7": {
+   "start": 79.472,
+   "end": 81.125,
+   "dur": 1.653,
+   "speechStart": 26.176,
+   "speechEnd": 27.669
+  },
+  "e3-8": {
+   "start": 81.525,
+   "end": 82.638,
+   "dur": 1.113,
+   "speechStart": 28.431,
+   "speechEnd": 29.385
+  },
+  "e3-9": {
+   "start": 83.038,
+   "end": 84.104,
+   "dur": 1.065,
+   "speechStart": 30.192,
+   "speechEnd": 31.097
+  },
+  "e3-10": {
+   "start": 84.504,
+   "end": 86.02,
+   "dur": 1.517,
+   "speechStart": 31.873,
+   "speechEnd": 33.33
+  }
+ }
+}

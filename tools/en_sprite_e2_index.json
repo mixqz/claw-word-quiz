@@ -1,0 +1,918 @@
+{
+ "file": "en-sprite-e2.mp3",
+ "stage": "E2",
+ "voice": "Aoede",
+ "sampleRate": 22050,
+ "channels": 1,
+ "bitrateKbps": 32,
+ "duration": 119.239,
+ "gap": 0.4,
+ "lead": 0.12,
+ "tail": 0.25,
+ "words": {
+  "sun": {
+   "start": 0.12,
+   "end": 1.117,
+   "dur": 0.997,
+   "speechStart": 0.0,
+   "speechEnd": 0.867
+  },
+  "run": {
+   "start": 1.517,
+   "end": 2.189,
+   "dur": 0.672,
+   "speechStart": 1.341,
+   "speechEnd": 1.883
+  },
+  "cut": {
+   "start": 2.589,
+   "end": 3.212,
+   "dur": 0.623,
+   "speechStart": 2.681,
+   "speechEnd": 3.174
+  },
+  "nut": {
+   "start": 3.612,
+   "end": 4.258,
+   "dur": 0.646,
+   "speechStart": 3.902,
+   "speechEnd": 4.418
+  },
+  "bus": {
+   "start": 4.658,
+   "end": 5.373,
+   "dur": 0.715,
+   "speechStart": 5.123,
+   "speechEnd": 5.708
+  },
+  "mug": {
+   "start": 5.773,
+   "end": 6.432,
+   "dur": 0.659,
+   "speechStart": 6.418,
+   "speechEnd": 6.947
+  },
+  "rug": {
+   "start": 6.832,
+   "end": 7.491,
+   "dur": 0.659,
+   "speechStart": 7.653,
+   "speechEnd": 8.182
+  },
+  "tub": {
+   "start": 7.891,
+   "end": 8.66,
+   "dur": 0.769,
+   "speechStart": 8.77,
+   "speechEnd": 9.409
+  },
+  "gum": {
+   "start": 9.06,
+   "end": 9.702,
+   "dur": 0.641,
+   "speechStart": 10.095,
+   "speechEnd": 10.607
+  },
+  "bun": {
+   "start": 10.102,
+   "end": 10.727,
+   "dur": 0.625,
+   "speechStart": 11.331,
+   "speechEnd": 11.826
+  },
+  "fun": {
+   "start": 11.127,
+   "end": 11.823,
+   "dur": 0.696,
+   "speechStart": 12.522,
+   "speechEnd": 13.088
+  },
+  "pup": {
+   "start": 12.223,
+   "end": 12.723,
+   "dur": 0.5,
+   "speechStart": 13.845,
+   "speechEnd": 14.215
+  },
+  "bud": {
+   "start": 13.123,
+   "end": 13.724,
+   "dur": 0.601,
+   "speechStart": 14.94,
+   "speechEnd": 15.411
+  },
+  "mud": {
+   "start": 14.124,
+   "end": 14.729,
+   "dur": 0.605,
+   "speechStart": 16.119,
+   "speechEnd": 16.594
+  },
+  "hug": {
+   "start": 15.129,
+   "end": 15.739,
+   "dur": 0.61,
+   "speechStart": 17.291,
+   "speechEnd": 17.771
+  },
+  "jug": {
+   "start": 16.139,
+   "end": 16.806,
+   "dur": 0.667,
+   "speechStart": 18.445,
+   "speechEnd": 18.981
+  },
+  "cub": {
+   "start": 17.206,
+   "end": 17.751,
+   "dur": 0.545,
+   "speechStart": 19.686,
+   "speechEnd": 20.101
+  },
+  "hut": {
+   "start": 18.151,
+   "end": 18.751,
+   "dur": 0.6,
+   "speechStart": 20.764,
+   "speechEnd": 21.234
+  },
+  "red": {
+   "start": 19.151,
+   "end": 19.773,
+   "dur": 0.622,
+   "speechStart": 21.883,
+   "speechEnd": 22.375
+  },
+  "ten": {
+   "start": 20.173,
+   "end": 20.785,
+   "dur": 0.613,
+   "speechStart": 23.059,
+   "speechEnd": 23.541
+  },
+  "hen": {
+   "start": 21.185,
+   "end": 21.795,
+   "dur": 0.61,
+   "speechStart": 24.165,
+   "speechEnd": 24.644
+  },
+  "net": {
+   "start": 22.195,
+   "end": 22.847,
+   "dur": 0.652,
+   "speechStart": 25.315,
+   "speechEnd": 25.837
+  },
+  "wet": {
+   "start": 23.247,
+   "end": 24.0,
+   "dur": 0.753,
+   "speechStart": 26.35,
+   "speechEnd": 26.973
+  },
+  "vet": {
+   "start": 24.4,
+   "end": 25.041,
+   "dur": 0.641,
+   "speechStart": 27.592,
+   "speechEnd": 28.103
+  },
+  "jet": {
+   "start": 25.441,
+   "end": 26.079,
+   "dur": 0.638,
+   "speechStart": 28.729,
+   "speechEnd": 29.237
+  },
+  "web": {
+   "start": 26.479,
+   "end": 27.113,
+   "dur": 0.634,
+   "speechStart": 29.856,
+   "speechEnd": 30.36
+  },
+  "leg": {
+   "start": 27.513,
+   "end": 28.118,
+   "dur": 0.605,
+   "speechStart": 30.99,
+   "speechEnd": 31.465
+  },
+  "peg": {
+   "start": 28.518,
+   "end": 29.078,
+   "dur": 0.56,
+   "speechStart": 32.158,
+   "speechEnd": 32.588
+  },
+  "egg": {
+   "start": 29.478,
+   "end": 30.03,
+   "dur": 0.552,
+   "speechStart": 33.276,
+   "speechEnd": 33.699
+  },
+  "yes": {
+   "start": 30.43,
+   "end": 31.029,
+   "dur": 0.599,
+   "speechStart": 34.271,
+   "speechEnd": 34.82
+  },
+  "men": {
+   "start": 31.429,
+   "end": 32.059,
+   "dur": 0.631,
+   "speechStart": 0.0,
+   "speechEnd": 0.501
+  },
+  "beg": {
+   "start": 32.459,
+   "end": 33.128,
+   "dur": 0.669,
+   "speechStart": 1.424,
+   "speechEnd": 1.963
+  },
+  "fed": {
+   "start": 33.528,
+   "end": 34.156,
+   "dur": 0.628,
+   "speechStart": 2.816,
+   "speechEnd": 3.314
+  },
+  "get": {
+   "start": 34.556,
+   "end": 35.247,
+   "dur": 0.691,
+   "speechStart": 4.215,
+   "speechEnd": 4.775
+  },
+  "let": {
+   "start": 35.647,
+   "end": 36.238,
+   "dur": 0.591,
+   "speechStart": 5.672,
+   "speechEnd": 6.133
+  },
+  "met": {
+   "start": 36.638,
+   "end": 37.215,
+   "dur": 0.577,
+   "speechStart": 7.054,
+   "speechEnd": 7.501
+  },
+  "pet": {
+   "start": 37.615,
+   "end": 38.187,
+   "dur": 0.572,
+   "speechStart": 8.472,
+   "speechEnd": 8.914
+  },
+  "gem": {
+   "start": 38.587,
+   "end": 39.19,
+   "dur": 0.603,
+   "speechStart": 9.79,
+   "speechEnd": 10.263
+  },
+  "wig": {
+   "start": 39.59,
+   "end": 40.152,
+   "dur": 0.562,
+   "speechStart": 11.214,
+   "speechEnd": 11.646
+  },
+  "fig": {
+   "start": 40.552,
+   "end": 41.141,
+   "dur": 0.589,
+   "speechStart": 12.539,
+   "speechEnd": 12.998
+  },
+  "bin": {
+   "start": 41.541,
+   "end": 42.024,
+   "dur": 0.483,
+   "speechStart": 13.91,
+   "speechEnd": 14.263
+  },
+  "win": {
+   "start": 42.424,
+   "end": 42.995,
+   "dur": 0.57,
+   "speechStart": 15.234,
+   "speechEnd": 15.674
+  },
+  "lip": {
+   "start": 43.395,
+   "end": 43.917,
+   "dur": 0.522,
+   "speechStart": 16.63,
+   "speechEnd": 17.023
+  },
+  "zip": {
+   "start": 44.317,
+   "end": 44.858,
+   "dur": 0.541,
+   "speechStart": 18.015,
+   "speechEnd": 18.427
+  },
+  "kit": {
+   "start": 45.258,
+   "end": 45.793,
+   "dur": 0.535,
+   "speechStart": 19.396,
+   "speechEnd": 19.8
+  },
+  "hit": {
+   "start": 46.193,
+   "end": 46.781,
+   "dur": 0.588,
+   "speechStart": 20.705,
+   "speechEnd": 21.163
+  },
+  "bit": {
+   "start": 47.181,
+   "end": 47.699,
+   "dur": 0.518,
+   "speechStart": 22.197,
+   "speechEnd": 22.585
+  },
+  "fit": {
+   "start": 48.099,
+   "end": 48.697,
+   "dur": 0.598,
+   "speechStart": 23.498,
+   "speechEnd": 23.966
+  },
+  "six": {
+   "start": 49.097,
+   "end": 49.805,
+   "dur": 0.709,
+   "speechStart": 24.863,
+   "speechEnd": 25.442
+  },
+  "fix": {
+   "start": 50.205,
+   "end": 50.823,
+   "dur": 0.618,
+   "speechStart": 26.297,
+   "speechEnd": 26.785
+  },
+  "mix": {
+   "start": 51.223,
+   "end": 51.918,
+   "dur": 0.695,
+   "speechStart": 27.666,
+   "speechEnd": 28.231
+  },
+  "quiz": {
+   "start": 52.318,
+   "end": 53.053,
+   "dur": 0.736,
+   "speechStart": 29.044,
+   "speechEnd": 29.65
+  },
+  "quit": {
+   "start": 53.453,
+   "end": 53.985,
+   "dur": 0.531,
+   "speechStart": 30.647,
+   "speechEnd": 31.049
+  },
+  "fog": {
+   "start": 54.385,
+   "end": 55.092,
+   "dur": 0.707,
+   "speechStart": 31.987,
+   "speechEnd": 32.563
+  },
+  "hop": {
+   "start": 55.492,
+   "end": 56.094,
+   "dur": 0.602,
+   "speechStart": 33.358,
+   "speechEnd": 33.83
+  },
+  "nod": {
+   "start": 56.494,
+   "end": 57.132,
+   "dur": 0.638,
+   "speechStart": 34.689,
+   "speechEnd": 35.197
+  },
+  "rod": {
+   "start": 57.532,
+   "end": 58.162,
+   "dur": 0.63,
+   "speechStart": 36.05,
+   "speechEnd": 36.55
+  },
+  "jam": {
+   "start": 58.562,
+   "end": 59.269,
+   "dur": 0.707,
+   "speechStart": 37.502,
+   "speechEnd": 38.08
+  },
+  "yak": {
+   "start": 59.669,
+   "end": 60.352,
+   "dur": 0.683,
+   "speechStart": 38.939,
+   "speechEnd": 39.492
+  },
+  "wax": {
+   "start": 60.752,
+   "end": 61.447,
+   "dur": 0.695,
+   "speechStart": 40.355,
+   "speechEnd": 41.0
+  }
+ },
+ "order": {
+  "words": [
+   "sun",
+   "run",
+   "cut",
+   "nut",
+   "bus",
+   "mug",
+   "rug",
+   "tub",
+   "gum",
+   "bun",
+   "fun",
+   "pup",
+   "bud",
+   "mud",
+   "hug",
+   "jug",
+   "cub",
+   "hut",
+   "red",
+   "ten",
+   "hen",
+   "net",
+   "wet",
+   "vet",
+   "jet",
+   "web",
+   "leg",
+   "peg",
+   "egg",
+   "yes",
+   "men",
+   "beg",
+   "fed",
+   "get",
+   "let",
+   "met",
+   "pet",
+   "gem",
+   "wig",
+   "fig",
+   "bin",
+   "win",
+   "lip",
+   "zip",
+   "kit",
+   "hit",
+   "bit",
+   "fit",
+   "six",
+   "fix",
+   "mix",
+   "quiz",
+   "quit",
+   "fog",
+   "hop",
+   "nod",
+   "rod",
+   "jam",
+   "yak",
+   "wax"
+  ],
+  "extras": [
+   "cat",
+   "cot",
+   "hat",
+   "hot",
+   "bad",
+   "bed",
+   "bag",
+   "big",
+   "pig",
+   "mat",
+   "pot",
+   "fan",
+   "cup",
+   "pen",
+   "pin",
+   "sit",
+   "set",
+   "dog",
+   "dig",
+   "top",
+   "mop",
+   "log",
+   "fox"
+  ],
+  "phonemes": [
+   "u",
+   "e",
+   "b",
+   "g",
+   "k",
+   "h",
+   "r",
+   "l",
+   "w",
+   "j",
+   "y",
+   "x",
+   "qu",
+   "v",
+   "z",
+   "d",
+   "f",
+   "n"
+  ],
+  "sentences": [
+   "e2-1",
+   "e2-2",
+   "e2-3",
+   "e2-4",
+   "e2-5",
+   "e2-6",
+   "e2-7",
+   "e2-8",
+   "e2-9",
+   "e2-10"
+  ]
+ },
+ "extras": {
+  "cat": {
+   "start": 61.847,
+   "end": 62.56,
+   "dur": 0.713,
+   "speechStart": 0.0,
+   "speechEnd": 0.583
+  },
+  "cot": {
+   "start": 62.96,
+   "end": 63.59,
+   "dur": 0.631,
+   "speechStart": 1.272,
+   "speechEnd": 1.773
+  },
+  "hat": {
+   "start": 63.99,
+   "end": 64.603,
+   "dur": 0.613,
+   "speechStart": 2.495,
+   "speechEnd": 2.978
+  },
+  "hot": {
+   "start": 65.003,
+   "end": 65.799,
+   "dur": 0.796,
+   "speechStart": 3.44,
+   "speechEnd": 4.106
+  },
+  "bad": {
+   "start": 66.199,
+   "end": 66.737,
+   "dur": 0.538,
+   "speechStart": 4.901,
+   "speechEnd": 5.308
+  },
+  "bed": {
+   "start": 67.137,
+   "end": 67.599,
+   "dur": 0.462,
+   "speechStart": 6.084,
+   "speechEnd": 6.416
+  },
+  "bag": {
+   "start": 67.999,
+   "end": 68.551,
+   "dur": 0.552,
+   "speechStart": 7.216,
+   "speechEnd": 7.638
+  },
+  "big": {
+   "start": 68.951,
+   "end": 69.42,
+   "dur": 0.469,
+   "speechStart": 8.402,
+   "speechEnd": 8.741
+  },
+  "pig": {
+   "start": 69.82,
+   "end": 70.338,
+   "dur": 0.518,
+   "speechStart": 9.567,
+   "speechEnd": 9.955
+  },
+  "mat": {
+   "start": 70.738,
+   "end": 71.358,
+   "dur": 0.62,
+   "speechStart": 10.712,
+   "speechEnd": 11.201
+  },
+  "pot": {
+   "start": 71.758,
+   "end": 72.336,
+   "dur": 0.578,
+   "speechStart": 11.92,
+   "speechEnd": 12.368
+  },
+  "fan": {
+   "start": 72.736,
+   "end": 73.329,
+   "dur": 0.594,
+   "speechStart": 13.054,
+   "speechEnd": 13.518
+  },
+  "cup": {
+   "start": 73.729,
+   "end": 74.324,
+   "dur": 0.595,
+   "speechStart": 14.179,
+   "speechEnd": 14.644
+  },
+  "pen": {
+   "start": 74.724,
+   "end": 75.251,
+   "dur": 0.527,
+   "speechStart": 15.413,
+   "speechEnd": 15.809
+  },
+  "pin": {
+   "start": 75.651,
+   "end": 76.28,
+   "dur": 0.629,
+   "speechStart": 16.574,
+   "speechEnd": 17.073
+  },
+  "sit": {
+   "start": 76.68,
+   "end": 77.296,
+   "dur": 0.616,
+   "speechStart": 17.639,
+   "speechEnd": 18.125
+  },
+  "set": {
+   "start": 77.696,
+   "end": 78.303,
+   "dur": 0.607,
+   "speechStart": 18.807,
+   "speechEnd": 19.285
+  },
+  "dog": {
+   "start": 78.703,
+   "end": 79.265,
+   "dur": 0.562,
+   "speechStart": 20.012,
+   "speechEnd": 20.444
+  },
+  "dig": {
+   "start": 79.665,
+   "end": 80.146,
+   "dur": 0.481,
+   "speechStart": 21.143,
+   "speechEnd": 21.493
+  },
+  "top": {
+   "start": 80.546,
+   "end": 81.105,
+   "dur": 0.559,
+   "speechStart": 22.318,
+   "speechEnd": 22.747
+  },
+  "mop": {
+   "start": 81.505,
+   "end": 82.081,
+   "dur": 0.576,
+   "speechStart": 23.481,
+   "speechEnd": 23.927
+  },
+  "log": {
+   "start": 82.481,
+   "end": 83.062,
+   "dur": 0.581,
+   "speechStart": 24.668,
+   "speechEnd": 25.119
+  },
+  "fox": {
+   "start": 83.462,
+   "end": 84.087,
+   "dur": 0.625,
+   "speechStart": 25.765,
+   "speechEnd": 26.34
+  }
+ },
+ "phonemes": {
+  "u": {
+   "start": 84.487,
+   "end": 85.181,
+   "dur": 0.694,
+   "speechStart": 0.0,
+   "speechEnd": 0.564
+  },
+  "e": {
+   "start": 85.581,
+   "end": 86.051,
+   "dur": 0.471,
+   "speechStart": 1.174,
+   "speechEnd": 1.515
+  },
+  "b": {
+   "start": 86.451,
+   "end": 87.01,
+   "dur": 0.559,
+   "speechStart": 2.205,
+   "speechEnd": 2.634
+  },
+  "g": {
+   "start": 87.41,
+   "end": 88.042,
+   "dur": 0.632,
+   "speechStart": 3.318,
+   "speechEnd": 3.82
+  },
+  "k": {
+   "start": 88.442,
+   "end": 88.994,
+   "dur": 0.552,
+   "speechStart": 4.503,
+   "speechEnd": 4.926
+  },
+  "h": {
+   "start": 89.394,
+   "end": 89.999,
+   "dur": 0.605,
+   "speechStart": 5.574,
+   "speechEnd": 6.049
+  },
+  "r": {
+   "start": 90.399,
+   "end": 91.05,
+   "dur": 0.651,
+   "speechStart": 6.744,
+   "speechEnd": 7.265
+  },
+  "l": {
+   "start": 91.45,
+   "end": 92.127,
+   "dur": 0.677,
+   "speechStart": 7.958,
+   "speechEnd": 8.505
+  },
+  "w": {
+   "start": 92.527,
+   "end": 93.04,
+   "dur": 0.513,
+   "speechStart": 9.121,
+   "speechEnd": 9.504
+  },
+  "j": {
+   "start": 93.44,
+   "end": 94.039,
+   "dur": 0.599,
+   "speechStart": 10.205,
+   "speechEnd": 10.673
+  },
+  "y": {
+   "start": 94.439,
+   "end": 95.031,
+   "dur": 0.593,
+   "speechStart": 11.366,
+   "speechEnd": 11.829
+  },
+  "x": {
+   "start": 95.431,
+   "end": 96.089,
+   "dur": 0.658,
+   "speechStart": 12.533,
+   "speechEnd": 13.061
+  },
+  "qu": {
+   "start": 96.489,
+   "end": 97.066,
+   "dur": 0.577,
+   "speechStart": 13.636,
+   "speechEnd": 14.083
+  },
+  "v": {
+   "start": 97.466,
+   "end": 98.03,
+   "dur": 0.563,
+   "speechStart": 14.755,
+   "speechEnd": 15.188
+  },
+  "z": {
+   "start": 98.43,
+   "end": 99.034,
+   "dur": 0.604,
+   "speechStart": 15.82,
+   "speechEnd": 16.295
+  },
+  "d": {
+   "start": 99.434,
+   "end": 99.991,
+   "dur": 0.557,
+   "speechStart": 17.017,
+   "speechEnd": 17.444
+  },
+  "f": {
+   "start": 100.391,
+   "end": 100.989,
+   "dur": 0.598,
+   "speechStart": 18.065,
+   "speechEnd": 18.533
+  },
+  "n": {
+   "start": 101.389,
+   "end": 101.982,
+   "dur": 0.593,
+   "speechStart": 19.195,
+   "speechEnd": 19.658
+  }
+ },
+ "sentences": {
+  "e2-1": {
+   "start": 102.382,
+   "end": 103.287,
+   "dur": 0.906,
+   "speechStart": 20.352,
+   "speechEnd": 21.097
+  },
+  "e2-2": {
+   "start": 103.687,
+   "end": 105.362,
+   "dur": 1.675,
+   "speechStart": 21.792,
+   "speechEnd": 23.307
+  },
+  "e2-3": {
+   "start": 105.762,
+   "end": 107.023,
+   "dur": 1.261,
+   "speechStart": 23.893,
+   "speechEnd": 24.993
+  },
+  "e2-4": {
+   "start": 107.423,
+   "end": 108.737,
+   "dur": 1.315,
+   "speechStart": 25.616,
+   "speechEnd": 26.771
+  },
+  "e2-5": {
+   "start": 109.137,
+   "end": 110.279,
+   "dur": 1.142,
+   "speechStart": 27.474,
+   "speechEnd": 28.457
+  },
+  "e2-6": {
+   "start": 110.679,
+   "end": 112.192,
+   "dur": 1.513,
+   "speechStart": 29.078,
+   "speechEnd": 30.43
+  },
+  "e2-7": {
+   "start": 112.592,
+   "end": 113.897,
+   "dur": 1.304,
+   "speechStart": 30.982,
+   "speechEnd": 32.126
+  },
+  "e2-8": {
+   "start": 114.297,
+   "end": 115.631,
+   "dur": 1.335,
+   "speechStart": 32.617,
+   "speechEnd": 33.792
+  },
+  "e2-9": {
+   "start": 116.031,
+   "end": 117.239,
+   "dur": 1.207,
+   "speechStart": 34.262,
+   "speechEnd": 35.309
+  },
+  "e2-10": {
+   "start": 117.639,
+   "end": 118.989,
+   "dur": 1.35,
+   "speechStart": 35.9,
+   "speechEnd": 37.19
+  }
+ }
+}

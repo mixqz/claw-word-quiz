@@ -483,15 +483,16 @@ check('D1.2 storage is byte-identical to the 14-key fixture after load', raw0 ==
 check('D1.3 hub landing visible by default (subject null), ko/ma panels hidden',
       p.js('__byId("hub-home").hidden') is False and p.js('__byId("ko-home").hidden') is True and p.js('__byId("ma-home").hidden') is True)
 check('D1.4 3 subject cards (국어/수학/영어)', p.js('__qa("#subject-grid .subject-card").length') == 3)
-check('D1.5 Korean/math hub cards live; English card is now the live E1 완성 · 30단어 stage (Phase B-1)',
+check('D1.5 Korean/math hub cards live; English card is now the live E0~E3 (4-stage · 150단어) stage (Phase B-2)',
       p.js('!!__q(".subject-card[data-subject=\\"ko\\"]") && !!__q(".subject-card[data-subject=\\"ma\\"]")')
       and p.js('!!__q("button.subject-card[data-subject=\\"en\\"]")')
       and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None
-      and 'E1 완성 · 30단어' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
+      and 'E0~E3 열림 · 150단어' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
 en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
-check('D1.6 English card previews E0~E6 (7 chips, E1 live) without broken links (no <a>)',
+en_live = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip.is-live")')
+check('D1.6 English card previews E0~E6 (7 chips; E0–E3 live, E4–E6 roadmap) without broken links (no <a>)',
       len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[6].startswith('E6')
-      and p.js('__q(".subject-card[data-subject=\\"en\\"] .en-chip.is-live").textContent').startswith('E1')
+      and len(en_live) == 4 and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3']
       and p.js('__qa("#hub-home a").length') == 0, en_chips)
 check('D1.7 hub shows Korean master 0/1000 from fixture + math 0/54',
       '마스터 0 / 1000' in p.js('__texts("#subject-grid .subject-meta")[0]') and '0 / 54' in p.js('__texts("#subject-grid .subject-meta")[1]'))
