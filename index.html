@@ -2301,6 +2301,53 @@ button.subject-card:active{
 .en-stage-row-n{ flex: none; font-variant-numeric: tabular-nums; }
 .en-srs-stages{ margin-top: -4px; }
 
+/* ==========================================================================
+   Phase B-2 polish — 영어 풀이 화면 모바일 컴팩트 레이아웃
+   핵심만: 다시 듣기·느리게를 가로 알약 한 줄로 줄이고, 세로 여백을 조여
+   머리말 + 소리 조절 + 선택지 전부가 스크롤 없이 첫 화면(도크·다음 버튼 위)에 들어오게.
+   국어·수학 화면은 건드리지 않는다 — #en-play / body.en-playing 한정 + 폰 폭(≤719px).
+   ========================================================================== */
+@media (max-width: 719px){
+  body.en-playing .shell{ padding-top: 8px; }
+  #en-play .play-top{ margin-bottom: 4px; }
+  #en-play .progress{ height: 10px; margin-bottom: 6px; }
+  #en-play .quiz-grid{ gap: 6px; }
+  #en-play .q-prompt{ margin-bottom: 4px; font-size: 15px; line-height: 1.3; }
+
+  #en-stage .en-stage{ min-height: 0; padding: clamp(5px, 1.25dvh, 8px) 12px; gap: 4px; border-radius: 28px; }
+  #en-stage .en-stage-btns{
+    flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 6px 8px;
+  }
+  #en-stage .en-speaker-btn{
+    min-width: 0; min-height: 42px; height: 42px; padding: 4px 16px 4px 12px;
+    border-radius: 999px; font-size: 16px; gap: 5px;
+    box-shadow: 0 4px 0 #44548A, 0 8px 12px var(--shadow), inset 0 2px 0 rgba(255,255,255,.3);
+  }
+  #en-stage .en-speaker-btn svg{ width: 20px; height: 20px; }
+  #en-stage .en-speaker-btn:active{ transform: translateY(2px); box-shadow: 0 2px 0 #44548A; }
+  #en-stage .en-slow{
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 42px; height: 42px; padding: 4px 14px;
+    border-radius: 999px; font-size: 12.5px;
+  }
+  #en-stage .en-tts-mini{ min-height: 34px; padding: 3px 11px; font-size: 11px; }
+  #en-stage .en-stage-hint{ font-size: 11.5px; line-height: 1.35; }
+
+  #en-stage .en-first-card{ gap: 2px; margin: 0 0 2px; }
+  #en-stage .en-first-letter{ font-size: clamp(36px, 11vw, 52px); line-height: 1; }
+  #en-stage .en-first-note{ font-size: 11.5px; }
+  #en-stage .en-sent-text{ margin: 0; font-size: clamp(18px, 5.4vw, 25px); line-height: 1.3; }
+
+  #en-play .en-choices{ gap: 7px; }
+  #en-play .en-choice{ min-height: clamp(54px, 10dvh, 64px); padding: 6px 14px; border-radius: 24px; }
+  #en-play .en-choice-word{ font-size: clamp(28px, 8.6vw, 38px); }
+  #en-play .en-gpc-choice{ min-height: clamp(58px, 10.6dvh, 68px); }
+  #en-play .en-gpc-letter{ font-size: clamp(30px, 9.8vw, 42px); }
+  #en-play .en-first-choice{ min-height: clamp(54px, 10dvh, 64px); }
+  #en-play .en-first-choice .en-choice-word{ font-size: clamp(24px, 7.4vw, 32px); }
+}
+
 </style>
 </head>
 <body>
@@ -4058,6 +4105,7 @@ button.subject-card:active{
 
   function syncChrome(){
     document.body.classList.toggle('is-playing', state.tab === 'today' && (state.screen === 'play' || state.maScreen === 'play' || state.enScreen === 'play'));
+    document.body.classList.toggle('en-playing', state.tab === 'today' && state.enScreen === 'play');
   }
 
   // 오늘 탭 안의 화면(허브·국어 홈·수학 홈·영어 홈·각 풀이/결과)을 한곳에서 보여 준다.
@@ -7125,10 +7173,10 @@ button.subject-card:active{
         stageInner +
         '<div class="en-stage-btns">' +
           '<button type="button" class="en-speaker-btn" id="en-play-word" aria-label="소리 다시 듣기">' + ICON_SPEAKER + '<span>다시 듣기</span></button>' +
-          '<button type="button" class="en-slow" id="en-play-slow">느리게 ' + (st.slowRate || 0.75) + 'x</button>' +
+          '<button type="button" class="en-slow" id="en-play-slow">🐢 느리게 ' + (st.slowRate || 0.75) + 'x</button>' +
+          ttsBtn +
         '</div>' +
         '<p class="en-stage-hint">' + hint + '</p>' +
-        ttsBtn +
       '</div>';
     $('en-play-word').onclick = function(){ enPlayQuestion(item, { slow: false }); };
     if ($('en-play-slow')) $('en-play-slow').onclick = function(){ enPlayQuestion(item, { slow: true }); };

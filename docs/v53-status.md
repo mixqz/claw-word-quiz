@@ -64,6 +64,27 @@ mini-app `a0d3faf4-f2a5-449b-a14d-29e40917dc52` 「말랑 낱말 퀴즈」 · �
 4. E3 단어 듣기에서 디그래프(`sh`·`ch`…)가 보라색 한 덩어리로 강조되는지.
 5. `복습` 탭에 단계별 카드 수(E0~E3)가 보이고, `기록` 탭에 4단계 요약(239장 카드·단계별 막대)이 보이는지.
 
+## 모바일 컴팩트 레이아웃 수정 (2026-12-21 · Phase B-2 polish)
+
+Maxi 피드백(2026-12-21, Android): "선택지가 스크롤 없이 첫 화면에 다 보이도록 해줘. 지금은 다시듣기 버튼이 너무 크다"
+
+- **다시 듣기 버튼 축소**: 96px 높이의 세로 큰 스피커 버튼 + 따로 줄바꿈된 `느리게 0.75x` → **가로 알약 한 줄 42px**(`🔊 다시 듣기` + `🐢 느리게 0.75x`). 기기 음성(비교) 버튼도 같은 줄로 이동(목소리 있을 때만). 터치 대상 42px(≥40).
+- **영어 풀이 화면만 모바일(≤719px) 컴팩트**: `body.en-playing` + `#en-play`/`#en-stage` 한정. `en-stage` 최소높이 제거·패딩 `clamp(5px,1.25dvh,8px)`, 첫소리 글자 `clamp(36px,11vw,52px)`, 문장 `clamp(18px,5.4vw,25px)`, 힌트 11.5px, 안내문 15px, 진행바 10px, 카드 간격 6px. 선택지 `clamp(54px,10dvh,64px)`(GPC 4지선다 `clamp(58px,10.6dvh,68px)`), 간격 7px. **국어·수학·와이드(≥720px) 화면 불변.**
+- **검증(Playwright headless Chromium, 전 모드 × 전 문항)**: 360×640 · 390×720 · 412×780 모두 `scrollHeight == clientHeight`(스크롤 0), 마지막 선택지 bottom이 고정 `#next-bar`(360×640에서 top 492) 위에 20px 여유 + 도크 위 86px 여유.
+
+| 360×640 (마지막 선택지 bottom / 화면 높이) | 이전 | 이후 |
+|---|---|---|
+| E0 소리 짝짓기 (4지선다) | 715.1 (frame 204.1) | **471.3** (frame 77.5) |
+| E0 첫소리 찾기 (3지선다) | 732.2 (frame 339.2) | **464.8** (frame 157.3) |
+| E1/E2/E3 단어 듣기 (2지선다) | 511.1 | **314.0** |
+| E1/E2/E3 짧은 문장 (2지선다) | 594.4 | **348.3** |
+| 페이지 scrollHeight | 827 (스크롤 187px) | **640 = 손가락 높이 (스크롤 0)** |
+
+390×720: gpc 715.1→472.0 · first 738.5→452.6 · sent 568.3→350.4 · scrollHeight 827→720. 412×780: gpc 715.1→472.0 · first 725.0→455.0 · sent 570.5→351.9 · scrollHeight 827→780.
+- 기존 테스트 통과: `test_v40.py` 214/214 · `test_phase_a.py` 120/120 · `test_phase_b0.py` 111/111 · `test_phase_b1.py` 130/130 · `test_phase_b2.py` 203/203 (검사 수정 없음).
+- 배포: 페이지 `seen` **`poNP69PKlRJuhTSnkCRfcUggH2l9v60But04gAbOoDEU`** · `mini-app pull` SHA-256 **`4f953afadbd87c2cf717426728506527e87dab695e6b4bb63fab9fc77d0bdc81`** = 로컬 `index.html` · 저장값 43키 배포 전후 바이트 동일(`diff []`, `tools/state_before_polish.json`·`state_after_polish.json`).
+- GitHub 커밋: (아래 docs 커밋에서 기록)
+
 ## 다음 (멈춤 지점)
 
 E4 Magic E · E5 R-controlled · E6 모음팀·이중모음·묵음 + Dolch 220 하트워드(남은 ~450단어 · 그림 ~90장 · speech 6~8회)는 Phase B-3에서.
