@@ -634,10 +634,11 @@ check('E1.22 cwen_stats: rounds 1, answered 10, correct 8, bySkill added up to 1
 all_keys = set(stE.keys())
 new_keys = all_keys - set(FIX14.keys())
 raw1 = p.jsj('__storageRaw()')
-check('E1.23 new keys: cwen_card_en:w:* · cwen_stats + shared cwq_history_(sub:en) · cwq_streak only; no cwma_* / no cwq_stats·best·card writes',
+check('E1.23 new keys: cwen_card_en:w:* · cwen_stats · cwen_best_* + shared cwq_history_(sub:en) · cwq_streak only; no cwma_* / no cwq_stats·card writes',
       all(k.startswith('cwen_') or k == 'cwq_streak' or k.startswith('cwq_history_') for k in new_keys)
       and new_keys == set(['cwen_stats', 'cwq_streak'] + ['cwen_card_en:w:' + t for t in {q['target'] for q in round_qs}]
-                          + [k for k in new_keys if k.startswith('cwq_history_')])
+                          + [k for k in new_keys if k.startswith('cwq_history_')]
+                          + [k for k in new_keys if k.startswith('cwen_best_')])
       and len([k for k in new_keys if k.startswith('cwq_history_')]) == 1
       and all(v.get('sub') == 'en' for k, v in stE.items() if k.startswith('cwq_history_') and k not in FIX14), sorted(new_keys))
 check('E1.24 all 14 Maxi fixture keys stay byte-identical after an English round',

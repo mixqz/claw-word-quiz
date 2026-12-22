@@ -1,0 +1,16 @@
+{
+  "name": "말랑 낱말 퀴즈",
+  "short_name": "말랑 퀴즈",
+  "description": "클레이 그림과 소리로 국어·영어·수학을 놀 듯 익히는 아동 학습 앱",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7E2BC",
+  "theme_color": "#F7E2BC",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

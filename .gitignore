@@ -12,6 +12,7 @@ clay-word-quiz-images/
 *.jpg
 *.jpeg
 *.webp
+!icons/*.png
 
 # Scratch / build snapshots
 pulled_*.html
