@@ -194,8 +194,9 @@
       }
     }
     if (m.mode === 'make10' || m.ghost){
-      var miss = m.ghost || m.missing || (10 - filled);
-      if (miss > 0 && miss <= 10) s += txt(W - 12, H - 8, '빈 칸 ' + miss + '개', 12, C.goldEdge, 'end', 700);
+      /* 빈 칸 개수(=정답)를 적어 두면 아이가 세지 않고 그대로 읽어 버린다.
+         문제에서 직접 세도록 유도하는 문구만 남긴다. */
+      s += txt(W - 12, H - 8, '빈 칸을 채워 10을 만들어 봐', 12, C.goldEdge, 'end', 700);
     }
     s += '</svg>';
     return s;
@@ -204,7 +205,7 @@
   /* 점 무리 비교 — 왼쪽·오른쪽 */
   function svgDots(m){
     var W = 344, H = 150;
-    var s = svgOpen(W, H, '왼쪽 ' + m.left + '개, 오른쪽 ' + m.right + '개 점');
+    var s = svgOpen(W, H, '점 무리 비교 · 한쪽 ' + m.left + '개 · 다른쪽 ' + m.right + '개');
     s += paper(W, H);
     s += '<line x1="172" y1="16" x2="172" y2="134" stroke="' + C.paperEdge + '" stroke-width="3" stroke-dasharray="6 6"/>';
     function block(n, x0, color, edge){
@@ -265,7 +266,9 @@
       var x = x0 + i * gap;
       var big = (Math.abs(v % 10) < 1e-9) || max <= 20;
       s += '<line x1="' + x + '" y1="' + (y - (big ? 7 : 4)) + '" x2="' + x + '" y2="' + (y + (big ? 4 : 2)) + '" stroke="' + C.soft + '" stroke-width="2"/>';
-      if (i % showLabelEvery === 0 && max <= 100 && (max <= 20 || v % 10 === 0)){
+      /* 뛰어 세기 문제에서는 도착 눈금에 수를 적으면 정답이 그대로 보인다. 그 자리만 '?'로 남긴다. */
+      var isTarget = (m.prev !== null && m.prev !== undefined && Math.abs(v - (m.prev + step)) < 1e-9);
+      if (i % showLabelEvery === 0 && max <= 100 && (max <= 20 || v % 10 === 0) && !isTarget){
         s += txt(x, y + 20, String(v), max <= 20 ? 9 : 10, C.soft, 'middle', 700);
       }
     }
@@ -303,7 +306,7 @@
       } else {
         s += '<rect x="' + x + '" y="' + y + '" width="' + boxW + '" height="46" rx="14" fill="' + C.cream + '" stroke="' + C.goldEdge + '" stroke-width="2.5" stroke-dasharray="5 4"/>';
         s += dotSvg(x + 19, y + 23, 9, C.a, C.aEdge);
-        s += txt(x + 19, y + 60, '1개 남음', 11, C.aEdge, 'middle', 700);
+        /* '1개 남음'을 적으면 짝수·홀수 답이 그대로 노출된다. 점만 보고 짝을 지어 보게 한다. */
       }
     }
     // 상한을 넘는 아주 긴 n 은 점이 잘릴 수 있으므로 안쪽에 개수 표시
@@ -335,16 +338,13 @@
       for (var k = 1; k < 10; k++) s += '<line x1="' + (tx + 1) + '" y1="' + (22 + k * 8.8) + '" x2="' + (tx + 14) + '" y2="' + (22 + k * 8.8) + '" stroke="' + C.blueEdge + '" stroke-width="1.2" opacity=".55"/>';
     }
     if (tens) x += Math.min(tens, 9) * 21 + 10;
-    if (tens > 9) s += txt(x - 14, 140, '십 ' + tens + '개', 12, C.soft, 'end', 700);
+    /* 십·낱개 개수 글씨는 정답을 그대로 알려 주므로 그리지 않는다. 블록을 세어 보게 한다. */
     var ox = x;
     for (var o = 0; o < ones && o < 9; o++){
       var cx = ox + (o % 5) * 20, cy = 26 + Math.floor(o / 5) * 24;
       s += '<rect x="' + cx + '" y="' + cy + '" width="15" height="15" rx="4" fill="' + C.a + '" stroke="' + C.aEdge + '" stroke-width="2.2"/>';
     }
     if (!tens && !ones && !hundreds) s += txt(W / 2, 80, '0', 28, C.soft, 'middle', 700);
-    if (tens || ones){
-      s += txt(W - 16, 138, (tens && ones ? '십 ' + tens + ' · 낱개 ' + ones : (tens ? '십 ' + tens + '개' : '낱개 ' + ones + '개')), 13, C.soft, 'end', 700);
-    }
     s += '</svg>';
     return s;
   }
@@ -458,32 +458,36 @@
     var totalBoxes = boxes + (extra ? 1 : 0);
     var rows = Math.ceil(totalBoxes / colsPerRow);
     var boxH = useDots ? 42 : 38;
-    var H = Math.max(84, rows * (boxH + 12) + 22);
-    var s = svgOpen(W, H, total + '개를 ' + per + '개씩 ' + boxes + '묶음');
+    var H = Math.max(96, rows * (boxH + 12) + 36);
+    var y0 = 28;
+    var s = svgOpen(W, H, total + '개를 ' + per + '개씩 묶은 그림');
     s += paper(W, H);
+    s += txt(W - 12, 18, '전체 ' + total + '개', 11, C.soft, 'end', 700);
     var usedCols = Math.min(colsPerRow, totalBoxes);
     var rowW = usedCols * (boxW + 6);
     var startX = (W - rowW) / 2 + 3;
     for (var i = 0; i < boxes; i++){
       var col = i % colsPerRow, row = Math.floor(i / colsPerRow);
-      var x = startX + col * (boxW + 6), y = 14 + row * (boxH + 12);
+      var x = startX + col * (boxW + 6), y = y0 + row * (boxH + 12);
       s += '<rect x="' + x + '" y="' + y + '" width="' + boxW + '" height="' + boxH + '" rx="12" fill="' + C.cream + '" stroke="' + C.bEdge + '" stroke-width="2.5"/>';
       if (useDots){
         var dx = (boxW - 8) / per; var dr = Math.max(3.5, Math.min(6, dx * 0.34));
         for (var d = 0; d < per; d++) s += dotSvg(x + 4 + dx * (d + 0.5), y + boxH / 2, dr, C.b, C.bEdge);
       } else {
-        s += txt(x + boxW / 2, y + boxH / 2 + 6, per + '개씩', 15, C.bEdge, 'middle', 700);
+        /* 점이 많아 글씨로 대신할 때도 '몇 개씩'은 숨긴다(나눗셈의 답이 될 수 있으므로). */
+        s += txt(x + boxW / 2, y + boxH / 2 + 6, '?개씩', 15, C.bEdge, 'middle', 700);
       }
     }
     if (extra){
       var ec = boxes % colsPerRow, er = Math.floor(boxes / colsPerRow);
-      var ex = startX + ec * (boxW + 6), ey = 14 + er * (boxH + 12);
+      var ex = startX + ec * (boxW + 6), ey = y0 + er * (boxH + 12);
       s += '<rect x="' + ex + '" y="' + ey + '" width="' + boxW + '" height="' + boxH + '" rx="12" fill="' + C.cream + '" stroke="' + C.goldEdge + '" stroke-width="2.5" stroke-dasharray="6 4"/>';
+      /* 나머지 개수를 적으면 '몫 … 나머지' 답이 그대로 노출된다. 점만 찍어 아이가 세게 한다. */
       if (useDots && extra <= 6){
         var dx2 = (boxW - 8) / extra; var dr2 = Math.max(3.5, Math.min(6, dx2 * 0.34));
         for (var e = 0; e < extra; e++) s += dotSvg(ex + 4 + dx2 * (e + 0.5), ey + boxH / 2, dr2, C.gold, C.goldEdge);
       } else {
-        s += txt(ex + boxW / 2, ey + boxH / 2 + 6, '나머지 ' + extra, 13, C.goldEdge, 'middle', 700);
+        s += txt(ex + boxW / 2, ey + boxH / 2 + 6, '남은 점', 13, C.goldEdge, 'middle', 700);
       }
     }
     s += '</svg>';
@@ -643,7 +647,8 @@
       s += bar(m.b, 1, 86, C.b, C.bEdge, '1/' + m.b);
     } else {
       s += bar(m.denom || 4, m.num || 1, 26, C.a, C.aEdge, '');
-      s += txt(W / 2, 96, (m.num || 1) + '/' + (m.denom || 4) + (m.mode === 'name' ? ' ?' : ''), 18, C.ink, 'middle', 700);
+      /* 분수 값(=정답)을 그림 아래에 적지 않는다. 칸 수와 색칠한 칸을 세어 보게 한다. */
+      s += txt(W / 2, 96, '?', 22, C.aEdge, 'middle', 700);
     }
     s += '</svg>';
     return s;
@@ -702,7 +707,7 @@
     var q = base('m_count20', 'count20.' + part);
     q.prompt = '점이 모두 몇 개일까?';
     q.answer = n;
-    q.manip = { type: 'tenframe', count: n, mode: 'count', label: '점 ' + n + '개' };
+    q.manip = { type: 'tenframe', count: n, mode: 'count', label: '십 칸 점판' };
     q.verify = { kind: 'count', args: [n] };
     addW(q, n + 1, 'off_by_1');
     if (n - 1 >= 1) addW(q, n - 1, 'skip_count');
