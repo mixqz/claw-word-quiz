@@ -205,7 +205,7 @@
   /* 점 무리 비교 — 왼쪽·오른쪽 */
   function svgDots(m){
     var W = 344, H = 150;
-    var s = svgOpen(W, H, '점 무리 비교 · 한쪽 ' + m.left + '개 · 다른쪽 ' + m.right + '개');
+    var s = svgOpen(W, H, '점 무리 비교 · 왼쪽과 오른쪽 점을 세어 봐');
     s += paper(W, H);
     s += '<line x1="172" y1="16" x2="172" y2="134" stroke="' + C.paperEdge + '" stroke-width="3" stroke-dasharray="6 6"/>';
     function block(n, x0, color, edge){
@@ -291,7 +291,7 @@
     var n = m.n || 0;
     var pairs = Math.floor(n / 2);
     var W = 344, H = 138;
-    var s = svgOpen(W, H, n + '개를 둘씩 묶은 그림');
+    var s = svgOpen(W, H, '점을 둘씩 묶은 그림');
     s += paper(W, H);
     var boxW = 38, gap = 8, perRow = Math.min(pairs || 1, 7);
     var rows = Math.max(1, Math.ceil((pairs + (n % 2 ? 1 : 0)) / perRow));
@@ -309,10 +309,6 @@
         /* '1개 남음'을 적으면 짝수·홀수 답이 그대로 노출된다. 점만 보고 짝을 지어 보게 한다. */
       }
     }
-    // 상한을 넘는 아주 긴 n 은 점이 잘릴 수 있으므로 안쪽에 개수 표시
-    if (pairs + (n % 2 ? 1 : 0) > perRow * Math.floor((H - 20) / 56)){
-      s += txt(W - 12, H - 14, n + '개', 14, C.ink, 'end', 700);
-    }
     s += '</svg>';
     return s;
   }
@@ -321,7 +317,7 @@
   function svgBaseTen(m){
     var tens = m.tens || 0, ones = m.ones || 0, hundreds = m.hundreds || 0;
     var W = 344, H = 150;
-    var s = svgOpen(W, H, '십 ' + tens + '개, 낱개 ' + ones + '개');
+    var s = svgOpen(W, H, '십 막대와 낱개 블록');
     s += paper(W, H);
     var x = 16;
     if (hundreds){
@@ -460,7 +456,7 @@
     var boxH = useDots ? 42 : 38;
     var H = Math.max(96, rows * (boxH + 12) + 36);
     var y0 = 28;
-    var s = svgOpen(W, H, total + '개를 ' + per + '개씩 묶은 그림');
+    var s = svgOpen(W, H, '점 묶음 상자 그림');
     s += paper(W, H);
     s += txt(W - 12, 18, '전체 ' + total + '개', 11, C.soft, 'end', 700);
     var usedCols = Math.min(colsPerRow, totalBoxes);
