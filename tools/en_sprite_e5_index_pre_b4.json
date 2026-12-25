@@ -5,8 +5,8 @@
  "sampleRate": 22050,
  "channels": 1,
  "bitrateKbps": 32,
- "duration": 86.903,
- "gap": 0.4,
+ "duration": 75.651,
+ "gap": 0.25,
  "lead": 0.12,
  "tail": 0.25,
  "words": {
@@ -18,379 +18,379 @@
    "speechEnd": 0.52
   },
   "jar": {
-   "start": 1.17,
-   "end": 1.841,
+   "start": 1.02,
+   "end": 1.691,
    "dur": 0.672,
    "speechStart": 1.224,
    "speechEnd": 1.766
   },
   "far": {
-   "start": 2.241,
-   "end": 2.989,
+   "start": 1.941,
+   "end": 2.689,
    "dur": 0.748,
    "speechStart": 2.495,
    "speechEnd": 3.113
   },
   "arm": {
-   "start": 3.389,
-   "end": 4.006,
+   "start": 2.939,
+   "end": 3.556,
    "dur": 0.616,
    "speechStart": 3.879,
    "speechEnd": 4.365
   },
   "art": {
-   "start": 4.406,
-   "end": 5.136,
+   "start": 3.806,
+   "end": 4.536,
    "dur": 0.73,
    "speechStart": 5.006,
    "speechEnd": 5.606
   },
   "farm": {
-   "start": 5.536,
-   "end": 6.236,
+   "start": 4.786,
+   "end": 5.486,
    "dur": 0.7,
    "speechStart": 6.249,
    "speechEnd": 6.819
   },
   "park": {
-   "start": 6.636,
-   "end": 7.25,
+   "start": 5.736,
+   "end": 6.35,
    "dur": 0.614,
    "speechStart": 7.523,
    "speechEnd": 8.007
   },
   "barn": {
-   "start": 7.65,
-   "end": 8.272,
+   "start": 6.6,
+   "end": 7.222,
    "dur": 0.622,
    "speechStart": 8.704,
    "speechEnd": 9.196
   },
   "card": {
-   "start": 8.672,
-   "end": 9.477,
+   "start": 7.472,
+   "end": 8.277,
    "dur": 0.805,
    "speechStart": 9.743,
    "speechEnd": 10.419
   },
   "dark": {
-   "start": 9.877,
-   "end": 10.446,
+   "start": 8.527,
+   "end": 9.096,
    "dur": 0.569,
    "speechStart": 11.117,
    "speechEnd": 11.556
   },
   "harp": {
-   "start": 10.846,
-   "end": 11.43,
+   "start": 9.346,
+   "end": 9.93,
    "dur": 0.583,
    "speechStart": 12.185,
    "speechEnd": 12.639
   },
   "shark": {
-   "start": 11.83,
-   "end": 12.463,
+   "start": 10.18,
+   "end": 10.813,
    "dur": 0.634,
    "speechStart": 13.27,
    "speechEnd": 13.774
   },
   "hard": {
-   "start": 12.863,
-   "end": 13.419,
+   "start": 11.063,
+   "end": 11.619,
    "dur": 0.556,
    "speechStart": 14.416,
    "speechEnd": 14.842
   },
   "yard": {
-   "start": 13.819,
-   "end": 14.399,
+   "start": 11.869,
+   "end": 12.449,
    "dur": 0.58,
    "speechStart": 15.567,
    "speechEnd": 16.017
   },
   "cart": {
-   "start": 14.799,
-   "end": 15.319,
+   "start": 12.699,
+   "end": 13.219,
    "dur": 0.52,
    "speechStart": 16.707,
    "speechEnd": 17.097
   },
   "part": {
-   "start": 15.719,
-   "end": 16.248,
+   "start": 13.469,
+   "end": 13.998,
    "dur": 0.528,
    "speechStart": 17.767,
    "speechEnd": 18.165
   },
   "mark": {
-   "start": 16.648,
-   "end": 17.187,
+   "start": 14.248,
+   "end": 14.787,
    "dur": 0.539,
    "speechStart": 18.845,
    "speechEnd": 19.254
   },
   "bark": {
-   "start": 17.587,
-   "end": 18.046,
+   "start": 15.037,
+   "end": 15.496,
    "dur": 0.459,
    "speechStart": 20.003,
    "speechEnd": 20.332
   },
   "fork": {
-   "start": 18.446,
-   "end": 19.211,
+   "start": 15.746,
+   "end": 16.511,
    "dur": 0.765,
    "speechStart": 20.888,
    "speechEnd": 21.524
   },
   "corn": {
-   "start": 19.611,
-   "end": 20.282,
+   "start": 16.761,
+   "end": 17.432,
    "dur": 0.671,
    "speechStart": 22.114,
    "speechEnd": 22.655
   },
   "horn": {
-   "start": 20.682,
-   "end": 21.228,
+   "start": 17.682,
+   "end": 18.228,
    "dur": 0.546,
    "speechStart": 23.372,
    "speechEnd": 23.788
   },
   "storm": {
-   "start": 21.628,
-   "end": 22.287,
+   "start": 18.478,
+   "end": 19.137,
    "dur": 0.658,
    "speechStart": 24.395,
    "speechEnd": 24.924
   },
   "horse": {
-   "start": 22.687,
-   "end": 23.32,
+   "start": 19.386,
+   "end": 20.02,
    "dur": 0.633,
    "speechStart": 25.592,
    "speechEnd": 26.095
   },
   "short": {
-   "start": 23.72,
-   "end": 24.315,
+   "start": 20.269,
+   "end": 20.864,
    "dur": 0.595,
    "speechStart": 26.69,
    "speechEnd": 27.155
   },
   "port": {
-   "start": 24.715,
-   "end": 25.199,
+   "start": 21.114,
+   "end": 21.598,
    "dur": 0.484,
    "speechStart": 27.824,
    "speechEnd": 28.179
   },
   "sport": {
-   "start": 25.599,
-   "end": 26.214,
+   "start": 21.848,
+   "end": 22.463,
    "dur": 0.615,
    "speechStart": 28.801,
    "speechEnd": 29.285
   },
   "form": {
-   "start": 26.614,
-   "end": 27.17,
+   "start": 22.713,
+   "end": 23.269,
    "dur": 0.556,
    "speechStart": 30.033,
    "speechEnd": 30.459
   },
   "cord": {
-   "start": 27.57,
-   "end": 28.199,
+   "start": 23.519,
+   "end": 24.148,
    "dur": 0.629,
    "speechStart": 30.871,
    "speechEnd": 31.45
   },
   "born": {
-   "start": 28.599,
-   "end": 29.373,
+   "start": 24.398,
+   "end": 25.172,
    "dur": 0.774,
    "speechStart": 0.0,
    "speechEnd": 0.644
   },
   "torch": {
-   "start": 29.773,
-   "end": 30.545,
+   "start": 25.422,
+   "end": 26.194,
    "dur": 0.772,
    "speechStart": 1.237,
    "speechEnd": 1.879
   },
   "more": {
-   "start": 30.945,
-   "end": 31.555,
+   "start": 26.444,
+   "end": 27.054,
    "dur": 0.61,
    "speechStart": 2.464,
    "speechEnd": 2.944
   },
   "store": {
-   "start": 31.955,
-   "end": 32.765,
+   "start": 27.304,
+   "end": 28.114,
    "dur": 0.81,
    "speechStart": 3.539,
    "speechEnd": 4.22
   },
   "score": {
-   "start": 33.165,
-   "end": 33.872,
+   "start": 28.364,
+   "end": 29.071,
    "dur": 0.706,
    "speechStart": 4.919,
    "speechEnd": 5.495
   },
   "shore": {
-   "start": 34.272,
-   "end": 34.919,
+   "start": 29.321,
+   "end": 29.968,
    "dur": 0.648,
    "speechStart": 6.267,
    "speechEnd": 6.785
   },
   "her": {
-   "start": 35.319,
-   "end": 35.921,
+   "start": 30.218,
+   "end": 30.82,
    "dur": 0.602,
    "speechStart": 7.555,
    "speechEnd": 8.027
   },
   "fern": {
-   "start": 36.321,
-   "end": 37.089,
+   "start": 31.07,
+   "end": 31.838,
    "dur": 0.768,
    "speechStart": 8.79,
    "speechEnd": 9.428
   },
   "verb": {
-   "start": 37.489,
-   "end": 38.1,
+   "start": 32.088,
+   "end": 32.699,
    "dur": 0.611,
    "speechStart": 10.095,
    "speechEnd": 10.576
   },
   "herd": {
-   "start": 38.5,
-   "end": 39.105,
+   "start": 32.949,
+   "end": 33.554,
    "dur": 0.605,
    "speechStart": 11.4,
    "speechEnd": 11.875
   },
   "germ": {
-   "start": 39.505,
-   "end": 40.143,
+   "start": 33.804,
+   "end": 34.442,
    "dur": 0.638,
    "speechStart": 12.575,
    "speechEnd": 13.083
   },
   "term": {
-   "start": 40.543,
-   "end": 41.171,
+   "start": 34.692,
+   "end": 35.32,
    "dur": 0.628,
    "speechStart": 13.81,
    "speechEnd": 14.308
   },
   "bird": {
-   "start": 41.571,
-   "end": 42.268,
+   "start": 35.57,
+   "end": 36.267,
    "dur": 0.697,
    "speechStart": 15.039,
    "speechEnd": 15.606
   },
   "girl": {
-   "start": 42.668,
-   "end": 43.385,
+   "start": 36.517,
+   "end": 37.234,
    "dur": 0.717,
    "speechStart": 16.253,
    "speechEnd": 16.84
   },
   "dirt": {
-   "start": 43.785,
-   "end": 44.404,
+   "start": 37.484,
+   "end": 38.103,
    "dur": 0.62,
    "speechStart": 17.539,
    "speechEnd": 18.029
   },
   "shirt": {
-   "start": 44.804,
-   "end": 45.467,
+   "start": 38.353,
+   "end": 39.016,
    "dur": 0.663,
    "speechStart": 18.732,
    "speechEnd": 19.265
   },
   "skirt": {
-   "start": 45.867,
-   "end": 46.687,
+   "start": 39.266,
+   "end": 40.086,
    "dur": 0.819,
    "speechStart": 19.948,
    "speechEnd": 20.637
   },
   "first": {
-   "start": 47.087,
-   "end": 47.849,
+   "start": 40.336,
+   "end": 41.098,
    "dur": 0.762,
    "speechStart": 21.303,
    "speechEnd": 21.935
   },
   "stir": {
-   "start": 48.249,
-   "end": 48.958,
+   "start": 41.348,
+   "end": 42.057,
    "dur": 0.708,
    "speechStart": 22.526,
    "speechEnd": 23.104
   },
   "burn": {
-   "start": 49.358,
-   "end": 50.015,
+   "start": 42.307,
+   "end": 42.964,
    "dur": 0.658,
    "speechStart": 23.871,
    "speechEnd": 24.399
   },
   "turn": {
-   "start": 50.415,
-   "end": 51.003,
+   "start": 43.214,
+   "end": 43.802,
    "dur": 0.588,
    "speechStart": 25.164,
    "speechEnd": 25.622
   },
   "fur": {
-   "start": 51.403,
-   "end": 52.059,
+   "start": 44.052,
+   "end": 44.708,
    "dur": 0.656,
    "speechStart": 26.384,
    "speechEnd": 26.91
   },
   "hurt": {
-   "start": 52.459,
-   "end": 53.071,
+   "start": 44.958,
+   "end": 45.57,
    "dur": 0.613,
    "speechStart": 27.652,
    "speechEnd": 28.135
   },
   "surf": {
-   "start": 53.471,
-   "end": 54.171,
+   "start": 45.82,
+   "end": 46.52,
    "dur": 0.699,
    "speechStart": 28.764,
    "speechEnd": 29.333
   },
   "nurse": {
-   "start": 54.571,
-   "end": 55.286,
+   "start": 46.77,
+   "end": 47.485,
    "dur": 0.715,
    "speechStart": 30.055,
    "speechEnd": 30.64
   },
   "purse": {
-   "start": 55.686,
-   "end": 56.383,
+   "start": 47.735,
+   "end": 48.432,
    "dur": 0.698,
    "speechStart": 31.279,
    "speechEnd": 31.847
   },
   "curl": {
-   "start": 56.783,
-   "end": 57.31,
+   "start": 48.682,
+   "end": 49.209,
    "dur": 0.527,
    "speechStart": 32.463,
    "speechEnd": 32.94
@@ -490,78 +490,78 @@
  },
  "extras": {
   "cat": {
-   "start": 57.71,
-   "end": 58.463,
+   "start": 49.459,
+   "end": 50.212,
    "dur": 0.753,
    "speechStart": 0.0,
    "speechEnd": 0.623
   },
   "ban": {
-   "start": 58.863,
-   "end": 59.488,
+   "start": 50.462,
+   "end": 51.087,
    "dur": 0.625,
    "speechStart": 1.56,
    "speechEnd": 2.054
   },
   "fox": {
-   "start": 59.888,
-   "end": 60.643,
+   "start": 51.337,
+   "end": 52.092,
    "dur": 0.756,
    "speechStart": 3.115,
    "speechEnd": 3.741
   },
   "pack": {
-   "start": 61.043,
-   "end": 61.63,
+   "start": 52.342,
+   "end": 52.929,
    "dur": 0.587,
    "speechStart": 4.785,
    "speechEnd": 5.242
   },
   "bed": {
-   "start": 62.03,
-   "end": 62.529,
+   "start": 53.179,
+   "end": 53.678,
    "dur": 0.499,
    "speechStart": 6.407,
    "speechEnd": 6.776
   },
   "bun": {
-   "start": 62.929,
-   "end": 63.479,
+   "start": 53.928,
+   "end": 54.478,
    "dur": 0.55,
    "speechStart": 7.922,
    "speechEnd": 8.342
   },
   "ten": {
-   "start": 63.879,
-   "end": 64.498,
+   "start": 54.728,
+   "end": 55.347,
    "dur": 0.619,
    "speechStart": 9.403,
    "speechEnd": 9.893
   },
   "fan": {
-   "start": 64.898,
-   "end": 65.615,
+   "start": 55.597,
+   "end": 56.314,
    "dur": 0.717,
    "speechStart": 10.842,
    "speechEnd": 11.429
   },
   "cone": {
-   "start": 66.015,
-   "end": 66.64,
+   "start": 56.564,
+   "end": 57.189,
    "dur": 0.625,
    "speechStart": 12.495,
    "speechEnd": 12.989
   },
   "star": {
-   "start": 67.04,
-   "end": 67.775,
+   "start": 57.439,
+   "end": 58.174,
    "dur": 0.736,
    "speechStart": 13.84,
    "speechEnd": 14.446
   },
   "for": {
-   "start": 68.175,
-   "end": 68.788,
+   "start": 58.424,
+   "end": 59.037,
    "dur": 0.613,
    "speechStart": 15.409,
    "speechEnd": 15.892
@@ -569,71 +569,71 @@
  },
  "sentences": {
   "e5-1": {
-   "start": 69.188,
-   "end": 70.726,
+   "start": 59.286,
+   "end": 60.824,
    "dur": 1.538,
    "speechStart": 17.132,
    "speechEnd": 18.51
   },
   "e5-2": {
-   "start": 71.126,
-   "end": 72.605,
+   "start": 61.074,
+   "end": 62.553,
    "dur": 1.479,
    "speechStart": 19.506,
    "speechEnd": 20.825
   },
   "e5-3": {
-   "start": 73.005,
-   "end": 74.46,
+   "start": 62.803,
+   "end": 64.258,
    "dur": 1.455,
    "speechStart": 21.664,
    "speechEnd": 22.959
   },
   "e5-4": {
-   "start": 74.86,
-   "end": 76.293,
+   "start": 64.508,
+   "end": 65.941,
    "dur": 1.434,
    "speechStart": 23.996,
    "speechEnd": 25.269
   },
   "e5-5": {
-   "start": 76.693,
-   "end": 78.241,
+   "start": 66.191,
+   "end": 67.739,
    "dur": 1.548,
    "speechStart": 26.192,
    "speechEnd": 27.58
   },
   "e5-6": {
-   "start": 78.641,
-   "end": 79.932,
+   "start": 67.989,
+   "end": 69.28,
    "dur": 1.291,
    "speechStart": 28.656,
    "speechEnd": 29.788
   },
   "e5-7": {
-   "start": 80.332,
-   "end": 81.563,
+   "start": 69.53,
+   "end": 70.761,
    "dur": 1.231,
    "speechStart": 30.724,
    "speechEnd": 31.794
   },
   "e5-8": {
-   "start": 81.963,
-   "end": 83.191,
+   "start": 71.011,
+   "end": 72.239,
    "dur": 1.228,
    "speechStart": 32.725,
    "speechEnd": 33.793
   },
   "e5-9": {
-   "start": 83.591,
-   "end": 84.891,
+   "start": 72.489,
+   "end": 73.789,
    "dur": 1.3,
    "speechStart": 34.754,
    "speechEnd": 35.894
   },
   "e5-10": {
-   "start": 85.291,
-   "end": 86.653,
+   "start": 74.039,
+   "end": 75.401,
    "dur": 1.361,
    "speechStart": 36.879,
    "speechEnd": 38.18
@@ -641,38 +641,38 @@
  },
  "phonemes": {
   "ar": {
-   "start": 67.04,
-   "end": 67.775,
+   "start": 57.439,
+   "end": 58.174,
    "dur": 0.736,
    "alias": "extras:star"
   },
   "or": {
-   "start": 18.446,
-   "end": 19.211,
+   "start": 15.746,
+   "end": 16.511,
    "dur": 0.765,
    "alias": "words:fork"
   },
   "er": {
-   "start": 35.319,
-   "end": 35.921,
+   "start": 30.218,
+   "end": 30.82,
    "dur": 0.602,
    "alias": "words:her"
   },
   "ir": {
-   "start": 41.571,
-   "end": 42.268,
+   "start": 35.57,
+   "end": 36.267,
    "dur": 0.697,
    "alias": "words:bird"
   },
   "ur": {
-   "start": 54.571,
-   "end": 55.286,
+   "start": 46.77,
+   "end": 47.485,
    "dur": 0.715,
    "alias": "words:nurse"
   },
   "ore": {
-   "start": 31.955,
-   "end": 32.765,
+   "start": 27.304,
+   "end": 28.114,
    "dur": 0.81,
    "alias": "words:store"
   }

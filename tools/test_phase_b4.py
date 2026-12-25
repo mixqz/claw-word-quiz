@@ -84,15 +84,15 @@ import b2_content as C2
 import b3_content as C3
 
 PROTECTED_SHA = {
-    'en-audio-e0.js': 'b60eefe64844753596c970e4528b32823c91e66252cd74cc33971ed6834fa1c6',
-    'en-audio-hw.js': 'cae3f936626217419b8bd1b9265d5a8fd0f3c9b8072aa8205fcafced52da15ce',
-    'en-sprite-e0.mp3': '1cb4a466066aa517ad20e5cd650e6a722542c8dd906b67f52048a0a3e139d681',
-    'en-sprite-hw.mp3': 'a427be8deee54409b4e40827e2244b4c3686da2c14ecaf098a367b666f6f4ebe',
+    'en-audio-e0.js': 'e83626d8a0d43fa22f72a7573ad1f87242374b0839fe881c5c68c7fdb3a8b96c',
+    'en-audio-hw.js': 'a48c07e50356b9423a9acba038886d4f8b8861eae2e443f0732c5be03d9bd549',
+    'en-sprite-e0.mp3': 'a891e693c0a8c9b675c10267bcee9e637fd2270e0846ebe41c9d3b6aa4aa7592',
+    'en-sprite-hw.mp3': 'fd6b77b04420091ba8290a4c64b3f4bf512131237aa55a46d15974a0bb00b713',
     'en-imgdata-e1.js': '5a58ec815f33dc24b3dd7c9326ad7173f4d69a1c074eefb36234b995bca69d5c',
     'en-imgdata-e23.js': '595b0fa376747d745468078f3493dac41592df951c01f1bd405d75bf1da794fe',
     'en-imgdata-e456.js': '60fdaf52893cc41fad8c416b8ab2b40a000fd80082250ce62abbccab27e00e34',
     'math-units.js': 'e045457e89aa437c0eeb023572e2a3f6a3ca5808473860e6f3a887ae10f62659',
-    'math-engine.js': '97fd6a7d93071f19f26780c3f5ca29095318aa42b99a76343629a228b10eb4f0',
+    'math-engine.js': '700940eb68c9ef5e3831d5abb4b847fed6937eca43262829941b187e2ceb6663',
 }
 
 HELPERS = r'''
@@ -630,7 +630,7 @@ for st in STAGE_ORDER:
     clips.sort()
     if any(not (0 < s < e <= d['duration'] + 1e-6) for s, e, _ in clips):
         sp_bad.append(st + ':bounds')
-    if any(clips[i][1] > clips[i + 1][0] - 0.35 + 1e-6 for i in range(len(clips) - 1)):
+    if any(clips[i][1] > clips[i + 1][0] - 0.20 + 1e-6 for i in range(len(clips) - 1)):
         sp_bad.append(st + ':gap')
     if abs(cur['duration'] - d['duration']) > 1e-9:
         sp_bad.append(st + ':duration-meta')
@@ -641,7 +641,7 @@ for st in STAGE_ORDER:
     for s in d['sentences']:
         if abs(s['start'] - cur['sentences'][s['id']]['start']) > 1e-9:
             sp_bad.append(st + ':data-s:' + s['id'])
-check('E2 all new clips appended after old sprite end, ordered, non-overlapping (gap ≥0.35s), within duration, data=index', not sp_bad, sp_bad[:8])
+check('E2 all new clips appended after old sprite end, ordered, non-overlapping (gap ≥0.20s), within duration, data=index', not sp_bad, sp_bad[:8])
 # 오디오 디코드: 길이·에너지·무음 간격·코덱
 audio_bad = []
 sizes = {}

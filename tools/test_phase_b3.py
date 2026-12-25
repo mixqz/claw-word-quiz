@@ -94,18 +94,18 @@ FIX43 = json.load(open(os.path.join(TOOLS, 'state_before_phase_b3_values.json'),
 assert len(FIX43) == 43
 
 PROTECTED_SHA = {
-    'en-audio-e0.js': 'b60eefe64844753596c970e4528b32823c91e66252cd74cc33971ed6834fa1c6',
-    'en-audio-e1.js': 'ebbb400ddb32ed9e8b6704fc782f50e376f8d4e1acfe1a8c3fdc148207307c39',
-    'en-audio-e2.js': 'db5a603a44981997504f563dedbd3d19a94f803dab30d4184374964278ad021f',
-    'en-audio-e3.js': '37f3ec0a8615ce47f552d69f68b83b41aeb1c6e3df0479a4a9fe006a2c23933f',
-    'en-sprite-e0.mp3': '1cb4a466066aa517ad20e5cd650e6a722542c8dd906b67f52048a0a3e139d681',
-    'en-sprite-e1.mp3': '4043a8f9c45d11ac76dbb5c6d76d0c3d2b5038526c0872c45a1aed33aa51537e',
-    'en-sprite-e2.mp3': '35c925e866e2fa20251dff4aa51e9f47474149a3c7a7a04a672705d995169fa2',
-    'en-sprite-e3.mp3': 'a7783ed2ad820b399aa2190d8d72afb5c2ddc063813b0c81b55b9e15df7a1273',
+    'en-audio-e0.js': 'e83626d8a0d43fa22f72a7573ad1f87242374b0839fe881c5c68c7fdb3a8b96c',
+    'en-audio-e1.js': 'c9220eb0e87e23ed078c482c4efc8ac366f06419f68adb2c7d5ae1270c42bf17',
+    'en-audio-e2.js': 'e33abf759308f76a99fb65c6cae061569b3941f06df70975273ba58a61a61a5c',
+    'en-audio-e3.js': '1a1931276b5403ef9eab9394ae6e8994e6b8f23c8d74d4d13a541fe0c88ab23c',
+    'en-sprite-e0.mp3': 'a891e693c0a8c9b675c10267bcee9e637fd2270e0846ebe41c9d3b6aa4aa7592',
+    'en-sprite-e1.mp3': '8126e020a85a34d8f9163c4aa43a82878ff2eca0e65863eafcb86bbe56ce8748',
+    'en-sprite-e2.mp3': '6ed91da4a9ebf5080ce34c532cd2734e4071623641f59db77e0909f8a6a8e05d',
+    'en-sprite-e3.mp3': 'fd70084daf829c4359c8e0a7279b85825cca8ca1c053029956e462814738adb3',
     'en-imgdata-e1.js': '5a58ec815f33dc24b3dd7c9326ad7173f4d69a1c074eefb36234b995bca69d5c',
     'en-imgdata-e23.js': '595b0fa376747d745468078f3493dac41592df951c01f1bd405d75bf1da794fe',
     'math-units.js': 'e045457e89aa437c0eeb023572e2a3f6a3ca5808473860e6f3a887ae10f62659',
-    'math-engine.js': '97fd6a7d93071f19f26780c3f5ca29095318aa42b99a76343629a228b10eb4f0',
+    'math-engine.js': '700940eb68c9ef5e3831d5abb4b847fed6937eca43262829941b187e2ceb6663',
 }
 
 HELPERS = r'''
@@ -269,10 +269,10 @@ def check_sprite(tag, stage, data, idx, mp3name, lo, hi, n_words, n_extras, n_ph
         for k, c in idx.get(sec, {}).items():
             clips.append(('%s:%s' % (sec, k), c['start'], c['end']))
     clips.sort(key=lambda x: x[1])
-    check('%s.6 all %d clips: start < end <= duration, ordered, no overlap, >= 0.35s apart' % (tag, len(clips)),
+    check('%s.6 all %d clips: start < end <= duration, ordered, no overlap, >= 0.20s apart' % (tag, len(clips)),
           all(0 < s < e <= data['duration'] + 0.001 for _, s, e in clips)
-          and all(clips[i][2] + 0.35 < clips[i + 1][1] for i in range(len(clips) - 1)),
-          [(clips[i][0], clips[i][2], clips[i + 1][1]) for i in range(len(clips) - 1) if clips[i][2] + 0.35 >= clips[i + 1][1]][:5])
+          and all(clips[i][2] + 0.20 < clips[i + 1][1] for i in range(len(clips) - 1)),
+          [(clips[i][0], clips[i][2], clips[i + 1][1]) for i in range(len(clips) - 1) if clips[i][2] + 0.20 >= clips[i + 1][1]][:5])
     pcm = load_pcm(path)
     gap_bad = []
     for i in range(len(clips) - 1):
@@ -354,9 +354,9 @@ check('A9 no data:audio payloads (real mp3 files)',
 total_sprite = s4 + s5 + s6 + sh
 print('  new sprites: e4 %d B / %.2fs · e5 %d B / %.2fs · e6 %d B / %.2fs · hw %d B / %.2fs' % (s4, d4, s5, d5, s6, d6, sh, dh))
 check('A10 4 sprites e4/e5/e6/hw together under 3.0MB (B-4 appended)', total_sprite < 3000 * 1024, total_sprite)
-check('A11 E1 expanded in B-4: 70 words / 8 phonemes / 11 sentences / 75 pairs / duration 102.632',
+check('A11 E1 expanded in B-4: 70 words / 8 phonemes / 11 sentences / 75 pairs / duration 89.181',
       len(E1['words']) == 70 and len(E1['phonemes']) == 8 and len(E1['sentences']) == 11 and len(E1['pairs']) == 75
-      and abs(E1['duration'] - 102.632) < 1e-9)
+      and abs(E1['duration'] - 89.181) < 1e-9)
 
 # ============================================================================
 # B/C/D. E4 · E5 · E6 데이터

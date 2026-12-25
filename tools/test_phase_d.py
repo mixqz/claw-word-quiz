@@ -244,9 +244,10 @@ except Exception as e:
 check('A1 esprima syntax pass: inline script (Phase D included)', syn is True, syn)
 check('A2 zero external URLs in index.html', 'http://' not in HTML and 'https://' not in HTML and '//cdn' not in HTML)
 check('A3 no alert/confirm/prompt calls in inline', not re.search(r'\b(alert|confirm|prompt)\s*\(', INLINE))
-check('A4 no network APIs, geolocation, or navigator.clipboard dependency in inline',
+check('A4 no network APIs or geolocation in inline (navigator.share/clipboard only as optional guarded share fallback)',
       not re.search(r'\b(fetch|XMLHttpRequest|WebSocket)\s*\(', INLINE) and 'geolocation' not in INLINE
-      and 'navigator.clipboard' not in INLINE)
+      and INLINE.count('navigator.clipboard') <= 3 and 'navigator.share' in INLINE
+      and 'dUi.shareCopy = txt' in INLINE)
 check('A5 Phase D markers present: sGet/sSet/sRemove/sKeys · cwq_children · 7 × 8 = ? · mallang-backup- · data-d-gate',
       all(x in INLINE for x in ('function sGet(', 'function sSet(', 'function sRemove(', 'function sKeys(',
                                  'cwq_children', '7 × 8 = ?', 'mallang-backup-', 'data-d-gate', 'accept=".json,application/json"')))
@@ -263,8 +264,9 @@ print('  app files: %d (docs %d, uploaded %d) · runtime: %d bytes (%.3f MiB)' %
     len(app_files), len(app_files) - len(uploaded), len(uploaded), runtime_bytes, runtime_bytes / 1048576))
 check('A6 runtime bundle strictly under 10.6 MiB', runtime_bytes < int(10.6 * 1024 * 1024), runtime_bytes)
 check('A7 folder file count under 80 limit', len(app_files) < 80, len(app_files))
-check('A8 uploaded (non-docs) files unchanged: 44 files · 10 mp3 (0 new images, 0 new audio)',
-      len(uploaded) == 44 and len([f for f in uploaded if f.endswith('.mp3')]) == 10
+check('A8 uploaded (non-docs) files: 48 files · 10 mp3 (PWA icons/manifest/sw + 0 new images, 0 new audio, fonts unbundled)',
+      len(uploaded) == 48 and len([f for f in uploaded if f.endswith('.mp3')]) == 10
+      and not any(f.startswith('fonts/') for f in uploaded)
       and len([f for f in uploaded if f.startswith('ko-') or f.startswith('en-') or f.startswith('imgdata-') or f.endswith('.mp3') or f in ('math-units.js', 'math-engine.js')]) > 0, len(uploaded))
 check('A9 privacy: Phase D has no tel/email inputs, only nickname(≤10) + file(.json) inputs',
       'type="tel"' not in INLINE and 'type="email"' not in INLINE and 'maxlength="10"' in INLINE

@@ -249,11 +249,11 @@ all_clips = [('w:' + w, c['start'], c['end']) for w, c in words.items()] + \
             [('g:' + k, c['start'], c['end']) for k, c in phms.items()] + \
             [('s:' + k, c['start'], c['end']) for k, c in sents.items()]
 all_clips.sort(key=lambda x: x[1])
-check('A1.5 all 43 clips: start < end <= duration, ordered, no overlap, >= 0.35s apart',
+check('A1.5 all 43 clips: start < end <= duration, ordered, no overlap, >= 0.20s apart',
       all(0 < s < e <= EN['duration'] + 0.001 for _, s, e in all_clips)
-      and all(all_clips[i][2] + 0.35 < all_clips[i + 1][1] for i in range(len(all_clips) - 1)),
+      and all(all_clips[i][2] + 0.20 < all_clips[i + 1][1] for i in range(len(all_clips) - 1)),
       [(all_clips[i][0], all_clips[i][1], all_clips[i][2], all_clips[i + 1][1]) for i in range(len(all_clips) - 1)
-       if all_clips[i][2] + 0.35 >= all_clips[i + 1][1]])
+       if all_clips[i][2] + 0.20 >= all_clips[i + 1][1]])
 gap_ok = True
 for i in range(len(all_clips) - 1):
     a = all_clips[i][2]

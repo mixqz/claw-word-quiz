@@ -5,8 +5,8 @@
  "sampleRate": 22050,
  "channels": 1,
  "bitrateKbps": 32,
- "duration": 25.829,
- "gap": 0.4,
+ "duration": 22.078,
+ "gap": 0.25,
  "lead": 0.12,
  "tail": 0.25,
  "phonemes": {
@@ -18,176 +18,176 @@
    "speechEnd": 0.429
   },
   "b": {
-   "start": 1.079,
-   "end": 1.58,
+   "start": 0.929,
+   "end": 1.43,
    "dur": 0.501,
    "speechStart": 1.293,
    "speechEnd": 1.664
   },
   "c": {
-   "start": 1.98,
-   "end": 2.626,
+   "start": 1.68,
+   "end": 2.326,
    "dur": 0.646,
    "speechStart": 2.444,
    "speechEnd": 2.96
   },
   "d": {
-   "start": 3.026,
-   "end": 3.61,
+   "start": 2.576,
+   "end": 3.16,
    "dur": 0.585,
    "speechStart": 3.705,
    "speechEnd": 4.159
   },
   "e": {
-   "start": 4.01,
-   "end": 4.485,
+   "start": 3.41,
+   "end": 3.885,
    "dur": 0.474,
    "speechStart": 4.986,
    "speechEnd": 5.33
   },
   "f": {
-   "start": 4.885,
-   "end": 5.537,
+   "start": 4.135,
+   "end": 4.787,
    "dur": 0.652,
    "speechStart": 6.077,
    "speechEnd": 6.6
   },
   "g": {
-   "start": 5.937,
-   "end": 6.486,
+   "start": 5.037,
+   "end": 5.586,
    "dur": 0.549,
    "speechStart": 7.348,
    "speechEnd": 7.767
   },
   "h": {
-   "start": 6.886,
-   "end": 7.689,
+   "start": 5.836,
+   "end": 6.639,
    "dur": 0.803,
    "speechStart": 8.366,
    "speechEnd": 9.039
   },
   "i": {
-   "start": 8.089,
-   "end": 8.667,
+   "start": 6.889,
+   "end": 7.467,
    "dur": 0.578,
    "speechStart": 9.8,
    "speechEnd": 10.248
   },
   "j": {
-   "start": 9.067,
-   "end": 9.665,
+   "start": 7.717,
+   "end": 8.315,
    "dur": 0.598,
    "speechStart": 11.026,
    "speechEnd": 11.494
   },
   "k": {
-   "start": 10.065,
-   "end": 10.675,
+   "start": 8.565,
+   "end": 9.175,
    "dur": 0.61,
    "speechStart": 12.243,
    "speechEnd": 12.723
   },
   "l": {
-   "start": 11.075,
-   "end": 11.755,
+   "start": 9.425,
+   "end": 10.105,
    "dur": 0.679,
    "speechStart": 13.441,
    "speechEnd": 13.99
   },
   "m": {
-   "start": 12.155,
-   "end": 12.688,
+   "start": 10.355,
+   "end": 10.888,
    "dur": 0.534,
    "speechStart": 14.725,
    "speechEnd": 15.129
   },
   "n": {
-   "start": 13.088,
-   "end": 13.721,
+   "start": 11.138,
+   "end": 11.771,
    "dur": 0.632,
    "speechStart": 15.945,
    "speechEnd": 16.448
   },
   "o": {
-   "start": 14.121,
-   "end": 14.979,
+   "start": 12.021,
+   "end": 12.879,
    "dur": 0.858,
    "speechStart": 17.162,
    "speechEnd": 17.89
   },
   "p": {
-   "start": 15.379,
-   "end": 15.877,
+   "start": 13.129,
+   "end": 13.627,
    "dur": 0.498,
    "speechStart": 18.507,
    "speechEnd": 18.875
   },
   "q": {
-   "start": 16.277,
-   "end": 16.888,
+   "start": 13.877,
+   "end": 14.488,
    "dur": 0.611,
    "speechStart": 19.664,
    "speechEnd": 20.145
   },
   "r": {
-   "start": 17.288,
-   "end": 17.839,
+   "start": 14.738,
+   "end": 15.289,
    "dur": 0.551,
    "speechStart": 20.918,
    "speechEnd": 21.34
   },
   "s": {
-   "start": 18.239,
-   "end": 18.849,
+   "start": 15.539,
+   "end": 16.149,
    "dur": 0.61,
    "speechStart": 22.005,
    "speechEnd": 22.485
   },
   "t": {
-   "start": 19.249,
-   "end": 19.75,
+   "start": 16.399,
+   "end": 16.9,
    "dur": 0.501,
    "speechStart": 23.277,
    "speechEnd": 23.648
   },
   "u": {
-   "start": 20.15,
-   "end": 20.86,
+   "start": 17.15,
+   "end": 17.86,
    "dur": 0.71,
    "speechStart": 24.354,
    "speechEnd": 24.934
   },
   "v": {
-   "start": 21.26,
-   "end": 21.814,
+   "start": 18.11,
+   "end": 18.664,
    "dur": 0.555,
    "speechStart": 25.601,
    "speechEnd": 26.026
   },
   "w": {
-   "start": 22.214,
-   "end": 22.727,
+   "start": 18.914,
+   "end": 19.426,
    "dur": 0.512,
    "speechStart": 26.777,
    "speechEnd": 27.159
   },
   "x": {
-   "start": 23.127,
-   "end": 23.744,
+   "start": 19.676,
+   "end": 20.293,
    "dur": 0.617,
    "speechStart": 28.015,
    "speechEnd": 28.502
   },
   "y": {
-   "start": 24.144,
-   "end": 24.661,
+   "start": 20.543,
+   "end": 21.06,
    "dur": 0.517,
    "speechStart": 29.144,
    "speechEnd": 29.531
   },
   "z": {
-   "start": 25.061,
-   "end": 25.579,
+   "start": 21.31,
+   "end": 21.828,
    "dur": 0.518,
    "speechStart": 30.222,
    "speechEnd": 30.69

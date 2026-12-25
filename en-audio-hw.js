@@ -7,7 +7,7 @@ window.CWEN_HW = {
  "voice": "Aoede",
  "sampleRate": 22050,
  "bitrateKbps": 32,
- "duration": 217.395,
+ "duration": 184.54,
  "roundSize": 10,
  "reviewMax": 10,
  "slowRate": 0.75,
@@ -65,8 +65,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · and",
-   "start": 1.017,
-   "end": 1.614
+   "start": 0.867,
+   "end": 1.464
   },
   "away": {
    "word": "away",
@@ -79,8 +79,8 @@ window.CWEN_HW = {
    "tip": "첫 a는 약하게 “어”, 끝 ay는 “에이”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · away",
-   "start": 2.014,
-   "end": 2.557
+   "start": 1.714,
+   "end": 2.257
   },
   "big": {
    "word": "big",
@@ -90,8 +90,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · big",
-   "start": 2.957,
-   "end": 3.426
+   "start": 2.507,
+   "end": 2.976
   },
   "blue": {
    "word": "blue",
@@ -104,8 +104,8 @@ window.CWEN_HW = {
    "tip": "ue는 “우” 소리.",
    "skill": "HW:pre",
    "label": "Pre-Primer · blue",
-   "start": 3.826,
-   "end": 4.26
+   "start": 3.226,
+   "end": 3.66
   },
   "can": {
    "word": "can",
@@ -115,8 +115,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · can",
-   "start": 4.66,
-   "end": 5.219
+   "start": 3.91,
+   "end": 4.469
   },
   "come": {
    "word": "come",
@@ -129,8 +129,8 @@ window.CWEN_HW = {
    "tip": "o는 “어”, 끝 e는 소리 없음.",
    "skill": "HW:pre",
    "label": "Pre-Primer · come",
-   "start": 5.619,
-   "end": 6.061
+   "start": 4.719,
+   "end": 5.161
   },
   "down": {
    "word": "down",
@@ -143,8 +143,8 @@ window.CWEN_HW = {
    "tip": "ow는 “아우”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · down",
-   "start": 6.461,
-   "end": 6.981
+   "start": 5.411,
+   "end": 5.931
   },
   "find": {
    "word": "find",
@@ -156,8 +156,8 @@ window.CWEN_HW = {
    "tip": "i가 “아이”로 길게.",
    "skill": "HW:pre",
    "label": "Pre-Primer · find",
-   "start": 7.381,
-   "end": 7.913
+   "start": 6.181,
+   "end": 6.713
   },
   "for": {
    "word": "for",
@@ -169,8 +169,8 @@ window.CWEN_HW = {
    "tip": "or은 “오르”처럼.",
    "skill": "HW:pre",
    "label": "Pre-Primer · for",
-   "start": 8.313,
-   "end": 8.77
+   "start": 6.963,
+   "end": 7.42
   },
   "funny": {
    "word": "funny",
@@ -182,8 +182,8 @@ window.CWEN_HW = {
    "tip": "y는 “이”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · funny",
-   "start": 9.17,
-   "end": 9.707
+   "start": 7.67,
+   "end": 8.207
   },
   "go": {
    "word": "go",
@@ -195,8 +195,8 @@ window.CWEN_HW = {
    "tip": "o는 “오우”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · go",
-   "start": 10.107,
-   "end": 10.56
+   "start": 8.457,
+   "end": 8.91
   },
   "help": {
    "word": "help",
@@ -206,8 +206,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · help",
-   "start": 10.96,
-   "end": 11.474
+   "start": 9.16,
+   "end": 9.674
   },
   "here": {
    "word": "here",
@@ -219,8 +219,8 @@ window.CWEN_HW = {
    "tip": "끝 e는 소리 없음, ere는 “이어”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · here",
-   "start": 11.874,
-   "end": 12.315
+   "start": 9.924,
+   "end": 10.365
   },
   "I": {
    "word": "I",
@@ -232,8 +232,8 @@ window.CWEN_HW = {
    "tip": "대문자 I는 “아이”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · I",
-   "start": 12.715,
-   "end": 13.194
+   "start": 10.615,
+   "end": 11.094
   },
   "in": {
    "word": "in",
@@ -243,8 +243,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · in",
-   "start": 13.594,
-   "end": 13.997
+   "start": 11.344,
+   "end": 11.747
   },
   "is": {
    "word": "is",
@@ -256,8 +256,8 @@ window.CWEN_HW = {
    "tip": "s는 “즈” 소리.",
    "skill": "HW:pre",
    "label": "Pre-Primer · is",
-   "start": 14.397,
-   "end": 14.926
+   "start": 11.997,
+   "end": 12.526
   },
   "it": {
    "word": "it",
@@ -267,8 +267,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · it",
-   "start": 15.326,
-   "end": 15.727
+   "start": 12.776,
+   "end": 13.177
   },
   "jump": {
    "word": "jump",
@@ -278,8 +278,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · jump",
-   "start": 16.127,
-   "end": 16.641
+   "start": 13.427,
+   "end": 13.941
   },
   "little": {
    "word": "little",
@@ -292,8 +292,8 @@ window.CWEN_HW = {
    "tip": "le는 “을”처럼.",
    "skill": "HW:pre",
    "label": "Pre-Primer · little",
-   "start": 17.041,
-   "end": 17.483
+   "start": 14.191,
+   "end": 14.633
   },
   "look": {
    "word": "look",
@@ -306,8 +306,8 @@ window.CWEN_HW = {
    "tip": "oo는 짧게 “우”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · look",
-   "start": 17.883,
-   "end": 18.403
+   "start": 14.883,
+   "end": 15.403
   },
   "make": {
    "word": "make",
@@ -320,8 +320,8 @@ window.CWEN_HW = {
    "tip": "a_e는 “에이”, 끝 e는 소리 없음.",
    "skill": "HW:pre",
    "label": "Pre-Primer · make",
-   "start": 18.803,
-   "end": 19.282
+   "start": 15.653,
+   "end": 16.132
   },
   "me": {
    "word": "me",
@@ -333,8 +333,8 @@ window.CWEN_HW = {
    "tip": "e는 “이”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · me",
-   "start": 19.682,
-   "end": 20.126
+   "start": 16.381,
+   "end": 16.825
   },
   "my": {
    "word": "my",
@@ -346,8 +346,8 @@ window.CWEN_HW = {
    "tip": "y는 “아이”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · my",
-   "start": 20.526,
-   "end": 20.99
+   "start": 17.075,
+   "end": 17.54
   },
   "not": {
    "word": "not",
@@ -357,8 +357,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · not",
-   "start": 21.39,
-   "end": 21.905
+   "start": 17.789,
+   "end": 18.304
   },
   "one": {
    "word": "one",
@@ -372,8 +372,8 @@ window.CWEN_HW = {
    "tip": "o는 “워”, 끝 e는 소리 없음.",
    "skill": "HW:pre",
    "label": "Pre-Primer · one",
-   "start": 22.305,
-   "end": 22.744
+   "start": 18.554,
+   "end": 18.993
   },
   "play": {
    "word": "play",
@@ -386,8 +386,8 @@ window.CWEN_HW = {
    "tip": "ay는 “에이”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · play",
-   "start": 23.144,
-   "end": 23.563
+   "start": 19.243,
+   "end": 19.662
   },
   "red": {
    "word": "red",
@@ -397,8 +397,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · red",
-   "start": 23.963,
-   "end": 24.409
+   "start": 19.912,
+   "end": 20.358
   },
   "run": {
    "word": "run",
@@ -408,8 +408,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · run",
-   "start": 24.809,
-   "end": 25.277
+   "start": 20.608,
+   "end": 21.076
   },
   "said": {
    "word": "said",
@@ -422,8 +422,8 @@ window.CWEN_HW = {
    "tip": "ai는 “에”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · said",
-   "start": 25.677,
-   "end": 26.174
+   "start": 21.326,
+   "end": 21.823
   },
   "see": {
    "word": "see",
@@ -436,8 +436,8 @@ window.CWEN_HW = {
    "tip": "ee는 “이”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · see",
-   "start": 26.574,
-   "end": 27.109
+   "start": 22.073,
+   "end": 22.608
   },
   "the": {
    "word": "the",
@@ -449,8 +449,8 @@ window.CWEN_HW = {
    "tip": "e는 약하게 “어”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · the",
-   "start": 27.509,
-   "end": 27.825
+   "start": 22.858,
+   "end": 23.174
   },
   "three": {
    "word": "three",
@@ -463,8 +463,8 @@ window.CWEN_HW = {
    "tip": "th는 “쓰”, ee는 “이”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · three",
-   "start": 28.225,
-   "end": 28.892
+   "start": 23.424,
+   "end": 24.091
   },
   "to": {
    "word": "to",
@@ -476,8 +476,8 @@ window.CWEN_HW = {
    "tip": "o는 “우”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · to",
-   "start": 29.292,
-   "end": 29.753
+   "start": 24.341,
+   "end": 24.802
   },
   "two": {
    "word": "two",
@@ -490,8 +490,8 @@ window.CWEN_HW = {
    "tip": "w는 소리 없음, o는 “우”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · two",
-   "start": 30.153,
-   "end": 30.615
+   "start": 25.052,
+   "end": 25.514
   },
   "up": {
    "word": "up",
@@ -501,8 +501,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:pre",
    "label": "Pre-Primer · up",
-   "start": 31.015,
-   "end": 31.533
+   "start": 25.764,
+   "end": 26.282
   },
   "we": {
    "word": "we",
@@ -514,8 +514,8 @@ window.CWEN_HW = {
    "tip": "e는 “이”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · we",
-   "start": 31.933,
-   "end": 32.524
+   "start": 26.532,
+   "end": 27.123
   },
   "where": {
    "word": "where",
@@ -529,8 +529,8 @@ window.CWEN_HW = {
    "tip": "wh는 “우”, ere는 “에어”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · where",
-   "start": 32.924,
-   "end": 33.537
+   "start": 27.373,
+   "end": 27.986
   },
   "yellow": {
    "word": "yellow",
@@ -543,8 +543,8 @@ window.CWEN_HW = {
    "tip": "ow는 “오우”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · yellow",
-   "start": 33.937,
-   "end": 34.533
+   "start": 28.236,
+   "end": 28.832
   },
   "you": {
    "word": "you",
@@ -557,8 +557,8 @@ window.CWEN_HW = {
    "tip": "ou는 “우”.",
    "skill": "HW:pre",
    "label": "Pre-Primer · you",
-   "start": 34.933,
-   "end": 35.407
+   "start": 29.082,
+   "end": 29.556
   },
   "all": {
    "word": "all",
@@ -571,8 +571,8 @@ window.CWEN_HW = {
    "tip": "al은 “올”.",
    "skill": "HW:primer",
    "label": "Primer · all",
-   "start": 35.807,
-   "end": 36.403
+   "start": 29.806,
+   "end": 30.402
   },
   "am": {
    "word": "am",
@@ -582,8 +582,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · am",
-   "start": 36.803,
-   "end": 37.196
+   "start": 30.652,
+   "end": 31.045
   },
   "are": {
    "word": "are",
@@ -596,8 +596,8 @@ window.CWEN_HW = {
    "tip": "끝 e는 소리 없음, are는 “아르”.",
    "skill": "HW:primer",
    "label": "Primer · are",
-   "start": 37.596,
-   "end": 38.143
+   "start": 31.295,
+   "end": 31.842
   },
   "at": {
    "word": "at",
@@ -607,8 +607,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · at",
-   "start": 38.543,
-   "end": 39.122
+   "start": 32.092,
+   "end": 32.671
   },
   "ate": {
    "word": "ate",
@@ -621,8 +621,8 @@ window.CWEN_HW = {
    "tip": "a_e는 “에이”.",
    "skill": "HW:primer",
    "label": "Primer · ate",
-   "start": 39.522,
-   "end": 40.003
+   "start": 32.921,
+   "end": 33.402
   },
   "be": {
    "word": "be",
@@ -634,8 +634,8 @@ window.CWEN_HW = {
    "tip": "e는 “이”.",
    "skill": "HW:primer",
    "label": "Primer · be",
-   "start": 40.403,
-   "end": 40.839
+   "start": 33.652,
+   "end": 34.088
   },
   "black": {
    "word": "black",
@@ -647,8 +647,8 @@ window.CWEN_HW = {
    "tip": "ck는 “크”.",
    "skill": "HW:primer",
    "label": "Primer · black",
-   "start": 41.239,
-   "end": 41.788
+   "start": 34.338,
+   "end": 34.887
   },
   "brown": {
    "word": "brown",
@@ -661,8 +661,8 @@ window.CWEN_HW = {
    "tip": "ow는 “아우”.",
    "skill": "HW:primer",
    "label": "Primer · brown",
-   "start": 42.188,
-   "end": 42.752
+   "start": 35.137,
+   "end": 35.701
   },
   "but": {
    "word": "but",
@@ -672,8 +672,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · but",
-   "start": 43.152,
-   "end": 43.754
+   "start": 35.951,
+   "end": 36.553
   },
   "came": {
    "word": "came",
@@ -686,8 +686,8 @@ window.CWEN_HW = {
    "tip": "a_e는 “에이”.",
    "skill": "HW:primer",
    "label": "Primer · came",
-   "start": 44.154,
-   "end": 44.699
+   "start": 36.803,
+   "end": 37.348
   },
   "did": {
    "word": "did",
@@ -697,8 +697,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · did",
-   "start": 45.099,
-   "end": 45.523
+   "start": 37.598,
+   "end": 38.022
   },
   "do": {
    "word": "do",
@@ -710,8 +710,8 @@ window.CWEN_HW = {
    "tip": "o는 “우”.",
    "skill": "HW:primer",
    "label": "Primer · do",
-   "start": 45.923,
-   "end": 46.382
+   "start": 38.272,
+   "end": 38.731
   },
   "eat": {
    "word": "eat",
@@ -724,8 +724,8 @@ window.CWEN_HW = {
    "tip": "ea는 “이”.",
    "skill": "HW:primer",
    "label": "Primer · eat",
-   "start": 46.782,
-   "end": 47.23
+   "start": 38.981,
+   "end": 39.429
   },
   "four": {
    "word": "four",
@@ -739,8 +739,8 @@ window.CWEN_HW = {
    "tip": "our은 “오르”.",
    "skill": "HW:primer",
    "label": "Primer · four",
-   "start": 47.63,
-   "end": 48.218
+   "start": 39.679,
+   "end": 40.267
   },
   "get": {
    "word": "get",
@@ -750,8 +750,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · get",
-   "start": 48.618,
-   "end": 49.039
+   "start": 40.517,
+   "end": 40.938
   },
   "good": {
    "word": "good",
@@ -764,8 +764,8 @@ window.CWEN_HW = {
    "tip": "oo는 짧게 “우”.",
    "skill": "HW:primer",
    "label": "Primer · good",
-   "start": 49.439,
-   "end": 49.876
+   "start": 41.188,
+   "end": 41.625
   },
   "have": {
    "word": "have",
@@ -778,8 +778,8 @@ window.CWEN_HW = {
    "tip": "a는 “애”, 끝 e는 소리 없음.",
    "skill": "HW:primer",
    "label": "Primer · have",
-   "start": 50.276,
-   "end": 50.848
+   "start": 41.875,
+   "end": 42.447
   },
   "he": {
    "word": "he",
@@ -791,8 +791,8 @@ window.CWEN_HW = {
    "tip": "e는 “이”.",
    "skill": "HW:primer",
    "label": "Primer · he",
-   "start": 51.248,
-   "end": 51.738
+   "start": 42.697,
+   "end": 43.187
   },
   "into": {
    "word": "into",
@@ -804,8 +804,8 @@ window.CWEN_HW = {
    "tip": "o는 “우”.",
    "skill": "HW:primer",
    "label": "Primer · into",
-   "start": 52.138,
-   "end": 52.767
+   "start": 43.437,
+   "end": 44.066
   },
   "like": {
    "word": "like",
@@ -818,8 +818,8 @@ window.CWEN_HW = {
    "tip": "i_e는 “아이”.",
    "skill": "HW:primer",
    "label": "Primer · like",
-   "start": 53.167,
-   "end": 53.684
+   "start": 44.316,
+   "end": 44.833
   },
   "must": {
    "word": "must",
@@ -829,8 +829,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · must",
-   "start": 54.084,
-   "end": 54.668
+   "start": 45.083,
+   "end": 45.667
   },
   "new": {
    "word": "new",
@@ -843,8 +843,8 @@ window.CWEN_HW = {
    "tip": "ew는 “우”.",
    "skill": "HW:primer",
    "label": "Primer · new",
-   "start": 55.068,
-   "end": 55.573
+   "start": 45.917,
+   "end": 46.422
   },
   "no": {
    "word": "no",
@@ -856,8 +856,8 @@ window.CWEN_HW = {
    "tip": "o는 “오우”.",
    "skill": "HW:primer",
    "label": "Primer · no",
-   "start": 55.973,
-   "end": 56.436
+   "start": 46.672,
+   "end": 47.135
   },
   "now": {
    "word": "now",
@@ -870,8 +870,8 @@ window.CWEN_HW = {
    "tip": "ow는 “아우”.",
    "skill": "HW:primer",
    "label": "Primer · now",
-   "start": 56.836,
-   "end": 57.241
+   "start": 47.385,
+   "end": 47.79
   },
   "on": {
    "word": "on",
@@ -881,8 +881,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · on",
-   "start": 57.641,
-   "end": 58.272
+   "start": 48.04,
+   "end": 48.671
   },
   "our": {
    "word": "our",
@@ -895,8 +895,8 @@ window.CWEN_HW = {
    "tip": "ou는 “아우”처럼.",
    "skill": "HW:primer",
    "label": "Primer · our",
-   "start": 58.672,
-   "end": 59.439
+   "start": 48.921,
+   "end": 49.688
   },
   "out": {
    "word": "out",
@@ -909,8 +909,8 @@ window.CWEN_HW = {
    "tip": "ou는 “아우”.",
    "skill": "HW:primer",
    "label": "Primer · out",
-   "start": 59.839,
-   "end": 60.42
+   "start": 49.938,
+   "end": 50.519
   },
   "please": {
    "word": "please",
@@ -924,8 +924,8 @@ window.CWEN_HW = {
    "tip": "ea는 “이”, 끝 e는 소리 없음.",
    "skill": "HW:primer",
    "label": "Primer · please",
-   "start": 60.82,
-   "end": 61.526
+   "start": 50.768,
+   "end": 51.474
   },
   "pretty": {
    "word": "pretty",
@@ -939,8 +939,8 @@ window.CWEN_HW = {
    "tip": "e는 “이”, y는 “이”.",
    "skill": "HW:primer",
    "label": "Primer · pretty",
-   "start": 61.926,
-   "end": 62.466
+   "start": 51.724,
+   "end": 52.264
   },
   "ran": {
    "word": "ran",
@@ -950,8 +950,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · ran",
-   "start": 62.866,
-   "end": 63.557
+   "start": 52.514,
+   "end": 53.205
   },
   "ride": {
    "word": "ride",
@@ -964,8 +964,8 @@ window.CWEN_HW = {
    "tip": "i_e는 “아이”.",
    "skill": "HW:primer",
    "label": "Primer · ride",
-   "start": 63.957,
-   "end": 64.639
+   "start": 53.455,
+   "end": 54.137
   },
   "saw": {
    "word": "saw",
@@ -978,8 +978,8 @@ window.CWEN_HW = {
    "tip": "aw는 “어”.",
    "skill": "HW:primer",
    "label": "Primer · saw",
-   "start": 65.039,
-   "end": 65.761
+   "start": 54.387,
+   "end": 55.109
   },
   "say": {
    "word": "say",
@@ -992,8 +992,8 @@ window.CWEN_HW = {
    "tip": "ay는 “에이”.",
    "skill": "HW:primer",
    "label": "Primer · say",
-   "start": 66.161,
-   "end": 66.867
+   "start": 55.359,
+   "end": 56.065
   },
   "she": {
    "word": "she",
@@ -1005,8 +1005,8 @@ window.CWEN_HW = {
    "tip": "e는 “이”.",
    "skill": "HW:primer",
    "label": "Primer · she",
-   "start": 67.267,
-   "end": 67.929
+   "start": 56.315,
+   "end": 56.977
   },
   "so": {
    "word": "so",
@@ -1018,8 +1018,8 @@ window.CWEN_HW = {
    "tip": "o는 “오우”.",
    "skill": "HW:primer",
    "label": "Primer · so",
-   "start": 68.329,
-   "end": 69.004
+   "start": 57.227,
+   "end": 57.902
   },
   "soon": {
    "word": "soon",
@@ -1032,8 +1032,8 @@ window.CWEN_HW = {
    "tip": "oo는 “우”.",
    "skill": "HW:primer",
    "label": "Primer · soon",
-   "start": 69.404,
-   "end": 70.123
+   "start": 58.152,
+   "end": 58.871
   },
   "that": {
    "word": "that",
@@ -1043,8 +1043,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · that",
-   "start": 70.523,
-   "end": 71.191
+   "start": 59.121,
+   "end": 59.789
   },
   "there": {
    "word": "there",
@@ -1058,8 +1058,8 @@ window.CWEN_HW = {
    "tip": "ere는 “에어”.",
    "skill": "HW:primer",
    "label": "Primer · there",
-   "start": 71.591,
-   "end": 72.174
+   "start": 60.039,
+   "end": 60.622
   },
   "they": {
    "word": "they",
@@ -1072,8 +1072,8 @@ window.CWEN_HW = {
    "tip": "ey는 “에이”.",
    "skill": "HW:primer",
    "label": "Primer · they",
-   "start": 72.574,
-   "end": 73.076
+   "start": 60.872,
+   "end": 61.374
   },
   "this": {
    "word": "this",
@@ -1083,8 +1083,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · this",
-   "start": 73.476,
-   "end": 74.113
+   "start": 61.624,
+   "end": 62.261
   },
   "too": {
    "word": "too",
@@ -1097,8 +1097,8 @@ window.CWEN_HW = {
    "tip": "oo는 “우”.",
    "skill": "HW:primer",
    "label": "Primer · too",
-   "start": 74.513,
-   "end": 75.056
+   "start": 62.511,
+   "end": 63.054
   },
   "under": {
    "word": "under",
@@ -1108,8 +1108,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · under",
-   "start": 75.456,
-   "end": 76.066
+   "start": 63.304,
+   "end": 63.914
   },
   "want": {
    "word": "want",
@@ -1122,8 +1122,8 @@ window.CWEN_HW = {
    "tip": "a는 “아”, n은 약하게.",
    "skill": "HW:primer",
    "label": "Primer · want",
-   "start": 76.466,
-   "end": 77.187
+   "start": 64.164,
+   "end": 64.885
   },
   "was": {
    "word": "was",
@@ -1136,8 +1136,8 @@ window.CWEN_HW = {
    "tip": "a는 “어”, s는 “즈”.",
    "skill": "HW:primer",
    "label": "Primer · was",
-   "start": 77.587,
-   "end": 78.279
+   "start": 65.135,
+   "end": 65.827
   },
   "well": {
    "word": "well",
@@ -1147,8 +1147,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · well",
-   "start": 78.679,
-   "end": 79.283
+   "start": 66.077,
+   "end": 66.681
   },
   "went": {
    "word": "went",
@@ -1158,8 +1158,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · went",
-   "start": 79.683,
-   "end": 80.313
+   "start": 66.931,
+   "end": 67.561
   },
   "what": {
    "word": "what",
@@ -1172,8 +1172,8 @@ window.CWEN_HW = {
    "tip": "wh는 “우”, a는 “아”.",
    "skill": "HW:primer",
    "label": "Primer · what",
-   "start": 80.713,
-   "end": 81.352
+   "start": 67.811,
+   "end": 68.45
   },
   "white": {
    "word": "white",
@@ -1187,8 +1187,8 @@ window.CWEN_HW = {
    "tip": "wh는 “우”, i_e는 “아이”.",
    "skill": "HW:primer",
    "label": "Primer · white",
-   "start": 81.752,
-   "end": 82.324
+   "start": 68.7,
+   "end": 69.272
   },
   "who": {
    "word": "who",
@@ -1201,8 +1201,8 @@ window.CWEN_HW = {
    "tip": "wh는 “후”.",
    "skill": "HW:primer",
    "label": "Primer · who",
-   "start": 82.724,
-   "end": 83.302
+   "start": 69.522,
+   "end": 70.1
   },
   "will": {
    "word": "will",
@@ -1212,8 +1212,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · will",
-   "start": 83.702,
-   "end": 84.289
+   "start": 70.35,
+   "end": 70.937
   },
   "with": {
    "word": "with",
@@ -1223,8 +1223,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · with",
-   "start": 84.689,
-   "end": 85.27
+   "start": 71.187,
+   "end": 71.768
   },
   "yes": {
    "word": "yes",
@@ -1234,8 +1234,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:primer",
    "label": "Primer · yes",
-   "start": 85.67,
-   "end": 86.311
+   "start": 72.018,
+   "end": 72.659
   },
   "after": {
    "word": "after",
@@ -1245,8 +1245,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · after",
-   "start": 86.711,
-   "end": 87.311
+   "start": 72.909,
+   "end": 73.509
   },
   "again": {
    "word": "again",
@@ -1259,8 +1259,8 @@ window.CWEN_HW = {
    "tip": "ai는 “에”.",
    "skill": "HW:g1",
    "label": "Grade 1 · again",
-   "start": 87.711,
-   "end": 88.354
+   "start": 73.759,
+   "end": 74.402
   },
   "an": {
    "word": "an",
@@ -1270,8 +1270,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · an",
-   "start": 88.754,
-   "end": 89.296
+   "start": 74.652,
+   "end": 75.194
   },
   "any": {
    "word": "any",
@@ -1284,8 +1284,8 @@ window.CWEN_HW = {
    "tip": "a는 “에”, y는 “이”.",
    "skill": "HW:g1",
    "label": "Grade 1 · any",
-   "start": 89.696,
-   "end": 90.103
+   "start": 75.444,
+   "end": 75.851
   },
   "as": {
    "word": "as",
@@ -1297,8 +1297,8 @@ window.CWEN_HW = {
    "tip": "s는 “즈”.",
    "skill": "HW:g1",
    "label": "Grade 1 · as",
-   "start": 90.503,
-   "end": 91.337
+   "start": 76.101,
+   "end": 76.935
   },
   "ask": {
    "word": "ask",
@@ -1308,8 +1308,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · ask",
-   "start": 91.737,
-   "end": 92.419
+   "start": 77.185,
+   "end": 77.867
   },
   "by": {
    "word": "by",
@@ -1321,8 +1321,8 @@ window.CWEN_HW = {
    "tip": "y는 “아이”.",
    "skill": "HW:g1",
    "label": "Grade 1 · by",
-   "start": 92.819,
-   "end": 93.477
+   "start": 78.117,
+   "end": 78.775
   },
   "could": {
    "word": "could",
@@ -1336,8 +1336,8 @@ window.CWEN_HW = {
    "tip": "ou는 “우”, l은 소리 없음.",
    "skill": "HW:g1",
    "label": "Grade 1 · could",
-   "start": 93.877,
-   "end": 94.422
+   "start": 79.025,
+   "end": 79.57
   },
   "every": {
    "word": "every",
@@ -1350,8 +1350,8 @@ window.CWEN_HW = {
    "tip": "가운데 e는 약하게, y는 “이”.",
    "skill": "HW:g1",
    "label": "Grade 1 · every",
-   "start": 94.822,
-   "end": 95.423
+   "start": 79.82,
+   "end": 80.421
   },
   "fly": {
    "word": "fly",
@@ -1363,8 +1363,8 @@ window.CWEN_HW = {
    "tip": "y는 “아이”.",
    "skill": "HW:g1",
    "label": "Grade 1 · fly",
-   "start": 95.823,
-   "end": 96.501
+   "start": 80.671,
+   "end": 81.349
   },
   "from": {
    "word": "from",
@@ -1374,8 +1374,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · from",
-   "start": 96.901,
-   "end": 97.468
+   "start": 81.599,
+   "end": 82.166
   },
   "give": {
    "word": "give",
@@ -1388,8 +1388,8 @@ window.CWEN_HW = {
    "tip": "i는 “이”, 끝 e는 소리 없음.",
    "skill": "HW:g1",
    "label": "Grade 1 · give",
-   "start": 97.868,
-   "end": 98.619
+   "start": 82.416,
+   "end": 83.167
   },
   "going": {
    "word": "going",
@@ -1404,8 +1404,8 @@ window.CWEN_HW = {
    "tip": "go + ing.",
    "skill": "HW:g1",
    "label": "Grade 1 · going",
-   "start": 99.019,
-   "end": 99.741
+   "start": 83.417,
+   "end": 84.139
   },
   "had": {
    "word": "had",
@@ -1415,8 +1415,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · had",
-   "start": 100.141,
-   "end": 100.801
+   "start": 84.389,
+   "end": 85.049
   },
   "has": {
    "word": "has",
@@ -1428,8 +1428,8 @@ window.CWEN_HW = {
    "tip": "s는 “즈”.",
    "skill": "HW:g1",
    "label": "Grade 1 · has",
-   "start": 101.201,
-   "end": 101.884
+   "start": 85.299,
+   "end": 85.982
   },
   "her": {
    "word": "her",
@@ -1441,8 +1441,8 @@ window.CWEN_HW = {
    "tip": "er은 “어르”.",
    "skill": "HW:g1",
    "label": "Grade 1 · her",
-   "start": 102.284,
-   "end": 102.837
+   "start": 86.232,
+   "end": 86.785
   },
   "him": {
    "word": "him",
@@ -1452,8 +1452,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · him",
-   "start": 103.237,
-   "end": 103.699
+   "start": 87.035,
+   "end": 87.497
   },
   "his": {
    "word": "his",
@@ -1465,8 +1465,8 @@ window.CWEN_HW = {
    "tip": "s는 “즈”.",
    "skill": "HW:g1",
    "label": "Grade 1 · his",
-   "start": 104.099,
-   "end": 104.742
+   "start": 87.747,
+   "end": 88.39
   },
   "how": {
    "word": "how",
@@ -1479,8 +1479,8 @@ window.CWEN_HW = {
    "tip": "ow는 “아우”.",
    "skill": "HW:g1",
    "label": "Grade 1 · how",
-   "start": 105.142,
-   "end": 105.743
+   "start": 88.64,
+   "end": 89.24
   },
   "just": {
    "word": "just",
@@ -1490,8 +1490,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · just",
-   "start": 106.143,
-   "end": 106.828
+   "start": 89.49,
+   "end": 90.175
   },
   "know": {
    "word": "know",
@@ -1504,8 +1504,8 @@ window.CWEN_HW = {
    "tip": "k는 소리 없음, ow는 “오우”.",
    "skill": "HW:g1",
    "label": "Grade 1 · know",
-   "start": 107.228,
-   "end": 107.754
+   "start": 90.425,
+   "end": 90.951
   },
   "let": {
    "word": "let",
@@ -1515,8 +1515,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · let",
-   "start": 108.154,
-   "end": 108.696
+   "start": 91.201,
+   "end": 91.743
   },
   "live": {
    "word": "live",
@@ -1529,8 +1529,8 @@ window.CWEN_HW = {
    "tip": "i는 “이”, 끝 e는 소리 없음.",
    "skill": "HW:g1",
    "label": "Grade 1 · live",
-   "start": 109.096,
-   "end": 109.75
+   "start": 91.993,
+   "end": 92.647
   },
   "may": {
    "word": "may",
@@ -1543,8 +1543,8 @@ window.CWEN_HW = {
    "tip": "ay는 “에이”.",
    "skill": "HW:g1",
    "label": "Grade 1 · may",
-   "start": 110.15,
-   "end": 110.741
+   "start": 92.897,
+   "end": 93.488
   },
   "of": {
    "word": "of",
@@ -1556,8 +1556,8 @@ window.CWEN_HW = {
    "tip": "f는 “브” 소리.",
    "skill": "HW:g1",
    "label": "Grade 1 · of",
-   "start": 111.141,
-   "end": 111.753
+   "start": 93.738,
+   "end": 94.35
   },
   "old": {
    "word": "old",
@@ -1567,8 +1567,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · old",
-   "start": 112.153,
-   "end": 112.81
+   "start": 94.6,
+   "end": 95.257
   },
   "once": {
    "word": "once",
@@ -1582,8 +1582,8 @@ window.CWEN_HW = {
    "tip": "o는 “워”, c는 “스”.",
    "skill": "HW:g1",
    "label": "Grade 1 · once",
-   "start": 113.21,
-   "end": 113.88
+   "start": 95.507,
+   "end": 96.177
   },
   "open": {
    "word": "open",
@@ -1595,8 +1595,8 @@ window.CWEN_HW = {
    "tip": "o는 “오우”.",
    "skill": "HW:g1",
    "label": "Grade 1 · open",
-   "start": 114.28,
-   "end": 114.888
+   "start": 96.427,
+   "end": 97.035
   },
   "over": {
    "word": "over",
@@ -1608,8 +1608,8 @@ window.CWEN_HW = {
    "tip": "o는 “오우”.",
    "skill": "HW:g1",
    "label": "Grade 1 · over",
-   "start": 115.288,
-   "end": 115.897
+   "start": 97.285,
+   "end": 97.894
   },
   "put": {
    "word": "put",
@@ -1621,8 +1621,8 @@ window.CWEN_HW = {
    "tip": "u는 “우”.",
    "skill": "HW:g1",
    "label": "Grade 1 · put",
-   "start": 116.297,
-   "end": 116.792
+   "start": 98.144,
+   "end": 98.639
   },
   "round": {
    "word": "round",
@@ -1636,8 +1636,8 @@ window.CWEN_HW = {
    "tip": "ou는 “아우”.",
    "skill": "HW:g1",
    "label": "Grade 1 · round",
-   "start": 117.192,
-   "end": 117.814
+   "start": 98.889,
+   "end": 99.511
   },
   "some": {
    "word": "some",
@@ -1650,8 +1650,8 @@ window.CWEN_HW = {
    "tip": "o는 “어”, 끝 e는 소리 없음.",
    "skill": "HW:g1",
    "label": "Grade 1 · some",
-   "start": 118.214,
-   "end": 118.835
+   "start": 99.761,
+   "end": 100.382
   },
   "stop": {
    "word": "stop",
@@ -1661,8 +1661,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · stop",
-   "start": 119.235,
-   "end": 119.847
+   "start": 100.632,
+   "end": 101.244
   },
   "take": {
    "word": "take",
@@ -1675,8 +1675,8 @@ window.CWEN_HW = {
    "tip": "a_e는 “에이”.",
    "skill": "HW:g1",
    "label": "Grade 1 · take",
-   "start": 120.247,
-   "end": 120.845
+   "start": 101.494,
+   "end": 102.092
   },
   "thank": {
    "word": "thank",
@@ -1686,8 +1686,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · thank",
-   "start": 121.245,
-   "end": 121.809
+   "start": 102.342,
+   "end": 102.906
   },
   "them": {
    "word": "them",
@@ -1697,8 +1697,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · them",
-   "start": 122.209,
-   "end": 122.647
+   "start": 103.156,
+   "end": 103.594
   },
   "then": {
    "word": "then",
@@ -1708,8 +1708,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · then",
-   "start": 123.047,
-   "end": 123.658
+   "start": 103.844,
+   "end": 104.455
   },
   "think": {
    "word": "think",
@@ -1719,8 +1719,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g1",
    "label": "Grade 1 · think",
-   "start": 124.058,
-   "end": 124.601
+   "start": 104.705,
+   "end": 105.248
   },
   "walk": {
    "word": "walk",
@@ -1732,8 +1732,8 @@ window.CWEN_HW = {
    "tip": "l은 소리 없음.",
    "skill": "HW:g1",
    "label": "Grade 1 · walk",
-   "start": 125.001,
-   "end": 125.664
+   "start": 105.498,
+   "end": 106.161
   },
   "were": {
    "word": "were",
@@ -1746,8 +1746,8 @@ window.CWEN_HW = {
    "tip": "ere는 “어르”.",
    "skill": "HW:g1",
    "label": "Grade 1 · were",
-   "start": 126.064,
-   "end": 126.609
+   "start": 106.411,
+   "end": 106.956
   },
   "when": {
    "word": "when",
@@ -1760,8 +1760,8 @@ window.CWEN_HW = {
    "tip": "wh는 “우”, e는 “에”.",
    "skill": "HW:g1",
    "label": "Grade 1 · when",
-   "start": 127.009,
-   "end": 127.606
+   "start": 107.206,
+   "end": 107.803
   },
   "always": {
    "word": "always",
@@ -1775,8 +1775,8 @@ window.CWEN_HW = {
    "tip": "ay는 “에이”, s는 “즈”.",
    "skill": "HW:g2",
    "label": "Grade 2 · always",
-   "start": 128.006,
-   "end": 128.838
+   "start": 108.053,
+   "end": 108.885
   },
   "around": {
    "word": "around",
@@ -1790,8 +1790,8 @@ window.CWEN_HW = {
    "tip": "ou는 “아우”.",
    "skill": "HW:g2",
    "label": "Grade 2 · around",
-   "start": 129.238,
-   "end": 130.01
+   "start": 109.135,
+   "end": 109.907
   },
   "because": {
    "word": "because",
@@ -1806,8 +1806,8 @@ window.CWEN_HW = {
    "tip": "au는 “어”, 끝 se는 “즈”.",
    "skill": "HW:g2",
    "label": "Grade 2 · because",
-   "start": 130.41,
-   "end": 131.172
+   "start": 110.157,
+   "end": 110.919
   },
   "been": {
    "word": "been",
@@ -1820,8 +1820,8 @@ window.CWEN_HW = {
    "tip": "ee는 “이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · been",
-   "start": 131.572,
-   "end": 132.17
+   "start": 111.169,
+   "end": 111.767
   },
   "before": {
    "word": "before",
@@ -1835,8 +1835,8 @@ window.CWEN_HW = {
    "tip": "e는 “이”, ore는 “오르”.",
    "skill": "HW:g2",
    "label": "Grade 2 · before",
-   "start": 132.57,
-   "end": 133.237
+   "start": 112.017,
+   "end": 112.684
   },
   "best": {
    "word": "best",
@@ -1846,8 +1846,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · best",
-   "start": 133.637,
-   "end": 134.196
+   "start": 112.934,
+   "end": 113.493
   },
   "both": {
    "word": "both",
@@ -1860,8 +1860,8 @@ window.CWEN_HW = {
    "tip": "th는 “쓰”.",
    "skill": "HW:g2",
    "label": "Grade 2 · both",
-   "start": 134.596,
-   "end": 135.165
+   "start": 113.743,
+   "end": 114.312
   },
   "buy": {
    "word": "buy",
@@ -1874,8 +1874,8 @@ window.CWEN_HW = {
    "tip": "u는 소리 없음, y는 “아이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · buy",
-   "start": 135.565,
-   "end": 136.072
+   "start": 114.562,
+   "end": 115.069
   },
   "call": {
    "word": "call",
@@ -1888,8 +1888,8 @@ window.CWEN_HW = {
    "tip": "a는 “올”.",
    "skill": "HW:g2",
    "label": "Grade 2 · call",
-   "start": 136.472,
-   "end": 136.995
+   "start": 115.319,
+   "end": 115.842
   },
   "cold": {
    "word": "cold",
@@ -1901,8 +1901,8 @@ window.CWEN_HW = {
    "tip": "o는 “오우”.",
    "skill": "HW:g2",
    "label": "Grade 2 · cold",
-   "start": 137.395,
-   "end": 138.01
+   "start": 116.092,
+   "end": 116.707
   },
   "does": {
    "word": "does",
@@ -1916,8 +1916,8 @@ window.CWEN_HW = {
    "tip": "o는 “어”, s는 “즈”.",
    "skill": "HW:g2",
    "label": "Grade 2 · does",
-   "start": 138.41,
-   "end": 139.009
+   "start": 116.957,
+   "end": 117.556
   },
   "don't": {
    "word": "don't",
@@ -1929,8 +1929,8 @@ window.CWEN_HW = {
    "tip": "o는 “오우”.",
    "skill": "HW:g2",
    "label": "Grade 2 · don't",
-   "start": 139.409,
-   "end": 139.978
+   "start": 117.806,
+   "end": 118.375
   },
   "fast": {
    "word": "fast",
@@ -1940,8 +1940,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · fast",
-   "start": 140.378,
-   "end": 141.1
+   "start": 118.625,
+   "end": 119.347
   },
   "first": {
    "word": "first",
@@ -1954,8 +1954,8 @@ window.CWEN_HW = {
    "tip": "ir은 “어르”.",
    "skill": "HW:g2",
    "label": "Grade 2 · first",
-   "start": 141.5,
-   "end": 142.179
+   "start": 119.597,
+   "end": 120.276
   },
   "five": {
    "word": "five",
@@ -1968,8 +1968,8 @@ window.CWEN_HW = {
    "tip": "i_e는 “아이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · five",
-   "start": 142.579,
-   "end": 143.198
+   "start": 120.526,
+   "end": 121.145
   },
   "found": {
    "word": "found",
@@ -1983,8 +1983,8 @@ window.CWEN_HW = {
    "tip": "ou는 “아우”.",
    "skill": "HW:g2",
    "label": "Grade 2 · found",
-   "start": 143.598,
-   "end": 144.21
+   "start": 121.395,
+   "end": 122.007
   },
   "gave": {
    "word": "gave",
@@ -1997,8 +1997,8 @@ window.CWEN_HW = {
    "tip": "a_e는 “에이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · gave",
-   "start": 144.61,
-   "end": 145.225
+   "start": 122.257,
+   "end": 122.872
   },
   "goes": {
    "word": "goes",
@@ -2011,8 +2011,8 @@ window.CWEN_HW = {
    "tip": "o는 “오우”, es는 “즈”.",
    "skill": "HW:g2",
    "label": "Grade 2 · goes",
-   "start": 145.625,
-   "end": 146.243
+   "start": 123.122,
+   "end": 123.74
   },
   "green": {
    "word": "green",
@@ -2025,8 +2025,8 @@ window.CWEN_HW = {
    "tip": "ee는 “이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · green",
-   "start": 146.643,
-   "end": 147.255
+   "start": 123.99,
+   "end": 124.602
   },
   "its": {
    "word": "its",
@@ -2036,8 +2036,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · its",
-   "start": 147.655,
-   "end": 148.223
+   "start": 124.852,
+   "end": 125.42
   },
   "made": {
    "word": "made",
@@ -2050,8 +2050,8 @@ window.CWEN_HW = {
    "tip": "a_e는 “에이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · made",
-   "start": 148.623,
-   "end": 149.203
+   "start": 125.67,
+   "end": 126.25
   },
   "many": {
    "word": "many",
@@ -2064,8 +2064,8 @@ window.CWEN_HW = {
    "tip": "a는 “에”, y는 “이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · many",
-   "start": 149.603,
-   "end": 150.143
+   "start": 126.5,
+   "end": 127.04
   },
   "off": {
    "word": "off",
@@ -2075,8 +2075,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · off",
-   "start": 150.543,
-   "end": 151.098
+   "start": 127.289,
+   "end": 127.844
   },
   "or": {
    "word": "or",
@@ -2088,8 +2088,8 @@ window.CWEN_HW = {
    "tip": "or은 “오르”.",
    "skill": "HW:g2",
    "label": "Grade 2 · or",
-   "start": 151.498,
-   "end": 152.01
+   "start": 128.094,
+   "end": 128.606
   },
   "pull": {
    "word": "pull",
@@ -2101,8 +2101,8 @@ window.CWEN_HW = {
    "tip": "u는 “우”.",
    "skill": "HW:g2",
    "label": "Grade 2 · pull",
-   "start": 152.41,
-   "end": 152.935
+   "start": 128.856,
+   "end": 129.381
   },
   "read": {
    "word": "read",
@@ -2115,8 +2115,8 @@ window.CWEN_HW = {
    "tip": "ea는 “이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · read",
-   "start": 153.335,
-   "end": 153.941
+   "start": 129.631,
+   "end": 130.237
   },
   "right": {
    "word": "right",
@@ -2130,8 +2130,8 @@ window.CWEN_HW = {
    "tip": "igh는 “아이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · right",
-   "start": 154.341,
-   "end": 154.907
+   "start": 130.487,
+   "end": 131.053
   },
   "sing": {
    "word": "sing",
@@ -2141,8 +2141,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · sing",
-   "start": 155.307,
-   "end": 155.958
+   "start": 131.303,
+   "end": 131.954
   },
   "sit": {
    "word": "sit",
@@ -2152,8 +2152,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · sit",
-   "start": 156.358,
-   "end": 157.172
+   "start": 132.204,
+   "end": 133.018
   },
   "sleep": {
    "word": "sleep",
@@ -2166,8 +2166,8 @@ window.CWEN_HW = {
    "tip": "ee는 “이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · sleep",
-   "start": 157.572,
-   "end": 158.256
+   "start": 133.268,
+   "end": 133.952
   },
   "tell": {
    "word": "tell",
@@ -2177,8 +2177,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · tell",
-   "start": 158.656,
-   "end": 159.284
+   "start": 134.202,
+   "end": 134.83
   },
   "their": {
    "word": "their",
@@ -2192,8 +2192,8 @@ window.CWEN_HW = {
    "tip": "ei는 “에어”.",
    "skill": "HW:g2",
    "label": "Grade 2 · their",
-   "start": 159.684,
-   "end": 160.278
+   "start": 135.08,
+   "end": 135.674
   },
   "these": {
    "word": "these",
@@ -2206,8 +2206,8 @@ window.CWEN_HW = {
    "tip": "e_e는 “이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · these",
-   "start": 160.678,
-   "end": 161.37
+   "start": 135.924,
+   "end": 136.616
   },
   "those": {
    "word": "those",
@@ -2220,8 +2220,8 @@ window.CWEN_HW = {
    "tip": "o_e는 “오우”.",
    "skill": "HW:g2",
    "label": "Grade 2 · those",
-   "start": 161.77,
-   "end": 162.429
+   "start": 136.866,
+   "end": 137.525
   },
   "upon": {
    "word": "upon",
@@ -2231,8 +2231,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · upon",
-   "start": 162.829,
-   "end": 163.473
+   "start": 137.775,
+   "end": 138.419
   },
   "us": {
    "word": "us",
@@ -2242,8 +2242,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · us",
-   "start": 163.873,
-   "end": 164.581
+   "start": 138.669,
+   "end": 139.377
   },
   "use": {
    "word": "use",
@@ -2256,8 +2256,8 @@ window.CWEN_HW = {
    "tip": "u_e는 “유”.",
    "skill": "HW:g2",
    "label": "Grade 2 · use",
-   "start": 164.981,
-   "end": 165.642
+   "start": 139.627,
+   "end": 140.288
   },
   "very": {
    "word": "very",
@@ -2267,8 +2267,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · very",
-   "start": 166.042,
-   "end": 166.651
+   "start": 140.538,
+   "end": 141.147
   },
   "wash": {
    "word": "wash",
@@ -2278,8 +2278,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · wash",
-   "start": 167.051,
-   "end": 167.684
+   "start": 141.397,
+   "end": 142.03
   },
   "which": {
    "word": "which",
@@ -2292,8 +2292,8 @@ window.CWEN_HW = {
    "tip": "wh는 “우”.",
    "skill": "HW:g2",
    "label": "Grade 2 · which",
-   "start": 168.084,
-   "end": 168.611
+   "start": 142.28,
+   "end": 142.807
   },
   "why": {
    "word": "why",
@@ -2306,8 +2306,8 @@ window.CWEN_HW = {
    "tip": "wh는 “와이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · why",
-   "start": 169.011,
-   "end": 169.575
+   "start": 143.057,
+   "end": 143.621
   },
   "wish": {
    "word": "wish",
@@ -2317,8 +2317,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g2",
    "label": "Grade 2 · wish",
-   "start": 169.975,
-   "end": 170.469
+   "start": 143.871,
+   "end": 144.365
   },
   "work": {
    "word": "work",
@@ -2331,8 +2331,8 @@ window.CWEN_HW = {
    "tip": "or은 “워르”.",
    "skill": "HW:g2",
    "label": "Grade 2 · work",
-   "start": 170.869,
-   "end": 171.372
+   "start": 144.615,
+   "end": 145.118
   },
   "would": {
    "word": "would",
@@ -2346,8 +2346,8 @@ window.CWEN_HW = {
    "tip": "ou는 “우”, l은 소리 없음.",
    "skill": "HW:g2",
    "label": "Grade 2 · would",
-   "start": 171.772,
-   "end": 172.246
+   "start": 145.368,
+   "end": 145.842
   },
   "write": {
    "word": "write",
@@ -2361,8 +2361,8 @@ window.CWEN_HW = {
    "tip": "w는 소리 없음, i_e는 “아이”.",
    "skill": "HW:g2",
    "label": "Grade 2 · write",
-   "start": 172.646,
-   "end": 173.219
+   "start": 146.092,
+   "end": 146.665
   },
   "your": {
    "word": "your",
@@ -2376,8 +2376,8 @@ window.CWEN_HW = {
    "tip": "our은 “오르”.",
    "skill": "HW:g2",
    "label": "Grade 2 · your",
-   "start": 173.619,
-   "end": 174.196
+   "start": 146.915,
+   "end": 147.492
   },
   "about": {
    "word": "about",
@@ -2391,8 +2391,8 @@ window.CWEN_HW = {
    "tip": "ou는 “아우”.",
    "skill": "HW:g3",
    "label": "Grade 3 · about",
-   "start": 174.596,
-   "end": 175.287
+   "start": 147.742,
+   "end": 148.433
   },
   "better": {
    "word": "better",
@@ -2402,8 +2402,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · better",
-   "start": 175.687,
-   "end": 176.211
+   "start": 148.683,
+   "end": 149.207
   },
   "bring": {
    "word": "bring",
@@ -2413,8 +2413,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · bring",
-   "start": 176.611,
-   "end": 177.098
+   "start": 149.457,
+   "end": 149.944
   },
   "carry": {
    "word": "carry",
@@ -2427,8 +2427,8 @@ window.CWEN_HW = {
    "tip": "a는 “애”, y는 “이”.",
    "skill": "HW:g3",
    "label": "Grade 3 · carry",
-   "start": 177.498,
-   "end": 178.138
+   "start": 150.194,
+   "end": 150.834
   },
   "clean": {
    "word": "clean",
@@ -2441,8 +2441,8 @@ window.CWEN_HW = {
    "tip": "ea는 “이”.",
    "skill": "HW:g3",
    "label": "Grade 3 · clean",
-   "start": 178.538,
-   "end": 179.153
+   "start": 151.084,
+   "end": 151.699
   },
   "cut": {
    "word": "cut",
@@ -2452,8 +2452,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · cut",
-   "start": 179.553,
-   "end": 180.264
+   "start": 151.949,
+   "end": 152.66
   },
   "done": {
    "word": "done",
@@ -2466,8 +2466,8 @@ window.CWEN_HW = {
    "tip": "o는 “어”, 끝 e는 소리 없음.",
    "skill": "HW:g3",
    "label": "Grade 3 · done",
-   "start": 180.664,
-   "end": 181.121
+   "start": 152.91,
+   "end": 153.367
   },
   "draw": {
    "word": "draw",
@@ -2480,8 +2480,8 @@ window.CWEN_HW = {
    "tip": "aw는 “어”.",
    "skill": "HW:g3",
    "label": "Grade 3 · draw",
-   "start": 181.521,
-   "end": 182.018
+   "start": 153.617,
+   "end": 154.114
   },
   "drink": {
    "word": "drink",
@@ -2491,8 +2491,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · drink",
-   "start": 182.418,
-   "end": 183.075
+   "start": 154.364,
+   "end": 155.021
   },
   "eight": {
    "word": "eight",
@@ -2507,8 +2507,8 @@ window.CWEN_HW = {
    "tip": "eigh는 “에이”.",
    "skill": "HW:g3",
    "label": "Grade 3 · eight",
-   "start": 183.475,
-   "end": 184.103
+   "start": 155.271,
+   "end": 155.899
   },
   "fall": {
    "word": "fall",
@@ -2520,8 +2520,8 @@ window.CWEN_HW = {
    "tip": "a는 “올”.",
    "skill": "HW:g3",
    "label": "Grade 3 · fall",
-   "start": 184.503,
-   "end": 184.948
+   "start": 156.149,
+   "end": 156.594
   },
   "far": {
    "word": "far",
@@ -2533,8 +2533,8 @@ window.CWEN_HW = {
    "tip": "ar은 “아르”.",
    "skill": "HW:g3",
    "label": "Grade 3 · far",
-   "start": 185.348,
-   "end": 185.818
+   "start": 156.844,
+   "end": 157.314
   },
   "full": {
    "word": "full",
@@ -2546,8 +2546,8 @@ window.CWEN_HW = {
    "tip": "u는 “우”.",
    "skill": "HW:g3",
    "label": "Grade 3 · full",
-   "start": 186.218,
-   "end": 186.588
+   "start": 157.564,
+   "end": 157.934
   },
   "got": {
    "word": "got",
@@ -2557,8 +2557,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · got",
-   "start": 186.988,
-   "end": 187.719
+   "start": 158.184,
+   "end": 158.915
   },
   "grow": {
    "word": "grow",
@@ -2571,8 +2571,8 @@ window.CWEN_HW = {
    "tip": "ow는 “오우”.",
    "skill": "HW:g3",
    "label": "Grade 3 · grow",
-   "start": 188.119,
-   "end": 188.758
+   "start": 159.165,
+   "end": 159.804
   },
   "hold": {
    "word": "hold",
@@ -2584,8 +2584,8 @@ window.CWEN_HW = {
    "tip": "o는 “오우”.",
    "skill": "HW:g3",
    "label": "Grade 3 · hold",
-   "start": 189.158,
-   "end": 189.95
+   "start": 160.054,
+   "end": 160.846
   },
   "hot": {
    "word": "hot",
@@ -2595,8 +2595,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · hot",
-   "start": 190.35,
-   "end": 191.108
+   "start": 161.096,
+   "end": 161.854
   },
   "hurt": {
    "word": "hurt",
@@ -2609,8 +2609,8 @@ window.CWEN_HW = {
    "tip": "ur은 “어르”.",
    "skill": "HW:g3",
    "label": "Grade 3 · hurt",
-   "start": 191.508,
-   "end": 192.192
+   "start": 162.104,
+   "end": 162.788
   },
   "if": {
    "word": "if",
@@ -2620,8 +2620,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · if",
-   "start": 192.592,
-   "end": 193.176
+   "start": 163.038,
+   "end": 163.622
   },
   "keep": {
    "word": "keep",
@@ -2634,8 +2634,8 @@ window.CWEN_HW = {
    "tip": "ee는 “이”.",
    "skill": "HW:g3",
    "label": "Grade 3 · keep",
-   "start": 193.576,
-   "end": 194.122
+   "start": 163.872,
+   "end": 164.418
   },
   "kind": {
    "word": "kind",
@@ -2647,8 +2647,8 @@ window.CWEN_HW = {
    "tip": "i는 “아이”.",
    "skill": "HW:g3",
    "label": "Grade 3 · kind",
-   "start": 194.522,
-   "end": 195.395
+   "start": 164.667,
+   "end": 165.54
   },
   "laugh": {
    "word": "laugh",
@@ -2663,8 +2663,8 @@ window.CWEN_HW = {
    "tip": "au는 “애”, gh는 “프”.",
    "skill": "HW:g3",
    "label": "Grade 3 · laugh",
-   "start": 195.795,
-   "end": 196.556
+   "start": 165.79,
+   "end": 166.551
   },
   "light": {
    "word": "light",
@@ -2678,8 +2678,8 @@ window.CWEN_HW = {
    "tip": "igh는 “아이”.",
    "skill": "HW:g3",
    "label": "Grade 3 · light",
-   "start": 196.956,
-   "end": 197.684
+   "start": 166.801,
+   "end": 167.529
   },
   "long": {
    "word": "long",
@@ -2689,8 +2689,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · long",
-   "start": 198.084,
-   "end": 198.77
+   "start": 167.779,
+   "end": 168.465
   },
   "much": {
    "word": "much",
@@ -2700,8 +2700,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · much",
-   "start": 199.17,
-   "end": 199.86
+   "start": 168.715,
+   "end": 169.405
   },
   "myself": {
    "word": "myself",
@@ -2713,8 +2713,8 @@ window.CWEN_HW = {
    "tip": "y는 “아이”.",
    "skill": "HW:g3",
    "label": "Grade 3 · myself",
-   "start": 200.26,
-   "end": 201.157
+   "start": 169.655,
+   "end": 170.552
   },
   "never": {
    "word": "never",
@@ -2724,8 +2724,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · never",
-   "start": 201.557,
-   "end": 202.242
+   "start": 170.802,
+   "end": 171.487
   },
   "only": {
    "word": "only",
@@ -2737,8 +2737,8 @@ window.CWEN_HW = {
    "tip": "y는 “이”.",
    "skill": "HW:g3",
    "label": "Grade 3 · only",
-   "start": 202.642,
-   "end": 203.282
+   "start": 171.737,
+   "end": 172.377
   },
   "own": {
    "word": "own",
@@ -2751,8 +2751,8 @@ window.CWEN_HW = {
    "tip": "ow는 “오우”.",
    "skill": "HW:g3",
    "label": "Grade 3 · own",
-   "start": 203.682,
-   "end": 204.268
+   "start": 172.627,
+   "end": 173.213
   },
   "pick": {
    "word": "pick",
@@ -2762,8 +2762,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · pick",
-   "start": 204.668,
-   "end": 205.232
+   "start": 173.463,
+   "end": 174.027
   },
   "seven": {
    "word": "seven",
@@ -2773,8 +2773,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · seven",
-   "start": 205.632,
-   "end": 206.316
+   "start": 174.277,
+   "end": 174.961
   },
   "shall": {
    "word": "shall",
@@ -2786,8 +2786,8 @@ window.CWEN_HW = {
    "tip": "a는 “올”.",
    "skill": "HW:g3",
    "label": "Grade 3 · shall",
-   "start": 206.716,
-   "end": 207.436
+   "start": 175.211,
+   "end": 175.931
   },
   "show": {
    "word": "show",
@@ -2800,8 +2800,8 @@ window.CWEN_HW = {
    "tip": "ow는 “오우”.",
    "skill": "HW:g3",
    "label": "Grade 3 · show",
-   "start": 207.836,
-   "end": 208.497
+   "start": 176.181,
+   "end": 176.842
   },
   "six": {
    "word": "six",
@@ -2811,8 +2811,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · six",
-   "start": 208.897,
-   "end": 209.684
+   "start": 177.092,
+   "end": 177.879
   },
   "small": {
    "word": "small",
@@ -2824,8 +2824,8 @@ window.CWEN_HW = {
    "tip": "a는 “올”.",
    "skill": "HW:g3",
    "label": "Grade 3 · small",
-   "start": 210.084,
-   "end": 210.818
+   "start": 178.129,
+   "end": 178.863
   },
   "start": {
    "word": "start",
@@ -2838,8 +2838,8 @@ window.CWEN_HW = {
    "tip": "ar은 “아르”.",
    "skill": "HW:g3",
    "label": "Grade 3 · start",
-   "start": 211.218,
-   "end": 212.08
+   "start": 179.113,
+   "end": 179.975
   },
   "ten": {
    "word": "ten",
@@ -2849,8 +2849,8 @@ window.CWEN_HW = {
    "tip": "글자 소리대로 차근차근 읽어요.",
    "skill": "HW:g3",
    "label": "Grade 3 · ten",
-   "start": 212.48,
-   "end": 213.018
+   "start": 180.225,
+   "end": 180.763
   },
   "today": {
    "word": "today",
@@ -2863,8 +2863,8 @@ window.CWEN_HW = {
    "tip": "o는 “우”, ay는 “에이”.",
    "skill": "HW:g3",
    "label": "Grade 3 · today",
-   "start": 213.418,
-   "end": 213.993
+   "start": 181.013,
+   "end": 181.588
   },
   "together": {
    "word": "together",
@@ -2879,8 +2879,8 @@ window.CWEN_HW = {
    "tip": "to는 “투”, 가운데 e는 약하게.",
    "skill": "HW:g3",
    "label": "Grade 3 · together",
-   "start": 214.393,
-   "end": 215.093
+   "start": 181.838,
+   "end": 182.538
   },
   "try": {
    "word": "try",
@@ -2892,8 +2892,8 @@ window.CWEN_HW = {
    "tip": "y는 “아이”.",
    "skill": "HW:g3",
    "label": "Grade 3 · try",
-   "start": 215.493,
-   "end": 216.266
+   "start": 182.788,
+   "end": 183.561
   },
   "warm": {
    "word": "warm",
@@ -2906,8 +2906,8 @@ window.CWEN_HW = {
    "tip": "ar은 “워르”.",
    "skill": "HW:g3",
    "label": "Grade 3 · warm",
-   "start": 216.666,
-   "end": 217.145
+   "start": 183.811,
+   "end": 184.29
   }
  },
  "order": [

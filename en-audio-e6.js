@@ -7,7 +7,7 @@ window.CWEN_E6 = {
  "voice": "Aoede",
  "sampleRate": 22050,
  "bitrateKbps": 32,
- "duration": 167.512,
+ "duration": 145.359,
  "roundSize": 10,
  "gpcRoundSize": 10,
  "sentRoundSize": 10,
@@ -350,8 +350,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 1.034,
-   "end": 1.592
+   "start": 0.884,
+   "end": 1.442
   },
   "feet": {
    "ko": "발들",
@@ -362,8 +362,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 1.992,
-   "end": 2.682
+   "start": 1.692,
+   "end": 2.382
   },
   "green": {
    "ko": "초록색",
@@ -374,8 +374,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 3.082,
-   "end": 3.699
+   "start": 2.632,
+   "end": 3.249
   },
   "sleep": {
    "ko": "잠자다",
@@ -386,8 +386,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 4.099,
-   "end": 4.794
+   "start": 3.499,
+   "end": 4.194
   },
   "sheep": {
    "ko": "양",
@@ -399,8 +399,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 5.194,
-   "end": 5.823
+   "start": 4.444,
+   "end": 5.073
   },
   "leaf": {
    "ko": "나뭇잎",
@@ -412,8 +412,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 6.223,
-   "end": 6.86
+   "start": 5.323,
+   "end": 5.96
   },
   "tea": {
    "ko": "차",
@@ -425,8 +425,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 7.26,
-   "end": 7.786
+   "start": 6.21,
+   "end": 6.736
   },
   "sea": {
    "ko": "바다",
@@ -437,8 +437,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 8.186,
-   "end": 8.816
+   "start": 6.986,
+   "end": 7.616
   },
   "read": {
    "ko": "읽다",
@@ -449,8 +449,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 9.216,
-   "end": 9.804
+   "start": 7.866,
+   "end": 8.454
   },
   "eat": {
    "ko": "먹다",
@@ -461,8 +461,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 10.204,
-   "end": 10.731
+   "start": 8.704,
+   "end": 9.231
   },
   "seat": {
    "ko": "자리",
@@ -473,8 +473,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 11.131,
-   "end": 11.742
+   "start": 9.481,
+   "end": 10.092
   },
   "rain": {
    "ko": "비",
@@ -485,8 +485,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 12.142,
-   "end": 12.723
+   "start": 10.342,
+   "end": 10.923
   },
   "train": {
    "ko": "기차",
@@ -498,8 +498,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 13.123,
-   "end": 13.722
+   "start": 11.173,
+   "end": 11.772
   },
   "tail": {
    "ko": "꼬리",
@@ -511,8 +511,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 14.122,
-   "end": 14.666
+   "start": 12.022,
+   "end": 12.566
   },
   "nail": {
    "ko": "못",
@@ -523,8 +523,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 15.066,
-   "end": 15.636
+   "start": 12.816,
+   "end": 13.386
   },
   "play": {
    "ko": "놀다",
@@ -535,8 +535,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 16.036,
-   "end": 16.558
+   "start": 13.636,
+   "end": 14.158
   },
   "day": {
    "ko": "날",
@@ -547,8 +547,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 16.958,
-   "end": 17.474
+   "start": 14.408,
+   "end": 14.924
   },
   "tray": {
    "ko": "쟁반",
@@ -559,8 +559,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 17.874,
-   "end": 18.421
+   "start": 15.174,
+   "end": 15.721
   },
   "way": {
    "ko": "길",
@@ -571,8 +571,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 18.821,
-   "end": 19.291
+   "start": 15.971,
+   "end": 16.441
   },
   "boat": {
    "ko": "배",
@@ -584,8 +584,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 19.691,
-   "end": 20.23
+   "start": 16.691,
+   "end": 17.23
   },
   "coat": {
    "ko": "외투",
@@ -597,8 +597,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 20.63,
-   "end": 21.181
+   "start": 17.48,
+   "end": 18.031
   },
   "road": {
    "ko": "길",
@@ -610,8 +610,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 21.581,
-   "end": 22.132
+   "start": 18.28,
+   "end": 18.832
   },
   "goat": {
    "ko": "염소",
@@ -623,8 +623,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 22.532,
-   "end": 23.102
+   "start": 19.081,
+   "end": 19.651
   },
   "snow": {
    "ko": "눈",
@@ -636,8 +636,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 23.502,
-   "end": 24.14
+   "start": 19.901,
+   "end": 20.539
   },
   "bowl": {
    "ko": "그릇",
@@ -649,8 +649,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 24.54,
-   "end": 25.044
+   "start": 20.789,
+   "end": 21.293
   },
   "show": {
    "ko": "보여주다",
@@ -661,8 +661,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 25.444,
-   "end": 26.028
+   "start": 21.543,
+   "end": 22.127
   },
   "slow": {
    "ko": "느린",
@@ -673,8 +673,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 26.428,
-   "end": 27.095
+   "start": 22.377,
+   "end": 23.044
   },
   "moon": {
    "ko": "달",
@@ -686,8 +686,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 27.495,
-   "end": 28.122
+   "start": 23.294,
+   "end": 23.921
   },
   "spoon": {
    "ko": "숟가락",
@@ -699,8 +699,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 28.522,
-   "end": 29.246
+   "start": 24.171,
+   "end": 24.895
   },
   "food": {
    "ko": "음식",
@@ -711,8 +711,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 29.646,
-   "end": 30.25
+   "start": 25.145,
+   "end": 25.749
   },
   "room": {
    "ko": "방",
@@ -723,8 +723,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 30.65,
-   "end": 31.214
+   "start": 25.999,
+   "end": 26.563
   },
   "book": {
    "ko": "책",
@@ -736,8 +736,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 31.614,
-   "end": 32.178
+   "start": 26.813,
+   "end": 27.377
   },
   "foot": {
    "ko": "발",
@@ -749,8 +749,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 32.578,
-   "end": 33.186
+   "start": 27.627,
+   "end": 28.235
   },
   "look": {
    "ko": "보다",
@@ -761,8 +761,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 33.586,
-   "end": 34.178
+   "start": 28.485,
+   "end": 29.077
   },
   "cloud": {
    "ko": "구름",
@@ -773,8 +773,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 34.578,
-   "end": 35.161
+   "start": 29.327,
+   "end": 29.91
   },
   "house": {
    "ko": "집",
@@ -786,8 +786,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 35.561,
-   "end": 36.158
+   "start": 30.16,
+   "end": 30.757
   },
   "mouse": {
    "ko": "생쥐",
@@ -799,8 +799,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 36.558,
-   "end": 37.332
+   "start": 31.007,
+   "end": 31.781
   },
   "out": {
    "ko": "밖으로",
@@ -811,8 +811,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 37.732,
-   "end": 38.353
+   "start": 32.031,
+   "end": 32.652
   },
   "loud": {
    "ko": "시끄러운",
@@ -823,8 +823,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 38.753,
-   "end": 39.509
+   "start": 32.902,
+   "end": 33.658
   },
   "cow": {
    "ko": "소",
@@ -836,8 +836,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 39.909,
-   "end": 40.555
+   "start": 33.908,
+   "end": 34.554
   },
   "how": {
    "ko": "어떻게",
@@ -848,8 +848,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 40.955,
-   "end": 41.57
+   "start": 34.804,
+   "end": 35.419
   },
   "now": {
    "ko": "지금",
@@ -860,8 +860,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 41.97,
-   "end": 42.66
+   "start": 35.669,
+   "end": 36.359
   },
   "down": {
    "ko": "아래로",
@@ -872,8 +872,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 43.06,
-   "end": 43.756
+   "start": 36.609,
+   "end": 37.305
   },
   "coin": {
    "ko": "동전",
@@ -885,8 +885,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 44.156,
-   "end": 44.81
+   "start": 37.555,
+   "end": 38.209
   },
   "oil": {
    "ko": "기름",
@@ -897,8 +897,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 45.21,
-   "end": 45.785
+   "start": 38.459,
+   "end": 39.034
   },
   "soil": {
    "ko": "흙",
@@ -909,8 +909,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 46.185,
-   "end": 46.951
+   "start": 39.284,
+   "end": 40.05
   },
   "boy": {
    "ko": "남자아이",
@@ -922,8 +922,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 47.351,
-   "end": 47.905
+   "start": 40.3,
+   "end": 40.854
   },
   "toy": {
    "ko": "장난감",
@@ -934,8 +934,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 48.305,
-   "end": 49.135
+   "start": 41.104,
+   "end": 41.934
   },
   "joy": {
    "ko": "기쁨",
@@ -946,8 +946,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 49.535,
-   "end": 50.186
+   "start": 42.184,
+   "end": 42.835
   },
   "haul": {
    "ko": "끌어 나르다",
@@ -958,8 +958,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 50.586,
-   "end": 51.232
+   "start": 43.085,
+   "end": 43.731
   },
   "sauce": {
    "ko": "소스",
@@ -970,8 +970,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 51.632,
-   "end": 52.439
+   "start": 43.981,
+   "end": 44.788
   },
   "saw": {
    "ko": "톱",
@@ -982,8 +982,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 52.839,
-   "end": 53.544
+   "start": 45.038,
+   "end": 45.743
   },
   "paw": {
    "ko": "동물의 발바닥",
@@ -995,8 +995,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 53.944,
-   "end": 54.507
+   "start": 45.993,
+   "end": 46.556
   },
   "draw": {
    "ko": "그리다",
@@ -1007,8 +1007,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 54.907,
-   "end": 55.555
+   "start": 46.806,
+   "end": 47.454
   },
   "straw": {
    "ko": "빨대",
@@ -1020,8 +1020,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "a",
-   "start": 55.955,
-   "end": 56.713
+   "start": 47.704,
+   "end": 48.462
   },
   "new": {
    "ko": "새로운",
@@ -1032,8 +1032,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 57.113,
-   "end": 57.74
+   "start": 48.712,
+   "end": 49.339
   },
   "few": {
    "ko": "몇 개의",
@@ -1044,8 +1044,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "e",
-   "start": 58.14,
-   "end": 58.848
+   "start": 49.589,
+   "end": 50.297
   },
   "blue": {
    "ko": "파란색",
@@ -1056,8 +1056,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "u",
-   "start": 59.248,
-   "end": 59.889
+   "start": 50.547,
+   "end": 51.188
   },
   "glue": {
    "ko": "풀",
@@ -1068,8 +1068,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "u",
-   "start": 60.289,
-   "end": 61.058
+   "start": 51.438,
+   "end": 52.207
   },
   "fruit": {
    "ko": "과일",
@@ -1080,8 +1080,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "u",
-   "start": 61.458,
-   "end": 62.146
+   "start": 52.457,
+   "end": 53.145
   },
   "true": {
    "ko": "참인",
@@ -1092,8 +1092,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "u",
-   "start": 62.546,
-   "end": 63.212
+   "start": 53.395,
+   "end": 54.061
   },
   "night": {
    "ko": "밤",
@@ -1104,8 +1104,8 @@ window.CWEN_E6 = {
    "patternLen": 3,
    "pk": "team",
    "vowel": "i",
-   "start": 63.612,
-   "end": 64.263
+   "start": 54.311,
+   "end": 54.962
   },
   "light": {
    "ko": "빛",
@@ -1117,8 +1117,8 @@ window.CWEN_E6 = {
    "patternLen": 3,
    "pk": "team",
    "vowel": "i",
-   "start": 64.663,
-   "end": 65.418
+   "start": 55.212,
+   "end": 55.967
   },
   "right": {
    "ko": "오른쪽",
@@ -1129,8 +1129,8 @@ window.CWEN_E6 = {
    "patternLen": 3,
    "pk": "team",
    "vowel": "i",
-   "start": 65.818,
-   "end": 66.468
+   "start": 56.217,
+   "end": 56.867
   },
   "high": {
    "ko": "높은",
@@ -1141,8 +1141,8 @@ window.CWEN_E6 = {
    "patternLen": 3,
    "pk": "team",
    "vowel": "i",
-   "start": 66.868,
-   "end": 67.511
+   "start": 57.117,
+   "end": 57.76
   },
   "knee": {
    "ko": "무릎",
@@ -1154,8 +1154,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "silent",
    "vowel": "k",
-   "start": 67.911,
-   "end": 68.493
+   "start": 58.01,
+   "end": 58.592
   },
   "knife": {
    "ko": "칼",
@@ -1167,8 +1167,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "silent",
    "vowel": "k",
-   "start": 68.893,
-   "end": 69.573
+   "start": 58.841,
+   "end": 59.521
   },
   "knot": {
    "ko": "매듭",
@@ -1180,8 +1180,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "silent",
    "vowel": "k",
-   "start": 69.973,
-   "end": 70.595
+   "start": 59.771,
+   "end": 60.393
   },
   "write": {
    "ko": "쓰다",
@@ -1192,8 +1192,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "silent",
    "vowel": "w",
-   "start": 70.995,
-   "end": 71.601
+   "start": 60.643,
+   "end": 61.249
   },
   "wrap": {
    "ko": "싸다",
@@ -1204,8 +1204,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "silent",
    "vowel": "w",
-   "start": 72.001,
-   "end": 72.638
+   "start": 61.499,
+   "end": 62.136
   },
   "lamb": {
    "ko": "새끼 양",
@@ -1217,8 +1217,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "silent",
    "vowel": "m",
-   "start": 73.038,
-   "end": 73.695
+   "start": 62.386,
+   "end": 63.043
   },
   "comb": {
    "ko": "빗",
@@ -1230,8 +1230,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "silent",
    "vowel": "m",
-   "start": 74.095,
-   "end": 74.705
+   "start": 63.293,
+   "end": 63.903
   },
   "thumb": {
    "ko": "엄지손가락",
@@ -1242,8 +1242,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "silent",
    "vowel": "m",
-   "start": 75.105,
-   "end": 75.635
+   "start": 64.153,
+   "end": 64.683
   },
   "seed": {
    "ko": "씨앗",
@@ -1254,8 +1254,8 @@ window.CWEN_E6 = {
    "pkey": "ee",
    "pk": "team",
    "vowel": "e",
-   "start": 97.633,
-   "end": 98.486
+   "start": 83.881,
+   "end": 84.734
   },
   "need": {
    "ko": "필요",
@@ -1266,8 +1266,8 @@ window.CWEN_E6 = {
    "pkey": "ee",
    "pk": "team",
    "vowel": "e",
-   "start": 98.886,
-   "end": 99.649
+   "start": 84.984,
+   "end": 85.747
   },
   "keep": {
    "ko": "지키다",
@@ -1278,8 +1278,8 @@ window.CWEN_E6 = {
    "pkey": "ee",
    "pk": "team",
    "vowel": "e",
-   "start": 100.049,
-   "end": 100.836
+   "start": 85.997,
+   "end": 86.784
   },
   "deep": {
    "ko": "깊은",
@@ -1290,8 +1290,8 @@ window.CWEN_E6 = {
    "pkey": "ee",
    "pk": "team",
    "vowel": "e",
-   "start": 101.236,
-   "end": 102.058
+   "start": 87.034,
+   "end": 87.856
   },
   "sweep": {
    "ko": "쓸다",
@@ -1302,8 +1302,8 @@ window.CWEN_E6 = {
    "pkey": "ee",
    "pk": "team",
    "vowel": "e",
-   "start": 102.458,
-   "end": 103.294
+   "start": 88.106,
+   "end": 88.942
   },
   "meat": {
    "ko": "고기",
@@ -1314,8 +1314,8 @@ window.CWEN_E6 = {
    "pkey": "ea",
    "pk": "team",
    "vowel": "e",
-   "start": 103.694,
-   "end": 104.346
+   "start": 89.192,
+   "end": 89.844
   },
   "team": {
    "ko": "팀",
@@ -1326,8 +1326,8 @@ window.CWEN_E6 = {
    "pkey": "ea",
    "pk": "team",
    "vowel": "e",
-   "start": 104.746,
-   "end": 105.474
+   "start": 90.094,
+   "end": 90.822
   },
   "dream": {
    "ko": "꿈",
@@ -1338,8 +1338,8 @@ window.CWEN_E6 = {
    "pkey": "ea",
    "pk": "team",
    "vowel": "e",
-   "start": 105.874,
-   "end": 106.699
+   "start": 91.072,
+   "end": 91.897
   },
   "cream": {
    "ko": "크림",
@@ -1350,8 +1350,8 @@ window.CWEN_E6 = {
    "pkey": "ea",
    "pk": "team",
    "vowel": "e",
-   "start": 107.099,
-   "end": 107.876
+   "start": 92.147,
+   "end": 92.924
   },
   "heat": {
    "ko": "열기",
@@ -1362,8 +1362,8 @@ window.CWEN_E6 = {
    "pkey": "ea",
    "pk": "team",
    "vowel": "e",
-   "start": 108.276,
-   "end": 108.945
+   "start": 93.174,
+   "end": 93.843
   },
   "main": {
    "ko": "주요한",
@@ -1374,8 +1374,8 @@ window.CWEN_E6 = {
    "pkey": "ai",
    "pk": "team",
    "vowel": "a",
-   "start": 109.345,
-   "end": 110.071
+   "start": 94.093,
+   "end": 94.819
   },
   "pain": {
    "ko": "아픔",
@@ -1386,8 +1386,8 @@ window.CWEN_E6 = {
    "pkey": "ai",
    "pk": "team",
    "vowel": "a",
-   "start": 110.471,
-   "end": 111.184
+   "start": 95.069,
+   "end": 95.782
   },
   "brain": {
    "ko": "뇌",
@@ -1398,8 +1398,8 @@ window.CWEN_E6 = {
    "pkey": "ai",
    "pk": "team",
    "vowel": "a",
-   "start": 111.584,
-   "end": 112.277
+   "start": 96.032,
+   "end": 96.725
   },
   "chain": {
    "ko": "사슬",
@@ -1410,8 +1410,8 @@ window.CWEN_E6 = {
    "pkey": "ai",
    "pk": "team",
    "vowel": "a",
-   "start": 112.677,
-   "end": 113.441
+   "start": 96.975,
+   "end": 97.739
   },
   "sail": {
    "ko": "돛",
@@ -1422,8 +1422,8 @@ window.CWEN_E6 = {
    "pkey": "ai",
    "pk": "team",
    "vowel": "a",
-   "start": 113.841,
-   "end": 114.592
+   "start": 97.989,
+   "end": 98.74
   },
   "may": {
    "ko": "~할 수 있다",
@@ -1434,8 +1434,8 @@ window.CWEN_E6 = {
    "pkey": "ay",
    "pk": "team",
    "vowel": "a",
-   "start": 114.992,
-   "end": 115.704
+   "start": 98.99,
+   "end": 99.702
   },
   "hay": {
    "ko": "건초",
@@ -1446,8 +1446,8 @@ window.CWEN_E6 = {
    "pkey": "ay",
    "pk": "team",
    "vowel": "a",
-   "start": 116.104,
-   "end": 116.78
+   "start": 99.952,
+   "end": 100.628
   },
   "stay": {
    "ko": "머물다",
@@ -1458,8 +1458,8 @@ window.CWEN_E6 = {
    "pkey": "ay",
    "pk": "team",
    "vowel": "a",
-   "start": 117.18,
-   "end": 118.007
+   "start": 100.878,
+   "end": 101.705
   },
   "toad": {
    "ko": "두꺼비",
@@ -1470,8 +1470,8 @@ window.CWEN_E6 = {
    "pkey": "oa",
    "pk": "team",
    "vowel": "o",
-   "start": 118.407,
-   "end": 119.089
+   "start": 101.955,
+   "end": 102.637
   },
   "toast": {
    "ko": "토스트",
@@ -1482,8 +1482,8 @@ window.CWEN_E6 = {
    "pkey": "oa",
    "pk": "team",
    "vowel": "o",
-   "start": 119.489,
-   "end": 120.233
+   "start": 102.886,
+   "end": 103.631
   },
   "roast": {
    "ko": "굽다",
@@ -1494,8 +1494,8 @@ window.CWEN_E6 = {
    "pkey": "oa",
    "pk": "team",
    "vowel": "o",
-   "start": 120.633,
-   "end": 121.365
+   "start": 103.88,
+   "end": 104.612
   },
   "grow": {
    "ko": "자라다",
@@ -1506,8 +1506,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 121.765,
-   "end": 122.531
+   "start": 104.862,
+   "end": 105.628
   },
   "crow": {
    "ko": "까마귀",
@@ -1518,8 +1518,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 122.931,
-   "end": 123.659
+   "start": 105.878,
+   "end": 106.606
   },
   "blow": {
    "ko": "불다",
@@ -1530,8 +1530,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 124.059,
-   "end": 124.752
+   "start": 106.856,
+   "end": 107.549
   },
   "town": {
    "ko": "마을",
@@ -1542,8 +1542,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 125.152,
-   "end": 125.872
+   "start": 107.799,
+   "end": 108.519
   },
   "brown": {
    "ko": "갈색",
@@ -1554,8 +1554,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 126.272,
-   "end": 127.029
+   "start": 108.769,
+   "end": 109.526
   },
   "crown": {
    "ko": "왕관",
@@ -1566,8 +1566,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 127.429,
-   "end": 128.206
+   "start": 109.776,
+   "end": 110.553
   },
   "soon": {
    "ko": "곧",
@@ -1578,8 +1578,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 128.606,
-   "end": 129.273
+   "start": 110.803,
+   "end": 111.47
   },
   "pool": {
    "ko": "수영장",
@@ -1590,8 +1590,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 129.673,
-   "end": 130.283
+   "start": 111.72,
+   "end": 112.33
   },
   "tool": {
    "ko": "도구",
@@ -1602,8 +1602,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 130.683,
-   "end": 131.337
+   "start": 112.58,
+   "end": 113.234
   },
   "cook": {
    "ko": "요리사",
@@ -1614,8 +1614,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 131.737,
-   "end": 132.794
+   "start": 113.484,
+   "end": 114.541
   },
   "wood": {
    "ko": "나무",
@@ -1626,8 +1626,8 @@ window.CWEN_E6 = {
    "patternLen": 2,
    "pk": "team",
    "vowel": "o",
-   "start": 133.194,
-   "end": 133.843
+   "start": 114.791,
+   "end": 115.44
   },
   "mouth": {
    "ko": "입",
@@ -1638,8 +1638,8 @@ window.CWEN_E6 = {
    "pkey": "ou",
    "pk": "team",
    "vowel": "o",
-   "start": 134.243,
-   "end": 134.968
+   "start": 115.69,
+   "end": 116.415
   },
   "shout": {
    "ko": "외치다",
@@ -1650,8 +1650,8 @@ window.CWEN_E6 = {
    "pkey": "ou",
    "pk": "team",
    "vowel": "o",
-   "start": 135.368,
-   "end": 136.087
+   "start": 116.665,
+   "end": 117.384
   },
   "round": {
    "ko": "둥근",
@@ -1662,8 +1662,8 @@ window.CWEN_E6 = {
    "pkey": "ou",
    "pk": "team",
    "vowel": "o",
-   "start": 136.487,
-   "end": 137.193
+   "start": 117.634,
+   "end": 118.34
   },
   "sound": {
    "ko": "소리",
@@ -1674,8 +1674,8 @@ window.CWEN_E6 = {
    "pkey": "ou",
    "pk": "team",
    "vowel": "o",
-   "start": 137.593,
-   "end": 138.359
+   "start": 118.59,
+   "end": 119.356
   },
   "join": {
    "ko": "합류하다",
@@ -1686,8 +1686,8 @@ window.CWEN_E6 = {
    "pkey": "oi",
    "pk": "team",
    "vowel": "o",
-   "start": 138.759,
-   "end": 139.495
+   "start": 119.606,
+   "end": 120.342
   },
   "fault": {
    "ko": "잘못",
@@ -1698,8 +1698,8 @@ window.CWEN_E6 = {
    "pkey": "au",
    "pk": "team",
    "vowel": "a",
-   "start": 139.895,
-   "end": 140.599
+   "start": 120.592,
+   "end": 121.296
   },
   "jaw": {
    "ko": "턱",
@@ -1710,8 +1710,8 @@ window.CWEN_E6 = {
    "pkey": "aw",
    "pk": "team",
    "vowel": "a",
-   "start": 140.999,
-   "end": 141.638
+   "start": 121.546,
+   "end": 122.185
   },
   "law": {
    "ko": "법",
@@ -1722,8 +1722,8 @@ window.CWEN_E6 = {
    "pkey": "aw",
    "pk": "team",
    "vowel": "a",
-   "start": 142.038,
-   "end": 142.654
+   "start": 122.435,
+   "end": 123.051
   },
   "flew": {
    "ko": "날았다",
@@ -1734,8 +1734,8 @@ window.CWEN_E6 = {
    "pkey": "ew",
    "pk": "team",
    "vowel": "e",
-   "start": 143.054,
-   "end": 143.667
+   "start": 123.301,
+   "end": 123.914
   },
   "blew": {
    "ko": "불었다",
@@ -1746,8 +1746,8 @@ window.CWEN_E6 = {
    "pkey": "ew",
    "pk": "team",
    "vowel": "e",
-   "start": 144.067,
-   "end": 144.634
+   "start": 124.164,
+   "end": 124.731
   },
   "clue": {
    "ko": "단서",
@@ -1758,8 +1758,8 @@ window.CWEN_E6 = {
    "pkey": "ue",
    "pk": "team",
    "vowel": "u",
-   "start": 145.034,
-   "end": 145.622
+   "start": 124.981,
+   "end": 125.569
   },
   "sight": {
    "ko": "시야",
@@ -1770,8 +1770,8 @@ window.CWEN_E6 = {
    "pkey": "igh",
    "pk": "team",
    "vowel": "i",
-   "start": 146.022,
-   "end": 146.707
+   "start": 125.819,
+   "end": 126.504
   },
   "might": {
    "ko": "~할지도 모른다",
@@ -1782,8 +1782,8 @@ window.CWEN_E6 = {
    "pkey": "igh",
    "pk": "team",
    "vowel": "i",
-   "start": 147.107,
-   "end": 147.699
+   "start": 126.754,
+   "end": 127.346
   },
   "fight": {
    "ko": "싸우다",
@@ -1794,8 +1794,8 @@ window.CWEN_E6 = {
    "pkey": "igh",
    "pk": "team",
    "vowel": "i",
-   "start": 148.099,
-   "end": 148.725
+   "start": 127.596,
+   "end": 128.222
   },
   "bright": {
    "ko": "밝은",
@@ -1806,8 +1806,8 @@ window.CWEN_E6 = {
    "pkey": "igh",
    "pk": "team",
    "vowel": "i",
-   "start": 149.125,
-   "end": 149.719
+   "start": 128.472,
+   "end": 129.066
   },
   "know": {
    "ko": "알다",
@@ -1818,8 +1818,8 @@ window.CWEN_E6 = {
    "pkey": "kn",
    "pk": "silent",
    "vowel": "k",
-   "start": 150.119,
-   "end": 150.681
+   "start": 129.316,
+   "end": 129.878
   },
   "knock": {
    "ko": "노크하다",
@@ -1830,8 +1830,8 @@ window.CWEN_E6 = {
    "pkey": "kn",
    "pk": "silent",
    "vowel": "k",
-   "start": 151.081,
-   "end": 151.706
+   "start": 130.128,
+   "end": 130.753
   },
   "wrist": {
    "ko": "손목",
@@ -1842,8 +1842,8 @@ window.CWEN_E6 = {
    "pkey": "wr",
    "pk": "silent",
    "vowel": "w",
-   "start": 152.106,
-   "end": 152.736
+   "start": 131.003,
+   "end": 131.633
   },
   "climb": {
    "ko": "오르다",
@@ -1854,8 +1854,8 @@ window.CWEN_E6 = {
    "pkey": "mb",
    "pk": "silent",
    "vowel": "m",
-   "start": 153.136,
-   "end": 153.764
+   "start": 131.883,
+   "end": 132.511
   }
  },
  "extras": {
@@ -1864,8 +1864,8 @@ window.CWEN_E6 = {
    "ipa": "/ʃɪp/",
    "vowel": "i",
    "vowelIdx": 2,
-   "start": 76.035,
-   "end": 76.72,
+   "start": 64.933,
+   "end": 65.618,
    "extra": true
   },
   "red": {
@@ -1873,8 +1873,8 @@ window.CWEN_E6 = {
    "ipa": "/red/",
    "vowel": "e",
    "vowelIdx": 1,
-   "start": 77.12,
-   "end": 77.706,
+   "start": 65.868,
+   "end": 66.454,
    "extra": true
   },
   "cot": {
@@ -1882,8 +1882,8 @@ window.CWEN_E6 = {
    "ipa": "/kɑt/",
    "vowel": "o",
    "vowelIdx": 1,
-   "start": 78.106,
-   "end": 78.825,
+   "start": 66.704,
+   "end": 67.423,
    "extra": true
   },
   "lock": {
@@ -1891,8 +1891,8 @@ window.CWEN_E6 = {
    "ipa": "/lɑk/",
    "vowel": "o",
    "vowelIdx": 1,
-   "start": 79.225,
-   "end": 79.858,
+   "start": 67.673,
+   "end": 68.306,
    "extra": true
   },
   "not": {
@@ -1900,8 +1900,8 @@ window.CWEN_E6 = {
    "ipa": "/nɑt/",
    "vowel": "o",
    "vowelIdx": 1,
-   "start": 80.258,
-   "end": 80.87,
+   "start": 68.556,
+   "end": 69.168,
    "extra": true
   },
   "lamp": {
@@ -1909,8 +1909,8 @@ window.CWEN_E6 = {
    "ipa": "/læmp/",
    "vowel": "a",
    "vowelIdx": 1,
-   "start": 81.27,
-   "end": 81.806,
+   "start": 69.418,
+   "end": 69.954,
    "extra": true
   }
  },
@@ -4993,8 +4993,8 @@ window.CWEN_E6 = {
    "label": "ee /iː/ · tree",
    "cueStart": 2,
    "cueLen": 2,
-   "start": 1.034,
-   "end": 1.592
+   "start": 0.884,
+   "end": 1.442
   },
   {
    "letter": "ea",
@@ -5010,8 +5010,8 @@ window.CWEN_E6 = {
    "label": "ea /iː/ · leaf",
    "cueStart": 1,
    "cueLen": 2,
-   "start": 6.223,
-   "end": 6.86
+   "start": 5.323,
+   "end": 5.96
   },
   {
    "letter": "ai",
@@ -5027,8 +5027,8 @@ window.CWEN_E6 = {
    "label": "ai /eɪ/ · rain",
    "cueStart": 1,
    "cueLen": 2,
-   "start": 12.142,
-   "end": 12.723
+   "start": 10.342,
+   "end": 10.923
   },
   {
    "letter": "ay",
@@ -5044,8 +5044,8 @@ window.CWEN_E6 = {
    "label": "ay /eɪ/ · play",
    "cueStart": 2,
    "cueLen": 2,
-   "start": 16.036,
-   "end": 16.558
+   "start": 13.636,
+   "end": 14.158
   },
   {
    "letter": "oa",
@@ -5061,8 +5061,8 @@ window.CWEN_E6 = {
    "label": "oa /oʊ/ · boat",
    "cueStart": 1,
    "cueLen": 2,
-   "start": 19.691,
-   "end": 20.23
+   "start": 16.691,
+   "end": 17.23
   },
   {
    "letter": "ow",
@@ -5078,8 +5078,8 @@ window.CWEN_E6 = {
    "label": "ow /aʊ/ · cow",
    "cueStart": 1,
    "cueLen": 2,
-   "start": 39.909,
-   "end": 40.555
+   "start": 33.908,
+   "end": 34.554
   },
   {
    "letter": "oo",
@@ -5095,8 +5095,8 @@ window.CWEN_E6 = {
    "label": "oo /uː/ · moon",
    "cueStart": 1,
    "cueLen": 2,
-   "start": 27.495,
-   "end": 28.122
+   "start": 23.294,
+   "end": 23.921
   },
   {
    "letter": "ou",
@@ -5112,8 +5112,8 @@ window.CWEN_E6 = {
    "label": "ou /aʊ/ · cloud",
    "cueStart": 2,
    "cueLen": 2,
-   "start": 34.578,
-   "end": 35.161
+   "start": 29.327,
+   "end": 29.91
   },
   {
    "letter": "oi",
@@ -5129,8 +5129,8 @@ window.CWEN_E6 = {
    "label": "oi /ɔɪ/ · coin",
    "cueStart": 1,
    "cueLen": 2,
-   "start": 44.156,
-   "end": 44.81
+   "start": 37.555,
+   "end": 38.209
   },
   {
    "letter": "oy",
@@ -5146,8 +5146,8 @@ window.CWEN_E6 = {
    "label": "oy /ɔɪ/ · boy",
    "cueStart": 1,
    "cueLen": 2,
-   "start": 47.351,
-   "end": 47.905
+   "start": 40.3,
+   "end": 40.854
   },
   {
    "letter": "aw",
@@ -5163,8 +5163,8 @@ window.CWEN_E6 = {
    "label": "aw /ɔː/ · saw",
    "cueStart": 1,
    "cueLen": 2,
-   "start": 52.839,
-   "end": 53.544
+   "start": 45.038,
+   "end": 45.743
   },
   {
    "letter": "igh",
@@ -5180,8 +5180,8 @@ window.CWEN_E6 = {
    "label": "igh /aɪ/ · night",
    "cueStart": 1,
    "cueLen": 3,
-   "start": 63.612,
-   "end": 64.263
+   "start": 54.311,
+   "end": 54.962
   },
   {
    "letter": "kn",
@@ -5197,8 +5197,8 @@ window.CWEN_E6 = {
    "label": "kn /n/ · knee",
    "cueStart": 0,
    "cueLen": 2,
-   "start": 67.911,
-   "end": 68.493
+   "start": 58.01,
+   "end": 58.592
   },
   {
    "letter": "wr",
@@ -5214,8 +5214,8 @@ window.CWEN_E6 = {
    "label": "wr /r/ · write",
    "cueStart": 0,
    "cueLen": 2,
-   "start": 70.995,
-   "end": 71.601
+   "start": 60.643,
+   "end": 61.249
   },
   {
    "letter": "mb",
@@ -5231,8 +5231,8 @@ window.CWEN_E6 = {
    "label": "mb /m/ · comb",
    "cueStart": 2,
    "cueLen": 2,
-   "start": 74.095,
-   "end": 74.705
+   "start": 63.293,
+   "end": 63.903
   }
  ],
  "sentences": [
@@ -5250,8 +5250,8 @@ window.CWEN_E6 = {
    "no": 1,
    "skill": "E6:sent",
    "label": "E6 문장 1",
-   "start": 82.206,
-   "end": 83.432
+   "start": 70.204,
+   "end": 71.43
   },
   {
    "id": "e6-2",
@@ -5267,8 +5267,8 @@ window.CWEN_E6 = {
    "no": 2,
    "skill": "E6:sent",
    "label": "E6 문장 2",
-   "start": 83.832,
-   "end": 85.238
+   "start": 71.68,
+   "end": 73.086
   },
   {
    "id": "e6-3",
@@ -5284,8 +5284,8 @@ window.CWEN_E6 = {
    "no": 3,
    "skill": "E6:sent",
    "label": "E6 문장 3",
-   "start": 85.638,
-   "end": 86.922
+   "start": 73.336,
+   "end": 74.62
   },
   {
    "id": "e6-4",
@@ -5301,8 +5301,8 @@ window.CWEN_E6 = {
    "no": 4,
    "skill": "E6:sent",
    "label": "E6 문장 4",
-   "start": 87.322,
-   "end": 88.25
+   "start": 74.87,
+   "end": 75.798
   },
   {
    "id": "e6-5",
@@ -5318,8 +5318,8 @@ window.CWEN_E6 = {
    "no": 5,
    "skill": "E6:sent",
    "label": "E6 문장 5",
-   "start": 88.65,
-   "end": 89.669
+   "start": 76.048,
+   "end": 77.067
   },
   {
    "id": "e6-6",
@@ -5335,8 +5335,8 @@ window.CWEN_E6 = {
    "no": 6,
    "skill": "E6:sent",
    "label": "E6 문장 6",
-   "start": 90.069,
-   "end": 91.445
+   "start": 77.317,
+   "end": 78.693
   },
   {
    "id": "e6-7",
@@ -5352,8 +5352,8 @@ window.CWEN_E6 = {
    "no": 7,
    "skill": "E6:sent",
    "label": "E6 문장 7",
-   "start": 91.845,
-   "end": 92.797
+   "start": 78.943,
+   "end": 79.895
   },
   {
    "id": "e6-8",
@@ -5369,8 +5369,8 @@ window.CWEN_E6 = {
    "no": 8,
    "skill": "E6:sent",
    "label": "E6 문장 8",
-   "start": 93.197,
-   "end": 94.091
+   "start": 80.145,
+   "end": 81.039
   },
   {
    "id": "e6-9",
@@ -5386,8 +5386,8 @@ window.CWEN_E6 = {
    "no": 9,
    "skill": "E6:sent",
    "label": "E6 문장 9",
-   "start": 94.491,
-   "end": 95.556
+   "start": 81.289,
+   "end": 82.354
   },
   {
    "id": "e6-10",
@@ -5403,8 +5403,8 @@ window.CWEN_E6 = {
    "no": 10,
    "skill": "E6:sent",
    "label": "E6 문장 10",
-   "start": 95.956,
-   "end": 96.983
+   "start": 82.604,
+   "end": 83.631
   },
   {
    "id": "e6-11",
@@ -5420,8 +5420,8 @@ window.CWEN_E6 = {
    "no": 11,
    "skill": "E6:sent",
    "label": "E6 문장 11",
-   "start": 154.164,
-   "end": 156.341
+   "start": 132.761,
+   "end": 134.938
   },
   {
    "id": "e6-12",
@@ -5437,8 +5437,8 @@ window.CWEN_E6 = {
    "no": 12,
    "skill": "E6:sent",
    "label": "E6 문장 12",
-   "start": 156.741,
-   "end": 158.669
+   "start": 135.188,
+   "end": 137.116
   },
   {
    "id": "e6-13",
@@ -5454,8 +5454,8 @@ window.CWEN_E6 = {
    "no": 13,
    "skill": "E6:sent",
    "label": "E6 문장 13",
-   "start": 159.069,
-   "end": 161.01
+   "start": 137.366,
+   "end": 139.307
   },
   {
    "id": "e6-14",
@@ -5471,8 +5471,8 @@ window.CWEN_E6 = {
    "no": 14,
    "skill": "E6:sent",
    "label": "E6 문장 14",
-   "start": 161.41,
-   "end": 162.818
+   "start": 139.557,
+   "end": 140.965
   },
   {
    "id": "e6-15",
@@ -5488,8 +5488,8 @@ window.CWEN_E6 = {
    "no": 15,
    "skill": "E6:sent",
    "label": "E6 문장 15",
-   "start": 163.218,
-   "end": 165.129
+   "start": 141.215,
+   "end": 143.126
   },
   {
    "id": "e6-16",
@@ -5505,8 +5505,8 @@ window.CWEN_E6 = {
    "no": 16,
    "skill": "E6:sent",
    "label": "E6 문장 16",
-   "start": 165.529,
-   "end": 167.262
+   "start": 143.376,
+   "end": 145.109
   }
  ],
  "skillLabels": {

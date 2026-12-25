@@ -14,16 +14,9 @@
 <meta name="apple-mobile-web-app-title" content="말랑 낱말 퀴즈">
 <title>말랑 낱말 퀴즈</title>
 <style>
-@font-face{
-  font-family: "Jua";
-  src: url("fonts/Jua-subset.woff2") format("woff2");
-  font-weight: 400; font-style: normal; font-display: swap;
-}
-@font-face{
-  font-family: "Pretendard";
-  src: url("fonts/PretendardVariable.woff2") format("woff2");
-  font-weight: 100 900; font-style: normal; font-display: swap;
-}
+/* 글꼴은 "Jua", "Pretendard" 이름으로만 부르고 파일을 번들하지 않는다.
+   Pickle 미니앱은 이 두 글꼴을 기기에 내장해 제공한다(이름만 쓰면 그 글꼴로 보인다).
+   일반 브라우저에서는 아래 --font-display/--font-body의 시스템 글꼴로 자연스럽게 떨어진다. */
 /* ==========================================================================
    말랑 낱말 퀴즈 — 화면의 모습 (own-look)
 
@@ -3281,7 +3274,8 @@ button.subject-card:active{
     try { return __RAW_LS.getItem(__childRealKey(k, __activeChild)); } catch (e) { return null; }
   }
   function sSet(k, v){
-    __RAW_LS.setItem(__childRealKey(k, __activeChild), String(v));
+    try { __RAW_LS.setItem(__childRealKey(k, __activeChild), String(v)); }
+    catch (e) { return false; }
     __sKeysCache = null;
     return true;
   }
@@ -4541,6 +4535,18 @@ button.subject-card:active{
     return map;
   }
 
+  // 한 낱말의 카드만 O(1)로 읽는다(readCards 와 같은 규칙: 카드 → 없으면 예전 오답 키를 박스 0으로).
+  // 정답 처리마다 1,000개 카드 키를 훑던 O(N) 순회를 없앤다.
+  function readCardOne(id){
+    if (!id || !byId[id]) return null;
+    var c = normalizeCard(readJSON(KEY_CARD + id));
+    if (c) return c;
+    var legacy = false;
+    try { legacy = sKeys().indexOf(KEY_WRONG + id) !== -1; } catch (e) { legacy = false; }
+    if (legacy) return { box: 0, due: 0, wrongCount: 1, okCount: 0, last: 0, manual: false, legacy: true };
+    return null;
+  }
+
   function writeCard(id, card){
     try {
       localStorage.setItem(KEY_CARD + id, JSON.stringify({
@@ -4559,8 +4565,7 @@ button.subject-card:active{
   // 정답이면 박스 +1(최대 5), 오답이면 박스 0(지금 다시). due 는 epoch ms.
   function recordAnswer(q, ok){
     var now = Date.now();
-    var map = readCards();
-    var cur = map[q.id] || { box: 0, due: 0, wrongCount: 0, okCount: 0, last: 0, manual: false };
+    var cur = readCardOne(q.id) || { box: 0, due: 0, wrongCount: 0, okCount: 0, last: 0, manual: false };
     var next = {
       box: cur.box,
       due: cur.due,
@@ -4588,8 +4593,7 @@ button.subject-card:active{
       snap.cardRaw = localStorage.getItem(KEY_CARD + id);
       snap.legacyRaw = localStorage.getItem(KEY_WRONG + id);
     } catch (e) {}
-    var map = readCards();
-    var cur = map[id] || { box: 0, wrongCount: 0, okCount: 0 };
+    var cur = readCardOne(id) || { box: 0, wrongCount: 0, okCount: 0 };
     var now = Date.now();
     writeCard(id, {
       box: 5,

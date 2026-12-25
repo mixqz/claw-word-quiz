@@ -5,8 +5,8 @@
  "sampleRate": 22050,
  "channels": 1,
  "bitrateKbps": 32,
- "duration": 152.662,
- "gap": 0.4,
+ "duration": 131.859,
+ "gap": 0.25,
  "lead": 0.12,
  "tail": 0.25,
  "words": {
@@ -18,764 +18,764 @@
    "speechEnd": 0.474
   },
   "shop": {
-   "start": 1.124,
-   "end": 1.961,
+   "start": 0.974,
+   "end": 1.811,
    "dur": 0.837,
    "speechStart": 1.17,
    "speechEnd": 1.877
   },
   "fish": {
-   "start": 2.361,
-   "end": 3.045,
+   "start": 2.061,
+   "end": 2.745,
    "dur": 0.684,
    "speechStart": 2.394,
    "speechEnd": 2.949
   },
   "dish": {
-   "start": 3.445,
-   "end": 3.983,
+   "start": 2.995,
+   "end": 3.533,
    "dur": 0.538,
    "speechStart": 3.705,
    "speechEnd": 4.113
   },
   "wash": {
-   "start": 4.383,
-   "end": 5.107,
+   "start": 3.783,
+   "end": 4.507,
    "dur": 0.723,
    "speechStart": 4.811,
    "speechEnd": 5.404
   },
   "wish": {
-   "start": 5.507,
-   "end": 6.153,
+   "start": 4.757,
+   "end": 5.403,
    "dur": 0.646,
    "speechStart": 6.085,
    "speechEnd": 6.602
   },
   "shell": {
-   "start": 6.553,
-   "end": 7.209,
+   "start": 5.653,
+   "end": 6.309,
    "dur": 0.657,
    "speechStart": 7.189,
    "speechEnd": 7.716
   },
   "brush": {
-   "start": 7.609,
-   "end": 8.219,
+   "start": 6.559,
+   "end": 7.169,
    "dur": 0.609,
    "speechStart": 8.491,
    "speechEnd": 8.97
   },
   "chin": {
-   "start": 8.619,
-   "end": 9.16,
+   "start": 7.419,
+   "end": 7.96,
    "dur": 0.541,
    "speechStart": 9.578,
    "speechEnd": 9.989
   },
   "chop": {
-   "start": 9.56,
-   "end": 10.103,
+   "start": 8.21,
+   "end": 8.753,
    "dur": 0.543,
    "speechStart": 10.647,
    "speechEnd": 11.06
   },
   "chip": {
-   "start": 10.503,
-   "end": 11.01,
+   "start": 9.003,
+   "end": 9.51,
    "dur": 0.507,
    "speechStart": 11.714,
    "speechEnd": 12.091
   },
   "chick": {
-   "start": 11.41,
-   "end": 11.951,
+   "start": 9.76,
+   "end": 10.301,
    "dur": 0.541,
    "speechStart": 12.762,
    "speechEnd": 13.173
   },
   "chest": {
-   "start": 12.351,
-   "end": 13.095,
+   "start": 10.551,
+   "end": 11.295,
    "dur": 0.744,
    "speechStart": 13.73,
    "speechEnd": 14.344
   },
   "chess": {
-   "start": 13.495,
-   "end": 14.112,
+   "start": 11.545,
+   "end": 12.162,
    "dur": 0.617,
    "speechStart": 14.894,
    "speechEnd": 15.381
   },
   "lunch": {
-   "start": 14.512,
-   "end": 15.138,
+   "start": 12.412,
+   "end": 13.038,
    "dur": 0.626,
    "speechStart": 16.009,
    "speechEnd": 16.505
   },
   "bunch": {
-   "start": 15.538,
-   "end": 16.081,
+   "start": 13.288,
+   "end": 13.831,
    "dur": 0.543,
    "speechStart": 17.121,
    "speechEnd": 17.533
   },
   "thin": {
-   "start": 16.481,
-   "end": 16.967,
+   "start": 14.081,
+   "end": 14.567,
    "dur": 0.486,
    "speechStart": 18.202,
    "speechEnd": 18.558
   },
   "then": {
-   "start": 17.367,
-   "end": 17.887,
+   "start": 14.817,
+   "end": 15.337,
    "dur": 0.52,
    "speechStart": 19.267,
    "speechEnd": 19.657
   },
   "this": {
-   "start": 18.287,
-   "end": 18.912,
+   "start": 15.587,
+   "end": 16.212,
    "dur": 0.625,
    "speechStart": 20.386,
    "speechEnd": 20.881
   },
   "with": {
-   "start": 19.312,
-   "end": 19.853,
+   "start": 16.462,
+   "end": 17.003,
    "dur": 0.541,
    "speechStart": 21.504,
    "speechEnd": 21.915
   },
   "bath": {
-   "start": 20.253,
-   "end": 20.803,
+   "start": 17.253,
+   "end": 17.803,
    "dur": 0.55,
    "speechStart": 22.623,
    "speechEnd": 23.043
   },
   "path": {
-   "start": 21.203,
-   "end": 22.069,
+   "start": 18.053,
+   "end": 18.919,
    "dur": 0.866,
    "speechStart": 23.35,
    "speechEnd": 24.086
   },
   "math": {
-   "start": 22.469,
-   "end": 23.059,
+   "start": 19.168,
+   "end": 19.759,
    "dur": 0.59,
    "speechStart": 24.665,
    "speechEnd": 25.124
   },
   "moth": {
-   "start": 23.459,
-   "end": 24.031,
+   "start": 20.008,
+   "end": 20.58,
    "dur": 0.573,
    "speechStart": 25.725,
    "speechEnd": 26.167
   },
   "thick": {
-   "start": 24.431,
-   "end": 25.016,
+   "start": 20.83,
+   "end": 21.415,
    "dur": 0.585,
    "speechStart": 26.743,
    "speechEnd": 27.197
   },
   "duck": {
-   "start": 25.416,
-   "end": 25.871,
+   "start": 21.665,
+   "end": 22.12,
    "dur": 0.455,
    "speechStart": 27.913,
    "speechEnd": 28.238
   },
   "sock": {
-   "start": 26.271,
-   "end": 26.881,
+   "start": 22.37,
+   "end": 22.98,
    "dur": 0.61,
    "speechStart": 28.877,
    "speechEnd": 29.357
   },
   "lock": {
-   "start": 27.281,
-   "end": 27.847,
+   "start": 23.23,
+   "end": 23.796,
    "dur": 0.566,
    "speechStart": 29.995,
    "speechEnd": 30.431
   },
   "rock": {
-   "start": 28.247,
-   "end": 28.83,
+   "start": 24.046,
+   "end": 24.629,
    "dur": 0.583,
    "speechStart": 31.092,
    "speechEnd": 31.545
   },
   "back": {
-   "start": 29.23,
-   "end": 29.629,
+   "start": 24.879,
+   "end": 25.278,
    "dur": 0.398,
    "speechStart": 32.182,
    "speechEnd": 32.53
   },
   "pack": {
-   "start": 30.029,
-   "end": 30.567,
+   "start": 25.528,
+   "end": 26.066,
    "dur": 0.538,
    "speechStart": 0.0,
    "speechEnd": 0.408
   },
   "pick": {
-   "start": 30.967,
-   "end": 31.389,
+   "start": 26.316,
+   "end": 26.738,
    "dur": 0.421,
    "speechStart": 1.166,
    "speechEnd": 1.458
   },
   "peck": {
-   "start": 31.789,
-   "end": 32.29,
+   "start": 26.988,
+   "end": 27.489,
    "dur": 0.501,
    "speechStart": 2.285,
    "speechEnd": 2.656
   },
   "ring": {
-   "start": 32.69,
-   "end": 33.208,
+   "start": 27.739,
+   "end": 28.257,
    "dur": 0.518,
    "speechStart": 3.467,
    "speechEnd": 3.855
   },
   "king": {
-   "start": 33.608,
-   "end": 34.033,
+   "start": 28.507,
+   "end": 28.932,
    "dur": 0.426,
    "speechStart": 4.605,
    "speechEnd": 4.9
   },
   "wing": {
-   "start": 34.433,
-   "end": 34.92,
+   "start": 29.182,
+   "end": 29.669,
    "dur": 0.487,
    "speechStart": 5.668,
    "speechEnd": 6.025
   },
   "sing": {
-   "start": 35.32,
-   "end": 35.871,
+   "start": 29.919,
+   "end": 30.47,
    "dur": 0.551,
    "speechStart": 6.682,
    "speechEnd": 7.103
   },
   "song": {
-   "start": 36.271,
-   "end": 36.813,
+   "start": 30.72,
+   "end": 31.262,
    "dur": 0.542,
    "speechStart": 7.779,
    "speechEnd": 8.191
   },
   "long": {
-   "start": 37.213,
-   "end": 37.789,
+   "start": 31.512,
+   "end": 32.088,
    "dur": 0.576,
    "speechStart": 8.863,
    "speechEnd": 9.309
   },
   "hang": {
-   "start": 38.189,
-   "end": 38.616,
+   "start": 32.338,
+   "end": 32.765,
    "dur": 0.426,
    "speechStart": 10.024,
    "speechEnd": 10.321
   },
   "when": {
-   "start": 39.016,
-   "end": 39.455,
+   "start": 33.015,
+   "end": 33.454,
    "dur": 0.44,
    "speechStart": 11.177,
    "speechEnd": 11.487
   },
   "whip": {
-   "start": 39.855,
-   "end": 40.476,
+   "start": 33.704,
+   "end": 34.325,
    "dur": 0.621,
    "speechStart": 12.199,
    "speechEnd": 12.69
   },
   "which": {
-   "start": 40.876,
-   "end": 41.502,
+   "start": 34.575,
+   "end": 35.201,
    "dur": 0.626,
    "speechStart": 13.418,
    "speechEnd": 13.914
   },
   "whisk": {
-   "start": 41.902,
-   "end": 42.467,
+   "start": 35.451,
+   "end": 36.016,
    "dur": 0.565,
    "speechStart": 14.542,
    "speechEnd": 14.977
   },
   "frog": {
-   "start": 42.867,
-   "end": 43.447,
+   "start": 36.266,
+   "end": 36.846,
    "dur": 0.58,
    "speechStart": 15.625,
    "speechEnd": 16.075
   },
   "crab": {
-   "start": 43.847,
-   "end": 44.392,
+   "start": 37.096,
+   "end": 37.641,
    "dur": 0.545,
    "speechStart": 16.752,
    "speechEnd": 17.167
   },
   "grab": {
-   "start": 44.792,
-   "end": 45.329,
+   "start": 37.891,
+   "end": 38.428,
    "dur": 0.537,
    "speechStart": 17.865,
    "speechEnd": 18.273
   },
   "drum": {
-   "start": 45.729,
-   "end": 46.208,
+   "start": 38.678,
+   "end": 39.157,
    "dur": 0.479,
    "speechStart": 18.957,
    "speechEnd": 19.306
   },
   "flag": {
-   "start": 46.608,
-   "end": 47.116,
+   "start": 39.407,
+   "end": 39.915,
    "dur": 0.507,
    "speechStart": 20.073,
    "speechEnd": 20.45
   },
   "star": {
-   "start": 47.516,
-   "end": 48.099,
+   "start": 40.165,
+   "end": 40.748,
    "dur": 0.583,
    "speechStart": 21.111,
    "speechEnd": 21.565
   },
   "stop": {
-   "start": 48.499,
-   "end": 49.096,
+   "start": 40.998,
+   "end": 41.595,
    "dur": 0.597,
    "speechStart": 22.27,
    "speechEnd": 22.737
   },
   "swim": {
-   "start": 49.496,
-   "end": 50.035,
+   "start": 41.845,
+   "end": 42.384,
    "dur": 0.539,
    "speechStart": 23.445,
    "speechEnd": 23.854
   },
   "desk": {
-   "start": 50.435,
-   "end": 50.918,
+   "start": 42.634,
+   "end": 43.117,
    "dur": 0.483,
    "speechStart": 24.634,
    "speechEnd": 24.987
   },
   "tent": {
-   "start": 51.318,
-   "end": 51.775,
+   "start": 43.367,
+   "end": 43.824,
    "dur": 0.457,
    "speechStart": 25.683,
    "speechEnd": 26.01
   },
   "lamp": {
-   "start": 52.175,
-   "end": 52.682,
+   "start": 44.074,
+   "end": 44.581,
    "dur": 0.507,
    "speechStart": 26.671,
    "speechEnd": 27.048
   },
   "nest": {
-   "start": 53.082,
-   "end": 53.657,
+   "start": 44.831,
+   "end": 45.406,
    "dur": 0.575,
    "speechStart": 27.741,
    "speechEnd": 28.186
   },
   "hand": {
-   "start": 54.057,
-   "end": 54.611,
+   "start": 45.656,
+   "end": 46.21,
    "dur": 0.555,
    "speechStart": 28.805,
    "speechEnd": 29.229
   },
   "milk": {
-   "start": 55.011,
-   "end": 55.534,
+   "start": 46.46,
+   "end": 46.983,
    "dur": 0.522,
    "speechStart": 29.953,
    "speechEnd": 30.345
   },
   "jump": {
-   "start": 55.934,
-   "end": 56.383,
+   "start": 47.233,
+   "end": 47.682,
    "dur": 0.449,
    "speechStart": 31.052,
    "speechEnd": 31.371
   },
   "gift": {
-   "start": 56.783,
-   "end": 57.241,
+   "start": 47.932,
+   "end": 48.39,
    "dur": 0.457,
    "speechStart": 32.123,
    "speechEnd": 32.53
   },
   "shed": {
-   "start": 86.67,
-   "end": 87.316,
+   "start": 74.118,
+   "end": 74.764,
    "dur": 0.645,
    "speechStart": 0.0,
    "speechEnd": 0.515
   },
   "shot": {
-   "start": 87.716,
-   "end": 88.468,
+   "start": 75.014,
+   "end": 75.766,
    "dur": 0.752,
    "speechStart": 1.25,
    "speechEnd": 1.872
   },
   "shut": {
-   "start": 88.868,
-   "end": 89.578,
+   "start": 76.016,
+   "end": 76.726,
    "dur": 0.71,
    "speechStart": 2.58,
    "speechEnd": 3.16
   },
   "cash": {
-   "start": 89.978,
-   "end": 90.733,
+   "start": 76.976,
+   "end": 77.731,
    "dur": 0.755,
    "speechStart": 3.979,
    "speechEnd": 4.604
   },
   "rush": {
-   "start": 91.133,
-   "end": 91.799,
+   "start": 77.981,
+   "end": 78.647,
    "dur": 0.666,
    "speechStart": 5.274,
    "speechEnd": 5.811
   },
   "hush": {
-   "start": 92.199,
-   "end": 92.861,
+   "start": 78.897,
+   "end": 79.559,
    "dur": 0.662,
    "speechStart": 6.544,
    "speechEnd": 7.076
   },
   "chat": {
-   "start": 93.261,
-   "end": 93.922,
+   "start": 79.809,
+   "end": 80.47,
    "dur": 0.661,
    "speechStart": 7.816,
    "speechEnd": 8.347
   },
   "much": {
-   "start": 94.322,
-   "end": 95.001,
+   "start": 80.72,
+   "end": 81.399,
    "dur": 0.679,
    "speechStart": 9.053,
    "speechEnd": 9.602
   },
   "such": {
-   "start": 95.401,
-   "end": 96.176,
+   "start": 81.649,
+   "end": 82.424,
    "dur": 0.775,
    "speechStart": 10.248,
    "speechEnd": 10.893
   },
   "rich": {
-   "start": 96.576,
-   "end": 97.302,
+   "start": 82.674,
+   "end": 83.4,
    "dur": 0.726,
    "speechStart": 11.55,
    "speechEnd": 12.146
   },
   "catch": {
-   "start": 97.702,
-   "end": 98.39,
+   "start": 83.65,
+   "end": 84.338,
    "dur": 0.688,
    "speechStart": 12.804,
    "speechEnd": 13.362
   },
   "match": {
-   "start": 98.79,
-   "end": 99.515,
+   "start": 84.588,
+   "end": 85.313,
    "dur": 0.725,
    "speechStart": 14.052,
    "speechEnd": 14.647
   },
   "than": {
-   "start": 99.915,
-   "end": 100.544,
+   "start": 85.563,
+   "end": 86.192,
    "dur": 0.629,
    "speechStart": 15.366,
    "speechEnd": 15.865
   },
   "that": {
-   "start": 100.944,
-   "end": 101.622,
+   "start": 86.442,
+   "end": 87.12,
    "dur": 0.679,
    "speechStart": 16.64,
    "speechEnd": 17.189
   },
   "them": {
-   "start": 102.022,
-   "end": 102.565,
+   "start": 87.37,
+   "end": 87.913,
    "dur": 0.543,
    "speechStart": 17.874,
    "speechEnd": 18.287
   },
   "thing": {
-   "start": 102.965,
-   "end": 103.476,
+   "start": 88.163,
+   "end": 88.674,
    "dur": 0.511,
    "speechStart": 19.092,
    "speechEnd": 19.473
   },
   "kick": {
-   "start": 103.876,
-   "end": 104.461,
+   "start": 88.924,
+   "end": 89.509,
    "dur": 0.585,
    "speechStart": 20.236,
    "speechEnd": 20.691
   },
   "neck": {
-   "start": 104.861,
-   "end": 105.505,
+   "start": 89.759,
+   "end": 90.403,
    "dur": 0.644,
    "speechStart": 21.46,
    "speechEnd": 21.974
   },
   "deck": {
-   "start": 105.905,
-   "end": 106.523,
+   "start": 90.653,
+   "end": 91.271,
    "dur": 0.618,
    "speechStart": 22.627,
    "speechEnd": 23.115
   },
   "luck": {
-   "start": 106.923,
-   "end": 107.526,
+   "start": 91.521,
+   "end": 92.124,
    "dur": 0.603,
    "speechStart": 23.901,
    "speechEnd": 24.373
   },
   "bang": {
-   "start": 107.926,
-   "end": 108.61,
+   "start": 92.374,
+   "end": 93.058,
    "dur": 0.684,
    "speechStart": 25.131,
    "speechEnd": 25.686
   },
   "fang": {
-   "start": 109.01,
-   "end": 109.732,
+   "start": 93.308,
+   "end": 94.03,
    "dur": 0.722,
    "speechStart": 26.402,
    "speechEnd": 26.995
   },
   "whack": {
-   "start": 110.132,
-   "end": 110.825,
+   "start": 94.28,
+   "end": 94.973,
    "dur": 0.693,
    "speechStart": 27.754,
    "speechEnd": 28.317
   },
   "black": {
-   "start": 111.225,
-   "end": 111.863,
+   "start": 95.223,
+   "end": 95.861,
    "dur": 0.638,
    "speechStart": 29.074,
    "speechEnd": 29.582
   },
   "block": {
-   "start": 112.263,
-   "end": 112.993,
+   "start": 96.111,
+   "end": 96.841,
    "dur": 0.73,
    "speechStart": 30.31,
    "speechEnd": 30.911
   },
   "brick": {
-   "start": 113.393,
-   "end": 113.902,
+   "start": 97.091,
+   "end": 97.6,
    "dur": 0.508,
    "speechStart": 31.592,
    "speechEnd": 32.05
   },
   "clap": {
-   "start": 114.302,
-   "end": 114.897,
+   "start": 97.85,
+   "end": 98.445,
    "dur": 0.595,
    "speechStart": 0.0,
    "speechEnd": 0.465
   },
   "clip": {
-   "start": 115.297,
-   "end": 115.886,
+   "start": 98.695,
+   "end": 99.283,
    "dur": 0.59,
    "speechStart": 1.425,
    "speechEnd": 1.884
   },
   "crib": {
-   "start": 116.286,
-   "end": 116.905,
+   "start": 99.533,
+   "end": 100.152,
    "dur": 0.618,
    "speechStart": 2.781,
    "speechEnd": 3.27
   },
   "drop": {
-   "start": 117.305,
-   "end": 117.934,
+   "start": 100.402,
+   "end": 101.031,
    "dur": 0.63,
    "speechStart": 4.2,
    "speechEnd": 4.7
   },
   "drip": {
-   "start": 118.334,
-   "end": 118.819,
+   "start": 101.281,
+   "end": 101.766,
    "dur": 0.484,
    "speechStart": 5.7,
    "speechEnd": 6.054
   },
   "flat": {
-   "start": 119.219,
-   "end": 119.933,
+   "start": 102.016,
+   "end": 102.73,
    "dur": 0.714,
    "speechStart": 6.857,
    "speechEnd": 7.441
   },
   "flip": {
-   "start": 120.333,
-   "end": 120.889,
+   "start": 102.98,
+   "end": 103.536,
    "dur": 0.556,
    "speechStart": 8.225,
    "speechEnd": 8.651
   },
   "fresh": {
-   "start": 121.289,
-   "end": 121.987,
+   "start": 103.786,
+   "end": 104.484,
    "dur": 0.699,
    "speechStart": 9.525,
    "speechEnd": 10.093
   },
   "grin": {
-   "start": 122.387,
-   "end": 123.124,
+   "start": 104.734,
+   "end": 105.471,
    "dur": 0.737,
    "speechStart": 10.764,
    "speechEnd": 11.371
   },
   "grip": {
-   "start": 123.524,
-   "end": 124.033,
+   "start": 105.721,
+   "end": 106.23,
    "dur": 0.509,
    "speechStart": 12.239,
    "speechEnd": 12.617
   },
   "skip": {
-   "start": 124.433,
-   "end": 125.07,
+   "start": 106.48,
+   "end": 107.117,
    "dur": 0.637,
    "speechStart": 13.464,
    "speechEnd": 13.97
   },
   "slip": {
-   "start": 125.47,
-   "end": 126.052,
+   "start": 107.367,
+   "end": 107.949,
    "dur": 0.583,
    "speechStart": 14.768,
    "speechEnd": 15.221
   },
   "sled": {
-   "start": 126.452,
-   "end": 127.086,
+   "start": 108.199,
+   "end": 108.833,
    "dur": 0.634,
    "speechStart": 15.997,
    "speechEnd": 16.501
   },
   "snap": {
-   "start": 127.486,
-   "end": 128.153,
+   "start": 109.083,
+   "end": 109.75,
    "dur": 0.667,
    "speechStart": 17.282,
    "speechEnd": 17.82
   },
   "spin": {
-   "start": 128.553,
-   "end": 129.295,
+   "start": 110.0,
+   "end": 110.742,
    "dur": 0.742,
    "speechStart": 18.545,
    "speechEnd": 19.157
   },
   "step": {
-   "start": 129.695,
-   "end": 130.347,
+   "start": 110.992,
+   "end": 111.644,
    "dur": 0.652,
    "speechStart": 19.902,
    "speechEnd": 20.424
   },
   "trip": {
-   "start": 130.747,
-   "end": 131.242,
+   "start": 111.894,
+   "end": 112.389,
    "dur": 0.495,
    "speechStart": 21.3,
    "speechEnd": 21.665
   },
   "sand": {
-   "start": 131.642,
-   "end": 132.357,
+   "start": 112.639,
+   "end": 113.354,
    "dur": 0.715,
    "speechStart": 22.534,
    "speechEnd": 23.118
   },
   "send": {
-   "start": 132.757,
-   "end": 133.464,
+   "start": 113.604,
+   "end": 114.311,
    "dur": 0.708,
    "speechStart": 23.902,
    "speechEnd": 24.48
   },
   "sent": {
-   "start": 133.864,
-   "end": 134.565,
+   "start": 114.561,
+   "end": 115.262,
    "dur": 0.701,
    "speechStart": 25.247,
    "speechEnd": 25.818
   },
   "bump": {
-   "start": 134.965,
-   "end": 135.431,
+   "start": 115.512,
+   "end": 115.978,
    "dur": 0.466,
    "speechStart": 26.692,
    "speechEnd": 27.028
   },
   "silk": {
-   "start": 135.831,
-   "end": 136.523,
+   "start": 116.228,
+   "end": 116.92,
    "dur": 0.692,
    "speechStart": 27.836,
    "speechEnd": 28.398
   },
   "lift": {
-   "start": 136.923,
-   "end": 137.519,
+   "start": 117.17,
+   "end": 117.766,
    "dur": 0.596,
    "speechStart": 29.209,
    "speechEnd": 29.675
   },
   "pink": {
-   "start": 137.919,
-   "end": 138.429,
+   "start": 118.016,
+   "end": 118.526,
    "dur": 0.509,
    "speechStart": 30.505,
    "speechEnd": 30.885
@@ -929,85 +929,85 @@
  },
  "phonemes": {
   "sh": {
-   "start": 57.641,
-   "end": 58.348,
+   "start": 48.64,
+   "end": 49.347,
    "dur": 0.707,
    "speechStart": 0.0,
    "speechEnd": 0.577
   },
   "ch": {
-   "start": 58.748,
-   "end": 59.372,
+   "start": 49.597,
+   "end": 50.221,
    "dur": 0.624,
    "speechStart": 1.257,
    "speechEnd": 1.751
   },
   "th": {
-   "start": 59.772,
-   "end": 60.415,
+   "start": 50.471,
+   "end": 51.114,
    "dur": 0.643,
    "speechStart": 2.455,
    "speechEnd": 2.968
   },
   "ck": {
-   "start": 60.815,
-   "end": 61.296,
+   "start": 51.364,
+   "end": 51.845,
    "dur": 0.481,
    "speechStart": 3.829,
    "speechEnd": 4.179
   },
   "ng": {
-   "start": 61.696,
-   "end": 62.227,
+   "start": 52.095,
+   "end": 52.626,
    "dur": 0.532,
    "speechStart": 4.98,
    "speechEnd": 5.381
   },
   "wh": {
-   "start": 62.627,
-   "end": 63.2,
+   "start": 52.876,
+   "end": 53.449,
    "dur": 0.573,
    "speechStart": 6.21,
    "speechEnd": 6.653
   },
   "st": {
-   "start": 63.6,
-   "end": 64.297,
+   "start": 53.699,
+   "end": 54.396,
    "dur": 0.698,
    "speechStart": 7.418,
    "speechEnd": 7.986
   },
   "dr": {
-   "start": 64.697,
-   "end": 65.23,
+   "start": 54.645,
+   "end": 55.179,
    "dur": 0.533,
    "speechStart": 8.773,
    "speechEnd": 9.176
   },
   "fl": {
-   "start": 65.63,
-   "end": 66.293,
+   "start": 55.428,
+   "end": 56.091,
    "dur": 0.663,
    "speechStart": 9.897,
    "speechEnd": 10.431
   },
   "tr": {
-   "start": 66.693,
-   "end": 67.281,
+   "start": 56.341,
+   "end": 56.929,
    "dur": 0.588,
    "speechStart": 11.212,
    "speechEnd": 11.67
   },
   "gr": {
-   "start": 67.681,
-   "end": 68.352,
+   "start": 57.179,
+   "end": 57.85,
    "dur": 0.671,
    "speechStart": 12.382,
    "speechEnd": 12.923
   },
   "sw": {
-   "start": 68.752,
-   "end": 69.377,
+   "start": 58.1,
+   "end": 58.725,
    "dur": 0.625,
    "speechStart": 13.593,
    "speechEnd": 14.087
@@ -1015,113 +1015,113 @@
  },
  "sentences": {
   "e3-1": {
-   "start": 69.777,
-   "end": 70.881,
+   "start": 58.975,
+   "end": 60.079,
    "dur": 1.104,
    "speechStart": 14.946,
    "speechEnd": 15.891
   },
   "e3-2": {
-   "start": 71.281,
-   "end": 72.558,
+   "start": 60.329,
+   "end": 61.606,
    "dur": 1.277,
    "speechStart": 16.662,
    "speechEnd": 17.778
   },
   "e3-3": {
-   "start": 72.958,
-   "end": 74.214,
+   "start": 61.856,
+   "end": 63.112,
    "dur": 1.256,
    "speechStart": 18.552,
    "speechEnd": 19.648
   },
   "e3-4": {
-   "start": 74.614,
-   "end": 75.866,
+   "start": 63.362,
+   "end": 64.614,
    "dur": 1.253,
    "speechStart": 20.464,
    "speechEnd": 21.557
   },
   "e3-5": {
-   "start": 76.266,
-   "end": 77.577,
+   "start": 64.864,
+   "end": 66.175,
    "dur": 1.31,
    "speechStart": 22.373,
    "speechEnd": 23.524
   },
   "e3-6": {
-   "start": 77.977,
-   "end": 79.072,
+   "start": 66.425,
+   "end": 67.52,
    "dur": 1.096,
    "speechStart": 24.349,
    "speechEnd": 25.284
   },
   "e3-7": {
-   "start": 79.472,
-   "end": 81.125,
+   "start": 67.77,
+   "end": 69.423,
    "dur": 1.653,
    "speechStart": 26.176,
    "speechEnd": 27.669
   },
   "e3-8": {
-   "start": 81.525,
-   "end": 82.638,
+   "start": 69.673,
+   "end": 70.786,
    "dur": 1.113,
    "speechStart": 28.431,
    "speechEnd": 29.385
   },
   "e3-9": {
-   "start": 83.038,
-   "end": 84.104,
+   "start": 71.036,
+   "end": 72.102,
    "dur": 1.065,
    "speechStart": 30.192,
    "speechEnd": 31.097
   },
   "e3-10": {
-   "start": 84.504,
-   "end": 86.02,
+   "start": 72.352,
+   "end": 73.868,
    "dur": 1.517,
    "speechStart": 31.873,
    "speechEnd": 33.33
   },
   "e3-11": {
-   "start": 138.829,
-   "end": 141.12,
+   "start": 118.776,
+   "end": 121.067,
    "dur": 2.291,
    "speechStart": 32.131,
    "speechEnd": 34.263
   },
   "e3-12": {
-   "start": 141.52,
-   "end": 143.875,
+   "start": 121.317,
+   "end": 123.672,
    "dur": 2.355,
    "speechStart": 35.423,
    "speechEnd": 37.617
   },
   "e3-13": {
-   "start": 144.275,
-   "end": 146.246,
+   "start": 123.922,
+   "end": 125.893,
    "dur": 1.971,
    "speechStart": 38.724,
    "speechEnd": 40.535
   },
   "e3-14": {
-   "start": 146.646,
-   "end": 148.75,
+   "start": 126.143,
+   "end": 128.247,
    "dur": 2.104,
    "speechStart": 41.43,
    "speechEnd": 43.374
   },
   "e3-15": {
-   "start": 149.15,
-   "end": 150.698,
+   "start": 128.497,
+   "end": 130.045,
    "dur": 1.549,
    "speechStart": 44.111,
    "speechEnd": 45.499
   },
   "e3-16": {
-   "start": 151.098,
-   "end": 152.412,
+   "start": 130.295,
+   "end": 131.609,
    "dur": 1.314,
    "speechStart": 46.346,
    "speechEnd": 47.6

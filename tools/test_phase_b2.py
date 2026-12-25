@@ -89,11 +89,11 @@ FIX23 = json.load(open(os.path.join(TOOLS, 'state_before_phase_b2_values.json'),
 assert len(FIX23) == 23
 
 PROTECTED_SHA = {
-    'en-audio-e1.js': 'ebbb400ddb32ed9e8b6704fc782f50e376f8d4e1acfe1a8c3fdc148207307c39',
-    'en-sprite-e1.mp3': '4043a8f9c45d11ac76dbb5c6d76d0c3d2b5038526c0872c45a1aed33aa51537e',
+    'en-audio-e1.js': 'c9220eb0e87e23ed078c482c4efc8ac366f06419f68adb2c7d5ae1270c42bf17',
+    'en-sprite-e1.mp3': '8126e020a85a34d8f9163c4aa43a82878ff2eca0e65863eafcb86bbe56ce8748',
     'en-imgdata-e1.js': '5a58ec815f33dc24b3dd7c9326ad7173f4d69a1c074eefb36234b995bca69d5c',
     'math-units.js': 'e045457e89aa437c0eeb023572e2a3f6a3ca5808473860e6f3a887ae10f62659',
-    'math-engine.js': '97fd6a7d93071f19f26780c3f5ca29095318aa42b99a76343629a228b10eb4f0',
+    'math-engine.js': '700940eb68c9ef5e3831d5abb4b847fed6937eca43262829941b187e2ceb6663',
 }
 
 HELPERS = r'''
@@ -259,10 +259,10 @@ def check_sprite(tag, stage, data, idx, mp3name, lo, hi, n_words, n_extras, n_ph
             for k, c in idx[sec].items():
                 clips.append(('%s:%s' % (sec, k), c['start'], c['end']))
     clips.sort(key=lambda x: x[1])
-    check('%s.6 all %d clips: start < end <= duration, ordered, no overlap, >= 0.35s apart' % (tag, len(clips)),
+    check('%s.6 all %d clips: start < end <= duration, ordered, no overlap, >= 0.20s apart' % (tag, len(clips)),
           all(0 < s < e <= data['duration'] + 0.001 for _, s, e in clips)
-          and all(clips[i][2] + 0.35 < clips[i + 1][1] for i in range(len(clips) - 1)),
-          [(clips[i][0], clips[i][2], clips[i + 1][1]) for i in range(len(clips) - 1) if clips[i][2] + 0.35 >= clips[i + 1][1]][:5])
+          and all(clips[i][2] + 0.20 < clips[i + 1][1] for i in range(len(clips) - 1)),
+          [(clips[i][0], clips[i][2], clips[i + 1][1]) for i in range(len(clips) - 1) if clips[i][2] + 0.20 >= clips[i + 1][1]][:5])
     pcm = load_pcm(path)
     gap_bad = []
     for i in range(len(clips) - 1):
@@ -331,9 +331,9 @@ check('A6 sprites only (English e0..e6 + hw, Korean dict/read), no per-word mp3'
 check('A7 HTML has exactly two <audio> tags: en-audio (preload=auto) + lazy ko-audio (preload=none)',
       HTML.count('<audio') == 2 and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">', '<audio id="ko-audio" preload="none">'])
 check('A8 no data:audio payloads (real mp3 files)', all('data:audio' not in x for x in (HTML, E0_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS)))
-check('A9 E1 expanded in B-4: 70 words / 8 phonemes / 11 sentences / 75 pairs / duration 102.632',
+check('A9 E1 expanded in B-4: 70 words / 8 phonemes / 11 sentences / 75 pairs / duration 89.181',
       len(E1['words']) == 70 and len(E1['phonemes']) == 8 and len(E1['sentences']) == 11 and len(E1['pairs']) == 75
-      and abs(E1['duration'] - 102.632) < 1e-9)
+      and abs(E1['duration'] - 89.181) < 1e-9)
 total_sprite = size0 + size2 + size3 + os.path.getsize(os.path.join(APP, 'en-sprite-e1.mp3'))
 print('  sprites: e0 %d B / %.2fs · e2 %d B / %.2fs · e3 %d B / %.2fs · e1 290298 B' % (size0, dur0, size2, dur2, size3, dur3))
 check('A10 3 sprites e0/e2/e3 together well under 1.8MB (B-4 appended)', size0 + size2 + size3 < 1800 * 1024, size0 + size2 + size3)

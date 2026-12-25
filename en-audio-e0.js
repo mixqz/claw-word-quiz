@@ -7,7 +7,7 @@ window.CWEN_E0 = {
  "voice": "Aoede",
  "sampleRate": 22050,
  "bitrateKbps": 32,
- "duration": 25.829,
+ "duration": 22.078,
  "roundSize": 10,
  "gpcRoundSize": 10,
  "firstRoundSize": 10,
@@ -160,8 +160,8 @@ window.CWEN_E0 = {
    "label": "B b /b/ · ball",
    "firstSkill": "E0:f-b",
    "firstLabel": "b 첫소리 · ball",
-   "start": 1.079,
-   "end": 1.58
+   "start": 0.929,
+   "end": 1.43
   },
   {
    "letter": "c",
@@ -176,8 +176,8 @@ window.CWEN_E0 = {
    "label": "C c /k/ · cat",
    "firstSkill": "E0:f-c",
    "firstLabel": "c 첫소리 · cat",
-   "start": 1.98,
-   "end": 2.626
+   "start": 1.68,
+   "end": 2.326
   },
   {
    "letter": "d",
@@ -192,8 +192,8 @@ window.CWEN_E0 = {
    "label": "D d /d/ · dog",
    "firstSkill": "E0:f-d",
    "firstLabel": "d 첫소리 · dog",
-   "start": 3.026,
-   "end": 3.61
+   "start": 2.576,
+   "end": 3.16
   },
   {
    "letter": "e",
@@ -208,8 +208,8 @@ window.CWEN_E0 = {
    "label": "E e /e/ · egg",
    "firstSkill": "E0:f-e",
    "firstLabel": "e 첫소리 · egg",
-   "start": 4.01,
-   "end": 4.485
+   "start": 3.41,
+   "end": 3.885
   },
   {
    "letter": "f",
@@ -224,8 +224,8 @@ window.CWEN_E0 = {
    "label": "F f /f/ · fish",
    "firstSkill": "E0:f-f",
    "firstLabel": "f 첫소리 · fish",
-   "start": 4.885,
-   "end": 5.537
+   "start": 4.135,
+   "end": 4.787
   },
   {
    "letter": "g",
@@ -240,8 +240,8 @@ window.CWEN_E0 = {
    "label": "G g /g/ · goat",
    "firstSkill": "E0:f-g",
    "firstLabel": "g 첫소리 · goat",
-   "start": 5.937,
-   "end": 6.486
+   "start": 5.037,
+   "end": 5.586
   },
   {
    "letter": "h",
@@ -256,8 +256,8 @@ window.CWEN_E0 = {
    "label": "H h /h/ · hat",
    "firstSkill": "E0:f-h",
    "firstLabel": "h 첫소리 · hat",
-   "start": 6.886,
-   "end": 7.689
+   "start": 5.836,
+   "end": 6.639
   },
   {
    "letter": "i",
@@ -272,8 +272,8 @@ window.CWEN_E0 = {
    "label": "I i /ɪ/ · igloo",
    "firstSkill": "E0:f-i",
    "firstLabel": "i 첫소리 · igloo",
-   "start": 8.089,
-   "end": 8.667
+   "start": 6.889,
+   "end": 7.467
   },
   {
    "letter": "j",
@@ -288,8 +288,8 @@ window.CWEN_E0 = {
    "label": "J j /dʒ/ · jam",
    "firstSkill": "E0:f-j",
    "firstLabel": "j 첫소리 · jam",
-   "start": 9.067,
-   "end": 9.665
+   "start": 7.717,
+   "end": 8.315
   },
   {
    "letter": "k",
@@ -304,8 +304,8 @@ window.CWEN_E0 = {
    "label": "K k /k/ · kite",
    "firstSkill": "E0:f-k",
    "firstLabel": "k 첫소리 · kite",
-   "start": 10.065,
-   "end": 10.675
+   "start": 8.565,
+   "end": 9.175
   },
   {
    "letter": "l",
@@ -320,8 +320,8 @@ window.CWEN_E0 = {
    "label": "L l /l/ · lion",
    "firstSkill": "E0:f-l",
    "firstLabel": "l 첫소리 · lion",
-   "start": 11.075,
-   "end": 11.755
+   "start": 9.425,
+   "end": 10.105
   },
   {
    "letter": "m",
@@ -336,8 +336,8 @@ window.CWEN_E0 = {
    "label": "M m /m/ · map",
    "firstSkill": "E0:f-m",
    "firstLabel": "m 첫소리 · map",
-   "start": 12.155,
-   "end": 12.688
+   "start": 10.355,
+   "end": 10.888
   },
   {
    "letter": "n",
@@ -352,8 +352,8 @@ window.CWEN_E0 = {
    "label": "N n /n/ · nest",
    "firstSkill": "E0:f-n",
    "firstLabel": "n 첫소리 · nest",
-   "start": 13.088,
-   "end": 13.721
+   "start": 11.138,
+   "end": 11.771
   },
   {
    "letter": "o",
@@ -368,8 +368,8 @@ window.CWEN_E0 = {
    "label": "O o /ɑ/ · octopus",
    "firstSkill": "E0:f-o",
    "firstLabel": "o 첫소리 · octopus",
-   "start": 14.121,
-   "end": 14.979
+   "start": 12.021,
+   "end": 12.879
   },
   {
    "letter": "p",
@@ -384,8 +384,8 @@ window.CWEN_E0 = {
    "label": "P p /p/ · pig",
    "firstSkill": "E0:f-p",
    "firstLabel": "p 첫소리 · pig",
-   "start": 15.379,
-   "end": 15.877
+   "start": 13.129,
+   "end": 13.627
   },
   {
    "letter": "q",
@@ -400,8 +400,8 @@ window.CWEN_E0 = {
    "label": "Q q /kw/ · queen",
    "firstSkill": "E0:f-q",
    "firstLabel": "q 첫소리 · queen",
-   "start": 16.277,
-   "end": 16.888
+   "start": 13.877,
+   "end": 14.488
   },
   {
    "letter": "r",
@@ -416,8 +416,8 @@ window.CWEN_E0 = {
    "label": "R r /r/ · rabbit",
    "firstSkill": "E0:f-r",
    "firstLabel": "r 첫소리 · rabbit",
-   "start": 17.288,
-   "end": 17.839
+   "start": 14.738,
+   "end": 15.289
   },
   {
    "letter": "s",
@@ -432,8 +432,8 @@ window.CWEN_E0 = {
    "label": "S s /s/ · sun",
    "firstSkill": "E0:f-s",
    "firstLabel": "s 첫소리 · sun",
-   "start": 18.239,
-   "end": 18.849
+   "start": 15.539,
+   "end": 16.149
   },
   {
    "letter": "t",
@@ -448,8 +448,8 @@ window.CWEN_E0 = {
    "label": "T t /t/ · top",
    "firstSkill": "E0:f-t",
    "firstLabel": "t 첫소리 · top",
-   "start": 19.249,
-   "end": 19.75
+   "start": 16.399,
+   "end": 16.9
   },
   {
    "letter": "u",
@@ -464,8 +464,8 @@ window.CWEN_E0 = {
    "label": "U u /ʌ/ · umbrella",
    "firstSkill": "E0:f-u",
    "firstLabel": "u 첫소리 · umbrella",
-   "start": 20.15,
-   "end": 20.86
+   "start": 17.15,
+   "end": 17.86
   },
   {
    "letter": "v",
@@ -480,8 +480,8 @@ window.CWEN_E0 = {
    "label": "V v /v/ · van",
    "firstSkill": "E0:f-v",
    "firstLabel": "v 첫소리 · van",
-   "start": 21.26,
-   "end": 21.814
+   "start": 18.11,
+   "end": 18.664
   },
   {
    "letter": "w",
@@ -496,8 +496,8 @@ window.CWEN_E0 = {
    "label": "W w /w/ · web",
    "firstSkill": "E0:f-w",
    "firstLabel": "w 첫소리 · web",
-   "start": 22.214,
-   "end": 22.727
+   "start": 18.914,
+   "end": 19.426
   },
   {
    "letter": "x",
@@ -512,8 +512,8 @@ window.CWEN_E0 = {
    "label": "X x /ks/ · box",
    "firstSkill": "E0:f-x",
    "firstLabel": "x 첫소리 · box",
-   "start": 23.127,
-   "end": 23.744
+   "start": 19.676,
+   "end": 20.293
   },
   {
    "letter": "y",
@@ -528,8 +528,8 @@ window.CWEN_E0 = {
    "label": "Y y /j/ · yak",
    "firstSkill": "E0:f-y",
    "firstLabel": "y 첫소리 · yak",
-   "start": 24.144,
-   "end": 24.661
+   "start": 20.543,
+   "end": 21.06
   },
   {
    "letter": "z",
@@ -544,8 +544,8 @@ window.CWEN_E0 = {
    "label": "Z z /z/ · zebra",
    "firstSkill": "E0:f-z",
    "firstLabel": "z 첫소리 · zebra",
-   "start": 25.061,
-   "end": 25.579
+   "start": 21.31,
+   "end": 21.828
   }
  ],
  "skillLabels": {
