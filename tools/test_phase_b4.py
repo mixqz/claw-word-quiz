@@ -955,8 +955,8 @@ check('H10 Korean home intact (3 tiles, 7 categories, 1000개 note) + 맞춤법 
       and (pR.js('__click("#path-back")') or True))
 pR.js('__click(".dock-btn[data-tab=\\"today\\"]"); __click(".subject-card[data-subject=\\"ma\\"]")')
 check('H11 Math home intact: unified learning cards + 단원 학습 Level 3 에 전체 26유닛', pR.js('__byId("ma-home").hidden') is False
-      and pR.js('!!__byId("ma-learn-daily")') and pR.js('!!__byId("ma-learn-units")')
-      and (pR.js('__click("#ma-learn-units")') or True) and (pR.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
+      and pR.js('__byId("ma-learn-daily") === null') and pR.js('__byId("ma-learn-units") === null')
+      and (pR.js('__click("#ma-learn-units-g1")') or True) and (pR.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
       and pR.js('__qa("#path-level .ma-unit").length') == 26)
 pR.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('H12 Korean dex tab intact (120 first-page tiles)', pR.js('__qa("#view-dex .dex-tile").length') == 120)

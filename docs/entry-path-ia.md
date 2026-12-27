@@ -42,9 +42,12 @@
   - 학습 카드 5개 `#ko-modes [data-ko-mode]`: `맞춤법 퀴즈` · `자모 받아쓰기` · `어휘 관계` · `읽기` · `배치 진단`
   - 오류 유형 집중 섹션 `.ko-cat-section#ko-cat-section` (유형 카드 7개 `#cat-grid .cat-card[data-cat]`)
   - `#ko-back` → 허브
-- **수학 홈** `#ma-home` — Level 2 (학습 고르기)
+- **수학 홈** `#ma-home` — Level 2 (단원 학습 펼침, 2026-12-28 개편)
   - 과목 헤더 `#ma-head` (나이 뱃지 `[data-testid=ma-head-band]` · `<나이> 추천: <난이도> · 한 판 N문제 · 26유닛` · 복습 바로가기 `#ma-head-review`)
-  - 학습 카드 `#ma-modes`: `오늘의 수학` `#ma-learn-daily` · `단원 학습` `#ma-learn-units` · (복습 대기 있을 때만) `수학 복습` `#ma-learn-review`
+  - `#ma-modes` = 단원 학습 5그룹 `section.ma-group[data-ma-group-block]`(실제 `unit.group` 값: `age5`·`age6`·`g1`·`g2`·`g3`)을 **접힘 없이** 나열. 그룹 헤더 `button.ma-group-head[data-ma-learn="units"][data-ma-group][data-ma-group-tier]`(`#ma-learn-units-<group>`, 추천 tier 그룹엔 `[data-testid=reco-badge]`) + 그룹 아래 26단원 카드 `button.ma-unit[data-ma-unit][data-ma-tier]`(번호·제목·짧은 이름·스킬 수·복습/내 단계 배지)
+  - 그룹 헤더 탭 → `pathOpen('ma','units',{tier: bandToTier(group), group})` → Level 3(나이 칩 6 · 난이도 4칩 · 추천 배지 · 유닛 목록). 단원 카드 탭 → `pathOpen('ma','units',{tier: maUnitTier(unit), unit})` → 같은 Level 3에서 해당 유닛 `.is-focus`(#ma-unit-…, `aria-current`) 강조 + `scrollIntoView`
+  - (복습 대기 있을 때만) 맨 아래 `수학 복습` 카드 `#ma-learn-review[data-ma-learn="review"]` 유지
+  - **'오늘의 수학' 카드 제거**: `#ma-learn-daily`·`[data-ma-learn="daily"]` UI 없음. 내부 혼합 경로 `startMathDaily(tier)` / `pathOpen('ma','daily')` 는 지우지 않고 `CWQ_TEST.ma.{open,startDaily,startUnit}` 로만 열어 둠(테스트 호환)
   - `#ma-back` → 허브
 - **영어 홈** `#en-home` — Level 2 (학습 고르기)
   - 과목 헤더 `#en-head` (기존 통계 행 유지 + 나이 뱃지 `[data-testid=en-head-band]` · 복습 바로가기 `#en-head-review`)
@@ -204,6 +207,21 @@
 | `.ko-read-card` · `[data-read-filter]` | 읽기 Level 3 | 기존 카드·필터 칩을 난이도 카드 스타일로 통일 |
 | 풀이/결과 화면 (`#screen-play`, `#ko-play`, `#ma-play`, `#en-play`, 결과 버튼 `res-home`·`kores-home`·`mares-home`·`enres-home`) | 전 학습 | `○○ 홈으로` 는 과목 홈, `과목 고르기` 는 허브 |
 
+## 2026-12-28 수학 홈 변경 — '오늘의 수학' 제거 · 단원 학습 펼침
+
+**요청**: "“오늘의 수학” 없애고, 단원학습 내용을 풀어해쳐서 학습목록 보여주도록".
+
+**변경 전**: `#ma-home` → `#ma-modes` 에 학습 카드 3장(`오늘의 수학` `#ma-learn-daily` · `단원 학습` `#ma-learn-units` · (복습 대기 시) `수학 복습` `#ma-learn-review`). 26유닛은 `단원 학습` Level 3 의 난이도 칩(쉬움/보통/어려움/전체) 뒤에만 보였고, 홈에는 유닛 카드가 0장이었다.
+
+**변경 후**:
+1. **오늘의 수학 UI 완전 제거** — `#ma-learn-daily`·`data-ma-learn="daily"` 카드 삭제. 내부 함수 `startMathDaily`·`pathOpen('ma','daily')` 와 풀이 화면 라벨(`ma-mix`)은 기존 테스트 호환을 위해 남기고 `CWQ_TEST.ma = { open, startDaily, startUnit }` 로만 접근한다.
+2. **단원 학습을 홈에 펼침** — `#ma-modes` 가 단원의 실제 `group` 값(`age5`·`age6`·`g1`·`g2`·`g3`, `math-units.js`)으로 묶인 5개 그룹 섹션 `section.ma-group[data-ma-group-block]`을 접힘 없이 곧바로 나열한다. 각 그룹 헤더 `button.ma-group-head#ma-learn-units-<group>[data-ma-group][data-ma-group-tier][data-ma-learn="units"]` 에는 밴드 이름(`만 5세 누리과정`·`만 6세 초1 직전`·`초1`·`초2`·`초3`), 추천 tier 그룹의 `내 나이 추천` 배지, `N단원 · 난이도`, 단원 short 이름 나열, `단원 a~b · 스킬 N개` 가 보이고, 그 아래에 26개 단원 카드 `button.ma-unit[data-ma-unit][data-ma-tier]`(번호·제목·short·스킬 수, 현재 밴드 단원 `.is-band`+`내 단계`, 복습 대기 `.ma-due-dot`)가 모두 펼쳐져 있다.
+3. **탭 연결** — 그룹 헤더 → 기존 통일 Level 3 `pathOpen('ma','units',{tier: bandToTier(group), group})`(나이 칩 6 · 난이도 4칩 · 추천 배지 · 그 tier 유닛 목록). 단원 카드 → `pathOpen('ma','units',{tier: maUnitTier(unit), unit})` → 같은 Level 3 에서 해당 유닛이 `.is-focus`(`#ma-unit-<id>`, `aria-current="true"`)로 강조되고 화면 가운데로 스크롤된다. Level 3 에서 난이도 칩을 바꾼 뒤 유닛을 누르면 기존처럼 `startMathUnit(unit, diff)`.
+4. **복습 카드 유지** — 복습 대기 카드가 있을 때만 맨 아래 `#ma-learn-review`(수학 복습) 표시(기존 규칙 그대로). `#ma-head-review` 도 유지.
+5. **검증** — `tools/test_entry_path.py` 66/66 · `tools/test_phase_a.py` 121/121 · `tools/test_phase_b1..c1`/`d`/`b0`/`optimization`/`en_pic300`/`en_audio_pic`/`v40` 전부 통과 · `tools/verify_entry_path.py` Playwright 195/195 · 신규 `tools/verify_ma_home.py` 24/24(360×640·390×720·412×780: 가로 스크롤 0px · 콘솔 오류 0 · 버튼 ≥44px · 스크린샷 `/workspace/downloads/en-pic300-shots/ma-home-flat-360.png`·`-390.png`·`-412.png`). `sw.js` 캐시는 이 배포에서도 `mallang-word-quiz-v5` 그대로(index.html 은 network-first).
+
+---
+
 ## Content Growth Plan
 
 - 콘텐츠는 과목별 데이터 파일로만 늘어난다(`imgdata-*.js` 국어 맞춤법 1,000+, `ko-vocab.js` 300, `ko-read.js` 40, `math-units.js` 26유닛·54스킬, `en-audio-e0..e6/hw.js` 단어 600·하트워드 220).
@@ -217,4 +235,4 @@
 - GitHub Pages 호환: 모든 `<script src>`·`<img>`·`<audio>`·`manifest`·`sw.js` 자산 경로가 상대 경로(`./` 또는 파일명)라 하위 경로(`https://mixqz.github.io/claw-word-quiz/`)에서도 동작한다.
 - 딥링크: `#d=<type>|<arg>` 해시 토큰(`ko-dict|`, `ko-vocab|`, `ko-read|L2`, `ko-cat|vowel`, `ma-unit|…`, `en-word|E2` 등)은 기존대로 해당 학습을 바로 연다.
 - 저장: `localStorage` 키 접두사(`cwq_`·`cwma_`·`cwen_`)와 기존 52키를 바이트 동일하게 보존한다. 이번 개편으로 새 저장 키는 없다(`cwq_band` 재사용).
-- 서비스 워커 캐시: `sw.js` `CACHE = 'mallang-word-quiz-v3'`.
+- 서비스 워커 캐시: `sw.js` `CACHE = 'mallang-word-quiz-v5'` (2026-12-28 영어 300단어 음원 스프라이트 배포에서 v4→v5).

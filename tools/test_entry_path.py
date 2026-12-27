@@ -269,7 +269,7 @@ for band, bname, tier, tname in BANDS:
     open_subject(p, 'ma')
     ma_head = p.js("__text('#ma-head')")
     ma_band = p.js("__text('[data-testid=\"ma-head-band\"]')")
-    p.js("__click('#ma-learn-daily')")
+    p.js("__click('#ma-learn-units-age5')")
     ma_reco = is_reco_tier(p)
     a3 = ma_reco == tier and ('추천: ' + tname) in ma_head and bname in ma_band and p.js("__byId('path-level').hidden") is False
     p.js("__click('#path-back')")
@@ -365,27 +365,35 @@ check('B4 국어 그만두기 → 국어 홈 (허브 아님)', p.js("__byId('ko-
 p.js("__click('#ko-back')")
 check('B5 국어 홈 뒤로가기 → 허브', p.js("__byId('hub-home').hidden") is False)
 
-# ---- 수학 홈 (Level 2) ----
+# ---- 수학 홈 (Level 2) — 2026-12-28: '오늘의 수학' 제거, 단원 학습을 group(age5·age6·g1·g2·g3)별로 펼침 ----
 open_subject(p, 'ma')
-check('B6 수학 홈(Level 2): #ma-head(초1 추천 보통) · 학습 카드 오늘의 수학 · 단원 학습 (복습 대기 없으면 숨김) · 26유닛 목록은 홈에 없음',
+check('B6 수학 홈(Level 2): #ma-head(초1 추천 보통) · 오늘의 수학 없음 · 단원 학습 5그룹(age5·age6·g1·g2·g3)과 26단원 카드가 접힘 없이 바로 보임 · 복습 대기 없으면 복습 카드 숨김',
       p.js("__byId('ma-home').hidden") is False and '추천: 보통' in p.js("__text('#ma-head')")
-      and p.js("!!__byId('ma-learn-daily')") and p.js("!!__byId('ma-learn-units')") and p.js("!!__byId('ma-learn-review')") is False
-      and p.js("__qa('#ma-modes [data-ma-learn]').length") == 2
-      and p.js("__qa('#ma-home .ma-unit').length") == 0)
-p.js("__click('#ma-learn-daily')")
-check('B6a 수학 오늘의 수학 Level 3: 난이도 3장(쉬움·보통·어려움) · 추천 보통 · 한 판 8문제 안내 · 뒤로가기 ← 수학 홈',
+      and p.js("__byId('ma-learn-daily') === null") and p.js("__byId('ma-learn-units') === null")
+      and p.js("!!__byId('ma-learn-review')") is False
+      and p.jsj("__attrs('#ma-modes [data-ma-group]', 'data-ma-group')") == ['age5', 'age6', 'g1', 'g2', 'g3']
+      and p.js("__qa('#ma-modes [data-ma-learn]').length") == 5
+      and p.js("__qa('#ma-home .ma-unit-grid .ma-unit').length") == 26
+      and p.js("__qa('#ma-home details').length") == 0)
+p.js("__click('#ma-learn-units-g1')")
+check('B6a 수학 단원 그룹(g1) → Level 3: 나이 추천 보통 · 난이도 3+전체 4칩 · 7유닛 카드 · 유닛마다 diff 2 · 뒤로가기 ← 수학 홈',
       p.js("__byId('path-level').hidden") is False and p.js("__text('#path-back')") == '← 수학 홈'
-      and p.js("__text('#path-title')") == '오늘의 수학'
-      and p.jsj("__attrs('#path-level [data-path-tier]', 'data-path-tier')") == ['easy', 'mid', 'hard']
-      and is_reco_tier(p) == 'mid' and '한 판 8문제' in p.js("__text('#path-note')"))
-p.js("__click('#path-back')")
-p.js("__click('#ma-learn-units')")
-check('B6b 수학 단원 학습 Level 3: 난이도 3+전체 4칩 · 기본 추천(보통) 7유닛 카드 · 유닛마다 diff 2 · 뒤로가기 ← 수학 홈',
-      p.js("__byId('path-level').hidden") is False and p.js("__text('#path-title')") == '단원 학습'
+      and p.js("__text('#path-title')") == '단원 학습'
       and p.jsj("__attrs('#path-level [data-path-tier]', 'data-path-tier')") == ['easy', 'mid', 'hard', 'all']
       and is_reco_tier(p) == 'mid'
+      and p.js("__qa('#path-level [data-path-band]').length") == 6
       and p.js("__qa('#ma-unit-list .ma-unit').length") == 7
       and p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-diff')") == ['2'] * 7)
+p.js("__click('#path-back')")
+check('B6b 수학 홈의 단원 카드 탭 → 그 단원의 그룹 tier Level 3 (해당 유닛 is-focus 강조 · g1 단원이면 추천/선택 보통 · 7유닛)',
+      p.js("__qa('#ma-modes .ma-unit').filter(function(e){ return e.getAttribute('data-ma-unit') === 'm_add2_carry'; }).length") == 1
+      and (p.js("(function(){ var arr=__qa('#ma-modes .ma-unit'); for (var i=0;i<arr.length;i++) if (arr[i].getAttribute('data-ma-unit') === 'm_add2_carry'){ arr[i].click(); return true; } return false; })()") or True)
+      and p.js("__byId('path-level').hidden") is False
+      and p.jsj("__attrs('#path-level [data-path-tier]', 'data-path-tier')") == ['easy', 'mid', 'hard', 'all']
+      and is_reco_tier(p) == 'mid'
+      and p.js("__q('#ma-unit-list .ma-unit.is-focus').getAttribute('data-ma-unit')") == 'm_add2_carry'
+      and p.js("__q('#path-level .path-tier.is-sel').getAttribute('data-path-tier')") == 'mid'
+      and p.js("__qa('#ma-unit-list .ma-unit').length") == 7)
 p.js("__click('#path-back')")
 p.js("__click('#ma-back')")
 check('B6c 수학 홈 뒤로가기 → 허브', p.js("__byId('hub-home').hidden") is False)
@@ -394,8 +402,9 @@ check('B6c 수학 홈 뒤로가기 → 허브', p.js("__byId('hub-home').hidden"
 due_ma = {'cwma_card_ma:s:add2_carry.ones': json.dumps({'box': 0, 'due': PINNED_NOW - 1000, 'wrongCount': 0, 'okCount': 0, 'last': 0, 'manual': False, 'err': {}})}
 pd = Page(due_ma)
 open_subject(pd, 'ma')
-check('B6d 수학 복습 대기 카드가 있을 때만 Learning Level 2 에 수학 복습 카드 표시',
-      pd.js("!!__byId('ma-learn-review')") and pd.js("__qa('#ma-modes [data-ma-learn]').length") == 3)
+check('B6d 수학 복습 대기 카드가 있을 때만 Learning Level 2 에 수학 복습 카드 표시 (그룹 5 + 복습 1 = 6)',
+      pd.js("!!__byId('ma-learn-review')") and pd.js("__qa('#ma-modes [data-ma-learn]').length") == 6
+      and pd.js("__q('#ma-modes [data-ma-learn=\\\"review\\\"]').id") == 'ma-learn-review')
 
 # ---- 영어 홈 (Level 2) ----
 open_subject(p, 'en')
@@ -582,23 +591,23 @@ check('D5 오류 유형 집중: 쉬움 → 모음 유형의 쉬움 낱말만 · 
 # 셀프: 국어 홈으로
 p.js("__click('#ko-back')")
 
-# D6 수학 오늘의 수학
+# D6 수학 내부 혼합(ma-mix, 구 '오늘의 수학' — 홈 UI는 제거, 내부 경로는 CWQ_TEST.ma.open 으로 확인)
 open_subject(p, 'ma')
-p.js("__click('#ma-learn-daily')")
+p.js("CWQ_TEST.ma.open('ma', 'daily')")
 go_tier(p, 'easy')
 r = p.jsj("(function(){ var r=__maRound(); return { mode:r.mode, tier:r.tier, diff:r.diff, n:r.qs.length, units:r.qs.map(function(x){ return x.q.unit; }) }; })()")
 d6a = (r['mode'] == 'ma-mix' and r['tier'] == 'easy' and r['diff'] == 1 and r['n'] == 8
        and set(r['units']) <= EASY_MA_UNITS and p.js("__text('#ma-play-chip')") == '오늘의 수학')
 p.js("__click('#ma-btn-quit')")
-p.js("__click('#ma-learn-daily')")
+p.js("CWQ_TEST.ma.open('ma', 'daily')")
 go_tier(p, 'hard')
 r2 = p.jsj("(function(){ var r=__maRound(); return { mode:r.mode, tier:r.tier, diff:r.diff, n:r.qs.length, units:r.qs.map(function(x){ return x.q.unit; }) }; })()")
 d6b = r2['mode'] == 'ma-mix' and r2['tier'] == 'hard' and r2['diff'] == 3 and r2['n'] == 8 and set(r2['units']) <= HARD_MA_UNITS
 p.js("__click('#ma-btn-quit')")
-check('D6 수학 오늘의 수학: 쉬움→누리과정 유닛만·diff 1 · 어려움→초2~3 유닛만·diff 3 (문제 수는 현재 나이 8문제)', d6a and d6b, (r, r2))
+check('D6 수학 내부 혼합(ma-mix): 쉬움→누리과정 유닛만·diff 1 · 어려움→초2~3 유닛만·diff 3 (문제 수는 현재 나이 8문제)', d6a and d6b, (r, r2))
 
 # D7 수학 단원 학습
-p.js("__click('#ma-learn-units')")
+p.js("__click('#ma-learn-units-g1')")
 u_mid = p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-unit')")
 d_mid = p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-diff')")
 p.js("__click('#path-level .path-tier[data-path-tier=\"easy\"]')")
@@ -620,13 +629,13 @@ p.js("__click('#ma-unit-list .ma-unit[data-ma-unit=\"m_mul_meaning\"]')")
 d7b = p.js("__maRound().unit") == 'm_mul_meaning' and p.js("__maRound().diff") == 2 and p.js("__maRound().mode") == 'ma-unit' and p.js("__text('#ma-play-chip')") == '곱셈 뜻'
 p.js("__click('#ma-btn-quit')")
 # 어려움 tier 에서 같은 유닛 클릭 → diff 3
-p.js("__click('#ma-learn-units')")
+p.js("__click('#ma-learn-units-g1')")
 p.js("__click('#path-level .path-tier[data-path-tier=\"hard\"]')")
 p.js("__click('#ma-unit-list .ma-unit[data-ma-unit=\"m_mul_meaning\"]')")
 d7c = p.js("__maRound().unit") == 'm_mul_meaning' and p.js("__maRound().diff") == 3 and p.js("__maRound().tier") == 'hard'
 p.js("__click('#ma-btn-quit')")
 # 쉬움 tier 에서 누리과정 유닛 클릭 → diff 1
-p.js("__click('#ma-learn-units')")
+p.js("__click('#ma-learn-units-g1')")
 p.js("__click('#path-level .path-tier[data-path-tier=\"easy\"]')")
 first_easy = p.js("__attrs('#ma-unit-list .ma-unit', 'data-ma-unit')[0]")
 p.js("__click('#ma-unit-list .ma-unit[data-ma-unit=\"%s\"]')" % first_easy)
@@ -758,11 +767,11 @@ e4 = p.js("__byId('ko-home').hidden") is False and p.js("__byId('ko-readlist').h
 p.js("__click('#ko-back')")
 
 open_subject(p, 'ma')
-p.js("__click('#ma-learn-daily')")
+p.js("CWQ_TEST.ma.open('ma', 'daily')")
 go_tier(p, 'mid')
 p.js("__click('#ma-btn-quit')")
 e5 = p.js("__byId('ma-home').hidden") is False and p.js("__byId('path-level').hidden") is True and p.js("__st().path") is None
-p.js("__click('#ma-learn-daily')")
+p.js("CWQ_TEST.ma.open('ma', 'daily')")
 go_tier(p, 'mid')
 for i in range(8):
     p.js("(function(){ var b=__qa('#ma-choices .ma-choice'); if (b.length) b[0].click(); var nb=__byId('btn-next'); if (nb) nb.click(); })()")
@@ -770,7 +779,7 @@ e6 = p.js("__byId('ma-result').hidden") is False
 p.js("__click('#mares-home')")
 e6b = p.js("__byId('ma-home').hidden") is False and p.js("__byId('path-level').hidden") is True and p.js("__st().path") is None
 p.js("__click('#ma-back')")
-check('E2 수학: 오늘의 수학 그만두기→수학 홈 · 결과 수학 홈으로→수학 홈', e5 and e5 and e6 and e6b, (e5, e6, e6b))
+check('E2 수학: 내부 혼합(ma-mix) 그만두기→수학 홈 · 결과 수학 홈으로→수학 홈', e5 and e5 and e6 and e6b, (e5, e6, e6b))
 
 open_subject(p, 'en')
 p.js("__click('#en-learn-gpc')")
@@ -808,9 +817,9 @@ p.js("__click('#cat-grid .cat-card[data-cat=\"batchim\"]')")
 p.js("__click('#path-back')")
 p.js("__click('#ko-back')")
 open_subject(p, 'ma')
-p.js("__click('#ma-learn-daily')")
+p.js("CWQ_TEST.ma.open('ma', 'daily')")
 p.js("__click('#path-back')")
-p.js("__click('#ma-learn-units')")
+p.js("__click('#ma-learn-units-g1')")
 p.js("__click('#path-level .path-tier[data-path-tier=\"easy\"]')")
 p.js("__click('#path-level .path-tier[data-path-tier=\"hard\"]')")
 p.js("__click('#path-level .path-tier[data-path-tier=\"all\"]')")

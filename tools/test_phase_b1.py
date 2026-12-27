@@ -985,12 +985,12 @@ check('K2.6 Korean dex tab still renders 1,000 words (120 first page, 451 real i
       pK.js('__qa("#view-dex .dex-tile").length') == 120)
 pK.js('__click(".dock-btn[data-tab=\\"today\\"]"); __click(".subject-card[data-subject=\\"ma\\"]")')
 check('K2.7 Math home intact: unified learning cards + 단원 학습 Level 3 에 전체 26유닛',
-      pK.js('__byId("ma-home").hidden') is False and pK.js('!!__byId("ma-learn-daily")') and pK.js('!!__byId("ma-learn-units")')
-      and (pK.js('__click("#ma-learn-units")') or True) and (pK.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
+      pK.js('__byId("ma-home").hidden') is False and pK.js('__byId("ma-learn-daily") === null') and pK.js('__byId("ma-learn-units") === null')
+      and (pK.js('__click("#ma-learn-units-g1")') or True) and (pK.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
       and pK.js('__qa("#path-level .ma-unit").length') == 26
       and (pK.js('__click("#path-back")') or True))
 rawK3 = pK.jsj('__storageRaw()')
-pK.js('__click("#ma-learn-daily"); __click("#path-level [data-path-tier=\\"mid\\"]")')
+pK.js('CWQ_TEST.ma.open("ma", "daily"); __click("#path-level [data-path-tier=\\"mid\\"]")')
 check('K2.8 Math daily round still launches from math home', pK.js('__byId("ma-play").hidden') is False
       and '1 /' in pK.js('__byId("ma-play-count").textContent'))
 check('K2.9 math round start did not write any saved value (and Maxi 14 keys unchanged since before)',

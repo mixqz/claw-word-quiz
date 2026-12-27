@@ -1380,12 +1380,12 @@ pN.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('N2.5 Korean dex tab still renders 1,000 words (120 first page)', pN.js('__qa("#view-dex .dex-tile").length') == 120)
 pN.js('__click(".dock-btn[data-tab=\\"today\\"]"); __click(".subject-card[data-subject=\\"ma\\"]")')
 check('N2.6 Math home intact: unified learning cards + 단원 학습 Level 3 에 전체 26유닛',
-      pN.js('__byId("ma-home").hidden') is False and pN.js('!!__byId("ma-learn-daily")') and pN.js('!!__byId("ma-learn-units")')
-      and (pN.js('__click("#ma-learn-units")') or True) and (pN.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
+      pN.js('__byId("ma-home").hidden') is False and pN.js('__byId("ma-learn-daily") === null') and pN.js('__byId("ma-learn-units") === null')
+      and (pN.js('__click("#ma-learn-units-g1")') or True) and (pN.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
       and pN.js('__qa("#path-level .ma-unit").length') == 26
       and (pN.js('__click("#path-back")') or True))
 rawN3 = pN.jsj('__storageRaw()')
-pN.js('__click("#ma-learn-daily"); __click("#path-level [data-path-tier=\\"mid\\"]")')
+pN.js('CWQ_TEST.ma.open("ma", "daily"); __click("#path-level [data-path-tier=\\"mid\\"]")')
 rawN4 = pN.jsj('__storageRaw()')
 check('N2.7 Math daily round still launches; starting it writes nothing and Korean/math keys stay byte-identical',
       pN.js('__byId("ma-play").hidden') is False and '1 /' in pN.js('__byId("ma-play-count").textContent')

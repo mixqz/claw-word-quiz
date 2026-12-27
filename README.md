@@ -338,6 +338,12 @@ python3 work/mini-apps/clay-word-quiz-tools/build_index.py
 - `sw.js` CACHE v4 (2026-12-27 영어 그림 낱말 퀴즈 배포에서 v3→v4).
 - 검증: `tools/test_entry_path.py` (진입경로 IA 66검사 · 52키 보존) · 기존 `tools/test_*.py` 10종 · `tools/verify_entry_path.py` (Playwright 360/390/412, 가로 넘침 0·터치 44px·콘솔 오류 0).
 
+### 수학 홈 단원 학습 펼침 (2026-12-28)
+
+- `#ma-home` 에서 **'오늘의 수학' 카드 제거**(UI 완전 삭제, 내부 `startMathDaily`·`ma-mix` 경로는 `CWQ_TEST.ma` 로만 유지). **'단원 학습'을 홈에 바로 펼침** — 실제 `unit.group` 값 기준 5그룹(`age5`·`age6`·`g1`·`g2`·`g3`) 섹션과 26단원 카드 `button.ma-unit[data-ma-unit][data-ma-tier]` 가 접힘 없이 보인다.
+- 그룹 헤더 `#ma-learn-units-<group>` 탭 → 통일 Level 3(`#path-level`: 나이 칩 6 · 난이도 4칩 · 추천 배지 · 유닛 목록) · 단원 카드 탭 → 그 단원 tier 의 Level 3 에서 해당 유닛 `.is-focus` 강조 + 스크롤. 복습 대기 카드 `#ma-learn-review` 는 기존처럼 하단에 유지.
+- 검증: 기존 테스트 전부 통과(`test_entry_path` 66/66 · `test_phase_a` 121/121 등) · `tools/verify_entry_path.py` 195/195 · `tools/verify_ma_home.py` 24/24(360/390/412, 가로 스크롤 0px·콘솔 오류 0·버튼 ≥44px). 스크린샷 `/workspace/downloads/en-pic300-shots/ma-home-flat-360.png`·`ma-home-flat-390.png`. `docs/entry-path-ia.md` 반영.
+
 ---
 
 ## 영어 그림 낱말 퀴즈 300단어 (2026-12-27)

@@ -902,8 +902,8 @@ p6.js('__click("#btn-quit")')
 p6.js('__click("#ko-back")')
 p6.js('__click(".subject-card[data-subject=\\"ma\\"]")')
 check('H2 Math home intact: unified learning cards + 단원 학습 Level 3 에 전체 26유닛', p6.js('__byId("ma-home").hidden') is False
-      and p6.js('!!__byId("ma-learn-daily")') and p6.js('!!__byId("ma-learn-units")')
-      and (p6.js('__click("#ma-learn-units")') or True) and (p6.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
+      and p6.js('__byId("ma-learn-daily") === null') and p6.js('__byId("ma-learn-units") === null')
+      and (p6.js('__click("#ma-learn-units-g1")') or True) and (p6.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
       and p6.js('__qa("#path-level .ma-unit").length') == 26
       and (p6.js('__click("#path-back")') or True))
 p6.js('__click("#ma-back")')

@@ -566,9 +566,11 @@ check('D2.3 back returns to hub', p.js('__byId("hub-home").hidden') is False)
 p.js('__click("#hub-greet .band-chip[data-band=\\"age5\\"]")')
 check('D3.1 tapping band saves cwq_band=age5 and reflects on hub', p.js('__storageRaw().cwq_band') == 'age5' and p.js('__q("#hub-greet .band-chip.is-on").textContent') == '만 5세')
 p.js('__click(".subject-card[data-subject=\\"ma\\"]")')
-check('D3.2 math card opens math home with unified learning cards (오늘의 수학 · 단원 학습)',
-      p.js('__byId("ma-home").hidden') is False and p.js('!!__byId("ma-learn-daily")') and p.js('!!__byId("ma-learn-units")'))
-p.js('__click("#ma-learn-units")')
+check('D3.2 math card opens math home: 오늘의 수학 없음 · 단원 학습 5그룹(age5·age6·g1·g2·g3)과 26단원 카드가 접힘 없이 바로 보임',
+      p.js('__byId("ma-home").hidden') is False and p.js('__byId("ma-learn-daily") === null') and p.js('__byId("ma-learn-units") === null')
+      and p.jsj('Array.prototype.map.call(__qa("#ma-modes [data-ma-group]"), function(e){ return e.getAttribute("data-ma-group"); })') == ['age5', 'age6', 'g1', 'g2', 'g3']
+      and p.js('__qa("#ma-home .ma-unit").length') == 26)
+p.js('__click("#ma-learn-units-age5")')
 age5_units = [u['id'] for u in UNITS if 'age5' in u['bands']]
 check('D3.2b 단원 학습 Level 3 defaults to age5 추천(쉬움) 8유닛 + 전체 칩으로 26유닛',
       p.js('__qa("#path-level [data-ma-unit]").length') == 8
@@ -583,7 +585,7 @@ p.js('__click("#hub-greet .band-chip[data-band=\\"g3\\"]")')
 g3_units = [u['id'] for u in UNITS if 'g3' in u['bands']]
 check('D3.5 switching to 초3 saves cwq_band=g3', p.js('__storageRaw().cwq_band') == 'g3')
 p.js('__click(".subject-card[data-subject=\\"ma\\"]")')
-p.js('__click("#ma-learn-units")')
+p.js('__click("#ma-learn-units-g3")')
 p.js('__click("#path-level [data-path-tier=\\"all\\"]")')
 check('D3.6 all unit cards carry number, standard code and mastery bar (전체 26유닛)',
       p.js('__qa("#path-level .ma-unit .ma-unit-std").length') == 26 and p.js('__qa("#path-level .ma-unit .mini-bar").length') == 26)
@@ -640,7 +642,7 @@ seed['cwq_band'] = 'g1'
 p = Page(seed)
 now_ms = int(datetime.datetime.now().timestamp() * 1000)
 p.js('__click(".subject-card[data-subject=\\"ma\\"]")')
-p.js('__click("#ma-learn-daily")')
+p.js('CWQ_TEST.ma.open("ma", "daily")')
 p.js('__click("#path-level [data-path-tier=\\"mid\\"]")')
 check('E1.1 today\'s math round starts (g1: 8 questions, 4 on screen)',
       p.js('__byId("ma-play").hidden') is False and p.js('__byId("ma-play-count").textContent') == '1 / 8'
@@ -713,9 +715,9 @@ check('E1.17 quit math round returns to math home, hides next-bar, no history ad
       and len([k for k in p.jsj('__storage()') if k.startswith('cwq_history_') and k not in FIX14]) == 1)
 
 # 단위 유닛 시작 → 최고 기록 cwma_best_<unit>
-p.js('__click("#ma-learn-units")')
+p.js('__click("#ma-learn-units-g1")')
 p.js('__click("#path-level [data-path-tier=\\"mid\\"]")')
-p.js('__click("[data-ma-unit=\\"m_add2_carry\\"]")')
+p.js('__click("#path-level [data-ma-unit=\\"m_add2_carry\\"]")')
 check('E2.1 unit card launches that unit (chip = unit short name)', p.js('__byId("ma-play-chip").textContent') == '받아올림 +'
       and p.js('__byId("ma-play-count").textContent') == '1 / 8')
 p.js('__pickMa(true)')
@@ -870,9 +872,9 @@ print('\n--- F4. SFX + sticky next-bar in math ---')
 p = Page(sfx_stub=True)
 check('F4.1 AudioContext still lazy on load (not created)', p.js('__AUDIO__.created') == 0 and p.js('__writeLog()') == '[]')
 p.js('__click(".subject-card[data-subject=\\"ma\\"]")')
-p.js('__click("#ma-learn-units")')
+p.js('__click("#ma-learn-units-g1")')
 p.js('__click("#path-level [data-path-tier=\\"all\\"]")')
-p.js('__click("[data-ma-unit=\\"m_mul_meaning\\"]")')
+p.js('__click("#path-level [data-ma-unit=\\"m_mul_meaning\\"]")')
 p.js('__pickMa(true)')
 freqs = p.jsj('__AUDIO__.osc.map(function(o){ return o.frequency.value; })')
 check('F4.2 correct math answer plays same ascending C5-E5-G5 chime', all(f in freqs for f in [523.25, 659.25, 783.99]) and p.js('__AUDIO__.created') >= 1, freqs)

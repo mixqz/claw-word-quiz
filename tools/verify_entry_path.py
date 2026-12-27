@@ -2,7 +2,7 @@
 """진입경로 통일 IA — Playwright headless Chromium 검증 (360×640 · 390×720 · 412×780).
 
 확인 화면: 허브 · 국어 홈 · 국어 Level 3(맞춤법·받아쓰기·어휘·읽기·오류 유형) ·
-           수학 홈 · 수학 Level 3(오늘의 수학·단원 학습) · 영어 홈 · 영어 Level 3(소리·글자·단어·문장·하트워드)
+           수학 홈(단원 학습 5그룹·26단원 펼침) · 수학 Level 3(단원 학습) · 영어 홈 · 영어 Level 3(소리·글자·단어·문장·하트워드)
 확인 항목: 화면마다 가로 스크롤 0px · JS 콘솔/페이지 오류 0 · 보이는 버튼/요약 터치 높이 ≥44px ·
            첫 로드 localStorage 쓰기 0 · Level 3 나이 칩 즉시 갱신 · 뒤로가기/그만두기 복귀.
 스크린샷: downloads/entry-path-shots/ 아래 저장(--shots-dir).
@@ -218,35 +218,42 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
     p.click('#ko-back')
     p.wait_for_timeout(60)
 
-    # 8) 수학 홈
+    # 8) 수학 홈 — '오늘의 수학' 제거 · 단원 학습 5그룹/26단원 카드가 접힘 없이 바로 펼쳐짐 (2026-12-28)
     p.click('.subject-card[data-subject="ma"]')
     p.wait_for_timeout(80)
-    check('%s 수학 홈: 헤더 · 학습 카드(오늘의 수학·단원 학습) · 26유닛 목록 없음' % vp,
-          p.is_visible('#ma-home') and p.is_visible('#ma-learn-daily') and p.is_visible('#ma-learn-units')
-          and p.locator('#ma-home .ma-unit').count() == 0)
+    check('%s 수학 홈: 헤더 · 오늘의 수학 없음 · 단원 학습 5그룹(age5·age6·g1·g2·g3) · 26단원 카드 바로 보임 · 접힘(details) 0' % vp,
+          p.is_visible('#ma-home') and p.locator('#ma-learn-daily').count() == 0
+          and p.locator('#ma-modes [data-ma-group]').count() == 5
+          and p.locator('#ma-home .ma-unit').count() == 26
+          and p.locator('#ma-home details').count() == 0)
     r.screen('수학 홈', shot='ma-home')
 
-    # 9) 수학 오늘의 수학 Level 3
-    p.click('#ma-learn-daily')
+    # 9) 수학 단원 그룹(g1) → Level 3 (나이 칩 6 + 난이도 4칩 + 추천 보통 + 유닛 7개)
+    p.click('#ma-learn-units-g1')
     p.wait_for_timeout(80)
-    check('%s 오늘의 수학 Level 3: 난이도 3장 · 추천 보통' % vp,
-          p.is_visible('#path-level') and p.locator('#path-level [data-path-tier]').count() == 3
-          and p.locator('#path-level .is-reco[data-path-tier]').get_attribute('data-path-tier') == 'mid')
-    r.screen('수학 Level 3 오늘의 수학', shot='ma-level3-daily')
-    p.click('#path-back')
-
-    # 10) 수학 단원 학습 Level 3
-    p.click('#ma-learn-units')
-    p.wait_for_timeout(80)
-    check('%s 단원 학습 Level 3: 난이도 4칩 · 추천 보통 · 유닛 7개 · 뒤로가기' % vp,
+    check('%s 수학 단원 학습 Level 3: 나이 칩 6 · 난이도 4칩 · 추천 보통 · 유닛 7개 · 뒤로가기 ← 수학 홈' % vp,
           p.is_visible('#path-level') and p.locator('#path-level [data-path-tier]').count() == 4
+          and p.locator('#path-level [data-path-band]').count() == 6
           and p.locator('#path-level .is-reco[data-path-tier]').get_attribute('data-path-tier') == 'mid'
-          and p.locator('#ma-unit-list .ma-unit').count() == 7)
+          and p.locator('#ma-unit-list .ma-unit').count() == 7
+          and p.inner_text('#path-back').strip() == '← 수학 홈')
     r.screen('수학 Level 3 단원 학습', shot='ma-level3-units')
     p.click('#path-level [data-path-tier="all"]')
     p.wait_for_timeout(60)
     check('%s 단원 학습 전체 → 26유닛' % vp, p.locator('#ma-unit-list .ma-unit').count() == 26)
     r.screen('수학 Level 3 단원 전체', shot=None)
+    p.click('#path-back')
+    p.wait_for_timeout(60)
+
+    # 10) 수학 홈의 단원 카드 → 그 단원 그룹 tier 의 Level 3 (해당 유닛 is-focus)
+    p.click('#ma-modes .ma-unit[data-ma-unit="m_add2_carry"]')
+    p.wait_for_timeout(80)
+    check('%s 수학 홈 단원 카드 → Level 3: 해당 유닛 is-focus · 보통 선택 · 7유닛' % vp,
+          p.is_visible('#path-level') and p.locator('#ma-unit-list .ma-unit.is-focus').count() == 1
+          and p.locator('#ma-unit-list .ma-unit.is-focus').get_attribute('data-ma-unit') == 'm_add2_carry'
+          and p.locator('#path-level .path-tier.is-sel').get_attribute('data-path-tier') == 'mid'
+          and p.locator('#ma-unit-list .ma-unit').count() == 7)
+    r.screen('수학 홈 단원 → Level 3', shot=None)
     p.click('#path-back')
     p.click('#ma-back')
     p.wait_for_timeout(60)

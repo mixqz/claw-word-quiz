@@ -1286,8 +1286,8 @@ pO.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('O2.5 Korean dex tab still renders 1,000 words (120 first page)', pO.js('__qa("#view-dex .dex-tile").length') == 120)
 pO.js('__click(".dock-btn[data-tab=\\"today\\"]"); __click(".subject-card[data-subject=\\"ma\\"]")')
 check('O2.6 Math home intact: unified learning cards + 단원 학습 Level 3 에 전체 26유닛', pO.js('__byId("ma-home").hidden') is False
-      and pO.js('!!__byId("ma-learn-daily")') and pO.js('!!__byId("ma-learn-units")')
-      and (pO.js('__click("#ma-learn-units")') or True) and (pO.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
+      and pO.js('__byId("ma-learn-daily") === null') and pO.js('__byId("ma-learn-units") === null')
+      and (pO.js('__click("#ma-learn-units-g1")') or True) and (pO.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
       and pO.js('__qa("#path-level .ma-unit").length') == 26)
 
 print('\n============================================')

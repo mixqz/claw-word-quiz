@@ -2997,12 +2997,27 @@ button.subject-card:active{
 .ko-cat-section{ margin-top: 18px; padding: 14px 12px 4px; border-radius: 26px; background: var(--card-2); box-shadow: inset 0 2px 0 var(--hi), 0 3px 0 var(--edge); }
 .ko-cat-section .section-title{ margin-top: 0; }
 .ko-cat-section .levels-note{ margin: 2px 2px 8px; }
-#ma-modes{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin: 4px 0 18px; }
+#ma-modes{ display: flex; flex-direction: column; gap: 12px; margin: 4px 0 18px; }
+#ma-home .section-title{ flex-wrap: wrap; row-gap: 2px; }
+#ma-home .section-title > .section-sub{ flex: 1 1 100%; }
+.ma-group{ display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 14px; border-radius: 28px; background: var(--card); box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
+.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 100%; min-height: 44px; padding: 4px 4px 6px; border: none; border-radius: 20px; background: transparent; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; }
+.ma-group-head:active{ transform: translateY(2px); }
+.ma-group-top{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ma-group-name{ font-family: var(--font-display); font-weight: 400; font-size: 20px; line-height: 1.2; }
+.ma-group-name .ma-group-sub{ margin-left: 6px; font-family: var(--font-body); font-size: 11.5px; font-weight: 800; color: var(--ink-soft); }
+.ma-group-tags{ display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.ma-group-n{ font-size: 11.5px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+.ma-group-go{ flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: var(--primary-ink); box-shadow: 0 3px 0 var(--primary-edge); }
+.ma-group-go svg{ width: 15px; height: 15px; display: block; }
+.ma-group-subline{ font-size: 11.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.35; overflow-wrap: anywhere; }
+.ma-group-meta{ font-size: 11px; font-weight: 800; color: var(--ink-soft); }
+.ma-group-units{ margin-bottom: 0; gap: 8px; }
+.ma-unit.is-focus{ box-shadow: 0 0 0 3px var(--primary), 0 5px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
 .ma-learn-card .ko-mode-icon{ background: var(--pill-green-bg); color: var(--pill-green-ink); font-family: var(--font-display); font-size: 18px; }
 .ma-learn-card .ko-mode-n.is-reco{ background: var(--hint-bg); color: var(--hint-ink); }
 #en-modes{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin: 4px 0 18px; }
 @media (min-width: 720px){
-  #ma-modes{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #en-modes{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .en-mode-glyph.g-hw{ background: #C23A6B; }
@@ -3148,7 +3163,7 @@ button.subject-card:active{
       <div id="ma-home" hidden>
         <button type="button" class="subject-back" id="ma-back">← 과목 고르기</button>
         <div id="ma-head"></div>
-        <h3 class="section-title">수학 학습 <span class="section-sub">학습을 고르면 난이도를 골라요</span></h3>
+        <h3 class="section-title">단원 학습 <span class="section-sub">26개 단원 · 눌러서 난이도 골라 시작</span></h3>
         <div id="ma-modes"></div>
       </div>
       <div id="en-home" hidden>
@@ -6821,7 +6836,8 @@ button.subject-card:active{
       var pct = totalsk ? Math.round(mastered / totalsk * 100) : 0;
       var best = getMaBest(u2.id);
       var inBand = u2.bands.indexOf(bandId) !== -1;
-      html += '<button type="button" class="ma-unit clay' + (inBand ? ' is-band' : '') + '" data-ma-unit="' + u2.id + '" data-ma-diff="' + diff + '">' +
+      var focus = pth.focus === u2.id;
+      html += '<button type="button" class="ma-unit clay' + (inBand ? ' is-band' : '') + (focus ? ' is-focus' : '') + '" id="ma-unit-' + u2.id + '" data-ma-unit="' + u2.id + '" data-ma-diff="' + diff + '"' + (focus ? ' aria-current="true"' : '') + '>' +
         '<span class="ma-unit-no" aria-hidden="true">' + u2.no + '</span>' +
         '<span class="ma-unit-body">' +
           '<span class="ma-unit-top"><span class="ma-unit-title">' + esc(u2.title) + '</span>' + (du > 0 ? '<span class="ma-due-dot">복습 ' + du + '</span>' : (inBand ? '<span class="ma-band-tag">내 단계</span>' : '')) + '</span>' +
@@ -7161,13 +7177,19 @@ button.subject-card:active{
       state.koReadFilter = f;
       tier = opts.tier || PATH_READ_TIER[f];
     }
-    state.path = { subject: subject, learn: learn, arg: opts.arg || null, tier: tier, stage: opts.stage || null };
+    state.path = { subject: subject, learn: learn, arg: opts.arg || null, tier: tier, stage: opts.stage || null, focus: opts.unit || null };
     hideToast();
     hideNext();
     stopSpeech();
     pathRender();
     syncScreens();
     scrollTop();
+    if (opts.unit){
+      try {
+        var fe = (typeof document !== 'undefined' && document.getElementById) ? document.getElementById('ma-unit-' + opts.unit) : null;
+        if (fe && typeof fe.scrollIntoView === 'function') fe.scrollIntoView({ block: 'center' });
+      } catch (e) {}
+    }
   }
 
   function pathGoHome(){
@@ -7524,24 +7546,38 @@ button.subject-card:active{
         '</div>' +
       '</div>';
 
+    // 수학 홈 = 단원 학습을 그룹(group 실측값: age5·age6·g1·g2·g3)별로 펼쳐서 바로 보여 준다.
+    // 그룹 머리 → Level 3(나이 칩 + 쉬움/보통/어려움 추천 배지 + 유닛 목록), 단원 카드 → 그 단원의 Level 3.
     var go = '<span class="ko-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>';
+    var goGroup = '<span class="ma-group-go" aria-hidden="true">' + ICON_ARROW + '</span>';
     var mh = '';
-    mh += '<button type="button" class="ko-mode-card clay ma-learn-card" data-ma-learn="daily" id="ma-learn-daily">' +
-      '<span class="ko-mode-icon" aria-hidden="true">＋</span>' +
-      '<span class="ko-mode-body">' +
-        '<span class="ko-mode-top"><b>오늘의 수학</b><span class="ko-mode-n is-reco">추천 혼합</span></span>' +
-        '<span class="ko-mode-sub">' + esc(band.name) + ' 추천: ' + pathTierName(rec) + ' · ' + recUnits.length + '유닛에서 골고루</span>' +
-        '<span class="ko-mode-stat">한 판 ' + dailyN + '문제 · 난이도를 골라 시작해요</span>' +
-      '</span>' + go +
-    '</button>';
-    mh += '<button type="button" class="ko-mode-card clay ma-learn-card" data-ma-learn="units" id="ma-learn-units">' +
-      '<span class="ko-mode-icon" aria-hidden="true">▦</span>' +
-      '<span class="ko-mode-body">' +
-        '<span class="ko-mode-top"><b>단원 학습</b><span class="ko-mode-n">26유닛</span></span>' +
-        '<span class="ko-mode-sub">' + esc(band.name) + ' 추천 ' + pathTierName(rec) + ' ' + recUnits.length + '유닛부터</span>' +
-        '<span class="ko-mode-stat">난이도 칩으로 유닛을 골라 시작해요</span>' +
-      '</span>' + go +
-    '</button>';
+    var now = Date.now();
+    var gorder = maGroupOrder();
+    for (var gi = 0; gi < gorder.length; gi++){
+      var gid = gorder[gi];
+      var gband = maBandById(gid) || { id: gid, name: gid, sub: '' };
+      var gtier = bandToTier(gid);
+      var gunits = [];
+      for (var gu = 0; gu < MA.units.length; gu++) if (maUnitGroup(MA.units[gu]) === gid) gunits.push(MA.units[gu]);
+      var gshorts = [];
+      for (var gs = 0; gs < gunits.length; gs++) gshorts.push(gunits[gs].short);
+      var uhtml = '';
+      for (var ui = 0; ui < gunits.length; ui++) uhtml += maHomeUnitHtml(gunits[ui], bandId, cards, now);
+      mh += '<section class="ma-group" data-ma-group-block="' + gid + '" id="ma-group-' + gid + '" aria-label="' + esc(gband.name + ' 단원 ' + gunits.length + '개') + '">' +
+        '<button type="button" class="ma-group-head" data-ma-learn="units" data-ma-group="' + gid + '" data-ma-group-tier="' + gtier + '" id="ma-learn-units-' + gid + '">' +
+          '<span class="ma-group-top">' +
+            '<span class="ma-group-name">' + esc(gband.name) + '<span class="ma-group-sub">' + esc(gband.sub || '') + '</span></span>' +
+            '<span class="ma-group-tags">' +
+              (gtier === rec ? '<span class="path-reco-badge" data-testid="reco-badge">내 나이 추천</span>' : '') +
+              '<span class="ma-group-n">' + gunits.length + '단원 · ' + pathTierName(gtier) + '</span>' + goGroup +
+            '</span>' +
+          '</span>' +
+          '<span class="ma-group-subline">' + esc(gshorts.join(' · ')) + '</span>' +
+          '<span class="ma-group-meta">단원 ' + gunits[0].no + '~' + gunits[gunits.length - 1].no + ' · 스킬 ' + pathMaSkillCount(gunits) + '개 · 탭하면 난이도를 골라 시작해요</span>' +
+        '</button>' +
+        '<div class="ma-unit-grid ma-group-units">' + uhtml + '</div>' +
+      '</section>';
+    }
     if (due.length){
       mh += '<button type="button" class="ko-mode-card clay ma-learn-card" data-ma-learn="review" id="ma-learn-review">' +
         '<span class="ko-mode-icon" aria-hidden="true">↻</span>' +
@@ -7554,9 +7590,57 @@ button.subject-card:active{
     }
     $('ma-modes').innerHTML = mh;
     if ($('ma-head-review')) $('ma-head-review').onclick = function(){ showTab('review'); };
-    if ($('ma-learn-daily')) $('ma-learn-daily').onclick = function(){ pathOpen('ma', 'daily'); };
-    if ($('ma-learn-units')) $('ma-learn-units').onclick = function(){ pathOpen('ma', 'units'); };
+    var gbtns = $('ma-modes').querySelectorAll('[data-ma-group]');
+    for (var gb = 0; gb < gbtns.length; gb++){
+      gbtns[gb].onclick = function(){
+        var g = this.getAttribute('data-ma-group');
+        pathOpen('ma', 'units', { tier: bandToTier(g), group: g });
+      };
+    }
+    var ubtns = $('ma-modes').querySelectorAll('[data-ma-unit]');
+    for (var ub = 0; ub < ubtns.length; ub++){
+      ubtns[ub].onclick = function(){
+        var uid = this.getAttribute('data-ma-unit');
+        var u = MA.unitById(uid);
+        if (!u) return;
+        pathOpen('ma', 'units', { tier: maUnitTier(u), group: maUnitGroup(u), unit: uid });
+      };
+    }
     if ($('ma-learn-review')) $('ma-learn-review').onclick = function(){ startMathReview(); };
+  }
+
+  // 수학 단원의 실제 group 값(age5·age6·g1·g2·g3) — 단원 학습 그룹 순서·단원 카드
+  function maUnitGroup(u){ return (u && u.group) ? u.group : 'mid'; }
+  function maGroupOrder(){
+    var out = [], seen = {};
+    if (!MA || !MA.units || !MA_META) return out;
+    for (var b = 0; b < MA_META.bands.length; b++){
+      var bid = MA_META.bands[b].id;
+      if (seen[bid]) continue;
+      for (var i = 0; i < MA.units.length; i++){
+        if (maUnitGroup(MA.units[i]) === bid){ seen[bid] = 1; out.push(bid); break; }
+      }
+    }
+    for (var j = 0; j < MA.units.length; j++){
+      var g = maUnitGroup(MA.units[j]);
+      if (!seen[g]){ seen[g] = 1; out.push(g); }
+    }
+    return out;
+  }
+  function maHomeUnitHtml(u, bandId, cards, now){
+    var mastered = 0, du = 0;
+    for (var k = 0; k < u.skills.length; k++){
+      var cc = cards[MA.cardIdForSkill(u.skills[k].key)];
+      if (cc){ if (cc.box === 5) mastered++; if (cc.due <= now) du++; }
+    }
+    var inBand = u.bands && u.bands.indexOf(bandId) !== -1;
+    return '<button type="button" class="ma-unit clay' + (inBand ? ' is-band' : '') + '" data-ma-unit="' + u.id + '" data-ma-tier="' + maUnitTier(u) + '" aria-label="' + esc(u.no + '번 ' + u.title + ' · ' + u.short + ' · 스킬 ' + u.skills.length + '개') + '">' +
+      '<span class="ma-unit-no" aria-hidden="true">' + u.no + '</span>' +
+      '<span class="ma-unit-body">' +
+        '<span class="ma-unit-top"><span class="ma-unit-title">' + esc(u.title) + '</span>' + (du > 0 ? '<span class="ma-due-dot">복습 ' + du + '</span>' : (inBand ? '<span class="ma-band-tag">내 단계</span>' : '')) + '</span>' +
+        '<span class="ma-unit-std">' + esc(u.short + ' · 스킬 ' + u.skills.length + '개' + (mastered ? ' · 마스터 ' + mastered + '/' + u.skills.length : '')) + '</span>' +
+      '</span>' +
+    '</button>';
   }
 
   /* ---------- 수학 문제 풀이 ---------- */
@@ -11665,6 +11749,12 @@ button.subject-card:active{
         CHO: KO_CHO, JUNG: KO_JUNG, JONG: KO_JONG,
         tileOptions: koTileOptions,
         vocab: KO_VOCAB, read: KO_READ, diag: KO_DIAG, audio: KO_AUDIO
+      };
+      // 수학 홈에서 '오늘의 수학' UI는 내렸지만 내부 혼합 경로(ma-mix)는 테스트 호환을 위해 열어 둔다
+      window.CWQ_TEST.ma = {
+        open: pathOpen,
+        startDaily: startMathDaily,
+        startUnit: startMathUnit
       };
     }
   } catch (e) {}
