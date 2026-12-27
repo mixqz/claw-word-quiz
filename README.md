@@ -345,7 +345,7 @@ python3 work/mini-apps/clay-word-quiz-tools/build_index.py
 영어 홈을 **이미지 위주**로 재편하고, 큰 클레이 그림을 보고 맞는 영어 낱말을 고르는 **그림 낱말 퀴즈 300단어**(easy/mid/hard 각 100)를 추가했다. 설계·매핑 전문: `docs/en-pic300-plan.md`.
 
 - **영어 홈 4 학습 카드**: `그림 낱말 퀴즈`(300단어 · 신규 메인 어휘) · `소리·글자`(파닉스) · `짧은 문장` · `하트워드 220`. 기존 `단어 듣기`(최소대립쌍) 카드는 홈에서 내리고 `소리·글자` Level 3 안의 보조 블록(`#path-en-word-aux`, 3묶음 + E1~E6 칩)으로 옮겨 중복을 없앴다.
-- **300단어 구성**: 기존 영어 클레이 그림 **81장 전부 재사용** + 기존 국어 그림 451장 중 1:1 매핑 **139장**(143단어) + 국어 아카이브 여분 그림 7장 + 신규 생성 **73장** = 300 (pending 0). `energy_exhausted` 없이 구독 한도 안에서 완료(`images` 74회, `pic_clip` 1회 재생성).
+- **300단어 구성**: 기존 영어 클레이 그림 **81장 전부 재사용** + 기존 국어 그림 451장 중 1:1 매핑 **139장**(139단어) + 국어 아카이브 여분 그림 7장 + 신규 생성 **73장** = 300 (pending 0). `energy_exhausted` 없이 구독 한도 안에서 완료(`images` 74회, `pic_clip` 1회 재생성).
 - **Level 3**: `← 영어 홈` · `영어 › 그림 낱말 퀴즈` · 나이 칩 6개 + 추천(easy/mid/hard, 잠금 없음) · 3단 난이도 카드 · `#path-pic-info`(단계별 100단어·주제·4지선다 안내).
 - **풀이 화면 `#en-play` (mode `pic`)**: 큰 클레이 이미지(`alt="그림"` 정답 미노출) + `다시 듣기`/`느리게 0.75x` 44px 알약 + 2×2 4지선다. 정답·오답 즉시 `단어 — 뜻 (IPA)` 피드백, 오답 카드 `cwen_card_en:p:<word>` SRS, 복습 탭 재출제(4지선다)와 기록 라벨 `그림 낱말`(`en-pic`) 연동.
 - **새 파일**: `en-pic-data.js`(300단어 목록·`near` 혼동쌍·`pending`) · `en-imgdata-pic-1..4.js`(신규·여분 80장 360×360 WebP q60 base64, 20장씩) · `tools/en_pic300_content.py` · `tools/build_en_pic_data.py` · `tools/gen_en_pic_images.py` · `tools/make_en_pic300_plan.py` · `tools/test_en_pic300.py` · `tools/verify_en_pic300.py`.
