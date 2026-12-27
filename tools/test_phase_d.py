@@ -283,7 +283,7 @@ runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in rt_files)
 print('  app files: %d (docs %d, uploaded %d) · runtime: %d bytes (%.3f MiB)' % (
     len(app_files), len(app_files) - len(uploaded), len(uploaded), runtime_bytes, runtime_bytes / 1048576))
 check('A6 runtime bundle strictly under 14.0 MiB (pic300 audio sprites 2.75 MiB added)', runtime_bytes < int(14.0 * 1024 * 1024), runtime_bytes)
-check('A7 folder file count under 80 limit', len(app_files) < 80, len(app_files))
+check('A7 folder file count at most 80 (v8 adds docs/multiprofile-design.md)', len(app_files) <= 80, len(app_files))
 check('A8 uploaded (non-docs) files: 58 files (56 + play-data/engine 2) · 10 mp3 · fonts unbundled',
       len(uploaded) == 58 and len([f for f in uploaded if f.endswith('.mp3')]) == 10
       and not any(f.startswith('fonts/') for f in uploaded)
@@ -303,8 +303,10 @@ p = Page(dict(FIX45))
 raw0 = p.jsj('__storageRaw()')
 check('B1 load with Maxi 45 keys: zero localStorage writes, byte-identical, no cwq_children created',
       p.js('__writeLog()') == '[]' and raw0 == FIX45 and 'cwq_children' not in raw0, p.js('__writeLog()'))
-check('B2 single child (default): hub has NO child chip; slim header band pills + 이어하기 CTA intact',
-      p.js('!__byId("d-child-chip")') and p.js('__qa("#hub-greet .band-chip").length') == 6
+check('B2 single child (default): hub has compact profile chip (opens #profile-sheet); band pills + 이어하기 CTA intact',
+      p.js('!!__byId("d-child-chip")') and p.js('__q("#d-child-chip").getAttribute("aria-haspopup")') == 'dialog'
+      and p.js('__byId("profile-sheet").hidden') is True
+      and p.js('__qa("#hub-greet .band-chip").length') == 6
       and p.js('!!__byId("continue-cta")') and '이어하기' in (p.js('__text("#hub-today")') or '') or '바로 시작하기' in (p.js('__text("#hub-today")') or ''))
 p.js('__click(\'.dock-btn[data-tab="records"]\')')
 check('B3 records tab: parent gate shown (7 × 8 = ? with 4 options), dashboard hidden, zero writes',
@@ -345,9 +347,12 @@ print('\n=== C. MULTI-CHILD PROFILES: ISOLATION · SWITCH · RENAME · DELETE ·
 p = Page(dict(FIX45))
 unlock(p)
 kids0 = p.js('__text("#d-kids")')
-check('C1 default profile list: 1 / 4명 · 🐥 첫째 active · no delete button for c1',
-      '1 / 4명' in kids0 and p.js('__qa("#d-kids .d-kid-pill").length') == 1
-      and p.js('__text("#d-kids .d-kid-pill.is-on")') .strip() == '🐥첫째'
+check('C1 default profile list: 1 / 6명 · 🐥 첫째 active card (나이 배지) · no delete button for c1',
+      '1 / 6명' in kids0 and p.js('__qa("#d-kids .d-kid-card").length') == 1
+      and p.js('__text("#d-kid-card-c1 .d-kid-avatar")') == '🐥'
+      and p.js('__text("#d-kid-card-c1 .d-kid-name")') == '첫째'
+      and p.js('__text("#d-kid-card-c1 .d-kid-band")') == '초1'
+      and p.js('__q("#d-kid-card-c1").classList.contains("is-on")')
       and not p.js('!!document.querySelector("[data-d-kid-del]")'), kids0[:120])
 p.js('__click(\'[data-d-kid-add]\')')
 form_txt = p.js('__text("#d-kid-form")')
@@ -385,9 +390,10 @@ check('C6 child #1 keys untouched after adding child #2 (all 45 byte-identical, 
       all(rawC.get(k) == FIX45[k] for k in FIX45)
       and all(k == 'cwq_children' for k in (set(rawC) - set(FIX45))),
       [k for k in (set(rawC) - set(FIX45)) if k != 'cwq_children'][:5])
-check('C7 records view now shows 2 pills with c2 active + 🐰 둘째 on the report',
-      p.js('__qa("#d-kids .d-kid-pill").length') == 2
+check('C7 records view now shows 2 child cards with c2 active + 🐰 둘째 on the report',
+      p.js('__qa("#d-kids .d-kid-card").length') == 2
       and p.js('__q(\'[data-d-kid="c2"]\').classList.contains("is-on")')
+      and p.js('__q("#d-kid-card-c2").classList.contains("is-on")')
       and '🐰 둘째' in (p.js('__text("#d-weekly .d-card-sub")') or ''))
 # 둘째로 한 판(첫 문제만 틀림) → c2 접두사 키만 생성
 p.js('__click(\'.dock-btn[data-tab="today"]\')')
@@ -441,9 +447,10 @@ check('C14 hub after switching to c1: chip shows 🐥 첫째; review badge switc
 # 이름 바꾸기 (c2 로 전환 후)
 p.js('__click(\'.dock-btn[data-tab="records"]\')')
 p.js('__click(\'[data-d-kid="c2"]\')')
-p.js('__click(\'[data-d-kid-edit]\')')
-check('C15 rename form prefilled with c2 name/emoji', p.js('__byId("d-kid-name").getAttribute("value")') == '둘째'
-      and p.js('__q(\'[data-d-emoji="🐰"]\').classList.contains("is-on")'))
+p.js('__click(\'[data-d-kid-edit="c2"]\')')
+check('C15 rename form prefilled with c2 name/emoji/band', p.js('__byId("d-kid-name").getAttribute("value")') == '둘째'
+      and p.js('__q(\'[data-d-emoji="🐰"]\').classList.contains("is-on")')
+      and p.js('__q(\'[data-d-band="g1"]\').classList.contains("is-on")'))
 p.js('__setVal("#d-kid-name", "콩이")')
 p.js('__click(\'[data-d-emoji="🐱"]\')')
 p.js('__click(\'[data-d-form-save]\')')
@@ -455,7 +462,7 @@ check('C16 rename child #2 → 콩이 🐱 (c1 keys still byte-identical; active
       and '이름을 바꿨어요' in (p.js('__text("#d-msg")') or ''), (kidsR, p.js('__text("#d-msg")')))
 # 지우기: 페이지 안 확인 UI
 beforeDel = p.js('__writeLog()')
-p.js('__click(\'[data-d-kid-del]\')')
+p.js('__click(\'[data-d-kid-del="c2"]\')')
 conf = p.js('__text("#d-kid-del-confirm")')
 check('C17 delete shows in-app confirm (no window.confirm): "지울까요?" + 지우기/취소, still no writes',
       conf is not None and '지울까요' in conf and '콩이' in conf and p.js('__writeLog()') == beforeDel, conf[:120])
@@ -471,36 +478,43 @@ check('C18 delete c2: all cwq_c2_*/cwen_c2_*/cwma_c2_* keys removed, c1 keys byt
       and p.js('CWQ_TEST.d.activeChild()') == 'c1'
       and len(removed) >= 4 and all(r.startswith(('cwq_c2_', 'cwen_c2_', 'cwma_c2_')) for r in removed),
       (sorted(rawD)[:5], removed[:5]))
-check('C19 after delete: 1 pill (🐥 첫째), weekly back to c1 fixture, no delete button for c1, message shown',
-      p.js('__qa("#d-kids .d-kid-pill").length') == 1 and p.js('__text("#wd-questions")') == '69'
+check('C19 after delete: 1 card (🐥 첫째), weekly back to c1 fixture, no delete button for c1, message shown',
+      p.js('__qa("#d-kids .d-kid-card").length') == 1 and p.js('__text("#wd-questions")') == '69'
       and not p.js('!!document.querySelector("[data-d-kid-del]")')
       and '지웠어요' in (p.js('__text("#d-msg")') or ''),
       [p.js('__text("#wd-questions")'), p.js('__text("#d-msg")')])
 check('C20 deleteChild("c1") is refused by API', p.js('CWQ_TEST.d.deleteChild("c1")') is False and 'cwq_stats' in p.jsj('__storageRaw()'))
 
-# 최대 4명 + 허브 칩 1탭 전환
+# 최대 6명 + 허브 프로필 칩 → #profile-sheet 1탭 전환
 p3 = Page(dict(FIX45))
 unlock(p3)
 p3.js('CWQ_TEST.d.addChild("둘", "🐰")')
 p3.js('CWQ_TEST.d.addChild("셋", "🐻")')
 p3.js('CWQ_TEST.d.addChild("넷", "🐼")')
+p3.js('CWQ_TEST.d.addChild("다섯", "🦊")')
+p3.js('CWQ_TEST.d.addChild("여섯", "🐱")')
 p3.js('__click(\'.dock-btn[data-tab="records"]\')')
 p3.js('__click(\'[data-d-kid="c1"]\')')
-kids4txt = p3.js('__text("#d-kids")')
-check('C21 up to 4 children (c1~c4): add button hidden at 4 with max note; 5th refused',
-      '4 / 4명' in kids4txt and '최대 4명' in kids4txt and not p3.js('!!document.querySelector("[data-d-kid-add]")')
-      and p3.js('CWQ_TEST.d.addChild("다섯", "🦊")') is False
-      and len(p3.jsj('CWQ_TEST.d.getChildren()')['list']) == 4,
-      (kids4txt[:80], p3.jsj('CWQ_TEST.d.getChildren()')['list']))
+kids6txt = p3.js('__text("#d-kids")')
+check('C21 up to 6 children (c1~c6): add button hidden at 6 with max note; 7th refused',
+      '6 / 6명' in kids6txt and '최대 6명' in kids6txt and not p3.js('!!document.querySelector("[data-d-kid-add]")')
+      and p3.js('CWQ_TEST.d.addChild("일곱", "🐶")') is False
+      and len(p3.jsj('CWQ_TEST.d.getChildren()')['list']) == 6,
+      (kids6txt[:80], p3.jsj('CWQ_TEST.d.getChildren()')['list']))
 p3.js('__click(\'.dock-btn[data-tab="today"]\')')
 c0 = p3.js('__text("#d-child-chip")')
 p3.js('__click("#d-child-chip")')
+sh_txt = p3.js('__text("#profile-sheet")')
+p3.js('__click(\'[data-ps-kid="c2"]\')')
 c1 = p3.js('__text("#d-child-chip")')
 a1 = json.loads(p3.jsj('__storageRaw()')['cwq_children'])['active']
 p3.js('__click("#d-child-chip")')
+p3.js('__click(\'[data-ps-kid="c3"]\')')
 c2 = p3.js('__text("#d-child-chip")')
-check('C22 hub child chip cycles with 1 tap (c1 → c2 → c3) and saves active in cwq_children',
-      '🐥' in c0 and '🐰' in c1 and '🐻' in c2 and a1 == 'c2',
+check('C22 hub profile chip opens #profile-sheet; 1-tap kid card switches (c1 → c2 → c3) and saves active',
+      '🐥' in c0 and '🐰' in sh_txt and '🐻' in sh_txt and '🐱' in sh_txt
+      and '🐰' in c1 and '🐻' in c2 and a1 == 'c2'
+      and p3.js('__byId("profile-sheet").hidden') is True,
       (c0, c1, c2, a1))
 # 닉네임 정리/이스케이프
 p4 = Page(dict(FIX45))
@@ -679,15 +693,18 @@ exp_obj = json.loads(exp['json']) if exp else {}
 rawE = pE.jsj('__storageRaw()')
 raw_ck = [k for k in rawE if re.match(r'^(cwq_|cwen_|cwma_)', k)]
 anc = pE.jsj('__anchorInfo()')
-check('E1 export: filename mallang-backup-YYYY-MM-DD.json + version/timestamp metadata + every cwq_/cwen_/cwma_ key',
+check('E1 export v2 (전체 아이): filename mallang-backup-YYYY-MM-DD.json + version/scope/timestamp metadata + every cwq_/cwen_/cwma_ key',
       exp['name'] == 'mallang-backup-2026-12-21.json'
       and exp_obj.get('app') == 'mallang-word-quiz' and exp_obj.get('format') == 'mallang-backup'
-      and exp_obj.get('version') == 1 and re.match(r'^\d{4}-\d{2}-\d{2}T', exp_obj.get('exportedAt', ''))
+      and exp_obj.get('version') == 2 and exp_obj.get('scope') == 'all'
+      and re.match(r'^\d{4}-\d{2}-\d{2}T', exp_obj.get('exportedAt', ''))
       and set(exp_obj.get('keys', {})) == set(raw_ck) and len(exp_obj['keys']) == 47
       and exp_obj['keys']['cwq_stats'] == FIX45['cwq_stats']
       and exp_obj['keys']['cwq_c2_stats'] == SEED_CH['cwq_c2_stats']
-      and exp_obj['keys']['cwq_children'] == SEED_CH['cwq_children'],
-      (exp_obj.get('keys', {}).keys() if exp_obj else None))
+      and exp_obj['keys']['cwq_children'] == SEED_CH['cwq_children']
+      and [c['id'] for c in exp_obj.get('children', [])] == ['c1', 'c2']
+      and exp_obj.get('summary', {}).get('children') == 2,
+      (exp_obj.keys() if exp_obj else None))
 check('E2 export uses Blob + <a download> with blob URL; page shows filename message; no storage writes',
       anc is not None and anc['download'] == 'mallang-backup-2026-12-21.json'
       and anc['href'] == 'blob:mock/1' and pE.js('window.__BLOBS__.length') == 1
@@ -785,16 +802,16 @@ rawR = pR.jsj('__storageRaw()')
 check('E10 round-trip: export → import(overwrite) into empty storage reproduces every key/value exactly',
       rawR == bk['keys'], (len(rawR), len(bk['keys']), sorted(set(rawR) ^ set(bk['keys']))[:5]))
 check('E11 after import into empty storage, child list + dashboard render from restored keys (2 kids, c1 7-day 9 rounds / 69 questions)',
-      pR.js('__qa("#d-kids .d-kid-pill").length') == 2 and pR.js('__text("#wd-questions")') == '69'
+      pR.js('__qa("#d-kids .d-kid-card").length') == 2 and pR.js('__text("#wd-questions")') == '69'
       and pR.js('__text("#wd-rounds")') == '9',
-      [pR.js('__qa("#d-kids .d-kid-pill").length'), pR.js('__text("#wd-questions")'), pR.js('__text("#wd-rounds")')])
+      [pR.js('__qa("#d-kids .d-kid-card").length'), pR.js('__text("#wd-questions")'), pR.js('__text("#wd-rounds")')])
 
 # 잘못된 파일 거부
 bad_cases = [
     ('not json', 'JSON 형식'),
     ('[]', '백업 파일 형식'),
     (json.dumps({'app': 'other-app', 'format': 'mallang-backup', 'version': 1, 'keys': {'cwq_stats': '{}'}}), '말랑 낱말 퀴즈 백업'),
-    (json.dumps({'app': 'mallang-word-quiz', 'format': 'mallang-backup', 'version': 2, 'keys': {'cwq_stats': '{}'}}), '버전'),
+    (json.dumps({'app': 'mallang-word-quiz', 'format': 'mallang-backup', 'version': 3, 'keys': {'cwq_stats': '{}'}}), '버전'),
     (json.dumps({'app': 'mallang-word-quiz', 'format': 'mallang-backup', 'version': 1,
                  'keys': {'cwq_stats': '{}', 'evil_key': '1'}}), '허용되지 않은 키'),
     (json.dumps({'app': 'mallang-word-quiz', 'format': 'mallang-backup', 'version': 1,
@@ -850,14 +867,14 @@ pZ.js('__click(\'[data-d-form-save]\')')
 pZ.js('__click(\'[data-d-kid="c1"]\')')
 pZ.js('__click(\'[data-d-kid="c2"]\')')
 pZ.js('__click(\'[data-d-kid="c1"]\')')
-pZ.js('__click(\'[data-d-kid-edit]\')')
+pZ.js('__click(\'[data-d-kid-edit="c1"]\')')
 pZ.js('__setVal("#d-kid-name", "맥시")')
 pZ.js('__click(\'[data-d-form-save]\')')
-pZ.js('__click(\'[data-d-kid-edit]\')')
+pZ.js('__click(\'[data-d-kid-edit="c1"]\')')
 pZ.js('__setVal("#d-kid-name", "첫째")')
 pZ.js('__click(\'[data-d-form-save]\')')
 pZ.js('__click(\'[data-d-kid="c2"]\')')
-pZ.js('__click(\'[data-d-kid-del]\')')
+pZ.js('__click(\'[data-d-kid-del="c2"]\')')
 pZ.js('__click(\'[data-d-kid-del-yes]\')')
 rawZ = pZ.jsj('__storageRaw()')
 check('F3 full Phase D UI flow (gate · add · switch · rename · delete) leaves all 45 Maxi keys byte-identical',

@@ -2656,19 +2656,29 @@ button.subject-card:active{
    Phase D — 통합 부모 주간 리포트 · 다자녀 프로필 · JSON 백업/복원
    (기록 탭 안의 보호자 확인 뒤에 열린다. 가벼운 CSS만 — 외부 라이브러리 0)
    ========================================================================== */
-.d-hub-top{ margin: 0 2px 8px; }
+.d-hub-top{
+  margin: 0 2px 6px; display: flex; align-items: center; gap: 8px;
+  flex-wrap: nowrap; min-width: 0; max-width: 100%;
+}
 .d-hub-top:empty{ display: none; }
 .d-child-chip{
-  display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
-  min-height: 44px; padding: 6px 14px 6px 10px;
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%;
+  min-height: 44px; padding: 5px 12px 5px 10px;
   border: none; border-radius: 999px;
   background: var(--card); color: var(--ink);
-  font-family: inherit; font-size: 13.5px; font-weight: 800;
-  box-shadow: 0 3px 0 var(--edge);
+  font-family: inherit; font-size: 13.5px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 3px 0 var(--edge), inset 0 2px 0 var(--hi);
 }
 .d-child-chip:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
-.d-child-chip-emoji{ font-size: 18px; line-height: 1; }
-.d-child-chip-caret{ font-size: 11px; color: var(--ink-soft); }
+.d-child-chip-emoji{ flex: none; font-size: 18px; line-height: 1; }
+.d-child-chip-name{ min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.d-child-chip-count{
+  flex: none; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px;
+  display: inline-grid; place-items: center;
+  background: var(--primary); color: var(--primary-ink);
+  font-size: 11px; font-weight: 800; line-height: 1;
+}
+.d-child-chip-caret{ flex: none; font-size: 11px; color: var(--ink-soft); }
 
 .d-parent{ display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; min-width: 0; }
 .d-gate{
@@ -2865,6 +2875,106 @@ button.subject-card:active{
   font-family: inherit; font-size: 12.5px; font-weight: 700;
 }
 .d-err{ margin: 0; font-size: 12px; font-weight: 800; color: var(--bad-ink); }
+
+/* ---------- Phase D v2: 아이별 대시보드 카드 · 나이 칩 · #profile-sheet 바텀시트 ---------- */
+.d-kid-list{ display: flex; flex-direction: column; gap: 10px; }
+.d-kid-card{
+  padding: 10px 12px; border-radius: 22px; background: var(--card-2);
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  box-shadow: inset 0 0 0 2px transparent;
+}
+.d-kid-card.is-on{ background: var(--card); box-shadow: inset 0 0 0 3px var(--primary); }
+.d-kid-hit{
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
+  min-height: 56px; padding: 4px 2px; border: none; background: transparent;
+  color: var(--ink); font-family: inherit; text-align: left;
+}
+.d-kid-avatar{
+  flex: none; width: 46px; height: 46px; border-radius: 16px;
+  display: grid; place-items: center; font-size: 26px; line-height: 1;
+  background: var(--card); box-shadow: 0 3px 0 var(--edge), inset 0 2px 0 var(--hi);
+}
+.d-kid-main{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.d-kid-top{ display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
+.d-kid-name{ font-size: 15.5px; font-weight: 800; min-width: 0; overflow-wrap: anywhere; }
+.d-kid-band{
+  padding: 2px 8px; border-radius: 999px; background: var(--med-bg); color: var(--med-ink);
+  font-size: 11.5px; font-weight: 800; white-space: nowrap;
+}
+.d-kid-now{
+  padding: 2px 8px; border-radius: 999px; background: var(--primary); color: var(--primary-ink);
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.d-kid-stats{ font-size: 12px; font-weight: 800; color: var(--ink); }
+.d-kid-week{ font-size: 11.5px; font-weight: 700; color: var(--ink-soft); }
+.d-kid-go{ flex: none; font-size: 16px; font-weight: 800; color: var(--ink-soft); }
+.d-kid-card-actions{ display: flex; flex-wrap: wrap; gap: 6px; }
+.d-kid-card-actions .d-btn{ min-height: 44px; padding: 8px 12px; font-size: 12.5px; }
+.d-band-row{ display: flex; flex-wrap: wrap; gap: 6px; }
+.d-band-chip, .ps-band-chip{
+  min-height: 44px; padding: 6px 10px; border: none; border-radius: 999px;
+  background: var(--card); color: var(--ink); font-family: inherit;
+  font-size: 12.5px; font-weight: 800; box-shadow: 0 3px 0 var(--edge);
+}
+.d-band-chip.is-on, .ps-band-chip.is-on{ background: var(--primary); color: var(--primary-ink); box-shadow: 0 3px 0 var(--primary-edge); }
+
+.ps-sheet{ position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; }
+.ps-sheet[hidden]{ display: none; }
+.ps-backdrop{ position: absolute; inset: 0; background: rgba(30,18,8,.52); }
+.ps-panel{
+  position: relative; width: min(100%, 480px); max-height: 88vh; overflow-y: auto;
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+  border-radius: 30px 30px 0 0; background: var(--frame); color: var(--ink);
+  box-shadow: 0 -10px 30px rgba(0,0,0,.25);
+  display: flex; flex-direction: column; gap: 10px;
+  animation: fadeUp .2s ease both;
+}
+.ps-head{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ps-title{ margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.2; }
+.ps-close{
+  flex: none; width: 44px; height: 44px; border: none; border-radius: 999px;
+  background: var(--card-2); color: var(--ink); font-size: 17px; font-weight: 800;
+  box-shadow: 0 3px 0 var(--edge);
+}
+.ps-close:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.ps-list{ display: flex; flex-direction: column; gap: 8px; }
+.ps-kid{
+  display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0;
+  min-height: 64px; padding: 8px 10px; border: none; border-radius: 22px;
+  background: var(--card); color: var(--ink); font-family: inherit; text-align: left;
+  box-shadow: 0 3px 0 var(--edge), inset 0 2px 0 var(--hi);
+}
+.ps-kid.is-on{ background: var(--primary); color: var(--primary-ink); box-shadow: 0 3px 0 var(--primary-edge); }
+.ps-kid:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.ps-avatar{
+  flex: none; width: 44px; height: 44px; border-radius: 16px;
+  display: grid; place-items: center; font-size: 25px; line-height: 1;
+  background: var(--card-2); box-shadow: inset 0 2px 0 var(--hi);
+}
+.ps-kid.is-on .ps-avatar{ background: var(--card); }
+.ps-kid-main{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ps-kid-top{ display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; min-width: 0; }
+.ps-kid-name{ font-size: 15.5px; font-weight: 800; min-width: 0; overflow-wrap: anywhere; }
+.ps-band-badge{
+  padding: 2px 8px; border-radius: 999px; background: var(--med-bg); color: var(--med-ink);
+  font-size: 11.5px; font-weight: 800; white-space: nowrap;
+}
+.ps-now{
+  padding: 2px 8px; border-radius: 999px; background: var(--card); color: var(--primary);
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+}
+.ps-kid-stats{ font-size: 12px; font-weight: 800; }
+.ps-kid-go{ flex: none; font-size: 17px; font-weight: 800; }
+.ps-add{
+  width: 100%; min-height: 48px; padding: 10px; border: none; border-radius: 20px;
+  background: var(--green); color: #FFFFFF; font-family: inherit;
+  font-size: 14px; font-weight: 800; box-shadow: 0 3px 0 var(--green-edge);
+}
+.ps-add:active{ transform: translateY(2px); box-shadow: 1px 0 0 var(--green-edge); }
+.ps-max{ margin: 0; text-align: center; font-size: 12px; font-weight: 800; color: var(--ink-soft); }
+.ps-form{ margin-top: 0; }
+.ps-band-row{ display: flex; flex-wrap: wrap; gap: 6px; }
+.ps-foot-note{ margin: 2px 0 0; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.45; }
 
 @media (max-width: 719px){
   .d-card, .d-gate{ padding: 14px; border-radius: 26px; }
@@ -3714,6 +3824,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   <span id="toast-msg"></span>
   <button type="button" class="toast-undo" id="toast-undo" hidden>되돌리기</button>
 </div>
+<div id="profile-sheet" class="ps-sheet" hidden></div>
 
 <script src="imgdata-1.js"></script>
 <script src="imgdata-2.js"></script>
@@ -3760,14 +3871,20 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   'use strict';
 
   /* ======================================================================
-     Phase D — 다자녀 저장소 라우팅 (맨 위에서 먼저 켠다)
-     - 첫째(c1): 기존 키(cwq_*, cwen_*, cwma_*)를 접두사 없이 그대로 쓴다.
-     - 둘째~넷째(c2~c4): cwq_c2_* · cwen_c2_* · cwma_c2_* 처럼 접두사가 붙는다.
-     - 프로필 목록 cwq_children 은 접두사 없이 하나만 둔다(사용자가 추가/이름변경 할 때만 생김).
-     - 모든 읽기/쓰기/삭제/열거는 sGet · sSet · sRemove · sKeys 하나를 거친다.
+     Phase D — 다자녀 저장소 네임스페이스 라우팅 (맨 위에서 먼저 켠다 · 2026-12-28 v2)
+     - 모든 학습·진도·설정 키는 '지금 아이'의 네임스페이스를 거친다.
+       · c1(첫 번째 아이): 기존 키(cwq_*, cwen_*, cwma_*)를 접두사 없이 그대로 — 기존 52키 무손실(복사 0 · 로드 시 쓰기 0)
+       · c2~c6: cwq_c2_* · cwen_c2_* · cwma_c2_* 처럼 아이 id 접두사가 붙는다.
+     - 기기 전체에 하나뿐인 키는 cwq_children(아이 목록 + 활성 id) 하나뿐이다(__GLOBAL_KEYS).
+     - 모든 읽기/쓰기/삭제/열거는 sGet · sSet · sRemove · sKeys(지금 아이) 또는
+       sGetFor · sSetFor · sRemoveFor · sKeysFor(지정한 아이 — 다른 아이 요약 보기)를 거친다.
+       sSet/sRemove 는 매 호출 순간의 __activeChild 로 실제 키를 계산한다(캡처해 둔 값 없음).
      - 페이지를 여는 것만으로는 어떤 키도 쓰지 않는다.
      ====================================================================== */
   var KEY_CHILDREN = 'cwq_children';
+  var CHILD_MAX = 6;
+  var CHILD_IDS = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+  var __GLOBAL_KEYS = { cwq_children: 1 };   // 프로필 목록만 기기 전체에 하나(네임스페이스 밖)
   var __RAW_LS = null;
   try { __RAW_LS = window.localStorage; } catch (e0) {}
   if (!__RAW_LS){
@@ -3783,9 +3900,9 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     })();
   }
   var __activeChild = 'c1';
-  function __childValidId(id){ return id === 'c1' || id === 'c2' || id === 'c3' || id === 'c4'; }
+  function __childValidId(id){ return CHILD_IDS.indexOf(id) !== -1; }
   function __childRealKey(k, id){
-    if (!k || !id || id === 'c1' || k === KEY_CHILDREN) return k;
+    if (!k || !id || id === 'c1' || __GLOBAL_KEYS[k] === 1) return k;
     if (k.indexOf('cwq_') === 0) return 'cwq_' + id + '_' + k.slice(4);
     if (k.indexOf('cwen_') === 0) return 'cwen_' + id + '_' + k.slice(5);
     if (k.indexOf('cwma_') === 0) return 'cwma_' + id + '_' + k.slice(5);
@@ -3793,17 +3910,38 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   }
   function __childLogicalFrom(rk, id){
     if (!rk) return null;
-    if (id === 'c1' || rk === KEY_CHILDREN) return rk;
+    if (id === 'c1' || __GLOBAL_KEYS[rk] === 1) return rk;
     var p1 = 'cwq_' + id + '_', p2 = 'cwen_' + id + '_', p3 = 'cwma_' + id + '_';
     if (rk.indexOf(p1) === 0) return 'cwq_' + rk.slice(p1.length);
     if (rk.indexOf(p2) === 0) return 'cwen_' + rk.slice(p2.length);
     if (rk.indexOf(p3) === 0) return 'cwma_' + rk.slice(p3.length);
     return null;
   }
+  // 실제 저장 키의 주인 아이를 알아낸다 — c1~c6 · 전역(cwq_children)이나 남의 키면 null
+  function __childOwnerOf(rk){
+    if (!rk || __GLOBAL_KEYS[rk] === 1) return null;
+    var m = /^(?:cwq|cwen|cwma)_(c[2-6])_/.exec(rk);
+    if (m) return m[1];
+    if (/^(?:cwq|cwen|cwma)_/.test(rk)) return 'c1';
+    return null;
+  }
   var __sKeysCache = null;
   function sInvalidate(){ __sKeysCache = null; }
-  function sGet(k){
-    try { return __RAW_LS.getItem(__childRealKey(k, __activeChild)); } catch (e) { return null; }
+  function sGetFor(pid, k){
+    var id = __childValidId(pid) ? pid : __activeChild;
+    try { return __RAW_LS.getItem(__childRealKey(k, id)); } catch (e) { return null; }
+  }
+  function sSetFor(pid, k, v){
+    var id = __childValidId(pid) ? pid : __activeChild;
+    try { __RAW_LS.setItem(__childRealKey(k, id), String(v)); }
+    catch (e) { return false; }
+    __sKeysCache = null;
+    return true;
+  }
+  function sRemoveFor(pid, k){
+    var id = __childValidId(pid) ? pid : __activeChild;
+    try { __RAW_LS.removeItem(__childRealKey(k, id)); } catch (e) {}
+    __sKeysCache = null;
   }
   function sSet(k, v){
     try { __RAW_LS.setItem(__childRealKey(k, __activeChild), String(v)); }
@@ -3811,29 +3949,30 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     __sKeysCache = null;
     return true;
   }
-  function sRemove(k){
-    try { __RAW_LS.removeItem(__childRealKey(k, __activeChild)); } catch (e) {}
-    __sKeysCache = null;
-  }
-  function sKeys(){
-    if (__sKeysCache) return __sKeysCache;
+  function sKeysFor(pid){
+    var id = __childValidId(pid) ? pid : __activeChild;
+    if (!__sKeysCache) __sKeysCache = {};
+    if (__sKeysCache[id]) return __sKeysCache[id];
     var out = [];
     try {
       for (var i = 0; i < __RAW_LS.length; i++){
         var rk = __RAW_LS.key(i);
-        if (!rk || rk === KEY_CHILDREN) continue;
-        if (__activeChild === 'c1'){
-          if (/^(?:cwq|cwen|cwma)_c[234]_/.test(rk)) continue;
-          out.push(rk);
+        if (!rk || __GLOBAL_KEYS[rk] === 1) continue;
+        if (id === 'c1'){
+          if (/^(?:cwq|cwen|cwma)_c[2-6]_/.test(rk)) continue;
+          if (/^(?:cwq|cwen|cwma)_/.test(rk)) out.push(rk);
         } else {
-          var lk = __childLogicalFrom(rk, __activeChild);
+          var lk = __childLogicalFrom(rk, id);
           if (lk !== null) out.push(lk);
         }
       }
     } catch (e) {}
-    __sKeysCache = out;
+    __sKeysCache[id] = out;
     return out;
   }
+  function sGet(k){ return sGetFor(__activeChild, k); }
+  function sRemove(k){ sRemoveFor(__activeChild, k); }
+  function sKeys(){ return sKeysFor(__activeChild); }
   // 기존 코드와 Phase D 코드 모두 이 가벼운 래퍼를 통해 '지금 아이'의 저장소를 본다.
   var localStorage = {
     get length(){ return sKeys().length; },
@@ -5387,6 +5526,18 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     combo: 0,
     comboRound: null
   };
+  /* 이어하기(lastCourse)는 '그 아이가 마지막으로 시작한 코스'다 — 메모리에만 두되 아이마다 따로 기억한다.
+     다른 아이로 전환하면 null 로 보여 자기 기록에서 다시 이어 가고, 원래 아이로 돌아오면 그 코스가 그대로 살아난다. */
+  (function(){
+    var lcVal = null, lcOwner = __activeChild;
+    try {
+      Object.defineProperty(state, 'lastCourse', {
+        configurable: true,
+        get: function(){ return (lcOwner === __activeChild) ? lcVal : null; },
+        set: function(v){ lcVal = v; lcOwner = __activeChild; }
+      });
+    } catch (e) {}
+  })();
   var dexCatFilter = 'all';
   var dexStateFilter = 'all';
   var dexLevelFilter = 'all';
@@ -5779,6 +5930,8 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   }
 
   function renderToday(){
+    // 다른 탭이 바꾼 활성 아이가 미뤄져 있으면, 판이 끝나 홈으로 돌아온 지금 맞춘다.
+    try { if (__pendingActive && !dIsMidRound()) dFlushPendingActive(); } catch (e0) {}
     var cards = readCards();
     var note = $('levels-note');
     if (note) note.textContent = '낱말 상자에 지금 ' + QUESTIONS.length + '개의 낱말이 들어 있어요';
@@ -12614,34 +12767,43 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     }
   } catch (e) {}
   /* ======================================================================
-     Phase D — 통합 부모 주간 리포트 · 다자녀 프로필(최대 4) · JSON 백업/복원
+     Phase D v2 — 통합 부모 주간 리포트 · 다자녀 프로필(최대 6) · JSON 백업/복원 v2
      - 기록 탭 안 '보호자 확인'(7×8=?) 뒤에 열린다(확인 상태는 메모리에만, 저장 안 함).
      - 주간 리포트: 최근 7일 국어·영어·수학 기록을 합산(점수 순위·또래 비교·틀린 수 강조 없음).
-     - 다자녀: 첫째 c1 은 기존 키 그대로, c2~c4 는 접두사 키. 로드 시 쓰기 없음.
-     - 백업: Blob + <a download> JSON 내려받기 / 파일 불러오기(병합·덮어쓰기, 페이지 안 확인 UI).
+     - 다자녀: 첫째 c1 은 기존 키 그대로, c2~c6 은 접두사 키. 로드 시 쓰기 없음.
+     - 홈 상단 프로필 칩(아바타 + 이름) → #profile-sheet 바텀시트(1탭 전환 · 아이 추가 · 나이/학년 선택).
+     - 같은 기기 다른 탭과는 storage 이벤트로 '활성 아이'만 맞춘다 — 남의 아이 키는 절대 건드리지 않는다.
+     - 백업 v2: 전체 아이 백업 / 현재 아이만 백업 · 구버전(v1) 백업 자동 인식 · 미리보기 뒤 병합/덮어쓰기.
      ====================================================================== */
-  var D_MAX_KIDS = 4;
-  var D_DEFAULT_EMOJI = { c1: '🐥', c2: '🐰', c3: '🐻', c4: '🐼' };
+  var D_MAX_KIDS = CHILD_MAX;
+  var D_DEFAULT_EMOJI = { c1: '🐥', c2: '🐰', c3: '🐻', c4: '🐼', c5: '🦊', c6: '🐱' };
   var D_EMOJIS = ['🐥', '🐰', '🐻', '🐼', '🦊', '🐱', '🐶', '🐨'];
+  var D_BAND_IDS = ['age5', 'age6', 'age7', 'g1', 'g2', 'g3'];
   var D_REL_LABEL = { antonym: '반의어', synonym: '유의어', category: '포함·분류' };
   var D_READ_LABEL = { L1: '읽기 쉬움', L2: '읽기 보통', L3: '읽기 어려움' };
   var D_BACKUP_APP = 'mallang-word-quiz';
   var D_BACKUP_FORMAT = 'mallang-backup';
-  var D_BACKUP_VERSION = 1;
-  var dUi = { gateOpen: false, panel: null, formName: '', formEmoji: '', formErr: '', gateMsg: '', msg: '',
-              importErr: '', pending: null, showCopy: false, copyJson: '', shareCopy: '', lastExport: null };
+  var D_BACKUP_VERSION = 2;
+  var dUi = { gateOpen: false, panel: null, formName: '', formEmoji: '', formBand: '', formErr: '', gateMsg: '', msg: '',
+              importErr: '', pending: null, showCopy: false, copyJson: '', shareCopy: '', lastExport: null,
+              editId: null, delId: null,
+              sheetOpen: false, sheetPanel: null, sheetName: '', sheetEmoji: '', sheetBand: '', sheetErr: '' };
+  var __pendingActive = null;   // 진행 중인 판이 끝나면 맞출, 다른 탭이 바꾼 활성 아이
 
   /* ---------- 아이 프로필 저장 (cwq_children, 접두사 없음) ---------- */
-  function dDefaultName(id){ return id === 'c1' ? '첫째' : (id === 'c2' ? '둘째' : (id === 'c3' ? '셋째' : '넷째')); }
+  function dDefaultName(id){
+    var names = { c1: '첫째', c2: '둘째', c3: '셋째', c4: '넷째', c5: '다섯째', c6: '여섯째' };
+    return names[id] || '첫째';
+  }
   function dCleanEmoji(em, id){ return (typeof em === 'string' && D_EMOJIS.indexOf(em) !== -1) ? em : (D_DEFAULT_EMOJI[id] || '🐥'); }
   function dCleanName(name){
     var s = String(name === undefined || name === null ? '' : name).replace(/\s+/g, ' ').trim();
     return s.slice(0, 10);
   }
   function dSortKids(list){
-    var order = ['c1', 'c2', 'c3', 'c4'], out = [];
-    for (var o = 0; o < order.length; o++){
-      for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === order[o]) out.push(list[i]);
+    var out = [];
+    for (var o = 0; o < CHILD_IDS.length; o++){
+      for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === CHILD_IDS[o]) out.push(list[i]);
     }
     return out;
   }
@@ -12650,7 +12812,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     var v = null;
     try { var raw = __RAW_LS.getItem(KEY_CHILDREN); if (raw) v = JSON.parse(raw); } catch (e) { v = null; }
     if (v && typeof v === 'object' && v.list && v.list.length){
-      for (var i = 0; i < v.list.length; i++){
+      for (var i = 0; i < v.list.length && i < D_MAX_KIDS; i++){
         var c = v.list[i];
         if (!c || !__childValidId(c.id)) continue;
         var dup = false;
@@ -12673,25 +12835,35 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     for (var i = 0; i < cs.list.length; i++) if (cs.list[i].id === cs.active) return cs.list[i];
     return cs.list[0];
   }
+  function dChildById(pid){
+    var cs = dGetChildrenState();
+    for (var i = 0; i < cs.list.length; i++) if (cs.list[i].id === pid) return cs.list[i];
+    return null;
+  }
+  function dChildNameFor(pid){
+    var c = dChildById(pid);
+    return c ? c.name : dDefaultName(pid);
+  }
   function dSaveChildren(cs){
     var list = dSortKids(cs.list), out = [];
     for (var i = 0; i < list.length && i < D_MAX_KIDS; i++){
       out.push({ id: list[i].id, name: dCleanName(list[i].name) || dDefaultName(list[i].id), emoji: dCleanEmoji(list[i].emoji, list[i].id) });
     }
-    var obj = { v: 1, active: __childValidId(cs.active) ? cs.active : 'c1', list: out };
-    try { sSet(KEY_CHILDREN, JSON.stringify(obj)); } catch (e) {}
+    var obj = { v: 2, active: __childValidId(cs.active) ? cs.active : 'c1', list: out };
+    try { __RAW_LS.setItem(KEY_CHILDREN, JSON.stringify(obj)); } catch (e) {}
+    sInvalidate();
     return obj;
   }
   function dNextChildId(cs){
-    var ids = ['c1', 'c2', 'c3', 'c4'];
-    for (var i = 0; i < ids.length; i++){
+    for (var i = 0; i < CHILD_IDS.length; i++){
       var used = false;
-      for (var j = 0; j < cs.list.length; j++) if (cs.list[j].id === ids[i]) used = true;
-      if (!used) return ids[i];
+      for (var j = 0; j < cs.list.length; j++) if (cs.list[j].id === CHILD_IDS[i]) used = true;
+      if (!used) return CHILD_IDS[i];
     }
     return null;
   }
-  function dAddChild(name, emoji){
+  // 아이 추가 — bandId 를 주면 그 아이 나이/학년을 바로 정한다(기본값 초1과 같으면 키를 만들지 않는다).
+  function dAddChild(name, emoji, bandId){
     var cs = dGetChildrenState();
     if (cs.list.length >= D_MAX_KIDS) return false;
     var id = dNextChildId(cs);
@@ -12704,6 +12876,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     __activeChild = id;
     sInvalidate();
     dSaveChildren(cs);
+    if (bandId && knownBand(bandId) && bandId !== DEFAULT_BAND) sSetFor(id, KEY_BAND, bandId);
     return true;
   }
   function dRenameChild(id, name, emoji){
@@ -12717,21 +12890,41 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     dSaveChildren(cs);
     return true;
   }
+  // 이름·아바타·나이/학년까지 한 번에 고친다. 나이가 그대로면 cwq_band 는 쓰지 않는다(무쓰기 보존).
+  function dUpdateChild(id, name, emoji, bandId){
+    if (!__childValidId(id)) return false;
+    var nm = dCleanName(name);
+    if (!nm) return false;
+    var beforeBand = dChildBandId(id);
+    if (!dRenameChild(id, nm, emoji)) return false;
+    if (bandId && knownBand(bandId) && bandId !== beforeBand) sSetFor(id, KEY_BAND, bandId);
+    return true;
+  }
   function dChildRawKeys(id){
     var out = [];
     if (!__childValidId(id) || id === 'c1') return out;
-    var p1 = 'cwq_' + id + '_', p2 = 'cwen_' + id + '_', p3 = 'cwma_' + id + '_';
     try {
       for (var i = 0; i < __RAW_LS.length; i++){
         var rk = __RAW_LS.key(i);
-        if (!rk) continue;
-        if (rk.indexOf(p1) === 0 || rk.indexOf(p2) === 0 || rk.indexOf(p3) === 0) out.push(rk);
+        if (rk && __childOwnerOf(rk) === id) out.push(rk);
       }
     } catch (e) {}
     return out;
   }
+  // 삭제 가능 여부 — 마지막 한 명 보호 + 기본(c1) 아이 보호.
+  function dCanDeleteChild(id){
+    var cs = dGetChildrenState();
+    if (cs.list.length <= 1) return { ok: false, msg: '아이가 한 명뿐이면 지울 수 없어요. 이름이나 나이를 바꿔 보세요.' };
+    if (id === 'c1') return { ok: false, msg: '기본 아이는 지울 수 없어요. 이 기기의 첫 기록이 담겨 있어요.' };
+    if (!__childValidId(id)) return { ok: false, msg: '없는 아이예요.' };
+    var found = false;
+    for (var i = 0; i < cs.list.length; i++) if (cs.list[i].id === id) found = true;
+    if (!found) return { ok: false, msg: '없는 아이예요.' };
+    return { ok: true, msg: '' };
+  }
   function dDeleteChild(id){
-    if (id === 'c1' || !__childValidId(id)) return false;
+    var can = dCanDeleteChild(id);
+    if (!can.ok) return false;
     var cs = dGetChildrenState(), nlist = [];
     for (var i = 0; i < cs.list.length; i++) if (cs.list[i].id !== id) nlist.push(cs.list[i]);
     var keys = dChildRawKeys(id);
@@ -12745,7 +12938,15 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   }
   function dResetTransientUi(){
     dUi.panel = null; dUi.pending = null; dUi.importErr = ''; dUi.formErr = '';
-    dUi.formName = ''; dUi.formEmoji = '';
+    dUi.formName = ''; dUi.formEmoji = ''; dUi.formBand = '';
+    dUi.editId = null; dUi.delId = null;
+    // 화면 전용 필터·검색은 아이마다 새로 시작한다 (저장값 아님)
+    dexCatFilter = 'all'; dexStateFilter = 'all'; dexLevelFilter = 'all'; dexQuery = '';
+    try { dexLimit = DEX_PAGE; } catch (e) {}
+  }
+  function dSyncSfxFromStorage(){
+    try { sfxOn = localStorage.getItem(KEY_SFX) !== '0'; } catch (e) {}
+    try { if (typeof syncSfxButtons === 'function') syncSfxButtons(); } catch (e2) {}
   }
   function dRefreshAll(){
     state.subject = null;
@@ -12753,13 +12954,20 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     state.maScreen = null;
     state.enScreen = null;
     state.koScreen = null;
+    state.pgScreen = null;
     state.round = null;
     state.maRound = null;
     state.koRound = null;
     state.enRound = null;
+    state.pgRound = null;
+    state.pgResult = null;
+    state.maResult = null;
+    state.enResult = null;
     state.koReadFilter = null;
     state.path = null;
+    try { hideNext(); } catch (e) {}
     try { hideToast(); } catch (e) {}
+    try { dSyncSfxFromStorage(); } catch (e2) {}
     showTab(state.tab || 'today');
   }
   function dSwitchChild(id){
@@ -12773,31 +12981,327 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       sInvalidate();
       dSaveChildren(cs);
     }
+    __pendingActive = null;
     dResetTransientUi();
+    dUi.shareCopy = ''; dUi.showCopy = false; dUi.copyJson = ''; dUi.msg = '';
     dRefreshAll();
     return true;
   }
-  function dCycleChild(){
-    var cs = dGetChildrenState();
-    if (cs.list.length < 2) return false;
-    var idx = 0;
-    for (var i = 0; i < cs.list.length; i++) if (cs.list[i].id === cs.active) idx = i;
-    var next = cs.list[(idx + 1) % cs.list.length];
-    return dSwitchChild(next.id);
+
+  /* ---------- 아이별 요약 (다른 아이 데이터도 읽기 전용으로 센다 · 쓰기 0) ---------- */
+  function dChildBandId(pid){
+    var raw = null;
+    try { raw = __RAW_LS.getItem(__childRealKey(KEY_BAND, pid)); } catch (e) {}
+    return knownBand(raw) ? raw : DEFAULT_BAND;
   }
+  function dBandName(bandId){
+    if (MA_META && MA_META.bands){
+      for (var i = 0; i < MA_META.bands.length; i++) if (MA_META.bands[i].id === bandId) return MA_META.bands[i].name;
+    }
+    return maBandById(bandId).name || '초1';
+  }
+  function dChildStreak(pid){
+    var v = null;
+    try { var raw = sGetFor(pid, KEY_STREAK); if (raw) v = JSON.parse(raw); } catch (e) { v = null; }
+    if (!v || typeof v !== 'object') return 0;
+    var t = dayKey(Date.now()), y = dayKey(Date.now() - DAY_MS);
+    if (v.lastDate === t || v.lastDate === y) return Math.max(0, +v.count || 0);
+    return 0;
+  }
+  function dChildHistory(pid){
+    var out = [], ks = sKeysFor(pid);
+    for (var i = 0; i < ks.length; i++){
+      var k = ks[i];
+      if (k.indexOf(KEY_HISTORY) !== 0) continue;
+      var raw = null;
+      try { raw = __RAW_LS.getItem(__childRealKey(k, pid)); } catch (e) { raw = null; }
+      if (!raw) continue;
+      var v = null;
+      try { v = JSON.parse(raw); } catch (e2) { continue; }
+      if (!v || typeof v !== 'object') continue;
+      var sub = 'ko';
+      if (v.sub === 'play') sub = 'play';
+      else if (v.sub === 'en') sub = 'en';
+      else if (v.sub === 'ma' || (typeof v.mode === 'string' && v.mode.indexOf('ma-') === 0)) sub = 'ma';
+      out.push({ t: +v.t || 0, sub: sub, total: Math.max(0, +v.total || 0), score: Math.max(0, +v.score || 0) });
+    }
+    return out;
+  }
+  function dChildSummary(pid){
+    var hist = dChildHistory(pid);
+    var now = Date.now(), today0 = dDayStart(now), winStart = dDayStart(now - 6 * DAY_MS);
+    var bandId = dChildBandId(pid);
+    var out = { id: pid, bandId: bandId, bandName: dBandName(bandId),
+                todayRounds: 0, todayQs: 0, weekRounds: 0, weekQs: 0,
+                week: { ko: 0, ma: 0, en: 0, play: 0 }, streak: dChildStreak(pid), records: hist.length };
+    for (var i = 0; i < hist.length; i++){
+      var h = hist[i];
+      if (h.t >= today0){ out.todayRounds++; out.todayQs += h.total; }
+      if (h.t >= winStart){
+        out.weekRounds++; out.weekQs += h.total;
+        if (out.week[h.sub] !== undefined) out.week[h.sub]++;
+      }
+    }
+    return out;
+  }
+
+  /* ---------- 홈 상단 프로필 칩 · #profile-sheet 바텀시트 ---------- */
   function dHubChipHtml(){
-    var cs = dGetChildrenState();
-    if (cs.list.length < 2) return '';
-    var cur = dCurChild(cs);
-    return '<button type="button" class="d-child-chip" id="d-child-chip" aria-label="아이 바꾸기: ' + esc(cur.name) + ' · 다음 아이로">' +
+    var cs = dGetChildrenState(), cur = dCurChild(cs);
+    var bandName = dBandName(dChildBandId(cur.id));
+    return '<button type="button" class="d-child-chip" id="d-child-chip" data-testid="profile-chip" aria-haspopup="dialog" aria-expanded="' + (dUi.sheetOpen ? 'true' : 'false') + '" aria-label="아이 프로필: ' + esc(cur.emoji + ' ' + cur.name + ' · ' + bandName) + ' · 아이 바꾸기 또는 추가">' +
       '<span class="d-child-chip-emoji" aria-hidden="true">' + esc(cur.emoji) + '</span>' +
-      '<span>' + esc(cur.name) + '</span>' +
+      '<span class="d-child-chip-name">' + esc(cur.name) + '</span>' +
+      (cs.list.length > 1 ? '<span class="d-child-chip-count" aria-hidden="true">' + cs.list.length + '</span>' : '') +
       '<span class="d-child-chip-caret" aria-hidden="true">▾</span>' +
     '</button>';
   }
   function dBindHubChip(){
     var btn = $('d-child-chip');
-    if (btn) btn.onclick = function(){ dCycleChild(); };
+    if (btn) btn.onclick = function(){ dOpenSheet(); };
+  }
+  function dSheetBandChipsHtml(selected){
+    var h = '';
+    for (var i = 0; i < D_BAND_IDS.length; i++){
+      var bid = D_BAND_IDS[i];
+      var on = (bid === selected);
+      h += '<button type="button" class="ps-band-chip' + (on ? ' is-on' : '') + '" data-ps-band="' + bid + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(dBandName(bid)) + '</button>';
+    }
+    return h;
+  }
+  function dSheetFormHtml(cs){
+    var nextId = dNextChildId(cs) || 'c2';
+    var nm = dUi.sheetName || '';
+    var em = dUi.sheetEmoji || D_DEFAULT_EMOJI[nextId] || '🐰';
+    var bd = dUi.sheetBand || DEFAULT_BAND;
+    var emBtns = '';
+    for (var e = 0; e < D_EMOJIS.length; e++){
+      var ej = D_EMOJIS[e];
+      emBtns += '<button type="button" class="d-emoji-btn' + (ej === em ? ' is-on' : '') + '" data-ps-emoji="' + ej + '" aria-pressed="' + (ej === em ? 'true' : 'false') + '" aria-label="아바타 ' + ej + '">' + ej + '</button>';
+    }
+    return '<div class="d-kid-form ps-form" id="ps-kid-form" role="group" aria-label="아이 추가">' +
+      '<label class="d-form-label" for="ps-kid-name">새 아이 이름 (별명)</label>' +
+      '<input type="text" class="d-input" id="ps-kid-name" maxlength="10" autocomplete="off" placeholder="별명 (예: 바다)" value="' + esc(nm) + '">' +
+      '<p class="d-form-note">실명 말고 별명만 적어 주세요. 이름은 10글자까지 넣을 수 있어요.</p>' +
+      '<div class="d-emoji-row" role="group" aria-label="아바타 고르기">' + emBtns + '</div>' +
+      '<span class="d-form-label">나이 · 학년</span>' +
+      '<div class="ps-band-row" role="group" aria-label="나이 · 학년 고르기">' + dSheetBandChipsHtml(bd) + '</div>' +
+      (dUi.sheetErr ? '<p class="d-form-err" id="ps-kid-err" aria-live="polite">' + esc(dUi.sheetErr) + '</p>' : '') +
+      '<div class="d-form-actions">' +
+        '<button type="button" class="d-btn d-btn-go" data-ps-save>만들고 이 아이로 시작</button>' +
+        '<button type="button" class="d-btn d-btn-quiet" data-ps-cancel>취소</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function dRenderSheet(){
+    var box = $('profile-sheet');
+    if (!box) return;
+    if (!dUi.sheetOpen){ box.hidden = true; box.innerHTML = ''; return; }
+    var cs = dGetChildrenState();
+    var html = '<div class="ps-backdrop" data-ps-close></div>' +
+      '<div class="ps-panel" role="dialog" aria-modal="true" aria-label="아이 프로필 바꾸기 · 추가">' +
+        '<div class="ps-head">' +
+          '<h3 class="ps-title">누구로 할까요?</h3>' +
+          '<button type="button" class="ps-close" data-ps-close aria-label="닫기">✕</button>' +
+        '</div>' +
+        '<div class="ps-list" role="group" aria-label="아이 목록">';
+    for (var i = 0; i < cs.list.length; i++){
+      var k = cs.list[i], sm = dChildSummary(k.id), on = (k.id === cs.active);
+      html += '<button type="button" class="ps-kid' + (on ? ' is-on' : '') + '" data-ps-kid="' + k.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(k.emoji + ' ' + k.name + ' · ' + sm.bandName + ' · 오늘 ' + sm.todayRounds + '판 · 이번 주 ' + sm.weekRounds + '판 · 연속 ' + sm.streak + '일' + (on ? ' · 지금' : ' · 이 아이로 바꾸기')) + '">' +
+        '<span class="ps-avatar" aria-hidden="true">' + esc(k.emoji) + '</span>' +
+        '<span class="ps-kid-main">' +
+          '<span class="ps-kid-top">' +
+            '<b class="ps-kid-name">' + esc(k.name) + '</b>' +
+            '<span class="ps-band-badge">' + esc(sm.bandName) + '</span>' +
+            (on ? '<span class="ps-now">지금</span>' : '') +
+          '</span>' +
+          '<span class="ps-kid-stats">오늘 ' + sm.todayRounds + '판 · 이번 주 ' + sm.weekRounds + '판 · 연속 ' + sm.streak + '일</span>' +
+        '</span>' +
+        '<span class="ps-kid-go" aria-hidden="true">' + (on ? '✓' : '→') + '</span>' +
+      '</button>';
+    }
+    html += '</div>';
+    if (dUi.sheetPanel === 'add'){
+      html += dSheetFormHtml(cs);
+    } else if (cs.list.length < D_MAX_KIDS){
+      html += '<button type="button" class="ps-add" id="ps-add-btn" data-ps-add>＋ 아이 추가</button>';
+    } else {
+      html += '<p class="ps-max" id="ps-max-note">아이는 최대 ' + D_MAX_KIDS + '명까지 만들 수 있어요</p>';
+    }
+    html += '<p class="ps-foot-note">이 기기 브라우저에 아이별로 따로 저장돼요. 다른 기기로 옮길 땐 보호자 탭의 백업 파일로 이어 받아요.</p>' +
+      '</div>';
+    box.innerHTML = html;
+    box.hidden = false;
+    dBindSheet(box);
+  }
+  function dBindSheet(box){
+    var i, arr, el;
+    arr = box.querySelectorAll('[data-ps-close]');
+    for (i = 0; i < arr.length; i++) arr[i].onclick = function(){ dCloseSheet(); };
+    arr = box.querySelectorAll('[data-ps-kid]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){ dSheetPick(this.getAttribute('data-ps-kid')); };
+    }
+    el = box.querySelector('[data-ps-add]');
+    if (el) el.onclick = function(){
+      if (dGetChildrenState().list.length >= D_MAX_KIDS){ dUi.sheetErr = '아이는 최대 ' + D_MAX_KIDS + '명까지 만들 수 있어요'; dRenderSheet(); return; }
+      dUi.sheetPanel = 'add'; dUi.sheetName = ''; dUi.sheetEmoji = ''; dUi.sheetBand = DEFAULT_BAND; dUi.sheetErr = '';
+      dRenderSheet();
+    };
+    arr = box.querySelectorAll('[data-ps-emoji]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){
+        var inp = $('ps-kid-name');
+        if (inp) dUi.sheetName = (typeof inp.value === 'string') ? inp.value : (inp.getAttribute('value') || '');
+        dUi.sheetEmoji = this.getAttribute('data-ps-emoji');
+        dUi.sheetErr = '';
+        dRenderSheet();
+      };
+    }
+    arr = box.querySelectorAll('[data-ps-band]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){
+        var inp = $('ps-kid-name');
+        if (inp) dUi.sheetName = (typeof inp.value === 'string') ? inp.value : (inp.getAttribute('value') || '');
+        dUi.sheetBand = this.getAttribute('data-ps-band');
+        dUi.sheetErr = '';
+        dRenderSheet();
+      };
+    }
+    el = box.querySelector('[data-ps-cancel]');
+    if (el) el.onclick = function(){
+      dUi.sheetPanel = null; dUi.sheetName = ''; dUi.sheetEmoji = ''; dUi.sheetBand = ''; dUi.sheetErr = '';
+      dRenderSheet();
+    };
+    el = box.querySelector('[data-ps-save]');
+    if (el) el.onclick = function(){ dSheetSave(); };
+  }
+  function dSheetSave(){
+    var inp = $('ps-kid-name');
+    var nm = inp ? ((typeof inp.value === 'string') ? inp.value : (inp.getAttribute('value') || '')) : '';
+    var clean = dCleanName(nm);
+    if (!clean){
+      dUi.sheetErr = '이름(별명)을 1~10글자로 적어 주세요.';
+      dUi.sheetName = nm;
+      dRenderSheet();
+      return false;
+    }
+    var cs = dGetChildrenState();
+    var em = dUi.sheetEmoji || (D_DEFAULT_EMOJI[dNextChildId(cs) || 'c2'] || '🐰');
+    var bd = dUi.sheetBand || DEFAULT_BAND;
+    if (!dAddChild(clean, em, bd)){
+      dUi.sheetErr = '아이는 최대 ' + D_MAX_KIDS + '명까지 만들 수 있어요.';
+      dRenderSheet();
+      return false;
+    }
+    var cur = dChildById(__activeChild) || { emoji: em, name: clean };
+    dUi.sheetOpen = false; dUi.sheetPanel = null; dUi.sheetName = ''; dUi.sheetEmoji = ''; dUi.sheetBand = ''; dUi.sheetErr = '';
+    dUi.panel = null; dUi.msg = '';
+    dRenderSheet();
+    dRefreshAll();
+    try { showToast(cur.emoji + ' ' + cur.name + ' 프로필을 만들었어요. 이제 이 아이 기록으로 볼게요!'); } catch (e) {}
+    return true;
+  }
+  function dSheetPick(id){
+    var cs = dGetChildrenState();
+    if (id === cs.active){ dCloseSheet(); return true; }
+    if (!dSwitchChild(id)) return false;
+    dUi.sheetOpen = false; dUi.sheetPanel = null; dUi.sheetErr = '';
+    dRenderSheet();
+    var cur = dChildById(id) || { emoji: '', name: dDefaultName(id) };
+    try { showToast(cur.emoji + ' ' + cur.name + '(으)로 바꿨어요'); } catch (e) {}
+    return true;
+  }
+  function dOpenSheet(){
+    dUi.sheetOpen = true; dUi.sheetPanel = null; dUi.sheetName = ''; dUi.sheetEmoji = ''; dUi.sheetBand = ''; dUi.sheetErr = '';
+    dRenderSheet();
+    var chip = $('d-child-chip');
+    if (chip) chip.setAttribute('aria-expanded', 'true');
+  }
+  function dCloseSheet(){
+    dUi.sheetOpen = false; dUi.sheetPanel = null; dUi.sheetName = ''; dUi.sheetEmoji = ''; dUi.sheetBand = ''; dUi.sheetErr = '';
+    dRenderSheet();
+    var chip = $('d-child-chip');
+    if (chip) chip.setAttribute('aria-expanded', 'false');
+  }
+
+  /* ---------- 같은 기기 다른 탭과의 동기화 (storage 이벤트) ---------- */
+  function dIsMidRound(){
+    if (state.tab !== 'today') return false;
+    return state.screen === 'play' || state.maScreen === 'play' || state.enScreen === 'play' || state.koScreen === 'play' || state.pgScreen === 'play';
+  }
+  function dRerenderCurrentView(){
+    try { updateReviewBadge(); } catch (e) {}
+    if (state.tab === 'records'){ renderRecords(); return; }
+    if (state.tab === 'review'){ renderReview(); return; }
+    if (state.tab === 'dex'){ renderDex(); return; }
+    if (!state.path && state.screen === 'home' && !state.maScreen && !state.enScreen && !state.koScreen && !state.pgScreen){
+      state.subject = state.subject || 'ko';
+      renderToday();
+    }
+  }
+  // 다른 탭이 활성 아이를 바꿨을 때: 진행 중인 판이 없으면 함께 맞추고, 있으면 판을 마친 뒤 맞춘다.
+  function dAdoptExternalActive(newActive, notice){
+    if (!__childValidId(newActive) || newActive === __activeChild) return false;
+    if (dIsMidRound()){
+      __pendingActive = newActive;
+      try { showToast('다른 탭에서 「' + dChildNameFor(newActive) + '」(으)로 바뀌었어요. 이 판을 마치면 함께 맞출게요.'); } catch (e) {}
+      return false;
+    }
+    __activeChild = newActive;
+    __pendingActive = null;
+    sInvalidate();
+    dResetTransientUi();
+    dUi.shareCopy = '';
+    dRefreshAll();
+    try { showToast(notice || ('다른 탭에서 「' + dChildNameFor(newActive) + '」(으)로 바뀌어서 함께 맞췄어요.')); } catch (e) {}
+    return true;
+  }
+  // 판이 끝나고 홈에 돌아오면 미뤄 둔 활성 아이를 맞춘다.
+  function dFlushPendingActive(){
+    if (!__pendingActive) return false;
+    if (dIsMidRound()) return false;
+    var pid = __pendingActive;
+    __pendingActive = null;
+    // 저장된 active 도 그 아이인지 확인 (그 사이 또 바뀌었을 수 있다)
+    var cs = dGetChildrenState();
+    if (cs.active !== pid || pid === __activeChild) return false;
+    return dAdoptExternalActive(pid);
+  }
+  // storage 이벤트 처리 — 규칙:
+  //  1) cwq_children 이 바뀌면 → 활성 아이만 맞춘다(진행 중 판은 마친 뒤). 목록 변경은 화면에 반영만.
+  //  2) 학습 데이터 키는 그 주인이 '지금 아이'일 때만 화면을 다시 그린다. 다른 아이 키는 절대 건드리지 않는다.
+  //  3) 어떤 경우에도 이 함수는 저장소에 쓰지 않는다.
+  function dOnStorageEvent(ev){
+    if (!ev || typeof ev !== 'object') return false;
+    var key = ev.key;
+    if (key === null || key === undefined || key === ''){ // 다른 탭이 clear() 한 경우
+      sInvalidate();
+      if (dIsMidRound()) return false;
+      dRerenderCurrentView();
+      return true;
+    }
+    if (key === KEY_CHILDREN){
+      var v = null;
+      try { v = ev.newValue ? JSON.parse(ev.newValue) : null; } catch (e) { v = null; }
+      if (!v || typeof v !== 'object'){ sInvalidate(); return false; }
+      sInvalidate();
+      var newActive = __childValidId(v.active) ? v.active : 'c1';
+      var listed = false, lst = (v.list && v.list.length) ? v.list : [];
+      for (var i = 0; i < lst.length; i++) if (lst[i] && lst[i].id === newActive) listed = true;
+      if (!listed) newActive = 'c1';
+      if (newActive !== __activeChild) return dAdoptExternalActive(newActive);
+      // 활성 아이는 그대로 — 이름·아바타·목록 변경만 화면에 반영(진행 중 판은 건드리지 않는다)
+      if (!dIsMidRound()) dRerenderCurrentView();
+      return true;
+    }
+    var owner = __childOwnerOf(key);
+    if (!owner) return false;               // 전역 키나 모르는 키 — 무시
+    if (owner !== __activeChild) return false;  // 다른 아이 네임스페이스 — 절대 건드리지 않는다
+    sInvalidate();
+    if (dIsMidRound()) return false;
+    dRerenderCurrentView();
+    return true;
   }
 
   /* ---------- 최근 7일 집계 (국어·영어·수학) ---------- */
@@ -13022,13 +13526,13 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     return { n: n, total: total };
   }
 
-  /* ---------- 기록 탭: 보호자 확인 + 대시보드 HTML ---------- */
+  /* ---------- 기록 탭: 보호자 확인 + 아이별 대시보드 HTML ---------- */
   function dParentToolsHtml(){
     if (!dUi.gateOpen){
       return '<section class="d-gate clay" id="d-gate" aria-label="보호자 확인">' +
         '<div class="d-gate-top">' +
           '<span class="d-gate-lock" aria-hidden="true">🔒</span>' +
-          '<div class="d-gate-info"><strong>보호자 확인</strong><p>주간 리포트 · 아이 프로필 · 백업은 간단한 계산을 맞힌 뒤에 열려요.</p></div>' +
+          '<div class="d-gate-info"><strong>보호자 확인</strong><p>주간 리포트 · 아이별 대시보드 · 백업은 간단한 계산을 맞힌 뒤에 열려요.</p></div>' +
         '</div>' +
         '<p class="d-gate-q" id="d-gate-q">7 × 8 = ?</p>' +
         '<div class="d-gate-opts" role="group" aria-label="보호자 확인 계산">' +
@@ -13048,38 +13552,67 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     '</section>';
   }
 
+  function dBandChipsHtml(selected, attr){
+    var h = '';
+    for (var i = 0; i < D_BAND_IDS.length; i++){
+      var bid = D_BAND_IDS[i];
+      var on = (bid === selected);
+      h += '<button type="button" class="d-band-chip' + (on ? ' is-on' : '') + '" ' + attr + '="' + bid + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(dBandName(bid)) + '</button>';
+    }
+    return h;
+  }
+
+  function dKidCardHtml(k, cs){
+    var on = (k.id === cs.active), sm = dChildSummary(k.id);
+    return '<article class="d-kid-card clay' + (on ? ' is-on' : '') + '" id="d-kid-card-' + k.id + '" data-d-kid-card="' + k.id + '">' +
+      '<button type="button" class="d-kid-hit' + (on ? ' is-on' : '') + '" data-d-kid="' + k.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(k.emoji + ' ' + k.name + ' · ' + sm.bandName + (on ? ' · 지금 이 아이' : ' · 이 아이로 전환')) + '">' +
+        '<span class="d-kid-avatar" aria-hidden="true">' + esc(k.emoji) + '</span>' +
+        '<span class="d-kid-main">' +
+          '<span class="d-kid-top"><b class="d-kid-name">' + esc(k.name) + '</b>' +
+            '<span class="d-kid-band">' + esc(sm.bandName) + '</span>' +
+            (on ? '<span class="d-kid-now">지금</span>' : '') + '</span>' +
+          '<span class="d-kid-stats">오늘 ' + sm.todayRounds + '판 · 이번 주 ' + sm.weekRounds + '판 · 연속 ' + sm.streak + '일</span>' +
+          '<span class="d-kid-week">이번 주 국어 ' + sm.week.ko + ' · 영어 ' + sm.week.en + ' · 수학 ' + sm.week.ma + ' · 놀이 ' + sm.week.play + '</span>' +
+        '</span>' +
+        '<span class="d-kid-go" aria-hidden="true">' + (on ? '✓' : '↔') + '</span>' +
+      '</button>' +
+      '<div class="d-kid-card-actions">' +
+        '<button type="button" class="d-btn d-btn-quiet" data-d-kid-edit="' + k.id + '">이름·나이 수정</button>' +
+        (k.id !== 'c1' ? '<button type="button" class="d-btn d-btn-quiet" data-d-kid-del="' + k.id + '">삭제</button>' : '') +
+      '</div>' +
+    '</article>';
+  }
+
   function dKidsHtml(){
     var cs = dGetChildrenState();
     var cur = dCurChild(cs);
-    var pills = '';
-    for (var p = 0; p < cs.list.length; p++){
-      var k = cs.list[p];
-      var on = k.id === cs.active;
-      pills += '<button type="button" class="d-kid-pill' + (on ? ' is-on' : '') + '" data-d-kid="' + k.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        '<span class="d-kid-emoji" aria-hidden="true">' + esc(k.emoji) + '</span>' +
-        '<span class="d-kid-name">' + esc(k.name) + '</span>' +
-      '</button>';
-    }
+    var cardsHtml = '';
+    for (var p = 0; p < cs.list.length; p++) cardsHtml += dKidCardHtml(cs.list[p], cs);
     var addBtn = cs.list.length < D_MAX_KIDS
       ? '<button type="button" class="d-btn d-btn-add" data-d-kid-add>＋ 아이 추가</button>'
-      : '<span class="d-kid-max">아이는 최대 4명까지 만들 수 있어요</span>';
+      : '<span class="d-kid-max">아이는 최대 ' + D_MAX_KIDS + '명까지 만들 수 있어요</span>';
 
     var form = '';
     if ((dUi.panel === 'add' || dUi.panel === 'edit') && cs.list.length){
       var isEdit = dUi.panel === 'edit';
+      var editKid = isEdit ? (dChildById(dUi.editId) || cur) : null;
       var nm = (dUi.formName !== undefined && dUi.formName !== null && dUi.formName !== '')
-        ? dUi.formName : (isEdit ? cur.name : '');
-      var em = dUi.formEmoji || (isEdit ? cur.emoji : (D_DEFAULT_EMOJI[dNextChildId(cs)] || '🐰'));
+        ? dUi.formName : (isEdit ? editKid.name : '');
+      var em = dUi.formEmoji || (isEdit ? editKid.emoji : (D_DEFAULT_EMOJI[dNextChildId(cs) || 'c2'] || '🐰'));
+      var curBand = isEdit ? dChildBandId(editKid.id) : DEFAULT_BAND;
+      var bd = dUi.formBand || curBand;
       var emBtns = '';
       for (var e = 0; e < D_EMOJIS.length; e++){
         var ej = D_EMOJIS[e];
         emBtns += '<button type="button" class="d-emoji-btn' + (ej === em ? ' is-on' : '') + '" data-d-emoji="' + ej + '" aria-pressed="' + (ej === em ? 'true' : 'false') + '" aria-label="이모지 ' + ej + '">' + ej + '</button>';
       }
       form = '<div class="d-kid-form" id="d-kid-form">' +
-        '<label class="d-form-label" for="d-kid-name">' + (isEdit ? '아이 별명 바꾸기' : '새 아이 별명') + '</label>' +
+        '<label class="d-form-label" for="d-kid-name">' + (isEdit ? ('「' + esc(editKid.name) + '」 이름 · 나이 바꾸기') : '새 아이 별명') + '</label>' +
         '<input type="text" class="d-input" id="d-kid-name" maxlength="10" autocomplete="off" placeholder="별명 (예: 둘째)" value="' + esc(nm) + '">' +
         '<p class="d-form-note">실명 말고 별명만 적어 주세요. 이 기기는 아이마다 기록을 따로 담아 둬요.</p>' +
         '<div class="d-emoji-row" role="group" aria-label="아이 이모지 고르기">' + emBtns + '</div>' +
+        '<span class="d-form-label">나이 · 학년</span>' +
+        '<div class="d-band-row" role="group" aria-label="나이 · 학년 고르기">' + dBandChipsHtml(bd, 'data-d-band') + '</div>' +
         (dUi.formErr ? '<p class="d-form-err" id="d-kid-form-err" aria-live="polite">' + esc(dUi.formErr) + '</p>' : '') +
         '<div class="d-form-actions">' +
           '<button type="button" class="d-btn d-btn-go" data-d-form-save>' + (isEdit ? '저장' : '추가') + '</button>' +
@@ -13088,27 +13621,33 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       '</div>';
     }
     var delBox = '';
-    if (dUi.panel === 'del' && cs.active !== 'c1'){
-      delBox = '<div class="d-confirm" id="d-kid-del-confirm">' +
-        '<p class="d-confirm-q"><strong>' + esc(cur.emoji) + ' ' + esc(cur.name) + '</strong>의 기록을 모두 지울까요?' +
-          '<span>이 아이의 학습 기록·카드가 함께 지워지고, 되돌릴 수 없어요.</span></p>' +
-        '<div class="d-form-actions">' +
-          '<button type="button" class="d-btn d-btn-danger" data-d-kid-del-yes>지우기</button>' +
-          '<button type="button" class="d-btn d-btn-quiet" data-d-form-cancel>취소</button>' +
-        '</div>' +
-      '</div>';
+    if (dUi.panel === 'del'){
+      var dk = dChildById(dUi.delId) || cur;
+      var chk = dCanDeleteChild(dk.id);
+      if (chk.ok){
+        delBox = '<div class="d-confirm" id="d-kid-del-confirm">' +
+          '<p class="d-confirm-q"><strong>' + esc(dk.emoji) + ' ' + esc(dk.name) + '</strong>의 기록을 모두 지울까요?' +
+            '<span>이 아이의 학습 기록·카드·놀이 기록이 함께 지워지고, 되돌릴 수 없어요.</span></p>' +
+          '<div class="d-form-actions">' +
+            '<button type="button" class="d-btn d-btn-danger" data-d-kid-del-yes>지우기</button>' +
+            '<button type="button" class="d-btn d-btn-quiet" data-d-form-cancel>취소</button>' +
+          '</div>' +
+        '</div>';
+      } else {
+        delBox = '<div class="d-confirm" id="d-kid-del-confirm">' +
+          '<p class="d-confirm-q"><strong>지울 수 없어요</strong><span>' + esc(chk.msg) + '</span></p>' +
+          '<div class="d-form-actions"><button type="button" class="d-btn d-btn-quiet" data-d-form-cancel>닫기</button></div>' +
+        '</div>';
+      }
     }
-    var tools = '<div class="d-kid-tools">' +
-      '<button type="button" class="d-btn d-btn-quiet" data-d-kid-edit>이름 바꾸기</button>' +
-      (cs.active !== 'c1' ? '<button type="button" class="d-btn d-btn-quiet" data-d-kid-del>지우기</button>' : '') +
-      '<button type="button" class="d-btn d-btn-quiet" data-d-lock>잠그기</button>' +
-    '</div>';
 
     return '<div class="d-card d-kids clay" id="d-kids">' +
-      '<div class="d-card-head"><h3>아이 프로필 <span class="d-card-sub">' + cs.list.length + ' / ' + D_MAX_KIDS + '명</span></h3></div>' +
-      '<div class="d-kid-row" role="group" aria-label="아이 고르기">' + pills + '</div>' +
-      '<div class="d-kid-actions">' + addBtn + '</div>' +
-      form + delBox + tools +
+      '<div class="d-card-head"><h3>아이별 대시보드 <span class="d-card-sub">' + cs.list.length + ' / ' + D_MAX_KIDS + '명</span></h3></div>' +
+      '<div class="d-kid-list" role="group" aria-label="아이 목록">' + cardsHtml + '</div>' +
+      '<div class="d-kid-actions">' + addBtn +
+        '<button type="button" class="d-btn d-btn-quiet" data-d-lock>잠그기</button>' +
+      '</div>' +
+      form + delBox +
     '</div>';
   }
 
@@ -13198,9 +13737,15 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     var confirmHtml = '';
     if (pend && pend.mode){
       var mode = pend.mode;
-      var q = mode === 'merge'
-        ? '병합: 지금 있는 키 ' + pend.existing + '개는 그대로 두고, 새 키 ' + pend.fresh + '개만 추가해요.'
-        : '덮어쓰기: 지금 있는 키 ' + pend.existing + '개를 백업 값으로 바꿔요. 되돌릴 수 없어요.';
+      var q;
+      if (mode === 'merge'){
+        q = '병합: 지금 있는 키 ' + pend.existing + '개는 그대로 두고, 새 키 ' + pend.fresh + '개만 추가해요.';
+      } else {
+        q = '덮어쓰기: 지금 있는 키 ' + pend.existing + '개를 백업 값으로 바꿔요. 되돌릴 수 없어요.';
+      }
+      if (pend.scope === 'one' && pend.addChild){
+        q += ' 「' + pend.profile.name + '」 프로필을 이 기기에 새로 추가해요.';
+      }
       confirmHtml = '<div class="d-confirm" id="d-import-confirm">' +
         '<p class="d-confirm-q"><strong>정말 가져올까요?</strong><span>' + esc(q) + '</span></p>' +
         '<div class="d-form-actions">' +
@@ -13209,9 +13754,18 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
         '</div>' +
       '</div>';
     } else if (pend && !pend.mode){
+      var who;
+      if (pend.scope === 'one'){
+        who = '아이 1명 (' + pend.profile.emoji + ' ' + pend.profile.name + (pend.addChild ? ' · 이 기기에 새로 추가' : '') + ')';
+      } else {
+        var names = [];
+        for (var pn = 0; pn < pend.childNames.length; pn++) names.push(pend.childNames[pn].emoji + ' ' + pend.childNames[pn].name);
+        who = '아이 ' + pend.childIds.length + '명 (' + names.join(' · ') + ')';
+      }
       confirmHtml = '<div class="d-confirm d-import-prev" id="d-import-preview">' +
         '<p class="d-confirm-q"><strong>키 ' + pend.count + '개 발견</strong>' +
-          '<span>덮어쓰기/병합을 골라 주세요. 지금 기기에 없는 새 키 ' + pend.fresh + '개 · 이미 있는 키 ' + pend.existing + '개</span></p>' +
+          '<span>' + esc(who) + ' · 기록 ' + pend.recordCount + '판 · 키 ' + pend.count + '개' + (pend.version === 1 ? ' · 구버전 백업' : '') + '</span>' +
+          '<span>지금 기기에 없는 새 키 ' + pend.fresh + '개 · 이미 있는 키 ' + pend.existing + '개</span></p>' +
         '<div class="d-form-actions">' +
           '<button type="button" class="d-btn d-btn-go" data-d-import-mode="merge">병합 (새 키만 추가)</button>' +
           '<button type="button" class="d-btn d-btn-warn" data-d-import-mode="overwrite">덮어쓰기 (기존 값 교체)</button>' +
@@ -13223,28 +13777,33 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     if (dUi.showCopy){
       copyHtml = '<div class="d-copy-box" id="d-copy-box">' +
         '<p class="d-form-note">아래 글을 길게 눌러 전체 선택한 뒤 복사해도 돼요.</p>' +
-        '<textarea class="d-copy-text" id="d-backup-text" readonly rows="3">' + esc(dUi.copyJson || dBuildBackupJson()) + '</textarea>' +
+        '<textarea class="d-copy-text" id="d-backup-text" readonly rows="3">' + esc(dUi.copyJson || dBuildBackupJson('all')) + '</textarea>' +
       '</div>';
     }
+    var cs = dGetChildrenState(), cur = dCurChild(cs);
     return '<div class="d-card d-backup clay" id="d-backup">' +
       '<div class="d-card-head"><h3>백업 &amp; 복원 <span class="d-card-sub">JSON 파일 하나로</span></h3></div>' +
-      '<p class="d-backup-note">학습 기록 전체(모든 아이 포함)를 JSON 파일로 내려받아 두었다가, 나중에 이 화면에서 그대로 되살릴 수 있어요. 계정·서버는 쓰지 않아요.</p>' +
+      '<p class="d-backup-note">아이들의 학습 기록을 JSON 파일로 내려받아 두었다가, 나중에 이 화면에서 그대로 되살릴 수 있어요. 계정·서버는 쓰지 않아요.</p>' +
       '<div class="d-backup-actions">' +
-        '<button type="button" class="d-btn d-btn-go" data-d-backup-dl>⬇ 백업 내려받기</button>' +
+        '<button type="button" class="d-btn d-btn-go" data-d-backup-dl="all">⬇ 전체 아이 백업 (추천)</button>' +
+        '<button type="button" class="d-btn" data-d-backup-dl="one">⬇ 현재 아이만 백업 (' + esc(cur.emoji + ' ' + cur.name) + ')</button>' +
         '<button type="button" class="d-btn" data-d-backup-copy>JSON 복사하기</button>' +
       '</div>' +
+      '<p class="d-backup-note" id="d-backup-cloud-note">이 기기 브라우저에 아이별로 분리 저장돼요. 다른 기기로 옮길 땐 백업 파일로 이어 받아요.</p>' +
       copyHtml +
       '<div class="d-backup-import" id="d-backup-import">' +
-        '<label class="d-form-label" for="d-backup-file">백업 불러오기 (.json)</label>' +
+        '<label class="d-form-label" for="d-backup-file">백업 불러오기 (.json · v2 전체 백업과 예전 v1 백업 모두)</label>' +
         '<input type="file" id="d-backup-file" class="d-file" accept=".json,application/json">' +
-        '<p class="d-form-note">말랑 낱말 퀴즈 백업 파일만 불러올 수 있어요. 가져오기 전에 미리 보여 드려요.</p>' +
+        '<p class="d-form-note">말랑 낱말 퀴즈 백업 파일만 불러올 수 있어요. 가져오기 전에 포함된 아이와 기록 수를 먼저 보여 드려요.</p>' +
         err + confirmHtml +
       '</div>' +
     '</div>';
   }
 
-  /* ---------- JSON 백업 내려받기 · 불러오기 ---------- */
-  function dBuildBackupObj(){
+  /* ---------- JSON 백업 내려받기 · 불러오기 (v2 · 구버전 v1 자동 인식) ---------- */
+  function dIsArr(o){ return Object.prototype.toString.call(o) === '[object Array]'; }
+  function dIsHistoryRawKey(k){ return /^(?:cwq_(?:c[2-6]_)?)history_/.test(k); }
+  function dBackupKeysAll(){
     var keys = {};
     try {
       for (var i = 0; i < __RAW_LS.length; i++){
@@ -13255,15 +13814,53 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
         if (typeof v === 'string') keys[k] = v;
       }
     } catch (e) {}
-    return { app: D_BACKUP_APP, format: D_BACKUP_FORMAT, version: D_BACKUP_VERSION,
-             exportedAt: new Date(Date.now()).toISOString(), keys: keys };
+    return keys;
   }
-  function dBuildBackupJson(){ return JSON.stringify(dBuildBackupObj()); }
-  function dExportDownload(){
-    var obj = dBuildBackupObj();
+  function dBuildBackupObj(scope){
+    scope = (scope === 'one') ? 'one' : 'all';
+    var cs = dGetChildrenState(), cur = dCurChild(cs);
+    var keys = {}, i, k;
+    var childIds = [];
+    if (scope === 'one'){
+      var ks = sKeysFor(__activeChild);
+      for (i = 0; i < ks.length; i++){
+        var rk = __childRealKey(ks[i], __activeChild);
+        var v = null;
+        try { v = __RAW_LS.getItem(rk); } catch (e) {}
+        if (typeof v === 'string') keys[rk] = v;
+      }
+      childIds = [__activeChild];
+    } else {
+      keys = dBackupKeysAll();
+      for (i = 0; i < cs.list.length; i++) childIds.push(cs.list[i].id);
+    }
+    var keyCount = 0, records = 0;
+    for (k in keys){
+      if (!Object.prototype.hasOwnProperty.call(keys, k)) continue;
+      keyCount++;
+      if (dIsHistoryRawKey(k)) records++;
+    }
+    var out = { app: D_BACKUP_APP, format: D_BACKUP_FORMAT, version: D_BACKUP_VERSION,
+                exportedAt: new Date(Date.now()).toISOString(), scope: scope,
+                summary: { children: childIds.length, keys: keyCount, records: records },
+                keys: keys };
+    if (scope === 'one'){
+      out.profile = { id: cur.id, name: cur.name, emoji: cur.emoji, band: dChildBandId(cur.id) };
+    } else {
+      var ch = [];
+      for (i = 0; i < cs.list.length; i++) ch.push({ id: cs.list[i].id, name: cs.list[i].name, emoji: cs.list[i].emoji });
+      out.children = ch;
+    }
+    return out;
+  }
+  function dBuildBackupJson(scope){ return JSON.stringify(dBuildBackupObj(scope)); }
+  function dExportDownload(scope){
+    scope = (scope === 'one') ? 'one' : 'all';
+    var obj = dBuildBackupObj(scope);
     var json = JSON.stringify(obj);
-    var name = 'mallang-backup-' + dayKey(Date.now()) + '.json';
-    dUi.lastExport = { name: name, json: json, url: '' };
+    var base = 'mallang-backup-' + dayKey(Date.now());
+    var name = scope === 'one' ? (base + '-' + __activeChild + '.json') : (base + '.json');
+    dUi.lastExport = { name: name, json: json, url: '', scope: scope };
     try {
       if (typeof window.Blob === 'function' && window.URL && typeof window.URL.createObjectURL === 'function'){
         var blob = new window.Blob([json], { type: 'application/json' });
@@ -13294,7 +13891,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   function dCopyBackup(){
     // Pickle 화면(Android·iPhone WebView)에는 시스템 클립보드 API 가 없다.
     // 그래서 JSON 을 고를 수 있는 글상자로 보여 주고, 한 번 선택·복사를 시도한다.
-    var json = dBuildBackupJson();
+    var json = dBuildBackupJson('all');
     dUi.copyJson = json;
     dUi.showCopy = true;
     dUi.msg = '아래 JSON 상자를 길게 눌러 전체 선택한 뒤 복사해 주세요.';
@@ -13311,21 +13908,31 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       renderRecords();
     }
   }
+  function dBackupChildNameMap(obj){
+    var map = {};
+    if (obj && obj.children && dIsArr(obj.children)){
+      for (var i = 0; i < obj.children.length; i++){
+        var c = obj.children[i];
+        if (c && __childValidId(c.id)) map[c.id] = { id: c.id, name: dCleanName(c.name) || dDefaultName(c.id), emoji: dCleanEmoji(c.emoji, c.id) };
+      }
+    }
+    return map;
+  }
   function dValidateBackup(text){
     var obj;
     try { obj = JSON.parse(String(text === undefined || text === null ? '' : text)); }
     catch (e) { return { ok: false, error: 'JSON 형식이 아니에요.' }; }
-    if (!obj || typeof obj !== 'object' || Object.prototype.toString.call(obj) === '[object Array]'){
+    if (!obj || typeof obj !== 'object' || dIsArr(obj)){
       return { ok: false, error: '백업 파일 형식이 아니에요.' };
     }
     if (obj.app !== D_BACKUP_APP || obj.format !== D_BACKUP_FORMAT){
       return { ok: false, error: '말랑 낱말 퀴즈 백업 파일이 아니에요.' };
     }
-    if (obj.version !== D_BACKUP_VERSION){
+    if (obj.version !== 1 && obj.version !== 2){
       return { ok: false, error: '지원하지 않는 백업 버전이에요.' };
     }
     var keys = obj.keys;
-    if (!keys || typeof keys !== 'object' || Object.prototype.toString.call(keys) === '[object Array]'){
+    if (!keys || typeof keys !== 'object' || dIsArr(keys)){
       return { ok: false, error: '백업에 저장값이 없어요.' };
     }
     var out = {}, n = 0, badKey = null, badVal = null;
@@ -13339,7 +13946,50 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     if (badKey !== null) return { ok: false, error: '허용되지 않은 키가 있어요: ' + String(badKey).slice(0, 40) };
     if (badVal !== null) return { ok: false, error: '값 형식이 올바르지 않아요: ' + badVal };
     if (!n) return { ok: false, error: '가져올 저장값이 없어요.' };
-    return { ok: true, keys: out, count: n };
+    var scope = 'all', profile = null;
+    if (obj.version === 2){
+      if (obj.scope !== undefined && obj.scope !== 'all' && obj.scope !== 'one'){
+        return { ok: false, error: '백업 범위(scope) 정보가 올바르지 않아요.' };
+      }
+      scope = obj.scope || 'all';
+      if (scope === 'one'){
+        var pf = obj.profile;
+        if (!pf || typeof pf !== 'object' || !__childValidId(pf.id)){
+          return { ok: false, error: '어느 아이의 백업인지 확인할 수 없어요.' };
+        }
+        profile = { id: pf.id, name: dCleanName(pf.name) || dDefaultName(pf.id), emoji: dCleanEmoji(pf.emoji, pf.id) };
+        for (var kk in out){
+          if (!Object.prototype.hasOwnProperty.call(out, kk)) continue;
+          if (__childOwnerOf(kk) !== profile.id){
+            return { ok: false, error: '다른 아이의 기록이 섞여 있어요.' };
+          }
+        }
+      }
+    }
+    var nameMap = (obj.version === 2) ? dBackupChildNameMap(obj) : {};
+    var owners = {}, childIds = [], recordCount = 0;
+    for (var k2 in out){
+      if (!Object.prototype.hasOwnProperty.call(out, k2)) continue;
+      if (dIsHistoryRawKey(k2)) recordCount++;
+      var ow = __childOwnerOf(k2);
+      if (ow) owners[ow] = 1;
+    }
+    if (scope === 'one'){
+      childIds = [profile.id];
+    } else {
+      for (var nid in nameMap) if (Object.prototype.hasOwnProperty.call(nameMap, nid)) owners[nid] = 1;
+      for (var oi = 0; oi < CHILD_IDS.length; oi++) if (owners[CHILD_IDS[oi]]) childIds.push(CHILD_IDS[oi]);
+      if (!childIds.length) childIds = ['c1'];
+    }
+    var childNames = [];
+    for (var ci = 0; ci < childIds.length; ci++){
+      var cid2 = childIds[ci];
+      if (scope === 'one') childNames.push({ id: cid2, name: profile.name, emoji: profile.emoji });
+      else if (nameMap[cid2]) childNames.push(nameMap[cid2]);
+      else childNames.push({ id: cid2, name: dDefaultName(cid2), emoji: D_DEFAULT_EMOJI[cid2] || '🐥' });
+    }
+    return { ok: true, keys: out, count: n, version: obj.version, scope: scope, profile: profile,
+             childIds: childIds, childNames: childNames, recordCount: recordCount };
   }
   function dImportFinishText(text){
     var res = dValidateBackup(text);
@@ -13356,8 +14006,26 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       try { cur = __RAW_LS.getItem(k); } catch (e) {}
       if (cur === null) fresh++; else existing++;
     }
+    var addChild = false;
+    if (res.scope === 'one'){
+      var cs = dGetChildrenState(), found = false;
+      if (res.profile){
+        for (var i = 0; i < cs.list.length; i++) if (cs.list[i].id === res.profile.id) found = true;
+      }
+      if (res.profile && !found){
+        if (cs.list.length >= D_MAX_KIDS){
+          dUi.importErr = '아이 프로필이 이미 ' + D_MAX_KIDS + '명이라 「' + res.profile.name + '」을(를) 새로 추가할 수 없어요.';
+          dUi.pending = null;
+          renderRecords();
+          return;
+        }
+        addChild = true;
+      }
+    }
     dUi.importErr = '';
-    dUi.pending = { keys: res.keys, count: res.count, existing: existing, fresh: fresh, mode: null };
+    dUi.pending = { keys: res.keys, count: res.count, existing: existing, fresh: fresh, mode: null,
+                    scope: res.scope, version: res.version, profile: res.profile, addChild: addChild,
+                    childIds: res.childIds, childNames: res.childNames, recordCount: res.recordCount };
     renderRecords();
   }
   function dImportReadFile(file){
@@ -13379,15 +14047,57 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     dUi.importErr = '이 화면에서는 파일을 읽지 못했어요.';
     renderRecords();
   }
+  function dMergeChildrenRaw(curRaw, bkRaw){
+    var cur = null, bk = null;
+    try { cur = JSON.parse(curRaw); } catch (e) { cur = null; }
+    try { bk = JSON.parse(bkRaw); } catch (e2) { bk = null; }
+    if (!cur || !cur.list) return null;
+    if (!bk || !bk.list) return curRaw;
+    var out = [], seen = {}, i;
+    for (i = 0; i < cur.list.length && out.length < D_MAX_KIDS; i++){
+      var c = cur.list[i];
+      if (c && __childValidId(c.id) && !seen[c.id]){ seen[c.id] = 1; out.push({ id: c.id, name: dCleanName(c.name) || dDefaultName(c.id), emoji: dCleanEmoji(c.emoji, c.id) }); }
+    }
+    for (i = 0; i < bk.list.length && out.length < D_MAX_KIDS; i++){
+      var b2 = bk.list[i];
+      if (b2 && __childValidId(b2.id) && !seen[b2.id]){ seen[b2.id] = 1; out.push({ id: b2.id, name: dCleanName(b2.name) || dDefaultName(b2.id), emoji: dCleanEmoji(b2.emoji, b2.id) }); }
+    }
+    if (!out.length) return null;
+    var hasC1 = false;
+    for (i = 0; i < out.length; i++) if (out[i].id === 'c1') hasC1 = true;
+    if (!hasC1) out.push({ id: 'c1', name: '첫째', emoji: '🐥' });
+    out = dSortKids(out);
+    var active = (__childValidId(cur.active) && seen[cur.active]) ? cur.active : out[0].id;
+    return JSON.stringify({ v: 2, active: active, list: out });
+  }
   function dApplyImport(){
     var pend = dUi.pending;
     if (!pend || !pend.keys) return false;
     var mode = pend.mode || 'merge';
     var added = 0, replaced = 0, skipped = 0;
+    // 단일 아이 백업인데 이 기기에 그 아이가 없으면 프로필부터 추가한다.
+    if (pend.scope === 'one' && pend.profile && pend.addChild){
+      var cs0 = dGetChildrenState(), has = false;
+      for (var q = 0; q < cs0.list.length; q++) if (cs0.list[q].id === pend.profile.id) has = true;
+      if (!has && cs0.list.length < D_MAX_KIDS){
+        cs0.list.push({ id: pend.profile.id, name: pend.profile.name, emoji: pend.profile.emoji });
+        cs0.list = dSortKids(cs0.list);
+        dSaveChildren(cs0);
+        added++;
+      }
+    }
     for (var k in pend.keys){
       if (!Object.prototype.hasOwnProperty.call(pend.keys, k)) continue;
       var cur = null;
       try { cur = __RAW_LS.getItem(k); } catch (e) {}
+      if (k === KEY_CHILDREN && mode === 'merge' && cur !== null){
+        // 프로필 목록은 병합할 때 목록을 합친다(덮어쓰기는 백업 값 그대로).
+        var merged = dMergeChildrenRaw(cur, pend.keys[k]);
+        if (merged !== null && merged !== cur){
+          try { __RAW_LS.setItem(k, merged); replaced++; } catch (e3) {}
+        } else skipped++;
+        continue;
+      }
       if (mode === 'merge' && cur !== null){ skipped++; continue; }
       try {
         __RAW_LS.setItem(k, pend.keys[k]);
@@ -13397,7 +14107,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     dUi.pending = null;
     dUi.importErr = '';
     dUi.msg = mode === 'merge'
-      ? ('백업을 병합했어요. 새 키 ' + added + '개' + (skipped ? ' · 이미 있던 키 ' + skipped + '개는 그대로' : ''))
+      ? ('백업을 병합했어요. 새로 넣은 키 ' + added + '개' + (skipped ? ' · 이미 있던 키 ' + skipped + '개는 그대로' : ''))
       : ('백업으로 덮어썼어요. ' + (added + replaced) + '개 키');
     dUi.panel = null;
     __activeChild = dGetChildrenState().active;
@@ -13429,6 +14139,10 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   }
 
   /* ---------- 기록 탭 바인딩 ---------- */
+  function dKeepFormName(){
+    var inp = $('d-kid-name');
+    if (inp) dUi.formName = (typeof inp.value === 'string') ? inp.value : (inp.getAttribute('value') || '');
+  }
   function dBindParentTools(box){
     if (!box) return;
     var i, arr, el;
@@ -13442,31 +14156,55 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     }
     arr = box.querySelectorAll('[data-d-kid]');
     for (i = 0; i < arr.length; i++){
-      arr[i].onclick = function(){ dSwitchChild(this.getAttribute('data-d-kid')); };
+      arr[i].onclick = function(){
+        var id = this.getAttribute('data-d-kid');
+        if (id === __activeChild) return;
+        dSwitchChild(id);
+      };
     }
     el = box.querySelector('[data-d-kid-add]');
-    if (el) el.onclick = function(){ dUi.panel = 'add'; dUi.formName = ''; dUi.formEmoji = ''; dUi.formErr = ''; dUi.msg = ''; renderRecords(); };
-    el = box.querySelector('[data-d-kid-edit]');
     if (el) el.onclick = function(){
-      var cs = dGetChildrenState(), cur = dCurChild(cs);
-      dUi.panel = 'edit'; dUi.formName = cur.name; dUi.formEmoji = cur.emoji; dUi.formErr = ''; dUi.msg = '';
+      dUi.panel = 'add'; dUi.formName = ''; dUi.formEmoji = ''; dUi.formBand = ''; dUi.formErr = '';
+      dUi.msg = ''; dUi.editId = null; dUi.delId = null;
       renderRecords();
     };
-    el = box.querySelector('[data-d-kid-del]');
-    if (el) el.onclick = function(){ dUi.panel = 'del'; dUi.formErr = ''; dUi.msg = ''; renderRecords(); };
+    arr = box.querySelectorAll('[data-d-kid-edit]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){
+        var k = dChildById(this.getAttribute('data-d-kid-edit'));
+        if (!k) return;
+        dUi.panel = 'edit'; dUi.editId = k.id; dUi.delId = null;
+        dUi.formName = k.name; dUi.formEmoji = k.emoji; dUi.formBand = dChildBandId(k.id);
+        dUi.formErr = ''; dUi.msg = '';
+        renderRecords();
+      };
+    }
+    arr = box.querySelectorAll('[data-d-kid-del]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){
+        dUi.panel = 'del'; dUi.delId = this.getAttribute('data-d-kid-del'); dUi.editId = null;
+        dUi.formErr = ''; dUi.msg = '';
+        renderRecords();
+      };
+    }
     el = box.querySelector('[data-d-kid-del-yes]');
     if (el) el.onclick = function(){
-      var cs = dGetChildrenState(), cur = dCurChild(cs);
-      if (cur.id === 'c1') return;
-      var nm = cur.name;
-      dDeleteChild(cur.id);
-      dUi.panel = null; dUi.formErr = ''; dUi.formName = ''; dUi.formEmoji = '';
+      var id = dUi.delId || __activeChild;
+      var k = dChildById(id);
+      var nm = k ? k.name : '';
+      if (!dDeleteChild(id)){ renderRecords(); return; }
+      dUi.panel = null; dUi.delId = null; dUi.formErr = '';
+      dUi.formName = ''; dUi.formEmoji = ''; dUi.formBand = '';
       dUi.msg = nm + '의 기록을 지웠어요.';
       dRefreshAll();
     };
     arr = box.querySelectorAll('[data-d-form-cancel]');
     for (i = 0; i < arr.length; i++){
-      arr[i].onclick = function(){ dUi.panel = null; dUi.formErr = ''; renderRecords(); };
+      arr[i].onclick = function(){
+        dUi.panel = null; dUi.editId = null; dUi.delId = null; dUi.formErr = '';
+        dUi.formName = ''; dUi.formEmoji = ''; dUi.formBand = '';
+        renderRecords();
+      };
     }
     arr = box.querySelectorAll('[data-d-import-cancel]');
     for (i = 0; i < arr.length; i++){
@@ -13475,9 +14213,18 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     arr = box.querySelectorAll('[data-d-emoji]');
     for (i = 0; i < arr.length; i++){
       arr[i].onclick = function(){
-        var inp = $('d-kid-name');
-        if (inp) dUi.formName = (typeof inp.value === 'string') ? inp.value : (inp.getAttribute('value') || '');
+        dKeepFormName();
         dUi.formEmoji = this.getAttribute('data-d-emoji');
+        dUi.formErr = '';
+        renderRecords();
+      };
+    }
+    arr = box.querySelectorAll('[data-d-band]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){
+        dKeepFormName();
+        dUi.formBand = this.getAttribute('data-d-band');
+        dUi.formErr = '';
         renderRecords();
       };
     }
@@ -13488,20 +14235,28 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       var clean = dCleanName(nm);
       if (!clean){ dUi.formErr = '별명을 1~10글자로 적어 주세요.'; dUi.formName = nm; renderRecords(); return; }
       var cs = dGetChildrenState(), cur = dCurChild(cs);
-      var em = dUi.formEmoji || (dUi.panel === 'edit' ? cur.emoji : (D_DEFAULT_EMOJI[dNextChildId(cs)] || '🐰'));
-      if (dUi.panel === 'edit'){
-        var oldName = cur.name;
-        dRenameChild(cur.id, clean, em);
-        dUi.msg = oldName + ' → ' + clean + ' 이름을 바꿨어요.';
-        dUi.panel = null; dUi.formErr = ''; dUi.formName = ''; dUi.formEmoji = '';
-        renderRecords();
+      var isEdit = dUi.panel === 'edit';
+      var target = isEdit ? (dChildById(dUi.editId) || cur) : null;
+      var em = dUi.formEmoji || (isEdit ? target.emoji : (D_DEFAULT_EMOJI[dNextChildId(cs) || 'c2'] || '🐰'));
+      var bd = dUi.formBand || (isEdit ? dChildBandId(target.id) : DEFAULT_BAND);
+      if (isEdit){
+        var sid = target.id, oldName = target.name;
+        if (dUpdateChild(sid, clean, em, bd)){
+          dUi.msg = oldName + ' → ' + clean + ' 이름을 바꿨어요.';
+          dUi.panel = null; dUi.editId = null; dUi.formErr = '';
+          dUi.formName = ''; dUi.formEmoji = ''; dUi.formBand = '';
+          if (sid === __activeChild) dRefreshAll(); else renderRecords();
+        } else {
+          dUi.formErr = '별명을 1~10글자로 적어 주세요.'; dUi.formName = nm; renderRecords();
+        }
       } else if (dUi.panel === 'add'){
-        if (dAddChild(clean, em)){
+        if (dAddChild(clean, em, bd)){
           dUi.msg = clean + ' 프로필을 만들었어요. 이제 이 아이 기록으로 볼게요.';
-          dUi.panel = null; dUi.formErr = ''; dUi.formName = ''; dUi.formEmoji = '';
+          dUi.panel = null; dUi.formErr = '';
+          dUi.formName = ''; dUi.formEmoji = ''; dUi.formBand = '';
           dRefreshAll();
         } else {
-          dUi.formErr = '아이는 최대 4명까지 만들 수 있어요.';
+          dUi.formErr = '아이는 최대 ' + D_MAX_KIDS + '명까지 만들 수 있어요.';
           renderRecords();
         }
       }
@@ -13518,8 +14273,10 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     }
     el = box.querySelector('#d-weekly-share');
     if (el) el.onclick = dShareWeekly;
-    el = box.querySelector('[data-d-backup-dl]');
-    if (el) el.onclick = function(){ dExportDownload(); };
+    arr = box.querySelectorAll('[data-d-backup-dl]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){ dExportDownload(this.getAttribute('data-d-backup-dl') === 'one' ? 'one' : 'all'); };
+    }
     el = box.querySelector('[data-d-backup-copy]');
     if (el) el.onclick = function(){ dCopyBackup(); };
     el = box.querySelector('#d-backup-file');
@@ -13546,11 +14303,15 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       window.CWQ_TEST.d = {
         getChildren: dGetChildrenState,
         addChild: dAddChild,
+        updateChild: dUpdateChild,
         renameChild: dRenameChild,
         deleteChild: dDeleteChild,
+        canDeleteChild: dCanDeleteChild,
         childRawKeys: dChildRawKeys,
+        childBandId: dChildBandId,
+        childSummary: dChildSummary,
+        childHistory: dChildHistory,
         switchChild: dSwitchChild,
-        cycleChild: dCycleChild,
         weekly: dBuildWeekly,
         weakTop: dWeakTop,
         readProgress: dReadProgress,
@@ -13563,6 +14324,14 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
         applyImport: dApplyImport,
         runDeepLink: dRunDeepLink,
         enSkillLink: dEnSkillLink,
+        openSheet: dOpenSheet,
+        closeSheet: dCloseSheet,
+        sheetPick: dSheetPick,
+        sheetSave: dSheetSave,
+        onStorageEvent: dOnStorageEvent,
+        flushPendingActive: dFlushPendingActive,
+        ownerOf: __childOwnerOf,
+        realKey: __childRealKey,
         ui: function(){ return dUi; },
         activeChild: function(){ return __activeChild; }
       };
@@ -13571,6 +14340,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   /* PC에서 숫자 키(1~4)로 선택지, Enter로 다음, Esc로 그만두기.
      타이머는 없지만 키보드로 옆에서 함께 풀어 줄 수 있어요. */
   function handleKeyboard(e){
+    if (dUi.sheetOpen){ if (e.key === 'Escape'){ e.preventDefault(); dCloseSheet(); } return; }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var t = e.target;
     if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
@@ -13683,6 +14453,8 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     }
     syncSfxButtons();
     onWin('keydown', handleKeyboard);
+    // 같은 기기 다른 탭이 활성 아이·기록을 바꾸면 맞춘다 (남의 아이 키는 건드리지 않는다)
+    onWin('storage', dOnStorageEvent);
 
     if ($('ma-btn-quit')) $('ma-btn-quit').addEventListener('click', quitMaRound);
     if ($('en-btn-quit')) $('en-btn-quit').addEventListener('click', quitEnRound);

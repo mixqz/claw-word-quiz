@@ -158,7 +158,7 @@
 
 - **허브** `#hub-home` (기본 상태: `state.subject = null`)
   - 오늘의 학습/복습 요약 `#hub-today`
-  - 아이 프로필 칩 + 연령·학년 단계 칩 6개(`#hub-greet [data-band]`: 만 5세·만 6세·만 7세·초1·초2·초3)
+  - 아이 프로필 칩 `#hub-greet #d-hub-top #d-child-chip`(항상 표시 · 1탭 → `#profile-sheet` 바텀시트) + 연령·학년 단계 칩 6개(`#hub-greet [data-band]`: 만 5세·만 6세·만 7세·초1·초2·초3)
   - 과목 카드 3개(`.subject-card[data-subject=ko|ma|en]`) — 각 카드에 `나이 추천 · 난이도` 배지(`[data-testid=hub-reco-*]`)
 - **국어 홈** `#ko-home` — Level 2 (학습 고르기)
   - 과목 헤더 `#ko-head` (나이 뱃지 `[data-testid=ko-head-band]` · 추천 난이도 · 맞춤법 마스터/정답률 · 복습 바로가기 `#ko-head-review`)
@@ -193,7 +193,7 @@
   - `#path-read-tiers` `[data-read-filter=L1|L2|L3|all]` (추천 칩 `.is-reco` · 선택 칩 `.is-on.is-sel`)
   - `#ko-read-grid .ko-read-card[data-rid]` — 선택 레벨 글 목록
 - **풀이 화면** (변경 없음): `#screen-play`/`#screen-result`(국어 맞춤법·오류유형·복습), `#ko-play`/`#ko-result`(받아쓰기·어휘·읽기·진단), `#ma-play`/`#ma-result`, `#en-play`/`#en-result`
-- **하단 독 탭** (변경 없음): 오늘(`today`) · 복습(`review`) · 도감(`dex`) · 기록(`records`, 보호자 확인 `7×8=?`·주간 리포트·다자녀·JSON 백업/복원)
+- **하단 독 탭** (변경 없음): 오늘(`today`) · 복습(`review`) · 도감(`dex`) · 기록(`records`, 보호자 확인 `7×8=?`·주간 리포트·**아이별 대시보드 카드**·JSON 백업/복원 v2)
 
 ## Navigation Model
 
@@ -209,7 +209,7 @@
 
 ### 허브 `#hub-home`
 1. 오늘의 학습/복습 요약 카드 `#hub-today` — 오늘 상태를 한 줄로
-2. 아이 프로필 칩 + 나이 단계 칩 6개 — 나이를 먼저 확인/변경
+2. 아이 프로필 칩 `#d-child-chip`(항상 표시 · 1탭 → `#profile-sheet` 시트에서 아이 전환·추가) + 나이 단계 칩 6개 — 나이를 먼저 확인/변경
 3. 과목 카드 3개(국어·수학·영어) — 각 카드에 현재 나이 추천 배지
 4. (아래) 주간 요약·설치 배너
 
@@ -359,3 +359,20 @@
 - 딥링크: `#d=<type>|<arg>` 해시 토큰(`ko-dict|`, `ko-vocab|`, `ko-read|L2`, `ko-cat|vowel`, `ma-unit|…`, `en-word|E2` 등)은 기존대로 해당 학습을 바로 연다.
 - 저장: `localStorage` 키 접두사(`cwq_`·`cwma_`·`cwen_`)와 기존 52키를 바이트 동일하게 보존한다. 이번 개편으로 새 저장 키는 없다(`cwq_band` 재사용).
 - 서비스 워커 캐시: `sw.js` `CACHE = 'mallang-word-quiz-v5'` (2026-12-28 영어 300단어 음원 스프라이트 배포에서 v4→v5).
+
+
+---
+
+## 2026-12-28 다자녀 저장 고도화 — 홈 프로필 칩 · `#profile-sheet` · 보호자 아이별 대시보드 · 백업 v2 (sw v8)
+
+**요청**: "아이 여러명이 동시에 사용할 수 있게 진도율 저장 기능을 고도화해줘". 상세 감사·키 전수표·백업 규격은 `docs/multiprofile-design.md`.
+
+**바뀐 IA (기존 요소 위에 얹음)**
+
+1. **홈 상단 프로필 칩** `#hub-greet > #d-hub-top > button#d-child-chip[data-testid=profile-chip][aria-haspopup=dialog]` — 아이가 1명이어도 **항상 표시**(아바타 + 이름 + 2명 이상일 때 아이 수 배지 + `▾`, 360px 한 줄). 탭하면 `#profile-sheet` 바텀시트(`.ps-panel[role=dialog]`).
+2. **`#profile-sheet`** (body 끝 정적 컨테이너 · `hidden` 토글): 아이 카드 `button.ps-kid[data-ps-kid=cN]`(아바타 · 이름 · 나이 배지 · 오늘 N판 · 이번 주 N판 · 연속 N일 · 활성 `지금` 표시 → **1탭 전환**) + `#ps-add-btn[data-ps-add]` "＋ 아이 추가" → `#ps-kid-form`(이름 `#ps-kid-name` maxlength 10 · 아바타 8종 `[data-ps-emoji]` · 나이/학년 6종 `[data-ps-band]` · `[data-ps-save]` "만들고 이 아이로 시작"). **최대 6명**(c1~c6), 6명이면 추가 버튼 숨김 + `최대 6명` 안내. 닫기 `[data-ps-close]`·ESC·백드롭.
+3. **전환 즉시 재렌더**: 나이 알약(`#hub-greet [data-band]`) · 과목 탭 추천 배지(`[data-testid=hub-reco-*]`) · `#continue-cta` 이어하기 CTA · 복습 배지 · 오늘 문제 수 · 수학 홈 그룹 순서(`#ma-modes .ma-group`) · 놀이 카드 진행률(`.pg-card-prog`) · 도감 필터까지 그 아이 기준으로 다시 그린다. 이어하기의 메모리 `state.lastCourse` 는 아이별로 분리(다른 아이 코스가 새지 않음).
+4. **보호자 탭 `#d-kids` "아이별 대시보드 N / 6명"**: 아이별 `article.d-kid-card#d-kid-card-cN`(활성 `.is-on`) — `button.d-kid-hit[data-d-kid=cN]`(카드 탭 = 전환 · 보호자 탭 유지) · `[data-d-kid-edit=cN]` "이름·나이 수정" · c1 제외 `[data-d-kid-del=cN]` "삭제"(확인 `#d-kid-del-confirm` 필수) · `＋ 아이 추가` `[data-d-kid-add]` · `잠그기` `[data-d-lock]`. 추가/수정 폼 `#d-kid-form` 에 나이/학년 칩 `[data-d-band]` 추가.
+5. **백업 카드 `#d-backup`**: `[data-d-backup-dl=all]` "전체 아이 백업 (추천)" · `[data-d-backup-dl=one]` "현재 아이만 백업 (아이)" · `[data-d-backup-copy]` · `#d-backup-cloud-note` "이 기기 브라우저에 아이별로 분리 저장돼요. 다른 기기로 옮길 땐 백업 파일로 이어 받아요." · 미리보기 `#d-import-preview`(아이 N명 · 기록 M판 · 키 K개 · 새 키/이미 있는 키) · `#d-import-confirm` · v1 백업 자동 인식.
+6. **동시 탭**: `storage` 이벤트로 활성 아이를 맞춘다(진행 중인 판은 마친 뒤). 다른 아이 키 이벤트는 무시하며 이벤트 핸들러는 저장소에 쓰지 않는다.
+7. **검증**: `tools/test_multiprofile.py` 68/68 · `tools/verify_multiprofile.py` 로컬/라이브 각 72/72 · 기존 스위트 전부 통과. `sw.js` CACHE `mallang-word-quiz-v8`.
