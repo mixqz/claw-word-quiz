@@ -532,7 +532,7 @@ runtime_files = [f for f in app_files if f == 'index.html' or f.startswith('imgd
                  or f in ('math-units.js', 'math-engine.js', 'en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3')]
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in runtime_files)
 print('  runtime bundle incl. 8 sprites + E1/E23/E456 images: %d bytes (%.2f MB)' % (runtime_bytes, runtime_bytes / 1024 / 1024))
-check('D1.7 runtime bundle under 11.0 MB for 600-word English stages + heart words', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
+check('D1.7 runtime bundle under 12.0 MB for 600-word English stages + heart words + pic300 audio (2.75 MiB)', runtime_bytes < int(12.0 * 1024 * 1024), runtime_bytes)
 check('D1.8 sprites only (English e0..e6 + hw, Korean dict/read), no per-word mp3',
       sorted(f for f in app_files if f.endswith('.mp3')) == ['en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3', 'ko-sprite-dict.mp3', 'ko-sprite-read.mp3'], [f for f in app_files if f.endswith('.mp3')])
 check('D1.9 index has no <video> and no external script src', '<video' not in HTML and 'src="http' not in HTML)

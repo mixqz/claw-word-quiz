@@ -566,8 +566,8 @@ runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in rt_files)
 uploaded = [f for f in app_files if not f.startswith('docs/')]
 print('  app files: %d (docs %d, uploaded %d) · runtime bundle: %d bytes (%.2f MiB)' % (
     len(app_files), len([f for f in app_files if f.startswith('docs/')]), len(uploaded), runtime_bytes, runtime_bytes / 1048576))
-check('C8 runtime bundle under 11.0 MiB (Korean sprites 1.7MB added)', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
-check('C9 uploaded (non-docs) file count compact (≤ 55, GitHub Pages; pic300 adds 5)', len(uploaded) <= 55, len(uploaded))
+check('C8 runtime bundle under 14.0 MiB (Korean sprites 1.7MB + pic300 audio 2.75 MiB added)', runtime_bytes < int(14.0 * 1024 * 1024), runtime_bytes)
+check('C9 uploaded (non-docs) file count compact (≤ 56, GitHub Pages; pic300 adds 5 + audio 3)', len(uploaded) <= 56, len(uploaded))
 check('C10 no per-word Korean mp3 files (sprites only)',
       sorted(f for f in app_files if f.startswith('ko-sprite-')) == ['ko-sprite-dict.mp3', 'ko-sprite-read.mp3'])
 check('C11 HTML has mode-card host #ko-modes in #ko-home and one ko-play/ko-result/ko-readlist screen',

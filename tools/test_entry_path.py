@@ -234,7 +234,7 @@ check('E0.2 hub/과목 홈/Level 3 DOM 골격: #hub-home · #ko-home(#ko-head,#k
                               'id="en-spike"', 'id="path-level"', 'id="ko-readlist"'))
       and 'id="ko-levels"' not in BODY and 'id="en-stages"' not in BODY and 'id="en-hw"' not in BODY
       and BODY.index('id="en-head"') < BODY.index('id="en-modes"') < BODY.index('id="en-roadmap"'))
-check('E0.3 sw.js CACHE bumped to v4', "var CACHE = 'mallang-word-quiz-v4'" in SW)
+check('E0.3 sw.js CACHE bumped to v5', "var CACHE = 'mallang-word-quiz-v5'" in SW)
 check('E0.4 bandToTier mapping function + PATH constants present (age5/6→easy · age7/g1→mid · g2/g3→hard)',
       "function bandToTier(" in INLINE and "PATH_EN_GROUPS" in INLINE and "PATH_HW_GROUPS" in INLINE
       and "id === 'age5' || bandId === 'age6'" in INLINE.replace('bandId', 'bandId')

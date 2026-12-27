@@ -3,7 +3,7 @@
 
 검사 항목
   0. 정적·데이터: en-pic-data.js 300단어(100/100/100) · 81장 영어 그림 전부 재사용 ·
-     모든 활성 문제의 이미지 데이터(base64 webp) 존재·디코드 · sw.js v4 · 스크립트 로드 순서
+     모든 활성 문제의 이미지 데이터(base64 webp) 존재·디코드 · sw.js v5 · 스크립트 로드 순서
   1. 영어 홈 재편: 카드 4개(그림 낱말 퀴즈 · 소리·글자 · 짧은 문장 · 하트워드 220) ·
      옛 단어 듣기는 소리·글자 Level 3 안의 보조 모드로 이동
   2. Level 3: 나이(age5~g3) 6단계 → 추천 난이도(easy/mid/hard) 배지·문구 즉시 일치 · 잠금 없음 · 주제 정보
@@ -64,7 +64,8 @@ MATH_EN_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in (
     'math-units.js', 'math-engine.js',
     'en-audio-e0.js', 'en-audio-e1.js', 'en-audio-e2.js', 'en-audio-e3.js',
     'en-audio-e4.js', 'en-audio-e5.js', 'en-audio-e6.js', 'en-audio-hw.js',
-    'en-imgdata-e1.js', 'en-imgdata-e23.js', 'en-imgdata-e456.js')] + [PIC_JS_TEXT[f] for f in PIC_FILES]
+    'en-imgdata-e1.js', 'en-imgdata-e23.js', 'en-imgdata-e456.js')] + [PIC_JS_TEXT[f] for f in PIC_FILES] \
+    + [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js')]
 
 FIX52 = json.load(open(os.path.join(TOOLS, 'state_52keys_values.json'), encoding='utf-8'))
 assert len(FIX52) == 52, len(FIX52)
@@ -279,12 +280,13 @@ check('P0.8 every item has ko · ipa · topic · one of the 4 sources',
       all(it.get('ko') and it.get('ipa') and it.get('topic') and it['src'] in ('en', 'ko', 'kx', 'new') for it in ITEMS)
       and all(it['w'] in set(it['w'] for it in ITEMS) for it in ITEMS))
 
-# 스크립트 로드 순서 · sw.js v4
+# 스크립트 로드 순서 · sw.js v5
 pos = [HTML.index('<script src="%s"></script>' % f) for f in PIC_FILES]
 check('P0.9 index loads en-pic-data.js + en-imgdata-pic-1..4.js after en-imgdata-e456.js',
       all(p > HTML.index('<script src="en-imgdata-e456.js"></script>') for p in pos) and pos == sorted(pos))
-check('P0.10 sw.js CACHE v4 and ASSETS list the 5 new pic files',
-      "var CACHE = 'mallang-word-quiz-v4'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES))
+PIC_AUDIO_FILES = ['en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js']
+check('P0.10 sw.js CACHE v5 and ASSETS list the 5 pic files + 3 pic audio sprite files',
+      "var CACHE = 'mallang-word-quiz-v5'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
 
 # ============================================================================
 # 1. 영어 홈 재편

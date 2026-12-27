@@ -2,7 +2,7 @@
    정적 데이터·오디오는 캐시 우선, 문서(index.html)는 최신 우선 + 캐시 폴백.
    글꼴 파일은 번들하지 않는다(앱이 Jua/Pretendard 를 이름으로 제공).
    자산이 바뀐 배포마다 CACHE 버전을 올려 옛 캐시를 비운다. */
-var CACHE = 'mallang-word-quiz-v4';
+var CACHE = 'mallang-word-quiz-v5';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
@@ -12,6 +12,7 @@ var ASSETS = [
   './en-audio-e4.js', './en-audio-e5.js', './en-audio-e6.js', './en-audio-hw.js',
   './en-imgdata-e1.js', './en-imgdata-e23.js', './en-imgdata-e456.js',
   './en-pic-data.js', './en-imgdata-pic-1.js', './en-imgdata-pic-2.js', './en-imgdata-pic-3.js', './en-imgdata-pic-4.js',
+  './en-audio-pic-easy.js', './en-audio-pic-mid.js', './en-audio-pic-hard.js',
   './en-sprite-e0.mp3', './en-sprite-e1.mp3', './en-sprite-e2.mp3', './en-sprite-e3.mp3',
   './en-sprite-e4.mp3', './en-sprite-e5.mp3', './en-sprite-e6.mp3', './en-sprite-hw.mp3',
   './ko-sprite-dict.mp3', './ko-sprite-read.mp3'

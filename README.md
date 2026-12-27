@@ -352,3 +352,16 @@ python3 work/mini-apps/clay-word-quiz-tools/build_index.py
 - **번들**: 업로드 53파일(기존 48 + 5) · 런타임 약 10.32 MiB (GitHub Pages — 11 MiB 제한 없음). `sw.js` `CACHE v4` + ASSETS에 새 5파일 추가.
 - **저장 키**: 새 키 체계 없음 — `cwen_card_en:p:<word>` · `cwen_best_group-<tier>:pic` · `cwen_stats` · 공용 `cwq_history_<ts>`(`mode:'en-pic'`, `sub:'en'`) · `cwq_streak`. 기존 52키 fixture 바이트 보존.
 - **검증**: `tools/test_en_pic300.py` 34/34 · 기존 11종 전부 통과(1,394검사) · `tools/verify_en_pic300.py`(Playwright 3뷰포트) 108/108 · `tools/verify_entry_path.py` 195/195. 스크린샷 `/workspace/downloads/en-pic300-shots/`.
+
+---
+
+## 영어 그림 낱말 300단어 음원 전체 재녹음 (2026-12-28)
+
+300단어 전원에 **단일 목소리 `Kore` 오프라인 음원**을 새로 녹음해 tier별 스프라이트 3개로 묶었다. 보충 70단어의 Web Speech 폴백과 기존 E1~E6 클립의 목소리·절단·음량 불균일을 없앴다.
+
+- **녹음**: `speech --voice Kore` 20단어 배치 15회(총 300단어, `energy_exhausted` 0 · 분할 재녹음 0). 단어 사이 `<short pause>` 로 분리하고 ffmpeg RMS 엔벨로프로 배치마다 발화 구간 수 == 단어 수(20/20)를 확인한 뒤에만 슬라이싱. 원본 배치 MP3는 저장소 밖 `/workspace/mini-apps/clay-word-quiz-audio/en-pic/`에 보관하고 `tools/build_en_audio_pic.py` 로 재생성한다.
+- **클립 품질**: 헤드 패딩 100ms · 테일 패딩 180ms · 양 끝 5ms 페이드 · 활성 RMS 0.125(−18dBFS) 정규화(피크 상한 −1dBFS 0.891). 클립 길이 0.623~1.298s(이상치 0). 클립 사이 **0.30s 무음 갭**, MP3 **48kbps · 24kHz · mono**.
+- **새 파일**: `en-audio-pic-easy.js`(100단어 · 935,734B) · `en-audio-pic-mid.js`(949,063B) · `en-audio-pic-hard.js`(1,003,431B) — `window.CWQ_EN_AUDIO_PIC[tier] = { b64, map, voice:'Kore', count:100, gap:0.30, sr:24000, kbps:48, headPad:0.10, tailPad:0.18, duration }` · `tools/build_en_audio_pic.py` · `tools/test_en_audio_pic.py`.
+- **앱 연동**: `#en-play` pic 모드에서 `enPlayQuestion` → `enPlayPicWord` 가 **`CWQ_EN_AUDIO_PIC` 최우선**(base64 → Blob URL → `<audio id="en-audio">` · tier별 1회 캐시) · 기존 E 스프라이트 → Web Speech 순 폴백. 스크립트는 tier 진입(`startEnPicPath`)·복습 진입(`launchEnRound`) 시 **지연 로딩**. `다시 듣기`(1.0x)와 `느리게 0.75x`(`playbackRate=0.75`, `preservesPitch=true`) 모두 새 스프라이트의 정확한 `[start,end]` 로 재생.
+- **sw.js**: `CACHE` **v5** + ASSETS에 `en-audio-pic-easy/mid/hard.js` 추가. 번들 업로드 56파일 · 런타임 약 13.1 MiB.
+- **검증**: `tools/test_en_audio_pic.py` 24/24(300/300 매핑·ffprobe 실길이·겹침 0·갭 0.30s·패딩·무음 클립 0·정규화·지연 로딩·1.0x/0.75x 런타임) · 기존 테스트 전부 통과 · `tools/verify_en_pic300.py` 108/108 · 브라우저 실재생(Blob URL·currentTime·0.75x·pitch 유지) 확인.

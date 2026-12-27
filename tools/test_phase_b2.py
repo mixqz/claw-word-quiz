@@ -780,7 +780,7 @@ runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in runtime_files
 print('  app files: %d (incl. docs %d) · runtime bundle: %d bytes (%.2f MB)' % (
     len(app_files), len([f for f in app_files if f.startswith('docs/')]), runtime_bytes, runtime_bytes / 1024 / 1024))
 check('F1.7 total deploy folder file count (GitHub Pages · 53 runtime + docs/tools)', len(app_files) < 90, len(app_files))
-check('F1.8 runtime bundle under 11.0 MB for 600-word stages + heart words', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
+check('F1.8 runtime bundle under 12.0 MB for 600-word stages + heart words + pic300 audio (2.75 MiB)', runtime_bytes < int(12.0 * 1024 * 1024), runtime_bytes)
 check('F1.9 only the stage sprites are mp3 (E0~E6 + hw)', sorted(f for f in app_files if f.endswith('.mp3')) == mp3s)
 check('F1.10 index has no <video> and no external script src', '<video' not in HTML and 'src="http' not in HTML)
 check('F1.11 script load order: e0 → e1 → e2 → e3 → e4 → e5 → e6 → hw → imgdata-e1 → e23 → e456 after math-engine, before inline',

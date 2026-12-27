@@ -8199,6 +8199,141 @@ button.subject-card:active{
     return el;
   }
 
+  /* ---------- 영어 그림 낱말 퀴즈 300단어 전용 오프라인 음원 (en-audio-pic-*.js · Kore) ---------- */
+  var __enPicAudioWait = {};
+  var __enPicAudioLoading = {};
+  var __enPicAudioUrls = {};
+  function enPicAudioTier(tier){
+    var A = (typeof window !== 'undefined') ? window.CWQ_EN_AUDIO_PIC : null;
+    return (A && tier && A[tier] && A[tier].map) ? A[tier] : null;
+  }
+  function enPicAudioTierFor(word){
+    var it = enPicByWord(word);
+    return it ? it.tier : null;
+  }
+  // tier 스프라이트 스크립트는 필요할 때만 불러온다(초기 로딩을 가볍게). 이미 있으면 cb 즉시 호출.
+  function enPicAudioEnsure(tier, cb){
+    if (enPicAudioTier(tier)){
+      if (cb) { try { cb(); } catch (e) {} }
+      return true;
+    }
+    if (!tier || typeof document === 'undefined' || typeof document.createElement !== 'function') return false;
+    if (__enPicAudioLoading[tier]){
+      if (cb) (__enPicAudioWait[tier] = __enPicAudioWait[tier] || []).push(cb);
+      return false;
+    }
+    __enPicAudioLoading[tier] = true;
+    __enPicAudioWait[tier] = cb ? [cb] : [];
+    var s = document.createElement('script');
+    s.src = 'en-audio-pic-' + tier + '.js';
+    s.async = true;
+    function done(){
+      __enPicAudioLoading[tier] = false;
+      var w = __enPicAudioWait[tier] || [];
+      __enPicAudioWait[tier] = [];
+      for (var i = 0; i < w.length; i++){ try { w[i](); } catch (e) {} }
+    }
+    s.onload = done;
+    s.onerror = done;  // 실패해도 기존 스프라이트/기기 음성 폴백으로 진행
+    var parent = document.head || document.body || document.documentElement;
+    if (!parent || typeof parent.appendChild !== 'function'){ __enPicAudioLoading[tier] = false; return false; }
+    parent.appendChild(s);
+    return false;
+  }
+  function enPicAudioSrc(tier){
+    if (__enPicAudioUrls[tier]) return __enPicAudioUrls[tier];
+    var A = enPicAudioTier(tier);
+    if (!A || !A.b64) return '';
+    // base64 → Blob URL (브라우저 표준). Blob 을 못 쓰는 환경이면 빈 문자열 → 기존 스프라이트/기기 음성 폴백.
+    try {
+      if (typeof atob === 'function' && typeof Blob === 'function' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function'){
+        var bin = atob(A.b64), len = bin.length, u8 = new Uint8Array(len);
+        for (var i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+        var url = URL.createObjectURL(new Blob([u8], { type: 'audio/mpeg' }));
+        if (url){ __enPicAudioUrls[tier] = url; return url; }
+      }
+    } catch (e) {}
+    return '';
+  }
+  function enEnsurePicSprite(tier){
+    var A = enPicAudioTier(tier);
+    var el = enAudio();
+    if (!el || !A) return null;
+    var key = 'pic:' + tier;
+    if (enAudioFile !== key){
+      var src = enPicAudioSrc(tier);
+      if (!src) return null;
+      enAudioFile = key;
+      try { if (el.setAttribute) el.setAttribute('src', src); else el.src = src; } catch (e) {}
+      try { if (typeof el.load === 'function') el.load(); } catch (e) {}
+    }
+    return el;
+  }
+  function enSetPitchKeep(el){
+    try {
+      if (el){
+        el.preservesPitch = true;
+        if ('mozPreservesPitch' in el) el.mozPreservesPitch = true;
+        if ('webkitPreservesPitch' in el) el.webkitPreservesPitch = true;
+      }
+    } catch (e) {}
+  }
+  function enPlayPicSpan(tier, start, end, opts, tag){
+    opts = opts || {};
+    var prevKey = enAudioFile;
+    var el = enEnsurePicSprite(tier);
+    if (!el || typeof start !== 'number' || typeof end !== 'number') return false;
+    var switched = (enAudioFile !== prevKey);
+    var slow = !!opts.slow;
+    var rate = slow ? 0.75 : 1;
+    try { if (typeof el.pause === 'function') el.pause(); } catch (e) {}
+    enPlayToken++;
+    var token = enPlayToken;
+    if (enPlayTimer){ clearTimeout(enPlayTimer); enPlayTimer = null; }
+    var dur = Math.max(0.2, (end - start) / rate);
+    function begin(){
+      if (token !== enPlayToken) return false;
+      enSetPitchKeep(el);
+      try { el.currentTime = start; } catch (e) {}
+      try { el.playbackRate = rate; } catch (e) {}
+      var started = true;
+      try {
+        if (typeof el.play === 'function'){
+          var pr = el.play();
+          if (pr && typeof pr.catch === 'function') pr.catch(function(){});
+        } else { started = false; }
+      } catch (e) { started = false; }
+      enLastPlay = { word: tag, stage: 'PIC', tier: tier, start: start, end: end, rate: rate, ok: started, t: Date.now(), src: 'pic' };
+      enPlayTimer = setTimeout(function(){
+        if (token !== enPlayToken) return;
+        try { el.pause(); } catch (e) {}
+      }, Math.round(dur * 1000) + 70);
+      return started;
+    }
+    // 새 tier 스프라이트로 막 바꾼 경우: 메타데이터가 준비된 뒤에 시작 위치로 이동해 재생한다.
+    var needWait = false;
+    if (switched){
+      try { needWait = (el.readyState === 0) && (typeof el.addEventListener === 'function'); } catch (e) { needWait = false; }
+    }
+    if (needWait){
+      var onmeta = function(){
+        try { el.removeEventListener('loadedmetadata', onmeta); } catch (e) {}
+        begin();
+      };
+      try { el.addEventListener('loadedmetadata', onmeta); return true; } catch (e) {}
+    }
+    return begin();
+  }
+  function enPlayPicWord(word, opts){
+    var tier = enPicAudioTierFor(word);
+    if (!tier) return false;
+    var A = enPicAudioTier(tier);
+    if (!A){ enPicAudioEnsure(tier, null); return false; }
+    var clip = A.map ? A.map[word] : null;
+    if (!clip || clip.length < 2) return false;
+    return enPlayPicSpan(tier, clip[0], clip[1], opts, word);
+  }
+
   function enStageClip(word, stageId){
     var st = enStageData(stageId);
     if (!st) return null;
@@ -8448,6 +8583,7 @@ button.subject-card:active{
     enPlayToken++;
     var token = enPlayToken;
     if (enPlayTimer){ clearTimeout(enPlayTimer); enPlayTimer = null; }
+    enSetPitchKeep(el);
     try { el.currentTime = start; } catch (e) {}
     try { el.playbackRate = rate; } catch (e) {}
     var started = true;
@@ -8927,6 +9063,13 @@ button.subject-card:active{
   function launchEnRound(qs, cfg){
     if (!qs || !qs.length) return;
     enStopAll();
+    // 그림 낱말 문제가 있으면 해당 tier 음원 스크립트를 미리 불러 둔다(복습·오답 다시 풀기 경로).
+    for (var qi = 0; qi < qs.length; qi++){
+      if (qs[qi] && qs[qi].type === 'pic'){
+        var pt = enPicAudioTierFor(qs[qi].word);
+        if (pt && !enPicAudioTier(pt)) enPicAudioEnsure(pt, null);
+      }
+    }
     cfg = cfg || {};
     state.enRound = { mode: cfg.mode || 'word', chip: cfg.chip || 'E1', stage: cfg.stage || 'E1', hwLevel: cfg.hwLevel || null, group: cfg.group || null, qs: qs, i: 0, score: 0, mistakes: [], results: [], locked: false, done: false };
     state.subject = 'en';
@@ -9014,9 +9157,15 @@ button.subject-card:active{
     if (!PATH_TIER_NAMES[tier] || tier === 'all') tier = pathRecoTier();
     var qs = enPicQs(tier);
     if (!qs.length) return;
-    state.enStage = 'E1';
-    enEnsureSprite('E1');
-    launchEnRound(qs, { mode: 'pic', stage: 'PIC', group: tier, chip: pathTierName(tier) + ' 그림 낱말', prompt: '그림을 보고, 맞는 영어 낱말을 골라 봐!' });
+    var go = function(){
+      state.enStage = 'E1';
+      enEnsureSprite('E1');
+      enEnsurePicSprite(tier);
+      launchEnRound(qs, { mode: 'pic', stage: 'PIC', group: tier, chip: pathTierName(tier) + ' 그림 낱말', prompt: '그림을 보고, 맞는 영어 낱말을 골라 봐!' });
+    };
+    if (enPicAudioTier(tier)){ go(); return; }
+    // tier 음원 스프라이트 스크립트를 먼저 불러온 뒤 판을 연다(없으면 즉시 폴백으로 연다).
+    enPicAudioEnsure(tier, go);
   }
   function startEnPicRound(tier){ return startEnPicPath(tier); }
 
@@ -9339,7 +9488,8 @@ button.subject-card:active{
     if (t === 'sent') return enPlaySentence(q.sid, opts, q.stage);
     if (t === 'hw') return enPlayWord(q.target, opts, 'HW');
     if (t === 'pic'){
-      var pico = enPlayWord(q.word, opts, q.stage || undefined);
+      var pico = enPlayPicWord(q.word, opts);
+      if (!pico) pico = enPlayWord(q.word, opts, q.stage || undefined);
       if (!pico && enHasEnVoice()) pico = enSpeakTTS(q.word);
       return pico;
     }
