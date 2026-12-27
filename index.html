@@ -2277,7 +2277,7 @@ button.subject-card:active{
 /* ---------- 풀이 화면: 느리게 0.75x · 음소 글자 · 문장 ---------- */
 .en-stage-btns{ display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .en-slow{
-  min-height: 40px; padding: 6px 14px; border: none; border-radius: 999px;
+  min-height: 44px; padding: 6px 14px; border: none; border-radius: 999px;
   background: var(--card-2); color: var(--ink-soft); font-family: inherit; font-weight: 800; font-size: 12px;
   box-shadow: 0 2px 0 var(--edge);
 }
@@ -2397,7 +2397,7 @@ button.subject-card:active{
   #en-stage .en-speaker-btn:active{ transform: translateY(2px); box-shadow: 0 2px 0 #44548A; }
   #en-stage .en-slow{
     display: inline-flex; align-items: center; justify-content: center;
-    min-height: 42px; height: 42px; padding: 4px 14px;
+    min-height: 44px; height: 44px; padding: 4px 14px;
     border-radius: 999px; font-size: 12.5px;
   }
   #en-stage .en-tts-mini{ min-height: 34px; padding: 3px 11px; font-size: 11px; }
@@ -2441,7 +2441,7 @@ button.subject-card:active{
 .en-hw-level .en-hw-level-go{ flex: none; font-weight: 800; color: var(--ink-soft); }
 @media (min-width: 720px){ .en-hw-levels{ grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .en-hw-list-wrap{ border-radius: 18px; background: var(--card-2); padding: 8px 11px; }
-.en-hw-list-wrap summary{ cursor: pointer; font-size: 13px; font-weight: 800; color: var(--ink); list-style: none; }
+.en-hw-list-wrap summary{ display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; min-height: 44px; cursor: pointer; font-size: 13px; font-weight: 800; color: var(--ink); list-style: none; }
 .en-hw-list-wrap summary span{ font-size: 11px; font-weight: 700; color: var(--ink-soft); }
 .en-hw-list-head{ margin: 12px 0 6px; font-family: var(--font-display); font-weight: 400; font-size: 15px; }
 .en-hw-list-head span{ font-family: var(--font-body); font-size: 11px; font-weight: 700; color: var(--ink-soft); }
@@ -2500,7 +2500,7 @@ button.subject-card:active{
 }
 
 /* 국어 활동 공용 */
-#ko-play, #ko-result, #ko-readlist, #ko-levels{ width: 100%; }
+#ko-play, #ko-result, #ko-readlist, #path-level{ width: 100%; }
 .ko-chip{ background: var(--pill-blue-bg); color: var(--pill-blue-ink); }
 .ko-choices{ gap: 8px; }
 
@@ -2981,6 +2981,91 @@ button.subject-card:active{
   .hub-week-line{ font-size: 12.5px; }
   .ko-reread-grid{ grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   진입경로 통일 IA — 과목(Level 1) → 학습(Level 2) → 난이도·나이(Level 3)
+   ========================================================================== */
+.subject-head{ padding: 13px 14px; border-radius: 26px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
+.subject-head-top{ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.subject-head-title{ margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.2; }
+.subject-head-sub{ margin: 0; font-size: 12px; font-weight: 700; color: var(--ink-soft); line-height: 1.45; }
+.subject-head-row{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.subject-head-review{ min-height: 44px; padding: 8px 13px; border: none; border-radius: 999px; background: var(--card-2); color: var(--ink); font-family: inherit; font-weight: 800; font-size: 12.5px; box-shadow: 0 3px 0 var(--edge); }
+.subject-head-review:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.subject-head-review.is-due{ background: var(--hint-bg); color: var(--hint-ink); box-shadow: 0 3px 0 var(--hint-edge); }
+.subject-reco{ display: inline-flex; align-items: center; align-self: flex-start; padding: 3px 10px; border-radius: 999px; background: var(--hint-bg); color: var(--hint-ink); font-size: 11px; font-weight: 800; line-height: 1.3; }
+.ko-cat-section{ margin-top: 18px; padding: 14px 12px 4px; border-radius: 26px; background: var(--card-2); box-shadow: inset 0 2px 0 var(--hi), 0 3px 0 var(--edge); }
+.ko-cat-section .section-title{ margin-top: 0; }
+.ko-cat-section .levels-note{ margin: 2px 2px 8px; }
+#ma-modes{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin: 4px 0 18px; }
+.ma-learn-card .ko-mode-icon{ background: var(--pill-green-bg); color: var(--pill-green-ink); font-family: var(--font-display); font-size: 18px; }
+.ma-learn-card .ko-mode-n.is-reco{ background: var(--hint-bg); color: var(--hint-ink); }
+#en-modes{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin: 4px 0 18px; }
+@media (min-width: 720px){
+  #ma-modes{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #en-modes{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.en-mode-glyph.g-hw{ background: #C23A6B; }
+.en-learn-reco{ display: inline-flex; align-items: center; align-self: flex-start; margin-top: 3px; padding: 2px 9px; border-radius: 999px; background: var(--hint-bg); color: var(--hint-ink); font-size: 10.5px; font-weight: 800; line-height: 1.35; }
+
+#path-level{ width: 100%; padding-bottom: 18px; }
+.path-top{ display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+.path-crumb{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0; font-size: 12.5px; font-weight: 800; color: var(--ink-soft); }
+.path-crumb b{ font-family: var(--font-display); font-weight: 400; font-size: 17px; color: var(--ink); }
+.path-crumb i{ font-style: normal; opacity: .6; }
+.path-title{ margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(23px, 6vw, 29px); line-height: 1.15; }
+.path-title-sub{ margin: 2px 0 0; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.45; }
+.path-band{ padding: 12px 14px; border-radius: 24px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+.path-band-top{ display: flex; flex-direction: column; gap: 3px; }
+.path-band-current{ font-family: var(--font-display); font-weight: 400; font-size: 19px; line-height: 1.2; }
+.path-reco-line{ margin: 0; font-size: 12.5px; font-weight: 800; color: var(--ink-soft); line-height: 1.45; }
+.path-reco-line b{ color: var(--primary); }
+.path-band .band-row{ margin-bottom: 0; padding-bottom: 4px; }
+.path-tiers{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 14px; }
+.path-tier{
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 68px;
+  padding: 12px 13px; border: none; border-radius: 24px;
+  background: var(--card); color: var(--ink); font-family: inherit; text-align: left;
+  box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.path-tier:active{ transform: translateY(2px); box-shadow: 0 2px 0 var(--edge); }
+.path-tier.is-reco{ box-shadow: 0 0 0 3px var(--primary), 0 5px 0 var(--edge), 0 10px 14px var(--shadow), inset 0 2px 0 var(--hi); }
+.path-tier.is-sel{ box-shadow: 0 0 0 3px var(--primary), 0 5px 0 var(--primary-edge), 0 10px 14px var(--shadow), inset 0 2px 0 var(--hi); }
+.path-tier-body{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.path-tier-top{ display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.path-tier-name{ display: inline-flex; align-items: center; padding: 2px 12px; border-radius: 999px; font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.2; background: var(--card-2); color: var(--ink); }
+.path-tier.tier-easy .path-tier-name{ background: var(--easy-bg); color: var(--easy-ink); }
+.path-tier.tier-mid .path-tier-name{ background: var(--med-bg); color: var(--med-ink); }
+.path-tier.tier-hard .path-tier-name{ background: var(--hard-bg); color: var(--hard-ink); }
+.path-tier.tier-all .path-tier-name{ background: var(--pill-blue-bg); color: var(--pill-blue-ink); }
+.path-reco-badge{ display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: var(--hint-bg); color: var(--hint-ink); font-size: 11px; font-weight: 800; line-height: 1.35; white-space: nowrap; box-shadow: 0 2px 0 var(--hint-edge); }
+.path-tier-sub{ font-size: 12.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.4; }
+.path-tier-meta{ font-size: 11.5px; font-weight: 800; color: var(--ink-soft); line-height: 1.4; }
+.path-tier-go{ flex: none; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--card-2); color: var(--ink-soft); font-weight: 900; font-size: 15px; }
+.path-tier-go svg{ width: 15px; height: 15px; display: block; }
+.path-note{ margin: 0 0 10px; font-size: 12px; font-weight: 700; color: var(--ink-soft); line-height: 1.45; }
+.path-block{ margin-bottom: 14px; }
+.path-block-title{ margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+.path-e0-modes{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin: 2px 0 12px; }
+.path-e0-modes .en-mode{ width: 100%; }
+.en-stage-lines{ display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.en-stage-line{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.en-stage-line-label{ flex: none; min-width: 44px; font-size: 11.5px; font-weight: 800; color: var(--ink-soft); }
+.en-stage-chip{ flex: none; min-height: 44px; padding: 7px 12px; border: none; border-radius: 999px; background: var(--card); color: var(--ink); font-family: inherit; font-weight: 800; font-size: 12.5px; box-shadow: 0 3px 0 var(--edge), inset 0 2px 0 var(--hi); }
+.en-stage-chip:active{ transform: translateY(2px); box-shadow: 0 1px 0 var(--edge); }
+.en-stage-chip.is-on{ background: var(--primary); color: var(--primary-ink); box-shadow: 0 3px 0 var(--primary-edge); }
+.en-stage-chip:disabled{ opacity: .42; }
+.en-stage-chip-sub{ font-size: 10.5px; font-weight: 700; color: var(--ink-soft); width: 100%; margin: -2px 0 0; }
+.path-hw .en-hw-wrap{ margin-top: 4px; }
+.path-level-grid{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.path-level-grid .level-card{ box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
+.path-level-grid .level-card.is-reco{ box-shadow: 0 0 0 3px var(--primary), 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
+.path-level-grid .level-reco-badge{ display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; background: var(--hint-bg); color: var(--hint-ink); font-size: 11px; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 0 var(--hint-edge); }
+.level-top-right{ display: flex; align-items: center; gap: 6px; flex: none; }
+@media (min-width: 720px){
+  .path-tiers{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .path-e0-modes{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
@@ -3008,26 +3093,29 @@ button.subject-card:active{
       </div>
       <div id="ko-home" hidden>
         <button type="button" class="subject-back" id="ko-back">← 과목 고르기</button>
+        <div class="subject-head clay" id="ko-head"></div>
         <div class="summary-strip" id="summary-strip"></div>
 
-        <h3 class="section-title ko-modes-title">국어 활동 <span class="section-sub">퀴즈 · 받아쓰기 · 어휘 · 읽기 · 진단</span></h3>
+        <h3 class="section-title ko-modes-title">국어 학습 <span class="section-sub">학습을 고르면 난이도를 골라요</span></h3>
         <div class="ko-modes" id="ko-modes"></div>
 
-        <h3 class="section-title is-spaced">오류 유형 집중 모드 <span class="section-sub">헷갈리는 유형만 골라서</span></h3>
-        <p class="levels-note" id="levels-note">낱말 상자에 지금 1,000개의 낱말이 들어 있어요</p>
-        <div class="cat-grid" id="cat-grid"></div>
+        <div class="ko-cat-section" id="ko-cat-section">
+          <h3 class="section-title is-spaced">오류 유형 집중 <span class="section-sub">헷갈리는 유형만 골라서</span></h3>
+          <p class="levels-note" id="levels-note">낱말 상자에 지금 1,000개의 낱말이 들어 있어요</p>
+          <div class="cat-grid" id="cat-grid"></div>
+        </div>
       </div>
       <div id="ma-home" hidden>
         <button type="button" class="subject-back" id="ma-back">← 과목 고르기</button>
         <div id="ma-head"></div>
-        <div id="ma-units"></div>
+        <h3 class="section-title">수학 학습 <span class="section-sub">학습을 고르면 난이도를 골라요</span></h3>
+        <div id="ma-modes"></div>
       </div>
       <div id="en-home" hidden>
         <button type="button" class="subject-back" id="en-back">← 과목 고르기</button>
         <div id="en-head"></div>
-        <div id="en-stages"></div>
+        <h3 class="section-title">영어 학습 <span class="section-sub">학습을 고르면 난이도와 단계를 골라요</span></h3>
         <div id="en-modes"></div>
-        <div id="en-hw"></div>
         <div id="en-roadmap"></div>
         <div id="en-spike"></div>
       </div>
@@ -3147,11 +3235,7 @@ button.subject-card:active{
 
     <div id="ko-readlist" hidden></div>
 
-    <div id="ko-levels" hidden>
-      <button type="button" class="subject-back" id="ko-levels-back">← 국어 홈</button>
-      <h3 class="section-title">맞춤법 퀴즈 <span class="section-sub">난이도를 골라 한 판 시작해요 · 10문제 · 3~5분</span></h3>
-      <div class="level-grid" id="level-grid"></div>
-    </div>
+    <div id="path-level" hidden></div>
   </section>
 
   <section id="view-review" class="view" aria-label="복습" hidden></section>
@@ -4821,7 +4905,9 @@ button.subject-card:active{
     subject: null,    // null(허브) | 'ko' | 'ma' | 'en'
     maScreen: null,   // null | 'play' | 'result' (수학)
     enScreen: null,   // null | 'play' | 'result' (영어)
-    enStage: 'E1',    // E0 | E1 | E2 | E3 | E4 | E5 | E6 (영어 단계 고르기 · 저장하지 않음)
+    enStage: 'E1',    // E0 | E1 | E2 | E3 | E4 | E5 | E6 (영어 단계 · 저장하지 않음)
+    path: null,       // Level 3 화면 상태 { subject, learn, arg, tier, stage } · 저장하지 않음
+    koReadFilter: null,
     round: null,
     maRound: null,
     maResult: null,
@@ -4958,9 +5044,12 @@ button.subject-card:active{
     document.body.classList.toggle('ko-playing', state.tab === 'today' && state.koScreen === 'play');
   }
 
-  // 오늘 탭 안의 화면(허브·국어 홈·수학 홈·영어 홈·각 풀이/결과)을 한곳에서 보여 준다.
+  // 오늘 탭 안의 화면(허브·과목 홈·Level 3 경로 화면·각 풀이/결과)을 한곳에서 보여 준다.
+  // 진입경로: 허브(과목) → 과목 홈(학습) → path-level/ko-readlist(난이도·나이) → 풀이.
   function syncScreens(){
-    var homeShown = (state.screen === 'home' && !state.maScreen && !state.enScreen && !state.koScreen);
+    var pathOn = !!state.path;
+    var readingOn = pathOn && state.path.learn === 'read';
+    var homeShown = (state.screen === 'home' && !state.maScreen && !state.enScreen && !state.koScreen && !pathOn);
     $('screen-home').hidden = !homeShown;
     $('screen-play').hidden = (state.screen !== 'play');
     $('screen-result').hidden = (state.screen !== 'result');
@@ -4970,12 +5059,12 @@ button.subject-card:active{
     if ($('en-result')) $('en-result').hidden = (state.enScreen !== 'result');
     if ($('ko-play')) $('ko-play').hidden = (state.koScreen !== 'play');
     if ($('ko-result')) $('ko-result').hidden = (state.koScreen !== 'result');
-    if ($('ko-readlist')) $('ko-readlist').hidden = (state.koScreen !== 'readlist');
-    if ($('ko-levels')) $('ko-levels').hidden = (state.koScreen !== 'levels');
-    if ($('hub-home')) $('hub-home').hidden = (state.subject !== null);
-    if ($('ko-home')) $('ko-home').hidden = (state.subject !== 'ko');
-    if ($('ma-home')) $('ma-home').hidden = (state.subject !== 'ma');
-    if ($('en-home')) $('en-home').hidden = (state.subject !== 'en');
+    if ($('ko-readlist')) $('ko-readlist').hidden = !readingOn;
+    if ($('path-level')) $('path-level').hidden = !(pathOn && !readingOn);
+    if ($('hub-home')) $('hub-home').hidden = (state.subject !== null || pathOn);
+    if ($('ko-home')) $('ko-home').hidden = (state.subject !== 'ko' || pathOn);
+    if ($('ma-home')) $('ma-home').hidden = (state.subject !== 'ma' || pathOn);
+    if ($('en-home')) $('en-home').hidden = (state.subject !== 'en' || pathOn);
     syncChrome();
   }
 
@@ -5193,27 +5282,7 @@ button.subject-card:active{
       '<button type="button" class="sum-tile clay is-link' + (dueN > 0 ? ' is-due' : '') + '" id="sum-due"><strong>' + dueN + '</strong><span>복습 대기</span></button>' +
       '<div class="sum-tile clay"><strong>' + streak + '</strong><span>연속 학습</span></div>';
     $('sum-due').onclick = function(){ showTab('review'); };
-
-    var lg = $('level-grid');
-    var html = '';
-    for (var l = 0; l < LEVEL_ORDER.length; l++){
-      var lv = LEVEL_ORDER[l];
-      var L = LEVELS[lv];
-      var count = 0;
-      for (var j = 0; j < QUESTIONS.length; j++){ if (QUESTIONS[j].level === lv) count++; }
-      var perRound = Math.min(ROUND_SIZE, count);
-      var b = getBest(lv);
-      var bestText = b ? ('최고 ' + b.score + ' / ' + b.total) : '아직 도전 전';
-      html += '<button type="button" class="level-card clay ' + lv + '" data-level="' + lv + '">' +
-        '<span class="level-pic"><img src="' + L.img + '" alt="" width="360" height="360" loading="lazy"></span>' +
-        '<span class="level-info">' +
-          '<span class="level-top"><span class="level-name">' + L.name + '</span><span class="level-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
-          '<span class="level-meta">' + L.line + ' · 낱말 ' + count + '개, 한 판 ' + perRound + '문제</span>' +
-          '<span class="level-best">' + bestText + '</span>' +
-        '</span>' +
-      '</button>';
-    }
-    lg.innerHTML = html;
+    koRenderHead();
 
     var cg = $('cat-grid');
     var ch = '';
@@ -5234,6 +5303,10 @@ button.subject-card:active{
       '</button>';
     }
     cg.innerHTML = ch;
+    var catBtns = cg.querySelectorAll('[data-cat]');
+    for (var cb = 0; cb < catBtns.length; cb++){
+      catBtns[cb].onclick = function(){ pathOpen('ko', 'cat', { arg: this.getAttribute('data-cat') }); };
+    }
     koRenderModes();
     renderHubPanels();
     syncScreens();
@@ -5256,6 +5329,7 @@ button.subject-card:active{
       mode: cfg.mode,
       level: cfg.level || null,
       cat: cfg.cat || null,
+      tier: cfg.tier || null,
       qs: items,
       i: 0,
       score: 0,
@@ -5264,6 +5338,7 @@ button.subject-card:active{
       locked: false,
       done: false
     };
+    state.path = null;
     state.maScreen = null;
     state.koScreen = null;
     hideToast();
@@ -5276,17 +5351,24 @@ button.subject-card:active{
   function startLevel(level){
     if (!LEVELS[level]) return;
     state.subject = 'ko';
+    state.path = null;
     var pool = [];
     for (var i = 0; i < QUESTIONS.length; i++){ if (QUESTIONS[i].level === level) pool.push(QUESTIONS[i]); }
     launchRound({ mode: 'level', level: level }, pool);
   }
 
-  function startCat(cat){
+  function startCat(cat, tier){
     if (!CATS[cat]) return;
     state.subject = 'ko';
+    state.path = null;
+    var lv = (tier && tier !== 'all' && PATH_KO_LEVEL[tier]) ? PATH_KO_LEVEL[tier] : null;
     var pool = [];
-    for (var i = 0; i < QUESTIONS.length; i++){ if (QUESTIONS[i].cat === cat) pool.push(QUESTIONS[i]); }
-    launchRound({ mode: 'cat', cat: cat }, pool);
+    for (var i = 0; i < QUESTIONS.length; i++){
+      if (QUESTIONS[i].cat !== cat) continue;
+      if (lv && QUESTIONS[i].level !== lv) continue;
+      pool.push(QUESTIONS[i]);
+    }
+    launchRound({ mode: 'cat', cat: cat, tier: tier || null }, pool);
   }
 
   function startReview(){
@@ -5306,6 +5388,8 @@ button.subject-card:active{
 
   function quitRound(){
     state.round = null;
+    state.path = null;
+    state.subject = 'ko';
     showQuizScreen('home');
     renderToday();
     updateReviewBadge();
@@ -5521,7 +5605,7 @@ button.subject-card:active{
     touchStreak();
 
     var res = {
-      mode: r.mode, level: r.level, cat: r.cat,
+      mode: r.mode, level: r.level, cat: r.cat, tier: r.tier || null,
       score: score, total: total, mistakes: r.mistakes.slice(),
       isNewBest: (r.mode === 'level') ? better : false
     };
@@ -5612,11 +5696,11 @@ button.subject-card:active{
       };
     }
     if ($('res-retry')) $('res-retry').onclick = function(){
-      if (res.mode === 'cat') startCat(res.cat);
+      if (res.mode === 'cat') startCat(res.cat, res.tier);
       else startLevel(res.level);
     };
     if ($('res-review')) $('res-review').onclick = function(){ showTab('review'); };
-    $('res-home').onclick = function(){ showQuizScreen('home'); renderToday(); scrollTop(); };
+    $('res-home').onclick = function(){ state.path = null; state.subject = 'ko'; showQuizScreen('home'); renderToday(); scrollTop(); };
   }
 
   /* ============ 복습 화면 (라이트너 상자) ============ */
@@ -6409,6 +6493,692 @@ button.subject-card:active{
     return base;
   }
 
+  /* ======================================================================
+     진입경로 통일 IA — 과목(Level 1) → 학습(Level 2) → 난이도·나이(Level 3)
+     - bandToTier: age5·age6 → easy(쉬움) · age7·g1 → mid(보통) · g2·g3 → hard(어려움)
+     - Level 3 는 #path-level 하나의 공통 렌더러로 그린다(읽기만 기존 #ko-readlist).
+     - 어떤 난이도도 잠그지 않는다. 추천은 배지로만 알려 준다.
+     ====================================================================== */
+  var PATH_TIER_NAMES = { easy: '쉬움', mid: '보통', hard: '어려움', all: '전체' };
+  var PATH_TIER_DIFF = { easy: 1, mid: 2, hard: 3 };
+  var PATH_KO_LEVEL = { easy: 'easy', mid: 'medium', hard: 'hard' };
+  var PATH_KO_TIER_FROM_LEVEL = { easy: 'easy', medium: 'mid', hard: 'hard' };
+  var PATH_READ_LEVEL = { easy: 'L1', mid: 'L2', hard: 'L3', all: 'all' };
+  var PATH_READ_TIER = { L1: 'easy', L2: 'mid', L3: 'hard', all: 'all' };
+  var PATH_EN_GROUPS = { easy: ['E0', 'E1', 'E2'], mid: ['E3', 'E4'], hard: ['E5', 'E6'] };
+  var PATH_HW_GROUPS = { easy: ['pre', 'primer'], mid: ['g1'], hard: ['g2', 'g3'] };
+  var PATH_SUBJECT_NAMES = { ko: '국어', ma: '수학', en: '영어' };
+  var PATH_LEARN_NAMES = {
+    ko: { quiz: '맞춤법 퀴즈', dict: '자모 받아쓰기', vocab: '어휘 관계', read: '읽기', cat: '오류 유형 집중', diag: '배치 진단' },
+    ma: { daily: '오늘의 수학', units: '단원 학습', review: '수학 복습' },
+    en: { gpc: '소리·글자', word: '단어 듣기', sent: '짧은 문장', hw: '하트워드 220' }
+  };
+  var PATH_TIER_SUBS = {
+    quiz: { easy: '만 5~6세 추천', mid: '만 7세·초1 추천', hard: '초2~3 추천', all: '전체 낱말' },
+    dict: { easy: '만 5~6세 추천', mid: '만 7세·초1 추천', hard: '초2~3 추천', all: '전체 낱말' },
+    vocab: { easy: '만 5~6세 추천', mid: '만 7세·초1 추천', hard: '초2~3 추천', all: '전체 문항' },
+    read: { easy: 'L1 · 2~3문장 · 짧은 글', mid: 'L2 · 3문장 · 조금 긴 글', hard: 'L3 · 3~4문장 · 생각하며 읽기', all: '40편 전체 보기' },
+    cat: { easy: '만 5~6세 추천', mid: '만 7세·초1 추천', hard: '초2~3 추천', all: '유형 전체' },
+    daily: { easy: '만 5~6세 기초', mid: '만 7세·초1', hard: '초2~3 도전', all: '26유닛 전체' },
+    units: { easy: '만 5~6세 · 누리과정', mid: '만 7세·초1', hard: '초2~3', all: '26유닛 전체' },
+    gpc: { easy: 'E0~E2 · 만 5~6세 추천', mid: 'E3~E4 · 만 7세·초1 추천', hard: 'E5~E6 · 초2~3 추천' },
+    word: { easy: 'E0~E2 · 만 5~6세 추천', mid: 'E3~E4 · 만 7세·초1 추천', hard: 'E5~E6 · 초2~3 추천' },
+    sent: { easy: 'E0~E2 · 만 5~6세 추천', mid: 'E3~E4 · 만 7세·초1 추천', hard: 'E5~E6 · 초2~3 추천' },
+    hw: { easy: 'Pre-Primer + Primer · 만 5~6세 추천', mid: 'Grade 1 · 만 7세·초1 추천', hard: 'Grade 2 + Grade 3 · 초2~3 추천', all: 'Dolch 220 전체' }
+  };
+
+  function bandToTier(bandId){
+    if (bandId === 'age5' || bandId === 'age6') return 'easy';
+    if (bandId === 'age7' || bandId === 'g1') return 'mid';
+    if (bandId === 'g2' || bandId === 'g3') return 'hard';
+    return 'mid';
+  }
+  function pathRecoTier(){ return bandToTier(getBandId()); }
+  function pathTierName(t){ return PATH_TIER_NAMES[t] || t; }
+  function maUnitTier(u){
+    if (!u) return 'mid';
+    var g = u.group || '';
+    if (g === 'age5' || g === 'age6') return 'easy';
+    if (g === 'age7' || g === 'g1') return 'mid';
+    if (g === 'g2' || g === 'g3') return 'hard';
+    if (u.bands && u.bands.length){
+      for (var i = 0; i < u.bands.length; i++){ var t = bandToTier(u.bands[i]); if (t) return t; }
+    }
+    return 'mid';
+  }
+
+  /* ---------- 난이도별 콘텐츠 수 ---------- */
+  function pathKoLevelCount(lv){
+    var n = 0;
+    for (var i = 0; i < QUESTIONS.length; i++) if (QUESTIONS[i].level === lv) n++;
+    return n;
+  }
+  function pathVocabLevelCount(lv){
+    if (!KO_VOCAB || !KO_VOCAB.items) return 0;
+    var n = 0;
+    for (var i = 0; i < KO_VOCAB.items.length; i++) if (KO_VOCAB.items[i].level === lv) n++;
+    return n;
+  }
+  function pathDictTierCounts(tier){
+    var lv = PATH_KO_LEVEL[tier];
+    var audio = 0, image = 0;
+    var haveAudio = koDictAudioOn();
+    for (var i = 0; i < QUESTIONS.length; i++){
+      var q = QUESTIONS[i];
+      if (q.level !== lv) continue;
+      if (koSyllableCount(q.answer) > 3) continue;
+      if (haveAudio && KO_AUDIO && KO_AUDIO.words && KO_AUDIO.words[q.id]) audio++;
+      else if (q.cardType === 'image') image++;
+    }
+    return { audio: audio, image: image, total: audio + image };
+  }
+  function pathCatTierCount(cat, tier){
+    var n = 0;
+    for (var i = 0; i < QUESTIONS.length; i++){
+      var q = QUESTIONS[i];
+      if (q.cat !== cat) continue;
+      if (tier !== 'all' && q.level !== PATH_KO_LEVEL[tier]) continue;
+      n++;
+    }
+    return n;
+  }
+  function pathReadFilterCount(filter){
+    if (!KO_READ) return 0;
+    if (filter === 'all') return KO_READ.passages ? KO_READ.passages.length : 0;
+    var n = 0;
+    for (var i = 0; i < KO_READ.passages.length; i++) if (KO_READ.passages[i].level === filter) n++;
+    return n;
+  }
+  function pathMaUnitsForTier(tier){
+    var out = [];
+    if (!MA) return out;
+    for (var i = 0; i < MA.units.length; i++){
+      if (tier === 'all' || maUnitTier(MA.units[i]) === tier) out.push(MA.units[i]);
+    }
+    return out;
+  }
+  function pathMaSkillCount(units){
+    var n = 0;
+    for (var i = 0; i < units.length; i++) n += units[i].skills.length;
+    return n;
+  }
+  function pathEnTierStats(learn, tier){
+    var out = { letters: 0, phonemes: 0, words: 0, pairs: 0, sentences: 0, hw: 0 };
+    if (learn === 'hw'){
+      if (!EN_HW || !EN_HW.words) return out;
+      var lv = PATH_HW_GROUPS[tier];
+      for (var w in EN_HW.words){
+        if (!Object.prototype.hasOwnProperty.call(EN_HW.words, w)) continue;
+        if (tier === 'all' || (lv && lv.indexOf(EN_HW.words[w].level) !== -1)) out.hw++;
+      }
+      return out;
+    }
+    var sts = PATH_EN_GROUPS[tier] || [];
+    for (var i = 0; i < sts.length; i++){
+      var sid = sts[i];
+      var st = enStageData(sid);
+      if (!st) continue;
+      if (sid === 'E0'){
+        out.letters += st.letters ? st.letters.length : 0;
+        continue;
+      }
+      if (st.phonemes) out.phonemes += st.phonemes.length;
+      if (st.pairs) out.pairs += st.pairs.length;
+      if (st.sentences) out.sentences += st.sentences.length;
+      if (st.words){
+        for (var w2 in st.words) if (Object.prototype.hasOwnProperty.call(st.words, w2)) out.words++;
+      }
+    }
+    return out;
+  }
+  function pathEnStageName(sid){
+    for (var i = 0; i < EN_STAGE_CARDS.length; i++) if (EN_STAGE_CARDS[i].id === sid) return EN_STAGE_CARDS[i].name;
+    return sid;
+  }
+
+  /* ---------- Level 3: 나이 추천 · 난이도 카드 ---------- */
+  function pathLearnTitle(pth){
+    if (pth.learn === 'cat' && pth.arg && CATS[pth.arg]) return '오류 유형 집중 · ' + CATS[pth.arg].name;
+    var names = PATH_LEARN_NAMES[pth.subject] || {};
+    return names[pth.learn] || '';
+  }
+  function pathLearnSub(pth){
+    var learn = pth.learn;
+    if (learn === 'quiz') return '난이도를 골라 한 판 시작해요 · 10문제 · 3~5분';
+    if (learn === 'dict') return '소리를 듣거나 그림·문장을 보고 자모 타일로 낱말을 만들어요 · 8문제';
+    if (learn === 'vocab') return '반의어·유의어·포함 관계를 낱말의 뜻과 함께 익혀요 · 10문제';
+    if (learn === 'read') return '난이도(레벨)를 고르면 그 레벨의 짧은 글이 보여요';
+    if (learn === 'cat') return '고른 오류 유형 안에서 난이도를 골라 집중 연습해요';
+    if (learn === 'daily') return '오늘의 추천 혼합 문제 · 고른 난이도 그룹 유닛 위주로 내요';
+    if (learn === 'units') return '고른 난이도의 유닛을 보여 줘요 · 유닛을 누르면 그 난이도로 시작해요';
+    if (learn === 'gpc') return '소리를 듣고 맞는 글자를 골라요 · E0~E6 7단계';
+    if (learn === 'word') return '최소대립쌍 두 낱말 중 들은 낱말의 철자를 골라요';
+    if (learn === 'sent') return '문장을 듣고 빈칸에 들어갈 낱말을 골라요';
+    if (learn === 'hw') return 'Dolch 220 사이트워드 — 소리를 듣고 맞는 철자를 골라요';
+    return '';
+  }
+  function pathBandHtml(){
+    var bandId = getBandId();
+    var band = maBandById(bandId);
+    var chips = '';
+    for (var b = 0; b < MA_META.bands.length; b++){
+      var bb = MA_META.bands[b];
+      chips += '<button type="button" class="band-chip' + (bb.id === bandId ? ' is-on' : '') + '" data-path-band="' + bb.id + '" aria-pressed="' + (bb.id === bandId ? 'true' : 'false') + '">' + esc(bb.name) + '</button>';
+    }
+    var rec = pathRecoTier();
+    return '<div class="path-band clay" id="path-band">' +
+      '<div class="path-band-top">' +
+        '<strong class="path-band-current" id="path-band-current">지금 ' + esc(band.name) + ' · ' + esc(band.sub) + '</strong>' +
+        '<p class="path-reco-line" id="path-reco">' + esc(band.name) + '에는 <b>' + pathTierName(rec) + '</b>을 추천해요 · 추천은 잠그지 않아요</p>' +
+      '</div>' +
+      '<div class="band-row path-band-row" id="path-band-row" role="group" aria-label="연령·학년 단계">' + chips + '</div>' +
+    '</div>';
+  }
+  function pathTierCardHtml(tier, o, opts){
+    opts = opts || {};
+    var cls = 'path-tier clay tier-' + tier + (opts.reco ? ' is-reco' : '') + (opts.sel ? ' is-sel' : '');
+    var extra = opts.attrs || '';
+    return '<button type="button" class="' + cls + '" data-path-tier="' + tier + '"' + extra + ' aria-pressed="' + (opts.sel ? 'true' : 'false') + '">' +
+      '<span class="path-tier-body">' +
+        '<span class="path-tier-top"><span class="path-tier-name">' + esc(o.name) + '</span>' +
+          (opts.reco ? '<span class="path-reco-badge" data-testid="reco-badge">내 나이 추천</span>' : '') +
+        '</span>' +
+        '<span class="path-tier-sub">' + esc(o.sub) + '</span>' +
+        '<span class="path-tier-meta">' + esc(o.meta) + '</span>' +
+      '</span>' +
+      '<span class="path-tier-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
+    '</button>';
+  }
+  function pathTierList(pth, rec){
+    var learn = pth.learn;
+    var arr = [];
+    var tiers = (learn === 'units' || learn === 'cat' || learn === 'hw') ? ['easy', 'mid', 'hard', 'all'] : ['easy', 'mid', 'hard'];
+    for (var i = 0; i < tiers.length; i++){
+      var t = tiers[i];
+      var sub = (PATH_TIER_SUBS[learn] && PATH_TIER_SUBS[learn][t]) || '';
+      var meta = '';
+      if (learn === 'quiz'){
+        var n = pathKoLevelCount(PATH_KO_LEVEL[t]);
+        meta = n + '낱말 · 한 판 ' + Math.min(ROUND_SIZE, n) + '문제';
+      } else if (learn === 'dict'){
+        var c = pathDictTierCounts(t);
+        meta = '소리 ' + c.audio + ' · 그림 ' + c.image + ' · 한 판 ' + KO_DICT_ROUND + '문제';
+      } else if (learn === 'vocab'){
+        var vn = pathVocabLevelCount(PATH_KO_LEVEL[t]);
+        meta = vn + '문항 · 한 판 ' + Math.min(KO_VOCAB_ROUND, vn) + '문제';
+      } else if (learn === 'cat'){
+        var cn = pathCatTierCount(pth.arg, t);
+        meta = cn + '문제 · 한 판 ' + Math.min(ROUND_SIZE, cn) + '문제';
+      } else if (learn === 'daily' || learn === 'units'){
+        var units = pathMaUnitsForTier(t);
+        var band = maBandById(getBandId());
+        meta = units.length + '유닛 · 스킬 ' + pathMaSkillCount(units) + '개 · 한 판 ' + band.roundSize + '문제';
+      } else if (learn === 'gpc'){
+        var gs = pathEnTierStats('gpc', t);
+        meta = gs.letters ? ('알파벳 ' + gs.letters + '글자 · 소리 ' + gs.phonemes + '개') : ('소리 ' + gs.phonemes + '개');
+      } else if (learn === 'word'){
+        var ws = pathEnTierStats('word', t);
+        meta = '최소대립쌍 ' + ws.pairs + '쌍 · 단어 ' + ws.words + '개';
+      } else if (learn === 'sent'){
+        var ss = pathEnTierStats('sent', t);
+        meta = '문장 ' + ss.sentences + '개';
+      } else if (learn === 'hw'){
+        var hs = pathEnTierStats('hw', t);
+        meta = hs.hw + '단어 · 한 판 ' + (EN_HW ? (EN_HW.roundSize || 10) : 10) + '문제';
+      }
+      arr.push({ tier: t, name: pathTierName(t), sub: sub, meta: meta });
+    }
+    return arr;
+  }
+  function pathTierNote(pth){
+    var learn = pth.learn;
+    if (learn === 'quiz' || learn === 'dict' || learn === 'vocab') return '<p class="path-note" id="path-note">난이도를 누르면 바로 시작해요. 추천은 나이에 맞춘 안내일 뿐, 어떤 난이도도 잠그지 않아요.</p>';
+    if (learn === 'cat') return '<p class="path-note" id="path-note">고른 유형의 문제 수예요. 난이도를 누르면 바로 시작해요.</p>';
+    if (learn === 'daily'){
+      var band = maBandById(getBandId());
+      return '<p class="path-note" id="path-note">한 판 ' + band.roundSize + '문제 (' + esc(band.name) + ' 기준) · 고른 난이도 그룹의 유닛에서 내요.</p>';
+    }
+    if (learn === 'units'){
+      var diff = PATH_TIER_DIFF[pth.tier] || PATH_TIER_DIFF[pathRecoTier()];
+      return '<p class="path-note" id="path-note">유닛을 누르면 지금 고른 난이도 diff ' + diff + '(으)로 문제가 나와요 · 위 칩으로 난이도를 바꿀 수 있어요.</p>';
+    }
+    if (learn === 'gpc' || learn === 'word' || learn === 'sent') return '<p class="path-note" id="path-note">큰 덩어리(나이 추천 묶음)를 누르면 그 묶음에서 바로 시작하고, 아래에서 세부 단계를 콕 집어 시작할 수도 있어요.</p>';
+    if (learn === 'hw') return '<p class="path-note" id="path-note">난이도 묶음은 Dolch 단계(Pre-Primer 40 · Primer 52 · Grade 1 41 · Grade 2 46 · Grade 3 41)를 나눈 것이에요.</p>';
+    return '';
+  }
+  function pathMaUnitsHtml(pth){
+    var tier = pth.tier || pathRecoTier();
+    var bandId = getBandId();
+    var units = pathMaUnitsForTier(tier);
+    var diff = PATH_TIER_DIFF[tier] || PATH_TIER_DIFF[pathRecoTier()];
+    var cards = readMaCards();
+    var now = Date.now();
+    var html = '<div class="path-block" id="ma-unit-list">' +
+      '<p class="path-block-title" id="ma-unit-heading">' + esc(pathTierName(tier)) + ' 유닛 ' + units.length + '개 · 고른 유닛은 diff ' + diff + '(으)로 시작해요</p>' +
+      '<div class="ma-unit-grid">';
+    for (var j = 0; j < units.length; j++){
+      var u2 = units[j];
+      var mastered = 0, du = 0;
+      for (var k = 0; k < u2.skills.length; k++){
+        var cc = cards[MA.cardIdForSkill(u2.skills[k].key)];
+        if (cc){ if (cc.box === 5) mastered++; if (cc.due <= now) du++; }
+      }
+      var totalsk = u2.skills.length;
+      var pct = totalsk ? Math.round(mastered / totalsk * 100) : 0;
+      var best = getMaBest(u2.id);
+      var inBand = u2.bands.indexOf(bandId) !== -1;
+      html += '<button type="button" class="ma-unit clay' + (inBand ? ' is-band' : '') + '" data-ma-unit="' + u2.id + '" data-ma-diff="' + diff + '">' +
+        '<span class="ma-unit-no" aria-hidden="true">' + u2.no + '</span>' +
+        '<span class="ma-unit-body">' +
+          '<span class="ma-unit-top"><span class="ma-unit-title">' + esc(u2.title) + '</span>' + (du > 0 ? '<span class="ma-due-dot">복습 ' + du + '</span>' : (inBand ? '<span class="ma-band-tag">내 단계</span>' : '')) + '</span>' +
+          '<span class="ma-unit-std">' + esc(u2.standard) + '</span>' +
+          '<span class="mini-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
+          '<span class="ma-unit-meta">스킬 마스터 ' + mastered + '/' + totalsk + (best ? ' · 최고 ' + best.score + '/' + best.total : ' · 아직 도전 전') + '</span>' +
+        '</span>' +
+      '</button>';
+    }
+    html += '</div></div>';
+    return html;
+  }
+  function pathEnStageChipsHtml(pth){
+    var learn = pth.learn;
+    var tiers = ['easy', 'mid', 'hard'];
+    var html = '<div class="path-block" id="path-en-stages">' +
+      '<p class="path-block-title">세부 단계로 바로 시작</p><div class="en-stage-lines">';
+    for (var i = 0; i < tiers.length; i++){
+      var t = tiers[i];
+      var sts = PATH_EN_GROUPS[t];
+      html += '<div class="en-stage-line" data-en-stage-row="' + t + '"><span class="en-stage-line-label">' + PATH_TIER_NAMES[t] + '</span>';
+      for (var j = 0; j < sts.length; j++){
+        var sid = sts[j];
+        var c = enStageCounts(sid);
+        var okContent = true;
+        var label = '';
+        if (learn === 'gpc'){ label = sid === 'E0' ? ('알파벳 ' + c.letters + '글자') : ('소리 ' + c.phonemes + '개'); }
+        else if (learn === 'word'){ okContent = c.pairs > 0; label = '최소대립쌍 ' + c.pairs + '쌍'; }
+        else if (learn === 'sent'){ okContent = c.sentences > 0; label = '문장 ' + c.sentences + '개'; }
+        if (!okContent) label = learn === 'word' ? 'E0는 단어 듣기 없음' : 'E0는 문장 없음';
+        html += '<button type="button" class="en-stage-chip' + (pth.stage === sid ? ' is-on' : '') + '" data-en-stage-chip="' + sid + '" aria-label="' + sid + ' ' + esc(pathEnStageName(sid)) + ' · ' + esc(label) + '" aria-pressed="' + (pth.stage === sid ? 'true' : 'false') + '"' + (okContent ? '' : ' disabled aria-disabled="true"') + '>' + sid + '</button>';
+      }
+      html += '</div>';
+    }
+    html += '</div><p class="en-stage-chip-sub">E0는 알파벳 소리·글자 전용이에요. E1부터 세 활동이 모두 열려 있어요.</p></div>';
+    return html;
+  }
+  function pathE0ModesHtml(){
+    return '<div class="path-block" id="path-e0-block">' +
+      '<p class="path-block-title" id="path-e0-title">E0 알파벳 활동을 골라요</p>' +
+      '<div class="path-e0-modes" id="path-e0-modes">' +
+        '<button type="button" class="en-mode clay" id="en-start-gpc">' +
+          '<span class="en-mode-glyph g-gpc" aria-hidden="true">Aa</span>' +
+          '<span class="en-mode-body"><b>알파벳 소리 짝짓기</b><span>26글자 · 첫소리를 듣고 글자 고르기</span></span>' +
+          '<span class="en-mode-go" aria-hidden="true">→</span>' +
+        '</button>' +
+        '<button type="button" class="en-mode clay" id="en-start-first">' +
+          '<span class="en-mode-glyph g-word" aria-hidden="true">A?</span>' +
+          '<span class="en-mode-body"><b>첫소리 찾기</b><span>26글자 · 글자 소리에 맞는 낱말 고르기</span></span>' +
+          '<span class="en-mode-go" aria-hidden="true">→</span>' +
+        '</button>' +
+      '</div>' +
+    '</div>';
+  }
+  function enHwPathHtml(){
+    if (!EN_HW) return '';
+    var enCards = readEnCards();
+    var now = Date.now();
+    var mastered = 0, due = 0;
+    var total = EN_HW.order ? EN_HW.order.length : 0;
+    var perLevel = {};
+    for (var lv = 0; lv < EN_HW.levels.length; lv++) perLevel[EN_HW.levels[lv].id] = { m: 0, t: 0 };
+    for (var id in enCards){
+      if (!Object.prototype.hasOwnProperty.call(enCards, id)) continue;
+      if (id.indexOf('en:hw:') !== 0) continue;
+      var ci = enParseCardId(id);
+      if (!ci || ci.type !== 'hw') continue;
+      var inf = enHwInfo(ci.key);
+      if (!inf) continue;
+      if (enCards[id].box === 5) mastered++;
+      if (enCards[id].due <= now) due++;
+    }
+    for (var w in EN_HW.words){
+      if (!Object.prototype.hasOwnProperty.call(EN_HW.words, w)) continue;
+      var wi = EN_HW.words[w];
+      if (!perLevel[wi.level]) perLevel[wi.level] = { m: 0, t: 0 };
+      perLevel[wi.level].t++;
+      var c = enCards['en:hw:' + w];
+      if (c && c.box === 5) perLevel[wi.level].m++;
+    }
+    var h = '<h3 class="section-title">하트워드 단계 고르기 <span class="section-sub">누르면 그 단계로 바로 시작해요</span></h3>' +
+      '<div class="en-hw-wrap clay" id="en-hw-card">' +
+        '<div class="en-hw-head"><b>하트워드 220</b><span class="en-hw-badge">♥ = 까다로운 글자</span></div>' +
+        '<p class="en-hw-meta">마스터 ' + mastered + ' / ' + total + ' · 오늘 복습 ' + due + '개 · 오디오 ' + total + '단어</p>' +
+        '<div class="en-mode-grid">' +
+          '<button type="button" class="en-mode clay" id="en-start-hw">' +
+            '<span class="en-mode-glyph g-hw" aria-hidden="true">♥</span>' +
+            '<span class="en-mode-body"><b>하트워드 듣고 고르기</b><span>' + total + '단어 전체 섞기 · ' + (EN_HW.roundSize || 10) + '문제</span></span>' +
+            '<span class="en-mode-go" aria-hidden="true">→</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="en-hw-levels">';
+    for (var li = 0; li < EN_HW.levels.length; li++){
+      var L = EN_HW.levels[li];
+      var pl = perLevel[L.id] || { m: 0, t: 0 };
+      h += '<button type="button" class="en-hw-level clay" data-hw-level="' + L.id + '">' +
+        '<b>' + esc(L.name) + '</b><span>' + esc(L.ko) + ' · ' + pl.t + '단어 · 마스터 ' + pl.m + '/' + pl.t + '</span>' +
+        '<span class="en-hw-level-go" aria-hidden="true">→</span></button>';
+    }
+    h += '</div>' +
+      '<details class="en-hw-list-wrap" id="en-hw-list-wrap">' +
+        '<summary>220단어 전체 목록 보기 <span>(낱말을 누르면 소리가 나요)</span></summary>';
+    for (var lj = 0; lj < EN_HW.levels.length; lj++){
+      var L2 = EN_HW.levels[lj];
+      h += '<h4 class="en-hw-list-head">' + esc(L2.name) + ' <span>' + esc(L2.ko) + ' · ' + L2.count + '단어</span></h4><div class="en-hw-list">';
+      for (var oi = 0; oi < EN_HW.order.length; oi++){
+        var w2 = EN_HW.order[oi];
+        var wf = EN_HW.words[w2];
+        if (wf.level !== L2.id) continue;
+        h += '<button type="button" class="en-hw-item" data-hw-word="' + esc(w2) + '" aria-label="' + esc(w2) + ' 소리 듣기">' +
+          enHeartHtml(w2, wf.heart, false) + '<span class="en-hw-tip">' + esc(wf.tip) + '</span></button>';
+      }
+      h += '</div>';
+    }
+    h += '</details></div>';
+    return h;
+  }
+
+  function pathReadHtml(){
+    var rec = pathRecoTier();
+    var filter = state.koReadFilter || PATH_READ_LEVEL[rec];
+    if (!PATH_READ_TIER[filter]) filter = PATH_READ_LEVEL[rec];
+    var st = koReadStats();
+    var pct = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
+    var readN = 0;
+    var cards = '';
+    var levels = ['L1', 'L2', 'L3'];
+    for (var i = 0; i < KO_READ.passages.length; i++){
+      var p = KO_READ.passages[i];
+      var rc = koJsonObj(KO_READ_PREFIX + p.id);
+      var read = (+rc.reads || 0) > 0;
+      if (read) readN++;
+      if (filter !== 'all' && p.level !== filter) continue;
+      var lv = (KO_READ.levels && KO_READ.levels[p.level]) || { name: p.level };
+      var qok = rc.qTotal ? (rc.qOk || 0) + '/' + rc.qTotal : '';
+      var stale = read && rc.last && (Date.now() - (+rc.last) > 3 * DAY_MS);
+      cards += '<button type="button" class="ko-read-card clay' + (read ? ' is-read' : '') + (stale ? ' is-due' : '') + '" data-rid="' + p.id + '">' +
+        '<span class="ko-read-card-top"><span class="ko-read-card-title">' + esc(p.title) + '</span><span class="ko-read-badge lv-' + p.level + '">' + esc(p.level + ' ' + (lv.name || '')) + '</span></span>' +
+        '<span class="ko-read-card-meta">' + p.sentences.length + '문장' + (read ? (' · 읽음' + (qok ? ' · 확인 ' + qok : '')) : '') + (stale ? ' · 다시 읽어 볼 때요' : '') + '</span>' +
+      '</button>';
+    }
+    var tierMap = { easy: 'L1', mid: 'L2', hard: 'L3' };
+    var tiers = '';
+    for (var t = 0; t < levels.length; t++){
+      var lcode = levels[t];
+      var tier = PATH_READ_TIER[lcode];
+      var isReco = rec === tier;
+      var isSel = filter === lcode;
+      var lvInfo = (KO_READ.levels && KO_READ.levels[lcode]) || { name: lcode, sub: '' };
+      var cnt = pathReadFilterCount(lcode);
+      tiers += '<button type="button" class="path-tier clay tier-' + tier + ' ko-read-chip' + (isReco ? ' is-reco' : '') + (isSel ? ' is-sel is-on' : '') + '" data-path-tier="' + tier + '" data-read-filter="' + lcode + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
+        '<span class="path-tier-body">' +
+          '<span class="path-tier-top"><span class="path-tier-name">' + esc(lvInfo.name || lcode) + '</span>' +
+            (isReco ? '<span class="path-reco-badge" data-testid="reco-badge">내 나이 추천</span>' : '') +
+          '</span>' +
+          '<span class="path-tier-sub">' + lcode + ' · ' + cnt + '편 · ' + esc(lvInfo.sub || '') + '</span>' +
+          '<span class="path-tier-meta">' + (isSel ? '지금 이 목록을 보고 있어요' : ('눌러서 ' + cnt + '편 보기')) + '</span>' +
+        '</span>' +
+        '<span class="path-tier-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
+      '</button>';
+    }
+    var allN = pathReadFilterCount('all');
+    var allSel = filter === 'all';
+    tiers += '<button type="button" class="path-tier clay tier-all ko-read-chip path-read-all' + (allSel ? ' is-sel is-on' : '') + '" data-path-tier="all" data-read-filter="all" aria-pressed="' + (allSel ? 'true' : 'false') + '">' +
+      '<span class="path-tier-body">' +
+        '<span class="path-tier-top"><span class="path-tier-name">전체 보기</span></span>' +
+        '<span class="path-tier-sub">L1~L3 · ' + allN + '편 모두</span>' +
+      '</span>' +
+      '<span class="path-tier-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
+    '</button>';
+    return '<div class="ko-readlist-top">' +
+        '<button type="button" class="subject-back" id="ko-readlist-back">← 국어 홈</button>' +
+        '<div class="path-crumb"><b>국어</b><i>›</i><span>읽기</span></div>' +
+      '</div>' +
+      pathBandHtml() +
+      '<div class="ko-readlist-sum clay"><strong>읽은 글 ' + readN + ' / ' + KO_READ.passages.length + '편</strong>' +
+        '<span>' + (st.answered ? ('확인 문제 정답률 ' + pct + '% (' + st.correct + ' / ' + st.answered + ')') : '글을 다 읽고 확인 문제를 풀어 봐요') + '</span></div>' +
+      '<div class="path-tiers" id="path-read-tiers" role="group" aria-label="읽기 난이도">' + tiers + '</div>' +
+      '<div class="ko-read-grid" id="ko-read-grid">' + cards + '</div>';
+  }
+
+  function pathQuizGridHtml(rec){
+    var html = '<div class="path-level-grid level-grid" id="level-grid" role="group" aria-label="맞춤법 난이도">';
+    for (var l = 0; l < LEVEL_ORDER.length; l++){
+      var lv = LEVEL_ORDER[l];
+      var L = LEVELS[lv];
+      var tier = PATH_KO_TIER_FROM_LEVEL[lv] || 'mid';
+      var count = pathKoLevelCount(lv);
+      var perRound = Math.min(ROUND_SIZE, count);
+      var b = getBest(lv);
+      var bestText = b ? ('최고 ' + b.score + ' / ' + b.total) : '아직 도전 전';
+      var isReco = tier === rec;
+      html += '<button type="button" class="level-card clay ' + lv + (isReco ? ' is-reco' : '') + '" data-level="' + lv + '" data-path-tier="' + tier + '" aria-pressed="false">' +
+        '<span class="level-pic"><img src="' + L.img + '" alt="" width="360" height="360" loading="lazy"></span>' +
+        '<span class="level-info">' +
+          '<span class="level-top"><span class="level-name">' + L.name + '</span>' +
+            '<span class="level-top-right">' + (isReco ? '<span class="level-reco-badge" data-testid="reco-badge">내 나이 추천</span>' : '') + '<span class="level-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
+          '</span>' +
+          '<span class="level-meta">' + L.line + ' · 낱말 ' + count + '개, 한 판 ' + perRound + '문제</span>' +
+          '<span class="level-best">' + bestText + ' · ' + esc(PATH_TIER_SUBS.quiz[tier] || '') + '</span>' +
+        '</span>' +
+      '</button>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function pathLevelHtml(pth){
+    var learn = pth.learn;
+    var rec = pathRecoTier();
+    var subName = PATH_SUBJECT_NAMES[pth.subject];
+    var title = pathLearnTitle(pth);
+    var html = '<div class="path-top">' +
+        '<button type="button" class="subject-back" id="path-back">← ' + subName + ' 홈</button>' +
+        '<nav class="path-crumb" aria-label="학습 경로"><b>' + subName + '</b><i>›</i><span>' + esc(title) + '</span></nav>' +
+        '<h2 class="path-title" id="path-title">' + esc(title) + '</h2>' +
+        '<p class="path-title-sub" id="path-title-sub">' + esc(pathLearnSub(pth)) + '</p>' +
+      '</div>' +
+      pathBandHtml();
+    if (learn === 'quiz'){
+      return '<div class="path-level-wrap">' + html + pathQuizGridHtml(rec) + pathTierNote(pth) + '</div>';
+    }
+    var ts = pathTierList(pth, rec);
+    var i, o;
+    if (learn === 'hw'){
+      html += '<div class="path-tiers" id="path-tiers" role="group" aria-label="난이도">';
+      for (i = 0; i < ts.length; i++){
+        o = ts[i];
+        html += pathTierCardHtml(o.tier, o, { reco: o.tier === rec });
+      }
+      html += '</div>' + pathTierNote(pth) + '<div id="en-hw" class="path-hw">' + enHwPathHtml() + '</div>';
+      return '<div class="path-level-wrap">' + html + '</div>';
+    }
+    html += '<div class="path-tiers" id="path-tiers" role="group" aria-label="난이도">';
+    for (i = 0; i < ts.length; i++){
+      o = ts[i];
+      var sel = (learn === 'units') && (pth.tier === o.tier);
+      html += pathTierCardHtml(o.tier, o, { reco: o.tier === rec, sel: sel });
+    }
+    html += '</div>' + pathTierNote(pth);
+    if (learn === 'units') html += pathMaUnitsHtml(pth);
+    if (learn === 'gpc' || learn === 'word' || learn === 'sent'){
+      html += pathEnStageChipsHtml(pth);
+      if (learn === 'gpc' && pth.stage === 'E0') html += pathE0ModesHtml();
+    }
+    return '<div class="path-level-wrap">' + html + '</div>';
+  }
+
+  function pathRender(){
+    var pth = state.path;
+    if (!pth) return;
+    if (pth.learn === 'read'){
+      var rbox = $('ko-readlist');
+      if (!rbox) return;
+      rbox.innerHTML = pathReadHtml();
+      pathBind(rbox, pth);
+    } else {
+      var box = $('path-level');
+      if (!box) return;
+      box.innerHTML = pathLevelHtml(pth);
+      pathBind(box, pth);
+    }
+    syncScreens();
+  }
+
+  function applyRecoTierToPath(){
+    if (!state.path) return;
+    var rec = pathRecoTier();
+    state.path.tier = rec;
+    if (state.path.learn === 'read') state.koReadFilter = PATH_READ_LEVEL[rec];
+    if (state.path.learn === 'gpc' || state.path.learn === 'word' || state.path.learn === 'sent') state.path.stage = null;
+  }
+
+  function pathOpen(subject, learn, opts){
+    opts = opts || {};
+    if (subject !== 'ko' && subject !== 'ma' && subject !== 'en') return;
+    state.subject = subject;
+    state.screen = 'home';
+    state.maScreen = null;
+    state.enScreen = null;
+    state.koScreen = null;
+    state.koRound = null;
+    var tier = opts.tier || pathRecoTier();
+    if (subject === 'ko' && learn === 'read'){
+      var f = opts.filter || (opts.keepFilter ? state.koReadFilter : null) || PATH_READ_LEVEL[bandToTier(getBandId())];
+      if (!PATH_READ_TIER[f]) f = PATH_READ_LEVEL[bandToTier(getBandId())];
+      state.koReadFilter = f;
+      tier = opts.tier || PATH_READ_TIER[f];
+    }
+    state.path = { subject: subject, learn: learn, arg: opts.arg || null, tier: tier, stage: opts.stage || null };
+    hideToast();
+    hideNext();
+    stopSpeech();
+    pathRender();
+    syncScreens();
+    scrollTop();
+  }
+
+  function pathGoHome(){
+    var sub = (state.path && state.path.subject) || state.subject || 'ko';
+    state.path = null;
+    state.subject = sub;
+    state.screen = 'home';
+    state.maScreen = null;
+    state.enScreen = null;
+    state.koScreen = null;
+    hideNext();
+    stopSpeech();
+    renderToday();
+    syncScreens();
+    scrollTop();
+  }
+
+  function pathStartTier(pth, tier){
+    if (!pth) return;
+    if (pth.subject === 'ko'){
+      if (pth.learn === 'quiz') return startLevel(PATH_KO_LEVEL[tier] || 'medium');
+      if (pth.learn === 'dict') return koStartDict(tier);
+      if (pth.learn === 'vocab') return koStartVocab(tier);
+      if (pth.learn === 'cat') return startCat(pth.arg, tier);
+    } else if (pth.subject === 'ma'){
+      if (pth.learn === 'daily') return startMathDaily(tier);
+    } else if (pth.subject === 'en'){
+      if (pth.learn === 'hw'){
+        if (tier === 'all') return startEnHwRound(null);
+        return startEnHwGroup(tier);
+      }
+      if (pth.learn === 'gpc' || pth.learn === 'word' || pth.learn === 'sent') return startEnPathRound(pth.learn, tier);
+    }
+  }
+
+  function pathStageChipTap(pth, sid){
+    if (!pth || !enStageData(sid)) return;
+    state.enStage = sid;
+    enStopAll();
+    enEnsureSprite(sid);
+    if (pth.learn === 'gpc' && sid === 'E0'){
+      state.path.stage = 'E0';
+      pathRender();
+      scrollTop();
+      return;
+    }
+    if (pth.learn === 'gpc') return startEnGpcRound(sid);
+    if (pth.learn === 'word') return startEnWordRound(sid);
+    if (pth.learn === 'sent') return startEnSentRound(sid);
+  }
+
+  function pathBind(target, pth){
+    var i, arr;
+    if ($('path-back')) $('path-back').onclick = pathGoHome;
+    if ($('ko-readlist-back')) $('ko-readlist-back').onclick = pathGoHome;
+    arr = target.querySelectorAll('[data-path-band]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){
+        setBand(this.getAttribute('data-path-band'));
+        applyRecoTierToPath();
+        pathRender();
+      };
+    }
+    if (pth.learn === 'read'){
+      arr = target.querySelectorAll('[data-read-filter]');
+      for (i = 0; i < arr.length; i++){
+        arr[i].onclick = function(){
+          var f = this.getAttribute('data-read-filter');
+          state.koReadFilter = f;
+          state.path.tier = PATH_READ_TIER[f] || pathRecoTier();
+          pathRender();
+        };
+      }
+      arr = target.querySelectorAll('[data-rid]');
+      for (i = 0; i < arr.length; i++){
+        arr[i].onclick = function(){ koOpenRead(this.getAttribute('data-rid')); };
+      }
+      return;
+    }
+    arr = target.querySelectorAll('[data-path-tier]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){
+        var t = this.getAttribute('data-path-tier');
+        if (pth.learn === 'units'){ state.path.tier = t; pathRender(); return; }
+        pathStartTier(pth, t);
+      };
+    }
+    arr = target.querySelectorAll('[data-en-stage-chip]');
+    for (i = 0; i < arr.length; i++){
+      if (arr[i].disabled) continue;
+      arr[i].onclick = function(){ pathStageChipTap(pth, this.getAttribute('data-en-stage-chip')); };
+    }
+    arr = target.querySelectorAll('[data-hw-level]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){ startEnHwRound(this.getAttribute('data-hw-level')); };
+    }
+    arr = target.querySelectorAll('[data-hw-word]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){ enPlayWord(this.getAttribute('data-hw-word'), { slow: enSlow }, 'HW'); };
+    }
+    if ($('en-start-hw')) $('en-start-hw').onclick = function(){ startEnHwRound(null); };
+    if ($('en-start-gpc')) $('en-start-gpc').onclick = function(){ startEnE0GpcRound(); };
+    if ($('en-start-first')) $('en-start-first').onclick = function(){ startEnE0FirstRound(); };
+    arr = target.querySelectorAll('[data-ma-unit]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){
+        var pt = state.path ? state.path.tier : null;
+        var diff = PATH_TIER_DIFF[pt] || PATH_TIER_DIFF[pathRecoTier()];
+        startMathUnit(this.getAttribute('data-ma-unit'), diff);
+      };
+    }
+  }
+
+  function koOpenLevels(){ pathOpen('ko', 'quiz'); }
+
   /* ---------- 허브 · 과목 전환 ---------- */
   function renderHubPanels(){
     if (MA && MA_META){ renderHub(); renderMaHome(); }
@@ -6425,6 +7195,8 @@ button.subject-card:active{
     var bandId = getBandId();
     var band = maBandById(bandId);
     var persisted = bandPersisted();
+    var recoTier = bandToTier(bandId);
+    var recoName = pathTierName(recoTier);
     var koCards = readCards();
     var koDue = dueItems(koCards).length;
     var maCards = readMaCards();
@@ -6473,6 +7245,7 @@ button.subject-card:active{
           '<span class="subject-info">' +
             '<span class="subject-top"><span class="subject-name">영어</span><span class="subject-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
             '<span class="subject-desc">E0~E6 + 하트워드 — 파닉스 완주!</span>' +
+            '<span class="subject-reco" data-testid="hub-reco-en" data-reco-tier="' + recoTier + '">' + esc(band.name) + ' 추천 · ' + recoName + ' (' + PATH_EN_GROUPS[recoTier].join('~') + ')</span>' +
             '<span class="en-row is-compact">' + enHtml + '</span>' +
             '<span class="stat-row" data-stat-row="en">' +
               '<span class="stat-item" data-stat="words"><b>' + (enAllH ? enAllH.words : enWordsN) + '</b><i>단어</i></span>' +
@@ -6501,6 +7274,7 @@ button.subject-card:active{
         '<span class="subject-info">' +
           '<span class="subject-top"><span class="subject-name">국어</span><span class="subject-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
           '<span class="subject-desc">맞춤법 1,000 · 받아쓰기 · 읽기</span>' +
+          '<span class="subject-reco" data-testid="hub-reco-ko" data-reco-tier="' + recoTier + '">' + esc(band.name) + ' 추천 · ' + recoName + ' 난이도</span>' +
           '<span class="mini-bar" aria-hidden="true"><i style="width:' + koPct + '%"></i></span>' +
           '<span class="stat-row" data-stat-row="ko">' +
             '<span class="stat-item" data-stat="mastered"><b>' + koMastered + '</b><i>마스터</i></span>' +
@@ -6514,6 +7288,7 @@ button.subject-card:active{
         '<span class="subject-info">' +
           '<span class="subject-top"><span class="subject-name">수학</span><span class="subject-go" aria-hidden="true">' + ICON_ARROW + '</span></span>' +
           '<span class="subject-desc">기초 사칙연산 · 26유닛</span>' +
+          '<span class="subject-reco" data-testid="hub-reco-ma" data-reco-tier="' + recoTier + '">' + esc(band.name) + ' 추천 · ' + recoName + ' ' + pathMaUnitsForTier(recoTier).length + '유닛</span>' +
           '<span class="mini-bar" aria-hidden="true"><i style="width:' + maPct + '%"></i></span>' +
           '<span class="stat-row" data-stat-row="ma">' +
             '<span class="stat-item" data-stat="mastered"><b>' + maMastered + '</b><i>마스터 스킬</i></span>' +
@@ -6610,67 +7385,55 @@ button.subject-card:active{
     if (!MA || !MA_META) return;
     var bandId = getBandId();
     var band = maBandById(bandId);
+    var rec = pathRecoTier();
     var cards = readMaCards();
     var due = maDueItems(cards);
     var st = getMaStats();
     var accPct = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
     var dailyN = band.roundSize;
+    var recUnits = pathMaUnitsForTier(rec);
     $('ma-head').innerHTML =
       '<div class="ma-head-card clay">' +
-        '<div class="ma-head-top"><div><h2 class="ma-head-title">수학 연산</h2><p class="ma-head-sub">' + esc(band.name) + ' 추천 · 한 판 ' + dailyN + '문제 · 26유닛</p></div><span class="chip ma-chip">' + esc(band.name) + '</span></div>' +
-        '<div class="ma-head-actions">' +
-          '<button type="button" class="btn-primary" id="ma-start-daily">오늘의 수학 시작 (' + dailyN + '문제)</button>' +
-          (due.length ? '<button type="button" class="btn-2" id="ma-start-review">수학 복습 (' + Math.min(MA_REVIEW_MAX, due.length) + '문제 · ' + due.length + '개 대기)</button>' : '') +
-        '</div>' +
+        '<div class="ma-head-top"><div><h2 class="ma-head-title">수학 연산</h2><p class="ma-head-sub">' + esc(band.name) + ' 추천: ' + pathTierName(rec) + ' · 한 판 ' + dailyN + '문제 · 26유닛</p></div><span class="chip ma-chip" data-testid="ma-head-band">' + esc(band.name) + '</span></div>' +
         '<p class="ma-head-meta">' + (st.answered ? ('지금까지 ' + st.rounds + '판 · ' + st.answered + '문제 · 정답률 ' + accPct + '%') : '첫 문제를 풀면 여기 기록이 쌓여요') + '</p>' +
+        '<div class="subject-head-row">' +
+          '<button type="button" class="subject-head-review' + (due.length ? ' is-due' : '') + '" id="ma-head-review">' + (due.length ? ('복습 ' + due.length + '개 대기 · 복습하러 가기 →') : '복습 대기 없음 · 복습 탭 보기') + '</button>' +
+        '</div>' +
       '</div>';
 
-    var byGroup = {};
-    for (var i = 0; i < MA.units.length; i++){
-      var u = MA.units[i];
-      if (!byGroup[u.group]) byGroup[u.group] = [];
-      byGroup[u.group].push(u);
+    var go = '<span class="ko-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>';
+    var mh = '';
+    mh += '<button type="button" class="ko-mode-card clay ma-learn-card" data-ma-learn="daily" id="ma-learn-daily">' +
+      '<span class="ko-mode-icon" aria-hidden="true">＋</span>' +
+      '<span class="ko-mode-body">' +
+        '<span class="ko-mode-top"><b>오늘의 수학</b><span class="ko-mode-n is-reco">추천 혼합</span></span>' +
+        '<span class="ko-mode-sub">' + esc(band.name) + ' 추천: ' + pathTierName(rec) + ' · ' + recUnits.length + '유닛에서 골고루</span>' +
+        '<span class="ko-mode-stat">한 판 ' + dailyN + '문제 · 난이도를 골라 시작해요</span>' +
+      '</span>' + go +
+    '</button>';
+    mh += '<button type="button" class="ko-mode-card clay ma-learn-card" data-ma-learn="units" id="ma-learn-units">' +
+      '<span class="ko-mode-icon" aria-hidden="true">▦</span>' +
+      '<span class="ko-mode-body">' +
+        '<span class="ko-mode-top"><b>단원 학습</b><span class="ko-mode-n">26유닛</span></span>' +
+        '<span class="ko-mode-sub">' + esc(band.name) + ' 추천 ' + pathTierName(rec) + ' ' + recUnits.length + '유닛부터</span>' +
+        '<span class="ko-mode-stat">난이도 칩으로 유닛을 골라 시작해요</span>' +
+      '</span>' + go +
+    '</button>';
+    if (due.length){
+      mh += '<button type="button" class="ko-mode-card clay ma-learn-card" data-ma-learn="review" id="ma-learn-review">' +
+        '<span class="ko-mode-icon" aria-hidden="true">↻</span>' +
+        '<span class="ko-mode-body">' +
+          '<span class="ko-mode-top"><b>수학 복습</b><span class="ko-mode-n is-reco">' + due.length + '개 대기</span></span>' +
+          '<span class="ko-mode-sub">전에 틀리거나 배운 스킬을 다시 만나요</span>' +
+          '<span class="ko-mode-stat">바로 시작 · 최대 ' + Math.min(MA_REVIEW_MAX, due.length) + '문제</span>' +
+        '</span>' + go +
+      '</button>';
     }
-    var html = '';
-    var order = ['age5', 'age6', 'age7', 'g1', 'g2', 'g3'];
-    for (var g = 0; g < order.length; g++){
-      var gid = order[g];
-      var list = byGroup[gid];
-      if (!list) continue;
-      var gBand = maBandById(gid);
-      html += '<h3 class="section-title">' + esc(gBand.name) + ' 유닛 <span class="section-sub">' + list.length + '개</span></h3>';
-      html += '<div class="ma-unit-grid">';
-      for (var j = 0; j < list.length; j++){
-        var u2 = list[j];
-        var mastered = 0, du = 0;
-        for (var k = 0; k < u2.skills.length; k++){
-          var cc = cards[MA.cardIdForSkill(u2.skills[k].key)];
-          if (cc){ if (cc.box === 5) mastered++; if (cc.due <= Date.now()) du++; }
-        }
-        var totalsk = u2.skills.length;
-        var pct = totalsk ? Math.round(mastered / totalsk * 100) : 0;
-        var best = getMaBest(u2.id);
-        var inBand = u2.bands.indexOf(bandId) !== -1;
-        html += '<button type="button" class="ma-unit clay' + (inBand ? ' is-band' : '') + '" data-ma-unit="' + u2.id + '">' +
-          '<span class="ma-unit-no" aria-hidden="true">' + u2.no + '</span>' +
-          '<span class="ma-unit-body">' +
-            '<span class="ma-unit-top"><span class="ma-unit-title">' + esc(u2.title) + '</span>' + (du > 0 ? '<span class="ma-due-dot">복습 ' + du + '</span>' : (inBand ? '<span class="ma-band-tag">내 단계</span>' : '')) + '</span>' +
-            '<span class="ma-unit-std">' + esc(u2.standard) + '</span>' +
-            '<span class="mini-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span>' +
-            '<span class="ma-unit-meta">스킬 마스터 ' + mastered + '/' + totalsk + (best ? ' · 최고 ' + best.score + '/' + best.total : ' · 아직 도전 전') + '</span>' +
-          '</span>' +
-        '</button>';
-      }
-      html += '</div>';
-    }
-    $('ma-units').innerHTML = html;
-
-    if ($('ma-start-daily')) $('ma-start-daily').onclick = function(){ startMathDaily(); };
-    if ($('ma-start-review')) $('ma-start-review').onclick = function(){ startMathReview(); };
-    var ubs = $('ma-units').querySelectorAll('[data-ma-unit]');
-    for (var b = 0; b < ubs.length; b++){
-      ubs[b].onclick = function(){ startMathUnit(this.getAttribute('data-ma-unit')); };
-    }
+    $('ma-modes').innerHTML = mh;
+    if ($('ma-head-review')) $('ma-head-review').onclick = function(){ showTab('review'); };
+    if ($('ma-learn-daily')) $('ma-learn-daily').onclick = function(){ pathOpen('ma', 'daily'); };
+    if ($('ma-learn-units')) $('ma-learn-units').onclick = function(){ pathOpen('ma', 'units'); };
+    if ($('ma-learn-review')) $('ma-learn-review').onclick = function(){ startMathReview(); };
   }
 
   /* ---------- 수학 문제 풀이 ---------- */
@@ -6682,13 +7445,19 @@ button.subject-card:active{
     return MA.genSkill(it.key, dif, randSeed());
   }
 
+  function maQFromDueDiff(it, diff){
+    if (it.type === 'fact') return MA.genFact(it.key, randSeed());
+    return MA.genSkill(it.key, diff, randSeed());
+  }
+
   function launchMathRound(cfg, questions){
     if (!questions || !questions.length) return;
     var qs = [];
     for (var i = 0; i < questions.length; i++) qs.push({ q: questions[i] });
-    state.maRound = { mode: cfg.mode, unit: cfg.unit || null, qs: qs, i: 0, score: 0, mistakes: [], results: [], locked: false, done: false };
+    state.maRound = { mode: cfg.mode, unit: cfg.unit || null, tier: cfg.tier || null, diff: cfg.diff || null, qs: qs, i: 0, score: 0, mistakes: [], results: [], locked: false, done: false };
     state.subject = 'ma';
     state.screen = 'home';
+    state.path = null;
     state.maScreen = 'play';
     hideToast();
     showTab('today');
@@ -6697,30 +7466,41 @@ button.subject-card:active{
     scrollTop();
   }
 
-  function startMathUnit(unitId){
+  // unitId · diff(1 쉬움 / 2 보통 / 3 어려움). diff 를 주면 그대로, 없으면 적응형 난이도.
+  function startMathUnit(unitId, diff){
     if (!MA || !MA.unitById(unitId)) return;
     var u = MA.unitById(unitId);
     var band = maBandById(getBandId());
     var n = band.roundSize;
-    var diff = maDifficultyFor(unitId);
+    var d = (diff === 1 || diff === 2 || diff === 3) ? diff : maDifficultyFor(unitId);
+    var tier = state.path ? state.path.tier : null;
     var qs = [];
     for (var i = 0; i < n; i++){
       var sk = u.skills[i % u.skills.length];
-      qs.push(MA.genSkill(sk.key, diff, randSeed()));
+      qs.push(MA.genSkill(sk.key, d, randSeed()));
     }
-    launchMathRound({ mode: 'ma-unit', unit: unitId }, qs);
+    launchMathRound({ mode: 'ma-unit', unit: unitId, tier: tier, diff: d }, qs);
   }
 
-  function startMathDaily(){
+  // tier: easy | mid | hard (없으면 현재 나이 추천). 고른 난이도 그룹 유닛 위주로 한 판.
+  function startMathDaily(tier){
     if (!MA) return;
     var band = maBandById(getBandId());
     var n = band.roundSize;
-    var due = maDueItems();
+    var t = (tier === 'easy' || tier === 'mid' || tier === 'hard') ? tier : pathRecoTier();
+    var diff = PATH_TIER_DIFF[t] || 2;
+    var units = pathMaUnitsForTier(t);
+    if (!units.length) units = MA.units;
+    var inTier = {};
+    for (var ui = 0; ui < units.length; ui++) inTier[units[ui].id] = true;
+    var due = [];
+    var allDue = maDueItems();
+    for (var di = 0; di < allDue.length; di++){
+      if (inTier[allDue[di].unit]) due.push(allDue[di]);
+    }
     var qs = [];
     var dueTake = Math.min(due.length, Math.ceil(n / 2));
-    for (var i = 0; i < dueTake; i++) qs.push(maQFromDue(due[i]));
-    var units = MA.unitsForBand(band.id);
-    if (!units.length) units = MA.units;
+    for (var i = 0; i < dueTake; i++) qs.push(maQFromDueDiff(due[i], diff));
     var pool = [];
     for (var u = 0; u < units.length; u++){
       for (var s = 0; s < units[u].skills.length; s++) pool.push({ unit: units[u].id, key: units[u].skills[s].key });
@@ -6730,10 +7510,10 @@ button.subject-card:active{
     while (qs.length < n && pool.length){
       var p = pool[pi % pool.length];
       pi++;
-      qs.push(MA.genSkill(p.key, maDifficultyFor(p.unit), randSeed()));
+      qs.push(MA.genSkill(p.key, diff, randSeed()));
       if (pi > 200) break;
     }
-    launchMathRound({ mode: 'ma-mix' }, qs);
+    launchMathRound({ mode: 'ma-mix', tier: t, diff: diff }, qs);
   }
 
   function startMathReview(){
@@ -6909,7 +7689,7 @@ button.subject-card:active{
     maSaveRoundStats(r);
     addHistory({ mode: r.mode, sub: 'ma', unit: r.unit, score: score, total: total });
     touchStreak();
-    var res = { mode: r.mode, unit: r.unit, score: score, total: total, mistakes: r.mistakes.slice(), isNewBest: maNewBest };
+    var res = { mode: r.mode, unit: r.unit, tier: r.tier || null, diff: r.diff || null, score: score, total: total, mistakes: r.mistakes.slice(), isNewBest: maNewBest };
     state.maResult = res;
     state.maRound = null;
     updateReviewBadge();
@@ -6986,17 +7766,20 @@ button.subject-card:active{
     }
     $('mares-retry').onclick = function(){
       state.maScreen = null;
-      if (res.mode === 'ma-unit' && res.unit) startMathUnit(res.unit);
-      else if (res.mode === 'ma-review'){ if (maDueItems().length) startMathReview(); else startMathDaily(); }
-      else startMathDaily();
+      if (res.mode === 'ma-unit' && res.unit) startMathUnit(res.unit, res.diff);
+      else if (res.mode === 'ma-review'){ if (maDueItems().length) startMathReview(); else startMathDaily(res.tier); }
+      else startMathDaily(res.tier);
     };
-    $('mares-home').onclick = function(){ state.maScreen = null; state.subject = 'ma'; renderToday(); syncScreens(); scrollTop(); };
-    $('mares-hub').onclick = function(){ state.maScreen = null; state.subject = null; renderToday(); syncScreens(); scrollTop(); };
+    $('mares-home').onclick = function(){ state.maScreen = null; state.maResult = null; state.path = null; state.subject = 'ma'; state.screen = 'home'; renderToday(); syncScreens(); scrollTop(); };
+    $('mares-hub').onclick = function(){ state.maScreen = null; state.maResult = null; state.path = null; state.subject = null; state.screen = 'home'; renderToday(); syncScreens(); scrollTop(); };
   }
 
   function quitMaRound(){
     state.maRound = null;
     state.maScreen = null;
+    state.path = null;
+    state.subject = 'ma';
+    state.screen = 'home';
     hideNext();
     renderToday();
     updateReviewBadge();
@@ -7655,8 +8438,9 @@ button.subject-card:active{
   function enBestKey(res){
     var mode = res.mode || 'word';
     var stage = res.stage || 'E1';
-    if (mode === 'hw') return 'hw:' + (res.hwLevel || 'all');
+    if (mode === 'hw') return 'hw:' + (res.group ? ('group-' + res.group) : (res.hwLevel || 'all'));
     if (mode === 'review') return 'review';
+    if (res.group) return 'group-' + res.group + ':' + mode;
     return stage + ':' + mode;
   }
   function getEnBest(key){
@@ -7809,83 +8593,20 @@ button.subject-card:active{
     saveEnStats(s);
   }
 
-  /* ---------- 영어 홈 (단계 고르기 E0~E3 + 활동) ---------- */
+  /* ---------- 영어 홈 (학습 4개: 소리·글자 · 단어 듣기 · 짧은 문장 · 하트워드 220) ---------- */
   function enSetSpike(msg){
     enSpikeMsg = msg || '';
     var el = $('en-spike-msg');
     if (el) el.textContent = enSpikeMsg;
   }
 
+  // 오디오 점검 도구·진단이 보는 현재 단계 (저장하지 않음)
   function enSelectStage(id){
     if (!enStageData(id)) return;
     state.enStage = id;
     enStopAll();
     enEnsureSprite(id);
-    renderEnHome();
   }
-
-  function enHwSectionHtml(enCards){
-    if (!EN_HW) return '';
-    var mastered = 0, due = 0;
-    var total = EN_HW.order ? EN_HW.order.length : 0;
-    var perLevel = {};
-    for (var lv = 0; lv < EN_HW.levels.length; lv++) perLevel[EN_HW.levels[lv].id] = { m: 0, t: 0 };
-    for (var id in enCards){
-      if (!Object.prototype.hasOwnProperty.call(enCards, id)) continue;
-      if (id.indexOf('en:hw:') !== 0) continue;
-      var ci = enParseCardId(id);
-      if (!ci || ci.type !== 'hw') continue;
-      var inf = enHwInfo(ci.key);
-      if (!inf) continue;
-      if (enCards[id].box === 5) mastered++;
-      if (enCards[id].due <= Date.now()) due++;
-    }
-    for (var w in EN_HW.words){
-      if (!Object.prototype.hasOwnProperty.call(EN_HW.words, w)) continue;
-      var wi = EN_HW.words[w];
-      if (!perLevel[wi.level]) perLevel[wi.level] = { m: 0, t: 0 };
-      perLevel[wi.level].t++;
-      var c = enCards['en:hw:' + w];
-      if (c && c.box === 5) perLevel[wi.level].m++;
-    }
-    var h = '<h3 class="section-title">하트워드 <span class="section-sub">Dolch 220 사이트워드 · 자주 나오는 낱말을 통째로 익혀요</span></h3>' +
-      '<div class="en-hw-wrap clay" id="en-hw-card">' +
-        '<div class="en-hw-head"><b>하트워드 220</b><span class="en-hw-badge">♥ = 까다로운 글자</span></div>' +
-        '<p class="en-hw-meta">마스터 ' + mastered + ' / ' + total + ' · 오늘 복습 ' + due + '개 · 오디오 ' + total + '단어</p>' +
-        '<div class="en-mode-grid">' +
-          '<button type="button" class="en-mode clay" id="en-start-hw">' +
-            '<span class="en-mode-glyph g-hw" aria-hidden="true">♥</span>' +
-            '<span class="en-mode-body"><b>하트워드 듣고 고르기</b><span>' + total + '단어 전체 섞기 · ' + (EN_HW.roundSize || 10) + '문제</span></span>' +
-            '<span class="en-mode-go" aria-hidden="true">→</span>' +
-          '</button>' +
-        '</div>' +
-        '<div class="en-hw-levels">';
-    for (var li = 0; li < EN_HW.levels.length; li++){
-      var L = EN_HW.levels[li];
-      var pl = perLevel[L.id] || { m: 0, t: 0 };
-      h += '<button type="button" class="en-hw-level clay" data-hw-level="' + L.id + '">' +
-        '<b>' + esc(L.name) + '</b><span>' + esc(L.ko) + ' · ' + pl.t + '단어 · 마스터 ' + pl.m + '/' + pl.t + '</span>' +
-        '<span class="en-hw-level-go" aria-hidden="true">→</span></button>';
-    }
-    h += '</div>' +
-      '<details class="en-hw-list-wrap" id="en-hw-list-wrap">' +
-        '<summary>220단어 전체 목록 보기 <span>(낱말을 누르면 소리가 나요)</span></summary>';
-    for (var lj = 0; lj < EN_HW.levels.length; lj++){
-      var L2 = EN_HW.levels[lj];
-      h += '<h4 class="en-hw-list-head">' + esc(L2.name) + ' <span>' + esc(L2.ko) + ' · ' + L2.count + '단어</span></h4><div class="en-hw-list">';
-      for (var oi = 0; oi < EN_HW.order.length; oi++){
-        var w2 = EN_HW.order[oi];
-        var wf = EN_HW.words[w2];
-        if (wf.level !== L2.id) continue;
-        h += '<button type="button" class="en-hw-item" data-hw-word="' + esc(w2) + '" aria-label="' + esc(w2) + ' 소리 듣기">' +
-          enHeartHtml(w2, wf.heart, false) + '<span class="en-hw-tip">' + esc(wf.tip) + '</span></button>';
-      }
-      h += '</div>';
-    }
-    h += '</details></div>';
-    return h;
-  }
-
 
   function renderEnHome(){
     if (!EN || !$('en-head')) return;
@@ -7900,6 +8621,10 @@ button.subject-card:active{
     var dueN = enDueItems(enCards).length;
     var pct = counts.total ? Math.round(mastered / counts.total * 100) : 0;
     var slowLabel = enSlow ? ('느리게 (' + (cur ? cur.slowRate : 0.75) + 'x)') : '보통 (1.0x)';
+    var band = maBandById(getBandId());
+    var rec = pathRecoTier();
+    var recName = pathTierName(rec);
+    var recStages = PATH_EN_GROUPS[rec].join('~');
 
     $('en-head').innerHTML =
       '<div class="en-head-card clay">' +
@@ -7915,79 +8640,39 @@ button.subject-card:active{
           '<span class="stat-item" data-stat="letters"><b>' + counts.letters + '</b><i>알파벳</i></span>' +
         '</div>' +
         '<p class="en-head-meta">' + (st.answered ? ('지금까지 ' + st.rounds + '판 · ' + st.answered + '문제 · 정답률 ' + acc + '% · 영어 마스터 ' + mastered + '/' + counts.total + ' (' + pct + '%)') : ('영어 카드 ' + counts.total + '장 · 아직 시작 전이에요')) + (dueN ? (' · 복습 ' + dueN + '개 대기') : '') + '</p>' +
+        '<div class="subject-head-row">' +
+          '<span class="chip en-chip-b0" data-testid="en-head-band">' + esc(band.name) + ' 추천: ' + recName + ' (' + recStages + ')</span>' +
+          '<button type="button" class="subject-head-review' + (dueN ? ' is-due' : '') + '" id="en-head-review">' + (dueN ? ('복습 ' + dueN + '개 대기 · 복습하러 가기 →') : '복습 대기 없음 · 복습 탭 보기') + '</button>' +
+        '</div>' +
       '</div>';
 
-    if ($('en-stages')){
-      var sh = '<h3 class="section-title">단계 고르기 <span class="section-sub">E0~E6 7단계 열림 · 누르면 활동이 바뀌어요</span></h3><div class="en-stage-grid">';
-      for (var si = 0; si < EN_STAGE_CARDS.length; si++){
-        var sc = EN_STAGE_CARDS[si];
-        if (!EN_STAGES[sc.id]) continue;
-        var cc = counts.stages[sc.id];
-        var isSel = (sc.id === curStage);
-        var scTotal = cc.total, scMastered = 0;
-        for (var ck in enCards){
-          if (!Object.prototype.hasOwnProperty.call(enCards, ck)) continue;
-          if (enCards[ck].box !== 5) continue;
-          var ci = enParseCardId(ck);
-          if (ci && ci.stage === sc.id) scMastered++;
-        }
-        sh += '<button type="button" class="en-stage-card clay' + (isSel ? ' is-sel' : '') + '" data-en-stage="' + sc.id + '" aria-pressed="' + (isSel ? 'true' : 'false') + '">' +
-          '<span class="en-stage-id">' + sc.id + '</span>' +
-          '<span class="en-stage-body"><b>' + esc(sc.name) + '</b><span>' + esc(sc.sub) + '</span>' +
-          '<span class="en-stage-prog">' + (scTotal ? ('마스터 ' + scMastered + '/' + scTotal) : '') + '</span></span>' +
-          '<span class="en-stage-tag">' + (isSel ? '선택됨' : '고르기') + '</span>' +
-        '</button>';
-      }
-      sh += '</div>';
-      $('en-stages').innerHTML = sh;
-      var stBtns = $('en-stages').querySelectorAll('[data-en-stage]');
-      for (var sb = 0; sb < stBtns.length; sb++){
-        stBtns[sb].onclick = function(){ enSelectStage(this.getAttribute('data-en-stage')); };
-      }
-    }
-
-    if ($('en-modes')){
-      if (curStage === 'E0'){
-        $('en-modes').innerHTML =
-          '<h3 class="section-title">E0 활동 고르기 <span class="section-sub">한 판 10문제 이하 · 3~5분</span></h3>' +
-          '<div class="en-mode-grid">' +
-            '<button type="button" class="en-mode clay" id="en-start-gpc">' +
-              '<span class="en-mode-glyph g-gpc" aria-hidden="true">Aa</span>' +
-              '<span class="en-mode-body"><b>알파벳 소리 짝짓기</b><span>26글자 · 첫소리를 듣고 글자 고르기</span></span>' +
-              '<span class="en-mode-go" aria-hidden="true">→</span>' +
-            '</button>' +
-            '<button type="button" class="en-mode clay" id="en-start-first">' +
-              '<span class="en-mode-glyph g-word" aria-hidden="true">A?</span>' +
-              '<span class="en-mode-body"><b>첫소리 찾기</b><span>26글자 · 글자 소리에 맞는 낱말 고르기</span></span>' +
-              '<span class="en-mode-go" aria-hidden="true">→</span>' +
-            '</button>' +
-          '</div>';
-      } else {
-        var cs = counts.stages[curStage];
-        var nPh = cur.phonemes ? cur.phonemes.length : 0;
-        $('en-modes').innerHTML =
-          '<h3 class="section-title">' + curStage + ' 활동 고르기 <span class="section-sub">한 판 ' + (cur.roundSize || 10) + '문제 이하 · 3~5분</span></h3>' +
-          '<div class="en-mode-grid">' +
-            '<button type="button" class="en-mode clay" id="en-start-gpc">' +
-              '<span class="en-mode-glyph g-gpc" aria-hidden="true">/a/</span>' +
-              '<span class="en-mode-body"><b>소리·글자</b><span>음소 ' + nPh + ' · 소리를 듣고 글자 고르기</span></span>' +
-              '<span class="en-mode-go" aria-hidden="true">→</span>' +
-            '</button>' +
-            '<button type="button" class="en-mode clay" id="en-start">' +
-              '<span class="en-mode-glyph g-word" aria-hidden="true">' + esc((cur.words ? Object.keys(cur.words)[0] : 'cat')) + '</span>' +
-              '<span class="en-mode-body"><b>단어 듣기</b><span>' + cs.words + '단어 · 최소대립쌍 ' + cs.pairs + '쌍 (' + (cur.roundSize || 10) + '문제)</span></span>' +
-              '<span class="en-mode-go" aria-hidden="true">→</span>' +
-            '</button>' +
-            '<button type="button" class="en-mode clay" id="en-start-sent">' +
-              '<span class="en-mode-glyph g-sent" aria-hidden="true">Aa</span>' +
-              '<span class="en-mode-body"><b>짧은 문장</b><span>' + cs.sentences + '문장 읽기·듣기 · 빈칸 낱말 고르기</span></span>' +
-              '<span class="en-mode-go" aria-hidden="true">→</span>' +
-            '</button>' +
-          '</div>';
-      }
-    }
-
-    if ($('en-hw')) $('en-hw').innerHTML = enHwSectionHtml(enCards);
+    $('en-modes').innerHTML =
+      '<div class="en-mode-grid" role="group" aria-label="영어 학습">' +
+        '<button type="button" class="en-mode clay" data-en-learn="gpc" id="en-learn-gpc">' +
+          '<span class="en-mode-glyph g-gpc" aria-hidden="true">Aa</span>' +
+          '<span class="en-mode-body"><b>소리·글자</b><span>파닉스 · E0~E6 7단계 · 소리 ' + counts.phonemes + '개 · 알파벳 ' + counts.letters + '글자</span>' +
+          '<span class="en-learn-reco">' + esc(band.name) + ' 추천: ' + recName + ' · ' + recStages + '</span></span>' +
+          '<span class="en-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
+        '</button>' +
+        '<button type="button" class="en-mode clay" data-en-learn="word" id="en-learn-word">' +
+          '<span class="en-mode-glyph g-word" aria-hidden="true">cat</span>' +
+          '<span class="en-mode-body"><b>단어 듣기</b><span>최소대립쌍 ' + counts.pairs + '쌍 · E1~E6 · 단어 ' + counts.words + '개</span>' +
+          '<span class="en-learn-reco">' + esc(band.name) + ' 추천: ' + recName + ' · ' + (rec === 'easy' ? 'E1~E2' : recStages) + '</span></span>' +
+          '<span class="en-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
+        '</button>' +
+        '<button type="button" class="en-mode clay" data-en-learn="sent" id="en-learn-sent">' +
+          '<span class="en-mode-glyph g-sent" aria-hidden="true">Aa</span>' +
+          '<span class="en-mode-body"><b>짧은 문장</b><span>E1~E6 · 문장 ' + counts.sentences + '개</span>' +
+          '<span class="en-learn-reco">' + esc(band.name) + ' 추천: ' + recName + ' · ' + (rec === 'easy' ? 'E1~E2' : recStages) + '</span></span>' +
+          '<span class="en-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
+        '</button>' +
+        '<button type="button" class="en-mode clay" data-en-learn="hw" id="en-learn-hw">' +
+          '<span class="en-mode-glyph g-hw" aria-hidden="true">♥</span>' +
+          '<span class="en-mode-body"><b>하트워드 220</b><span>Dolch 220 사이트워드 · 5단계 · 오디오 ' + counts.hw + '단어</span>' +
+          '<span class="en-learn-reco">' + esc(band.name) + ' 추천: ' + recName + ' (' + PATH_HW_GROUPS[rec].join('+') + ')</span></span>' +
+          '<span class="en-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
+        '</button>' +
+      '</div>';
 
     if ($('en-roadmap')){
       $('en-roadmap').innerHTML =
@@ -8019,19 +8704,11 @@ button.subject-card:active{
         '<div class="en-diag-out" id="en-diag-out">' + esc(enDiagMsg || '진단 버튼을 누르면 Audio · MP3 · Web Speech 상태를 보여 줘요.') + '</div>' +
       '</div>';
 
-    if ($('en-start')) $('en-start').onclick = function(){ startEnWordRound(curStage); };
-    if ($('en-start-gpc')) $('en-start-gpc').onclick = function(){ if (curStage === 'E0') startEnE0GpcRound(); else startEnGpcRound(curStage); };
-    if ($('en-start-first')) $('en-start-first').onclick = startEnE0FirstRound;
-    if ($('en-start-sent')) $('en-start-sent').onclick = function(){ startEnSentRound(curStage); };
-    if ($('en-start-hw')) $('en-start-hw').onclick = function(){ startEnHwRound(null); };
-    var hwLv = $('en-hw') ? $('en-hw').querySelectorAll('[data-hw-level]') : [];
-    for (var hl = 0; hl < hwLv.length; hl++){
-      hwLv[hl].onclick = function(){ startEnHwRound(this.getAttribute('data-hw-level')); };
+    var learnBtns = $('en-modes').querySelectorAll('[data-en-learn]');
+    for (var lb = 0; lb < learnBtns.length; lb++){
+      learnBtns[lb].onclick = function(){ pathOpen('en', this.getAttribute('data-en-learn')); };
     }
-    var hwItems = $('en-hw') ? $('en-hw').querySelectorAll('[data-hw-word]') : [];
-    for (var hi = 0; hi < hwItems.length; hi++){
-      hwItems[hi].onclick = function(){ enPlayWord(this.getAttribute('data-hw-word'), { slow: enSlow }, 'HW'); };
-    }
+    if ($('en-head-review')) $('en-head-review').onclick = function(){ showTab('review'); };
     if ($('en-spike-toggle')) $('en-spike-toggle').onclick = function(){
       enSpikeOpen = !enSpikeOpen;
       renderEnHome();
@@ -8067,9 +8744,10 @@ button.subject-card:active{
     if (!qs || !qs.length) return;
     enStopAll();
     cfg = cfg || {};
-    state.enRound = { mode: cfg.mode || 'word', chip: cfg.chip || 'E1', stage: cfg.stage || 'E1', hwLevel: cfg.hwLevel || null, qs: qs, i: 0, score: 0, mistakes: [], results: [], locked: false, done: false };
+    state.enRound = { mode: cfg.mode || 'word', chip: cfg.chip || 'E1', stage: cfg.stage || 'E1', hwLevel: cfg.hwLevel || null, group: cfg.group || null, qs: qs, i: 0, score: 0, mistakes: [], results: [], locked: false, done: false };
     state.subject = 'en';
     state.screen = 'home';
+    state.path = null;
     state.maScreen = null;
     state.enScreen = 'play';
     hideToast();
@@ -8080,13 +8758,12 @@ button.subject-card:active{
   }
 
   // 단어 듣기 — 최소대립쌍(대조쌍 포함)에서 10쌍을 뽑아 양방향 철자 고르기
-  function startEnWordRound(stageId){
-    stageId = stageId || enCurStageId();
+  function enWordQs(stageId, limit){
     var st = enStageData(stageId);
-    if (!st || !st.pairs || !st.pairs.length) return;
+    if (!st || !st.pairs || !st.pairs.length) return [];
     var pairs = st.pairs.slice();
     shuffle(pairs);
-    var n = Math.min(st.roundSize || 10, pairs.length);
+    var n = Math.min(limit || st.roundSize || 10, pairs.length);
     var qs = [];
     for (var i = 0; i < n; i++){
       var p = pairs[i];
@@ -8095,20 +8772,46 @@ button.subject-card:active{
       var choices = Math.random() < 0.5 ? [p.a, p.b] : [p.b, p.a];
       qs.push({ type: 'word', stage: stageId, pairId: p.id, target: target, other: other, answer: target, choices: choices, skill: p.skill, skillLabel: p.skillLabel, diff: p.diff, focus: p.focus, focusLen: p.focusLen, kind: p.kind, rule: p.rule });
     }
+    return qs;
+  }
+  function startEnWordRound(stageId){
+    stageId = stageId || enCurStageId();
+    var qs = enWordQs(stageId);
+    if (!qs.length) return;
     launchEnRound(qs, { mode: 'word', stage: stageId, chip: stageId + ' 단어', prompt: '소리를 듣고, 맞는 철자를 골라 봐!' });
   }
   function startEnRound(){ return startEnWordRound('E1'); }   // Phase B-0 이름 호환
 
   // 소리·글자 — 음소(첫소리 cue 단어)를 듣고 맞는 글자 고르기 (4지선다)
-  function startEnGpcRound(stageId){
+  function enGpcQs(stageId, limit){
     stageId = stageId || enCurStageId();
+    if (stageId === 'E0'){
+      var st0 = EN_E0;
+      if (!st0 || !st0.letters) return [];
+      var ls0 = st0.letters.slice();
+      shuffle(ls0);
+      var all0 = [];
+      for (var i0 = 0; i0 < st0.letters.length; i0++) all0.push(st0.letters[i0].letter);
+      var n0 = Math.min(limit || st0.gpcRoundSize || 10, ls0.length);
+      var qs0 = [];
+      for (var j0 = 0; j0 < n0; j0++){
+        var L0 = ls0[j0];
+        var others0 = [];
+        for (var k0 = 0; k0 < all0.length; k0++) if (all0[k0] !== L0.letter) others0.push(all0[k0]);
+        shuffle(others0);
+        var choices0 = [L0.letter, others0[0], others0[1], others0[2]];
+        shuffle(choices0);
+        qs0.push({ type: 'gpc', stage: 'E0', letter: L0.letter, answer: L0.letter, ipa: L0.ipa, hint: L0.hint, desc: L0.desc, cue: L0.cue, cueKo: L0.cueKo, cuePos: L0.cuePos, choices: choices0, skill: L0.skill, skillLabel: L0.label });
+      }
+      return qs0;
+    }
     var st = enStageData(stageId);
-    if (!st || !st.phonemes || !st.phonemes.length) return;
+    if (!st || !st.phonemes || !st.phonemes.length) return [];
     var phs = st.phonemes.slice();
     shuffle(phs);
     var letters = [];
     for (var i = 0; i < st.phonemes.length; i++) letters.push(st.phonemes[i].letter);
-    var n = Math.min(st.gpcRoundSize || phs.length, phs.length);
+    var n = Math.min(limit || st.gpcRoundSize || phs.length, phs.length);
     var qs = [];
     for (var j = 0; j < n; j++){
       var ph = phs[j];
@@ -8119,6 +8822,13 @@ button.subject-card:active{
       shuffle(choices);
       qs.push({ type: 'gpc', stage: stageId, letter: ph.letter, answer: ph.letter, ipa: ph.ipa, hint: ph.hint, desc: ph.desc, cue: ph.cue, cueKo: ph.cueKo, cuePos: ph.cuePos || 'start', cueStart: ph.cueStart, cueLen: ph.cueLen, pkey: ph.pkey, choices: choices, skill: ph.skill, skillLabel: ph.label });
     }
+    return qs;
+  }
+  function startEnGpcRound(stageId){
+    stageId = stageId || enCurStageId();
+    if (stageId === 'E0'){ startEnE0GpcRound(); return; }
+    var qs = enGpcQs(stageId);
+    if (!qs.length) return;
     launchEnRound(qs, { mode: 'gpc', stage: stageId, chip: stageId + ' 소리·글자', prompt: '첫소리를 듣고, 맞는 글자를 골라 봐!' });
   }
 
@@ -8126,21 +8836,8 @@ button.subject-card:active{
   function startEnE0GpcRound(){
     var st = EN_E0;
     if (!st || !st.letters) return;
-    var ls = st.letters.slice();
-    shuffle(ls);
-    var all = [];
-    for (var i = 0; i < st.letters.length; i++) all.push(st.letters[i].letter);
-    var n = Math.min(st.gpcRoundSize || 10, ls.length);
-    var qs = [];
-    for (var j = 0; j < n; j++){
-      var L = ls[j];
-      var others = [];
-      for (var k = 0; k < all.length; k++) if (all[k] !== L.letter) others.push(all[k]);
-      shuffle(others);
-      var choices = [L.letter, others[0], others[1], others[2]];
-      shuffle(choices);
-      qs.push({ type: 'gpc', stage: 'E0', letter: L.letter, answer: L.letter, ipa: L.ipa, hint: L.hint, desc: L.desc, cue: L.cue, cueKo: L.cueKo, cuePos: L.cuePos, choices: choices, skill: L.skill, skillLabel: L.label });
-    }
+    var qs = enGpcQs('E0');
+    if (!qs.length) return;
     launchEnRound(qs, { mode: 'gpc', stage: 'E0', chip: 'E0 소리·글자', prompt: '첫소리를 듣고, 맞는 글자를 골라 봐!' });
   }
 
@@ -8165,19 +8862,25 @@ button.subject-card:active{
   }
 
   // 짧은 문장 — 문장을 듣고 빈칸에 들어갈 낱말 고르기
-  function startEnSentRound(stageId){
+  function enSentQs(stageId, limit){
     stageId = stageId || enCurStageId();
     var st = enStageData(stageId);
-    if (!st || !st.sentences) return;
+    if (!st || !st.sentences || !st.sentences.length) return [];
     var ss = st.sentences.slice();
     shuffle(ss);
-    var n = Math.min(st.sentRoundSize || ss.length, ss.length);
+    var n = Math.min(limit || st.sentRoundSize || ss.length, ss.length);
     var qs = [];
     for (var i = 0; i < n; i++){
       var s = ss[i];
       var choices = Math.random() < 0.5 ? [s.choices[0], s.choices[1]] : [s.choices[1], s.choices[0]];
       qs.push({ type: 'sent', stage: stageId, sid: s.id, sentence: s.text, display: s.display, answer: s.answer, choices: choices, ko: s.ko, skill: s.skill, skillLabel: (st.skillLabels && st.skillLabels[s.skill]) || '짧은 문장' });
     }
+    return qs;
+  }
+  function startEnSentRound(stageId){
+    stageId = stageId || enCurStageId();
+    var qs = enSentQs(stageId);
+    if (!qs.length) return;
     launchEnRound(qs, { mode: 'sent', stage: stageId, chip: stageId + ' 문장', prompt: '문장을 듣고, 빈칸에 들어갈 낱말을 골라 봐!' });
   }
 
@@ -8219,6 +8922,58 @@ button.subject-card:active{
     for (var j = 0; j < n; j++) qs.push(enMakeHwQuestion(pool[j], EN_HW.words[pool[j]]));
     var chip = levelId ? (EN_HW.words[pool[0]].levelName + ' 하트워드') : '하트워드 220';
     launchEnRound(qs, { mode: 'hw', stage: 'HW', hwLevel: levelId || null, chip: chip, prompt: '소리를 듣고, 맞는 낱말을 골라 봐!' });
+  }
+
+  // Level 3 묶음(나이 추천) — 여러 단계에서 골고루 뽑아 한 판(10문제)
+  function startEnPathRound(learn, tier){
+    var sts = PATH_EN_GROUPS[tier];
+    if (!sts || !sts.length) return;
+    var pool = [];
+    var i, j;
+    if (learn === 'gpc'){
+      for (i = 0; i < sts.length; i++){
+        var gq = enGpcQs(sts[i]);
+        for (j = 0; j < gq.length; j++) pool.push(gq[j]);
+      }
+    } else if (learn === 'word'){
+      for (i = 0; i < sts.length; i++){
+        var wq = enWordQs(sts[i]);
+        for (j = 0; j < wq.length; j++) pool.push(wq[j]);
+      }
+    } else if (learn === 'sent'){
+      for (i = 0; i < sts.length; i++){
+        var sq = enSentQs(sts[i]);
+        for (j = 0; j < sq.length; j++) pool.push(sq[j]);
+      }
+    } else return;
+    if (!pool.length) return;
+    shuffle(pool);
+    var n = Math.min((EN && EN.roundSize) || 10, pool.length);
+    var qs = pool.slice(0, n);
+    var label = learn === 'gpc' ? '소리·글자' : (learn === 'word' ? '단어' : '문장');
+    var prompt = learn === 'gpc' ? '소리를 듣고, 맞는 글자를 골라 봐!' : (learn === 'sent' ? '문장을 듣고, 빈칸에 들어갈 낱말을 골라 봐!' : '소리를 듣고, 맞는 철자를 골라 봐!');
+    state.enStage = sts[0];
+    enEnsureSprite(sts[0]);
+    launchEnRound(qs, { mode: learn, stage: 'MIX', group: tier, chip: pathTierName(tier) + ' ' + label, prompt: prompt });
+  }
+
+  // 하트워드 묶음 — easy: Pre-Primer+Primer · mid: Grade 1 · hard: Grade 2+3
+  function startEnHwGroup(tier){
+    if (!EN_HW || !EN_HW.order) return;
+    var lv = PATH_HW_GROUPS[tier];
+    if (!lv || !lv.length) return;
+    var pool = [];
+    for (var i = 0; i < EN_HW.order.length; i++){
+      var w = EN_HW.order[i];
+      var inf = EN_HW.words[w];
+      if (inf && lv.indexOf(inf.level) !== -1) pool.push(w);
+    }
+    if (!pool.length) return;
+    shuffle(pool);
+    var n = Math.min(EN_HW.roundSize || 10, pool.length);
+    var qs = [];
+    for (var j = 0; j < n; j++) qs.push(enMakeHwQuestion(pool[j], EN_HW.words[pool[j]]));
+    launchEnRound(qs, { mode: 'hw', stage: 'HW', hwLevel: null, group: tier, chip: pathTierName(tier) + ' 하트워드', prompt: '소리를 듣고, 맞는 낱말을 골라 봐!' });
   }
 
   function startEnMistakes(res){
@@ -8306,6 +9061,9 @@ button.subject-card:active{
     enStopAll();
     state.enRound = null;
     state.enScreen = null;
+    state.path = null;
+    state.subject = 'en';
+    state.screen = 'home';
     hideNext();
     renderToday();
     updateReviewBadge();
@@ -8668,11 +9426,11 @@ button.subject-card:active{
     enSaveRoundStats(r);
     addHistory({ mode: 'en-' + r.mode, sub: 'en', stage: r.stage || 'E1', score: score, total: total });
     touchStreak();
-    var bKey = enBestKey({ mode: r.mode, stage: r.stage || 'E1', hwLevel: r.hwLevel });
+    var bKey = enBestKey({ mode: r.mode, stage: r.stage || 'E1', hwLevel: r.hwLevel, group: r.group || null });
     var prevBest = getEnBest(bKey);
     var isNewBest = enBestBetter(score, total, prevBest);
     if (isNewBest) saveEnBest(bKey, score, total);
-    var res = { mode: r.mode, chip: r.chip, stage: r.stage || 'E1', hwLevel: r.hwLevel || null,
+    var res = { mode: r.mode, chip: r.chip, stage: r.stage || 'E1', hwLevel: r.hwLevel || null, group: r.group || null,
                 score: score, total: total, mistakes: r.mistakes.slice(), isNewBest: isNewBest,
                 best: getEnBest(bKey) };
     state.enResult = res;
@@ -8769,6 +9527,8 @@ button.subject-card:active{
     }
     $('enres-retry').onclick = function(){
       var stg = res.stage || 'E1';
+      if (res.group && res.mode === 'hw'){ startEnHwGroup(res.group); return; }
+      if (res.group && (res.mode === 'gpc' || res.mode === 'word' || res.mode === 'sent')){ startEnPathRound(res.mode, res.group); return; }
       if (res.mode === 'gpc'){ if (stg === 'E0') startEnE0GpcRound(); else startEnGpcRound(stg); }
       else if (res.mode === 'first') startEnE0FirstRound();
       else if (res.mode === 'sent') startEnSentRound(stg);
@@ -8776,8 +9536,8 @@ button.subject-card:active{
       else if (res.mode === 'review'){ if (enDueItems().length) startEnReview(); else startEnWordRound((stg === 'MIX' || stg === 'HW') ? 'E1' : stg); }
       else startEnWordRound(stg);
     };
-    $('enres-home').onclick = function(){ state.enResult = null; state.enScreen = null; state.subject = 'en'; renderToday(); syncScreens(); scrollTop(); };
-    $('enres-hub').onclick = function(){ state.enResult = null; state.enScreen = null; state.subject = null; renderToday(); syncScreens(); scrollTop(); };
+    $('enres-home').onclick = function(){ state.enResult = null; state.enScreen = null; state.path = null; state.subject = 'en'; state.screen = 'home'; renderToday(); syncScreens(); scrollTop(); };
+    $('enres-hub').onclick = function(){ state.enResult = null; state.enScreen = null; state.path = null; state.subject = null; state.screen = 'home'; renderToday(); syncScreens(); scrollTop(); };
   }
 
   /* ---------- 복습 탭: 영어 SRS 묶음 ---------- */
@@ -9337,15 +10097,31 @@ button.subject-card:active{
     try { localStorage.setItem(KO_READ_PREFIX + p.id, JSON.stringify(card)); } catch (e2) {}
   }
 
+  /* ---------- 국어 홈: 과목 헤더(나이 뱃지 · 진도 요약 · 복습 바로가기) ---------- */
+  function koRenderHead(){
+    var box = $('ko-head');
+    if (!box) return;
+    var band = maBandById(getBandId());
+    var rec = pathTierName(pathRecoTier());
+    var cards = readCards();
+    var mastered = 0;
+    for (var k in cards) if (Object.prototype.hasOwnProperty.call(cards, k) && cards[k].box === 5) mastered++;
+    var due = dueItems(cards).length;
+    var st = getStats();
+    var acc = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
+    box.innerHTML =
+      '<div class="subject-head-top"><h2 class="subject-head-title">국어</h2><span class="chip ko-chip" data-testid="ko-head-band">' + esc(band.name) + ' · ' + esc(band.sub) + '</span></div>' +
+      '<p class="subject-head-sub">' + esc(band.name) + ' 추천 난이도: <b>' + rec + '</b> · 맞춤법 마스터 ' + mastered + ' / ' + QUESTIONS.length + (st.answered ? (' · 정답률 ' + acc + '% (' + st.answered + '문제)') : '') + '</p>' +
+      '<div class="subject-head-row">' +
+        '<button type="button" class="subject-head-review' + (due > 0 ? ' is-due' : '') + '" id="ko-head-review">' + (due > 0 ? ('복습 ' + due + '개 대기 · 복습하러 가기 →') : '복습 대기 없음 · 복습 탭 보기') + '</button>' +
+      '</div>';
+    if ($('ko-head-review')) $('ko-head-review').onclick = function(){ showTab('review'); };
+  }
+
   /* ---------- 국어 홈: 모드 카드 ---------- */
   function koRenderModes(){
     var box = $('ko-modes');
     if (!box) return;
-    if (!KO_VOCAB && !KO_READ && !KO_DIAG){
-      box.innerHTML = '';
-      box.hidden = true;
-      return;
-    }
     box.hidden = false;
     var dictStats = koJsonObj(KEY_KO_DICT_STATS);
     var vocabStats = koJsonObj(KEY_KO_VOCAB_STATS);
@@ -9362,7 +10138,7 @@ button.subject-card:active{
       '<span class="ko-mode-body">' +
         '<span class="ko-mode-top"><b>맞춤법 퀴즈</b><span class="ko-mode-n">1,000</span></span>' +
         '<span class="ko-mode-sub">그림·문장 보고 낱말 고르기</span>' +
-        '<span class="ko-mode-stat">쉬움·보통·어려움 중 골라 시작</span>' +
+        '<span class="ko-mode-stat">내 나이 추천: ' + pathTierName(pathRecoTier()) + ' · 난이도 골라 시작</span>' +
       '</span>' + go +
     '</button>';
     html += '<button type="button" class="ko-mode-card clay" data-ko-mode="dict">' +
@@ -9393,7 +10169,7 @@ button.subject-card:active{
       '<span class="ko-mode-icon" aria-hidden="true">' + ICON_KO_DIAG + '</span>' +
       '<span class="ko-mode-body">' +
         '<span class="ko-mode-top"><b>배치 진단</b><span class="ko-mode-n">' + diagN + '문항</span></span>' +
-        '<span class="ko-mode-sub">맞춤법·어휘·읽기 추천</span>' +
+        '<span class="ko-mode-sub">맞춤법·어휘·읽기 추천 · 바로 시작</span>' +
         '<span class="ko-mode-stat">' + (place && place.label ? ('추천: ' + esc(place.label)) : '아직 진단 전') + '</span>' +
       '</span>' + go +
     '</button>';
@@ -9404,16 +10180,12 @@ button.subject-card:active{
     }
   }
 
-  function koOpenLevels(){
-    state.koScreen = 'levels';
-    syncScreens();
-    scrollTop();
-  }
+  function koOpenLevels(){ pathOpen('ko', 'quiz'); }
 
   function koModeTap(mode){
-    if (mode === 'quiz'){ koOpenLevels(); return; }
-    if (mode === 'dict'){ koStartDict(); return; }
-    if (mode === 'vocab'){ koStartVocab(); return; }
+    if (mode === 'quiz'){ pathOpen('ko', 'quiz'); return; }
+    if (mode === 'dict'){ pathOpen('ko', 'dict'); return; }
+    if (mode === 'vocab'){ pathOpen('ko', 'vocab'); return; }
     if (mode === 'read'){ koOpenReadList(); return; }
     if (mode === 'diag'){ koStartDiag(); return; }
   }
@@ -9421,11 +10193,13 @@ button.subject-card:active{
   /* ======================================================================
      1) 자모 타일 받아쓰기
      ====================================================================== */
-  function koDictPickRound(){
+  function koDictPickRound(tier){
     var audio = [], extra = [];
     var haveAudio = koDictAudioOn();
+    var lv = (tier && PATH_KO_LEVEL[tier]) ? PATH_KO_LEVEL[tier] : null;
     for (var i = 0; i < QUESTIONS.length; i++){
       var q = QUESTIONS[i];
+      if (lv && q.level !== lv) continue;
       if (koSyllableCount(q.answer) > 3) continue;
       if (haveAudio && KO_AUDIO.words[q.id]) audio.push(q);
       else if (q.cardType === 'image') extra.push(q);
@@ -9725,14 +10499,15 @@ button.subject-card:active{
     koHideNext();
   }
 
-  function koStartDict(){
+  function koStartDict(tier){
     hideToast();
     state.subject = 'ko';
     state.screen = 'home';
+    state.path = null;
     state.maScreen = null;
     state.enScreen = null;
     state.koScreen = 'play';
-    state.koRound = { mode: 'ko-dict', qs: koDictPickRound(), i: 0, score: 0, mistakes: [], results: [], locked: false };
+    state.koRound = { mode: 'ko-dict', tier: tier || null, qs: koDictPickRound(tier), i: 0, score: 0, mistakes: [], results: [], locked: false };
     if (!state.koRound.qs.length){ state.koScreen = null; renderToday(); return; }
     showTab('today');
     koRenderDictQuestion();
@@ -9789,6 +10564,7 @@ button.subject-card:active{
     hideToast();
     state.subject = 'ko';
     state.screen = 'home';
+    state.path = null;
     state.maScreen = null;
     state.enScreen = null;
     state.koScreen = 'play';
@@ -9825,8 +10601,14 @@ button.subject-card:active{
   /* ======================================================================
      2) 어휘 관계 300문항
      ====================================================================== */
-  function koVocabPickRound(list){
-    var items = (list && list.length) ? list : (KO_VOCAB ? KO_VOCAB.items : []);
+  function koVocabPickRound(list, tier){
+    var items;
+    if (list && list.length) items = list;
+    else if (tier && PATH_KO_LEVEL[tier] && KO_VOCAB && KO_VOCAB.items){
+      var lv = PATH_KO_LEVEL[tier];
+      items = [];
+      for (var fi = 0; fi < KO_VOCAB.items.length; fi++) if (KO_VOCAB.items[fi].level === lv) items.push(KO_VOCAB.items[fi]);
+    } else items = (KO_VOCAB ? KO_VOCAB.items : []);
     var byRel = { antonym: [], synonym: [], category: [] };
     for (var i = 0; i < items.length; i++){
       if (byRel[items[i].rel]) byRel[items[i].rel].push(items[i]);
@@ -9915,15 +10697,16 @@ button.subject-card:active{
     koSetNext(last ? '결과 보기' : '다음 문제', koNextQuestion);
   }
 
-  function koStartVocab(){
+  function koStartVocab(tier){
     if (!KO_VOCAB) return;
     hideToast();
     state.subject = 'ko';
     state.screen = 'home';
+    state.path = null;
     state.maScreen = null;
     state.enScreen = null;
     state.koScreen = 'play';
-    state.koRound = { mode: 'ko-vocab', qs: koVocabPickRound(), i: 0, score: 0, mistakes: [], results: [] };
+    state.koRound = { mode: 'ko-vocab', tier: tier || null, qs: koVocabPickRound(null, tier), i: 0, score: 0, mistakes: [], results: [] };
     if (!state.koRound.qs.length){ state.koScreen = null; renderToday(); return; }
     showTab('today');
     koRenderVocabQuestion();
@@ -9992,6 +10775,7 @@ button.subject-card:active{
     state.subject = 'ko';
     state.tab = 'today';
     state.screen = 'home';
+    state.path = null;
     state.maScreen = null;
     state.enScreen = null;
     state.koScreen = 'play';
@@ -10079,6 +10863,7 @@ button.subject-card:active{
     koStopAudio();
     state.subject = 'ko';
     state.screen = 'home';
+    state.path = null;
     state.maScreen = null;
     state.enScreen = null;
     state.koScreen = 'play';
@@ -10127,75 +10912,27 @@ button.subject-card:active{
         '<button type="button" class="btn-2" id="ko-read-list">목록으로</button>' +
       '</div>';
     if ($('ko-read-next')) $('ko-read-next').onclick = function(){ koOpenRead(koReadNextId(p.id)); };
-    if ($('ko-read-list')) $('ko-read-list').onclick = function(){ koOpenReadList(); };
+    if ($('ko-read-list')) $('ko-read-list').onclick = function(){ koOpenReadList(true); };
     // 피드백의 다음 글/목록 버튼이 하단 독에 가리지 않게 살짝 올려 준다 (360×640)
     revealFeedback(fb);
   }
 
-  function koOpenReadList(){
+  function koOpenReadList(keepFilter){
     koStopAudio();
-    state.subject = 'ko';
-    state.screen = 'home';
-    state.maScreen = null;
-    state.enScreen = null;
-    state.koScreen = 'readlist';
+    if (!KO_READ) return;
     state.koRound = null;
     hideToast();
     koHideNext();
-    showTab('today');
-    koRenderReadList();
-    syncScreens();
-    scrollTop();
+    pathOpen('ko', 'read', keepFilter ? { keepFilter: true, filter: state.koReadFilter } : {});
   }
 
   function koRenderReadList(){
     if (!KO_READ) return;
-    var box = $('ko-readlist');
-    if (!box) return;
-    var st = koReadStats();
-    var pct = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
-    var filter = state.koReadFilter || 'all';
-    var readN = 0;
-    var opts = [['all', '전체 40편'], ['L1', '쉬움 15'], ['L2', '보통 15'], ['L3', '어려움 10']];
-    var chips = '';
-    for (var o = 0; o < opts.length; o++){
-      chips += '<button type="button" class="ko-read-chip' + (filter === opts[o][0] ? ' is-on' : '') + '" data-read-filter="' + opts[o][0] + '">' + opts[o][1] + '</button>';
+    if (!state.path || state.path.learn !== 'read'){
+      state.path = { subject: 'ko', learn: 'read', arg: null, tier: PATH_READ_TIER[state.koReadFilter || PATH_READ_LEVEL[pathRecoTier()]] || pathRecoTier(), stage: null };
+      if (!state.koReadFilter) state.koReadFilter = PATH_READ_LEVEL[state.path.tier] || 'L2';
     }
-    var cards = '';
-    for (var i = 0; i < KO_READ.passages.length; i++){
-      var p = KO_READ.passages[i];
-      var rec = koJsonObj(KO_READ_PREFIX + p.id);
-      var read = (+rec.reads || 0) > 0;
-      if (read) readN++;
-      if (filter !== 'all' && p.level !== filter) continue;
-      var lv = (KO_READ.levels && KO_READ.levels[p.level]) || { name: p.level };
-      var qok = rec.qTotal ? (rec.qOk || 0) + '/' + rec.qTotal : '';
-      var stale = read && rec.last && (Date.now() - (+rec.last) > 3 * DAY_MS);
-      cards += '<button type="button" class="ko-read-card clay' + (read ? ' is-read' : '') + (stale ? ' is-due' : '') + '" data-rid="' + p.id + '">' +
-        '<span class="ko-read-card-top"><span class="ko-read-card-title">' + esc(p.title) + '</span><span class="ko-read-badge lv-' + p.level + '">' + esc(p.level + ' ' + (lv.name || '')) + '</span></span>' +
-        '<span class="ko-read-card-meta">' + p.sentences.length + '문장' + (read ? (' · 읽음' + (qok ? ' · 확인 ' + qok : '')) : '') + (stale ? ' · 다시 읽어 볼 때예요' : '') + '</span>' +
-      '</button>';
-    }
-    box.innerHTML =
-      '<div class="ko-readlist-top">' +
-        '<button type="button" class="subject-back" id="ko-readlist-back">← 국어 홈</button>' +
-        '<div class="page-head"><h2 class="page-title">짧은 글 읽기</h2><span class="count-pill">40편</span></div>' +
-      '</div>' +
-      '<div class="ko-readlist-sum clay">' +
-        '<strong>읽은 글 ' + readN + ' / ' + KO_READ.passages.length + '편</strong>' +
-        '<span>' + (st.answered ? ('확인 문제 정답률 ' + pct + '% (' + st.correct + ' / ' + st.answered + ')') : '글을 다 읽고 확인 문제를 풀어 봐요') + '</span>' +
-      '</div>' +
-      '<div class="ko-read-filters" role="group" aria-label="읽기 단계">' + chips + '</div>' +
-      '<div class="ko-read-grid" id="ko-read-grid">' + cards + '</div>';
-    var fbtns = box.querySelectorAll('[data-read-filter]');
-    for (var f = 0; f < fbtns.length; f++){
-      fbtns[f].onclick = function(){ state.koReadFilter = this.getAttribute('data-read-filter'); koRenderReadList(); };
-    }
-    var rbtns = box.querySelectorAll('[data-rid]');
-    for (var r = 0; r < rbtns.length; r++){
-      rbtns[r].onclick = function(){ koOpenRead(this.getAttribute('data-rid')); };
-    }
-    if ($('ko-readlist-back')) $('ko-readlist-back').onclick = koQuit;
+    pathRender();
   }
 
   function koReadReviewHtml(now){
@@ -10336,6 +11073,7 @@ button.subject-card:active{
     hideToast();
     state.subject = 'ko';
     state.screen = 'home';
+    state.path = null;
     state.maScreen = null;
     state.enScreen = null;
     state.koScreen = 'play';
@@ -10436,8 +11174,8 @@ button.subject-card:active{
     if ($('kores-home')) $('kores-home').onclick = koQuit;
     if ($('kores-mistakes')) $('kores-mistakes').onclick = function(){ koStartDictMistakes(r); };
     if ($('kores-again')) $('kores-again').onclick = function(){
-      if (r.mode === 'ko-dict') koStartDict();
-      else if (r.mode === 'ko-vocab') koStartVocab();
+      if (r.mode === 'ko-dict') koStartDict(r.tier);
+      else if (r.mode === 'ko-vocab') koStartVocab(r.tier);
       else if (r.mode === 'ko-diag') koStartDiag();
     };
     scrollTop();
@@ -10467,15 +11205,19 @@ button.subject-card:active{
     koHideNext();
     state.koRound = null;
     state.koScreen = null;
+    state.path = null;
+    state.subject = 'ko';
+    state.screen = 'home';
+    state.maScreen = null;
+    state.enScreen = null;
     renderToday();
+    syncScreens();
     scrollTop();
   }
 
   function koInitBindings(){
     var qb = $('ko-btn-quit');
     if (qb) qb.addEventListener('click', koQuit);
-    var lb = $('ko-levels-back');
-    if (lb) lb.addEventListener('click', koQuit);
   }
 
   // 테스트 하네스가 자모 분해·데이터를 읽을 수 있게 열어 둔다 (읽기 전용, 민감정보 없음)
@@ -10635,6 +11377,7 @@ button.subject-card:active{
     state.koRound = null;
     state.enRound = null;
     state.koReadFilter = null;
+    state.path = null;
     try { hideToast(); } catch (e) {}
     showTab(state.tab || 'today');
   }
@@ -11290,7 +12033,7 @@ button.subject-card:active{
       if (kind === 'ko-cat'){ if (CATS[arg]) { startCat(arg); return true; } return false; }
       if (kind === 'ko-dict'){ if (KO_DIAG || KO_VOCAB || KO_READ) { koStartDict(); return true; } return false; }
       if (kind === 'ko-vocab'){ if (KO_VOCAB) { koStartVocab(); return true; } return false; }
-      if (kind === 'ko-read'){ if (KO_READ) { state.koReadFilter = arg || 'all'; koOpenReadList(); return true; } return false; }
+      if (kind === 'ko-read'){ if (KO_READ) { state.koReadFilter = arg || 'all'; koOpenReadList(true); return true; } return false; }
       if (kind === 'en-word'){ startEnWordRound(arg || 'E1'); return true; }
       if (kind === 'en-gpc'){ if (arg === 'E0') startEnE0GpcRound(); else startEnGpcRound(arg || 'E1'); return true; }
       if (kind === 'en-first'){ startEnE0FirstRound(); return true; }
@@ -11490,28 +12233,6 @@ button.subject-card:active{
     }
 
     $('btn-quit').addEventListener('click', quitRound);
-
-    $('level-grid').addEventListener('click', function(e){
-      var el = e.target;
-      while (el && el !== this){
-        if (el.classList && el.classList.contains('level-card')){
-          startLevel(el.getAttribute('data-level'));
-          return;
-        }
-        el = el.parentNode;
-      }
-    });
-
-    $('cat-grid').addEventListener('click', function(e){
-      var el = e.target;
-      while (el && el !== this){
-        if (el.classList && el.classList.contains('cat-card')){
-          startCat(el.getAttribute('data-cat'));
-          return;
-        }
-        el = el.parentNode;
-      }
-    });
 
     $('toast-undo').addEventListener('click', function(){
       var fn = state.undoFn;

@@ -11,9 +11,20 @@ import sys
 import quickjs
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
-TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_UP = _HERE
+while _UP and not os.path.isdir(os.path.join(_UP, 'mini-apps')):
+    _P = os.path.dirname(_UP)
+    if _P == _UP:
+        break
+    _UP = _P
+ROOT = _UP
+if os.path.exists(os.path.join(os.path.dirname(_HERE), 'index.html')):
+    APP = os.path.dirname(_HERE)
+    TOOLS = _HERE
+else:
+    APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
+    TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
 DAY = 86400000
 
 HTML = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()

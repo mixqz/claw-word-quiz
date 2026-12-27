@@ -33,9 +33,28 @@ import quickjs
 import numpy as np
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
-TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_UP = _HERE
+while _UP and not os.path.isdir(os.path.join(_UP, 'mini-apps')):
+    _P = os.path.dirname(_UP)
+    if _P == _UP:
+        break
+    _UP = _P
+ROOT = _UP
+if os.path.exists(os.path.join(os.path.dirname(_HERE), 'index.html')):
+    APP = os.path.dirname(_HERE)
+    TOOLS = _HERE
+else:
+    APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
+    TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+
+_ORIG_WALK = os.walk
+def _walk_app(top):
+    # 레포(tools/·README)는 배포 번들에 포함되지 않는다 — 배포 파일만 센다.
+    for _r, _d, _f in _ORIG_WALK(top):
+        _d[:] = [x for x in _d if x not in ('tools', '.git', '__pycache__')]
+        yield _r, _d, [x for x in _f if x not in ('README.md', '.gitignore')]
+
 
 DAY = 86400000
 INTERVALS = [0, 1, 3, 7, 14, 30]
@@ -685,7 +704,7 @@ check('G1.5 no setInterval / countdown timer pressure', 'setInterval' not in INL
 check('G1.6 key prefixes: cwen_card_ · cwen_stats · en:hw: · en:l: · en:w: · en:gpc: · en:s: + sub:en',
       all(x in INLINE for x in ("'cwen_card_'", "'cwen_stats'", "'en:hw:'", "'en:l:'", "'en:w:'", "'en:gpc:'", "'en:s:'", "sub: 'en'")))
 app_files = []
-for root, dirs, files in os.walk(APP):
+for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 runtime_files = [f for f in app_files if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-')
@@ -706,7 +725,9 @@ check('G1.11 script order: e0→e1→e2→e3→e4→e5→e6→hw→imgdata-e1→
       < HTML.index('<script src="en-audio-hw.js"></script>') < HTML.index('<script src="en-imgdata-e1.js"></script>')
       < HTML.index('<script src="en-imgdata-e23.js"></script>') < HTML.index('<script src="en-imgdata-e456.js"></script>')
       < HTML.index('<script>', HTML.index('<script src="en-audio-e0.js"></script>')))
-check('G1.12 HTML has #en-hw section between #en-modes and #en-roadmap', HTML.index('<div id="en-modes"></div>') < HTML.index('<div id="en-hw"></div>') < HTML.index('<div id="en-roadmap"></div>'))
+check('G1.12 HTML: #en-head → #en-modes(학습 4개) → #en-roadmap → #en-spike 순서, 하트워드 목록은 Level 3 렌더러(enHwPathHtml)가 그린다',
+      HTML.index('<div id="en-head"></div>') < HTML.index('<div id="en-modes"></div>') < HTML.index('<div id="en-roadmap"></div>') < HTML.index('<div id="en-spike"></div>')
+      and 'id="en-stages"' not in BODY and 'id="en-hw"' not in BODY and 'function enHwPathHtml' in INLINE)
 
 # ============================================================================
 # H. mock-DOM: 단계 고르기 E0~E6 · 하트워드 섹션
@@ -718,22 +739,27 @@ check('H1.1 load with Maxi 43 keys: zero localStorage writes, byte-identical', p
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
 check('H1.2 English home loads with zero writes and hub hidden', p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True and p.js('__writeLog()') == '[]')
 head = p.js('__text("#en-head")')
-stages_all = p.js('__text("#en-stages")')
-check('H1.3 head: E0~E6 + 하트워드 chip + stat row (600 · 220 · 64 · 528 · 91 · 26 · 1001) / stage cards carry E4 100 · E5 95 · E6 125',
+check('H1.3 head: E0~E6 + 하트워드 chip + stat row (600 · 220 · 64 · 528 · 91 · 26 · 1001) / Level 3 세부 단계 칩이 E4 소리 5 · E5 소리 6 · E6 소리 15',
       'E0~E6 + 하트워드' in head
       and all(x in head for x in ('600', '220', '64', '528', '91', '26', '1001',
                                   '단어', '하트워드', '소리·글자', '최소대립쌍', '문장', '알파벳'))
-      and all(x in stages_all for x in ('VCe 100단어', '95단어', '125단어')), head)
-stages_txt = p.jsj('__texts("#en-stages .en-stage-card")')
-check('H1.4 stage picker shows 7 unlocked stages E0–E6 (E1 default selected)',
-      len(stages_txt) == 7 and all(p.js('!!__q("#en-stages [data-en-stage=\\"%s\\"]")' % s) for s in ('E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'))
-      and p.js('__q("#en-stages .en-stage-card.is-sel").getAttribute("data-en-stage")') == 'E1')
+      and (p.js('__click("#en-learn-gpc")') or True)
+      and all(('소리 ' + str(n) + '개') in (p.js('__q("#path-level [data-en-stage-chip=\\"' + s_ + '\\"]").getAttribute("aria-label")') or '') for s_, n in (('E4', 5), ('E5', 6), ('E6', 15)))
+      and (p.js('__click("#path-back")') or True), head)
+modes_h = p.jsj('__texts("#en-modes .en-mode")')
+check('H1.4 4 unified learning cards (소리·글자 · 단어 듣기 · 짧은 문장 · 하트워드 220) + gpc Level 3 에 단계 칩 7개 · 난이도 카드 3개',
+      len(modes_h) == 4 and all(p.js('!!__byId("%s")' % b) for b in ('en-learn-gpc', 'en-learn-word', 'en-learn-sent', 'en-learn-hw'))
+      and (p.js('__click("#en-learn-gpc")') or True)
+      and p.js('__qa("#path-level [data-en-stage-chip]").length') == 7
+      and p.js('__qa("#path-level [data-path-tier]").length') == 3
+      and (p.js('__click("#path-back")') or True), modes_h)
 road = p.jsj('__texts("#en-roadmap .en-road-tag")')
 check('H1.5 roadmap: single curriculum-complete card (7단계 + 하트워드), no locked chips',
       road == ['7단계 + 하트워드'] and p.js('__qa("#en-roadmap .en-road-card.is-done").length') == 1
       and p.js('__qa("#en-roadmap .en-road-card.is-next").length') == 0)
+p.js('__click("#en-learn-hw")')
 hw_txt = p.js('__text("#en-hw")')
-check('H1.6 heart-word section: 하트워드 220 · 마스터 0/220 · start button + 5 level buttons (40/52/41/46/41) · 220 browse items',
+check('H1.6 heart-word Level 3: 하트워드 220 · 마스터 0/220 · start button + 5 level buttons (40/52/41/46/41) · 220 browse items',
       p.js('!!__byId("en-start-hw")') and p.js('__qa("#en-hw [data-hw-level]").length') == 5
       and len(p.jsj('__qa("#en-hw [data-hw-word]").map(function(b){ return b.getAttribute("data-hw-word"); })')) == 220
       and '하트워드 220' in hw_txt and '마스터 0 / 220' in hw_txt and 'Pre-Primer' in hw_txt and '40단어' in hw_txt
@@ -749,30 +775,32 @@ pls = p.jsj('__plays()')
 check('H1.8 tapping a browse word plays its HW sprite clip (said → en-sprite-hw.mp3, exact start)',
       len(pls) == 1 and abs(pls[0][0] - HW['words']['said']['start']) < 1e-9 and pls[0][2] == 'en-sprite-hw.mp3'
       and p.js('CWQ_TEST.enLastPlay().stage') == 'HW' and p.js('__writeLog()') == '[]', pls[-1:])
-p.js('__click("#en-stages [data-en-stage=\\"E4\\"]")')
-modes_e4 = p.jsj('__texts("#en-modes .en-mode")')
-check('H1.9 tap E4: 3 activities (음소 5 · 100단어 최소대립쌍 79쌍 · 16문장), sprite en-sprite-e4.mp3, zero writes',
-      p.js('__enState().enStage') == 'E4' and len(modes_e4) == 3 and '음소 5' in modes_e4[0]
-      and '단어 듣기' in modes_e4[1] and '100단어' in modes_e4[1] and '최소대립쌍 79쌍' in modes_e4[1]
-      and '짧은 문장' in modes_e4[2] and '16문장' in modes_e4[2] and p.js('__audioSrc()') == 'en-sprite-e4.mp3'
-      and p.js('__writeLog()') == '[]', modes_e4)
-p.js('__click("#en-stages [data-en-stage=\\"E5\\"]")')
-modes_e5 = p.jsj('__texts("#en-modes .en-mode")')
-check('H1.10 tap E5: 3 activities (음소 6 · 95단어 최소대립쌍 83쌍 · 16문장), sprite en-sprite-e5.mp3',
-      p.js('__enState().enStage') == 'E5' and '음소 6' in modes_e5[0] and '95단어' in modes_e5[1] and '최소대립쌍 83쌍' in modes_e5[1]
-      and '16문장' in modes_e5[2] and p.js('__audioSrc()') == 'en-sprite-e5.mp3', modes_e5)
-p.js('__click("#en-stages [data-en-stage=\\"E6\\"]")')
-modes_e6 = p.jsj('__texts("#en-modes .en-mode")')
-check('H1.11 tap E6: 3 activities (음소 15 · 125단어 최소대립쌍 90쌍 · 16문장), sprite en-sprite-e6.mp3',
-      p.js('__enState().enStage') == 'E6' and '음소 15' in modes_e6[0] and '125단어' in modes_e6[1] and '최소대립쌍 90쌍' in modes_e6[1]
-      and '16문장' in modes_e6[2] and p.js('__audioSrc()') == 'en-sprite-e6.mp3', modes_e6)
+p.js('__click("#path-back")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E4\\"]")')
+check('H1.9 E4 단계 칩: E4 소리·글자 바로 시작 (1 / 5), sprite en-sprite-e4.mp3, zero writes',
+      p.js('__enState().enStage') == 'E4' and p.js('__byId("en-play-chip").textContent') == 'E4 소리·글자'
+      and p.js('__byId("en-play-count").textContent') == '1 / 5'
+      and p.js('__audioSrc()') == 'en-sprite-e4.mp3' and p.js('__writeLog()') == '[]')
+p.js('__click("#en-btn-quit")')
+p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E5\\"]")')
+check('H1.10 E5 단계 칩: E5 단어 듣기 바로 시작 (1 / 10), sprite en-sprite-e5.mp3',
+      p.js('__enState().enStage') == 'E5' and p.js('__byId("en-play-chip").textContent') == 'E5 단어'
+      and p.js('__byId("en-play-count").textContent') == '1 / 10'
+      and p.js('__audioSrc()') == 'en-sprite-e5.mp3')
+p.js('__click("#en-btn-quit")')
+p.js('__click("[data-en-learn=\\"sent\\"]"); __click("#path-level [data-en-stage-chip=\\"E6\\"]")')
+check('H1.11 E6 단계 칩: E6 짧은 문장 바로 시작 (1 / 10), sprite en-sprite-e6.mp3',
+      p.js('__enState().enStage') == 'E6' and p.js('__byId("en-play-chip").textContent') == 'E6 문장'
+      and p.js('__byId("en-play-count").textContent') == '1 / 10'
+      and p.js('__audioSrc()') == 'en-sprite-e6.mp3')
+p.js('__click("#en-btn-quit")')
 
 # ============================================================================
 # I. E4 활동
 # ============================================================================
 print('\n=== I. MOCK-DOM: E4 MAGIC E ROUNDS ===')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-stages [data-en-stage=\\"E4\\"]"); __click("#en-start-gpc")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E4\\"]")')
 gq4 = p.jsj('__enState().enRound.qs')
 check('I1.1 E4 소리·글자: 5 questions from 5 magic patterns, 4 distinct choices incl. answer, prompt 소리를 듣고, sprite e4',
       len(gq4) == 5 and {q['letter'] for q in gq4} == {'a_e', 'i_e', 'o_e', 'u_e', 'e_e'}
@@ -802,7 +830,7 @@ check('I1.4 E4 gpc round finishes 4/5 · cards en:gpc:<pattern> · history en-gp
       and any(v.get('stage') == 'E4' and v.get('mode') == 'en-gpc' for k, v in stI.items() if k.startswith('cwq_history_') and k not in FIX43))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start")')
+p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E4\\"]")')
 wq4 = p.jsj('__enState().enRound.qs')
 check('I1.5 E4 단어 듣기: 10 questions from 10 distinct pairs (of 54), chip E4 단어, sprite e4',
       len(wq4) == 10 and len({q['pairId'] for q in wq4}) == 10 and all(q['stage'] == 'E4' for q in wq4)
@@ -823,7 +851,7 @@ check('I1.7 E4 word round 10/10 · cards en:w:<target> · history en-word stage 
       and any(v.get('stage') == 'E4' and v.get('mode') == 'en-word' for k, v in stI2.items() if k.startswith('cwq_history_') and k not in FIX43))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start-sent")')
+p.js('__click("[data-en-learn=\\"sent\\"]"); __click("#path-level [data-en-stage-chip=\\"E4\\"]")')
 sq4 = p.jsj('__enState().enRound.qs')
 check('I1.8 E4 짧은 문장: 10 of the 16 E4 sentences, chip E4 문장, auto-play E4 sentence clip',
       len(sq4) == 10 and len({q['sid'] for q in sq4}) == 10 and {q['sid'] for q in sq4} <= {s['id'] for s in E4['sentences']}
@@ -843,7 +871,7 @@ p.js('__click("#enres-home")')
 # ============================================================================
 print('\n=== J. MOCK-DOM: E5 R-CONTROLLED ROUNDS ===')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-stages [data-en-stage=\\"E5\\"]"); __click("#en-start-gpc")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E5\\"]")')
 gq5 = p.jsj('__enState().enRound.qs')
 check('J1.1 E5 소리·글자: 6 questions from 6 r-controlled patterns, 4 distinct choices incl. answer, sprite e5',
       len(gq5) == 6 and {q['letter'] for q in gq5} == {'ar', 'or', 'er', 'ir', 'ur', 'ore'}
@@ -867,7 +895,7 @@ check('J1.3 E5 gpc round finishes 5/6 · cards en:gpc:<ar…or> · history en-gp
       and any(v.get('stage') == 'E5' and v.get('mode') == 'en-gpc' for k, v in stJ.items() if k.startswith('cwq_history_') and k not in FIX43))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start")')
+p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E5\\"]")')
 wq5 = p.jsj('__enState().enRound.qs')
 check('J1.4 E5 단어 듣기: 10 questions from 10 distinct pairs (of 45), chip E5 단어, sprite e5',
       len(wq5) == 10 and len({q['pairId'] for q in wq5}) == 10 and all(q['stage'] == 'E5' for q in wq5)
@@ -884,7 +912,7 @@ check('J1.6 E5 word round 10/10 · history en-word stage E5', p.js('__q("#en-res
       and any(v.get('stage') == 'E5' and v.get('mode') == 'en-word' for k, v in p.jsj('__storage()').items() if k.startswith('cwq_history_') and k not in FIX43))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start-sent")')
+p.js('__click("[data-en-learn=\\"sent\\"]"); __click("#path-level [data-en-stage-chip=\\"E5\\"]")')
 sq5 = p.jsj('__enState().enRound.qs')
 check('J1.7 E5 짧은 문장: 10 of the 16 E5 sentences, chip E5 문장, sprite e5', len(sq5) == 10 and len({q['sid'] for q in sq5}) == 10 and {q['sid'] for q in sq5} <= {s['id'] for s in E5['sentences']}
       and p.js('__byId("en-play-chip").textContent') == 'E5 문장' and p.jsj('__plays()')[-1][2] == 'en-sprite-e5.mp3')
@@ -901,7 +929,7 @@ p.js('__click("#enres-home")')
 # ============================================================================
 print('\n=== K. MOCK-DOM: E6 VOWEL TEAM & SILENT LETTER ROUNDS ===')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-stages [data-en-stage=\\"E6\\"]"); __click("#en-start-gpc")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E6\\"]")')
 gq6 = p.jsj('__enState().enRound.qs')
 check('K1.1 E6 소리·글자: 10 questions from 15 phonemes, 4 distinct choices incl. answer, sprite e6',
       len(gq6) == 10 and len({q['letter'] for q in gq6}) == 10
@@ -926,7 +954,7 @@ check('K1.3 E6 gpc round finishes 9/10 · cards en:gpc:<team> · history en-gpc 
       and any(v.get('stage') == 'E6' and v.get('mode') == 'en-gpc' for k, v in stK.items() if k.startswith('cwq_history_') and k not in FIX43))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start")')
+p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E6\\"]")')
 wq6 = p.jsj('__enState().enRound.qs')
 check('K1.4 E6 단어 듣기: 10 questions from 10 distinct pairs (of 48), chip E6 단어, sprite e6',
       len(wq6) == 10 and len({q['pairId'] for q in wq6}) == 10 and all(q['stage'] == 'E6' for q in wq6)
@@ -943,7 +971,7 @@ check('K1.6 E6 word round 10/10 · history en-word stage E6', p.js('__q("#en-res
       and any(v.get('stage') == 'E6' and v.get('mode') == 'en-word' for k, v in p.jsj('__storage()').items() if k.startswith('cwq_history_') and k not in FIX43))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start-sent")')
+p.js('__click("[data-en-learn=\\"sent\\"]"); __click("#path-level [data-en-stage-chip=\\"E6\\"]")')
 sq6 = p.jsj('__enState().enRound.qs')
 check('K1.7 E6 짧은 문장: 10 of the 16 E6 sentences, chip E6 문장, sprite e6', len(sq6) == 10 and len({q['sid'] for q in sq6}) == 10 and {q['sid'] for q in sq6} <= {s['id'] for s in E6['sentences']}
       and p.js('__byId("en-play-chip").textContent') == 'E6 문장' and p.jsj('__plays()')[-1][2] == 'en-sprite-e6.mp3')
@@ -1026,7 +1054,7 @@ pK.js('__click("#enres-home")')
 # ============================================================================
 print('\n=== L. MOCK-DOM: HEART WORD ROUNDS ===')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start-hw")')
+p.js('__click("#en-learn-hw"); __click("#en-start-hw")')
 hq = p.jsj('__enState().enRound.qs')
 check('L1.1 하트워드 듣고 고르기: 10 questions type hw stage HW, 4 distinct HW choices incl. answer, chip 하트워드 220',
       len(hq) == 10 and all(q['type'] == 'hw' and q['stage'] == 'HW' and q['answer'] == q['target'] for q in hq)
@@ -1065,7 +1093,7 @@ p.js('__click("#enres-home")')
 # 단계별 하트워드 (Pre-Primer)
 p.ctx.eval('__AUDIO2__.plays.length = 0')
 pre_before = p.jsj('(__storage()["cwen_stats"]["bySkill"] || {})["HW:pre"] || {a: 0, c: 0}')
-p.js('__click("#en-hw [data-hw-level=\\"pre\\"]")')
+p.js('__click("#en-learn-hw"); __click("#en-hw [data-hw-level=\\"pre\\"]")')
 hqp = p.jsj('__enState().enRound.qs')
 check('L1.7 Pre-Primer level round: 10 questions all from Pre-Primer 40 words, chip Pre-Primer 하트워드',
       len(hqp) == 10 and all(q['level'] == 'pre' and HW['words'][q['target']]['level'] == 'pre' for q in hqp)
@@ -1193,19 +1221,19 @@ pO = Page(dict(FIX43))
 rawA = pO.jsj('__storageRaw()')
 check('O1.1 load: 43 keys byte-identical, zero writes', pO.js('__writeLog()') == '[]' and rawA == FIX43)
 pO.js('__click(".subject-card[data-subject=\\"en\\"]")')
-pO.js('__click("#en-stages [data-en-stage=\\"E4\\"]"); __click("#en-start")')
+pO.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E4\\"]")')
 for i in range(10):
     pO.js('__enPick(' + ('false' if i == 0 else 'true') + '); __enNext();')
 pO.js('__click("#enres-home")')
-pO.js('__click("#en-stages [data-en-stage=\\"E5\\"]"); __click("#en-start-gpc")')
+pO.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E5\\"]")')
 for i in range(6):
     pO.js('__enPick(' + ('false' if i == 1 else 'true') + '); __enNext();')
 pO.js('__click("#enres-home")')
-pO.js('__click("#en-stages [data-en-stage=\\"E6\\"]"); __click("#en-start-sent")')
+pO.js('__click("[data-en-learn=\\"sent\\"]"); __click("#path-level [data-en-stage-chip=\\"E6\\"]")')
 for i in range(10):
     pO.js('__enPick(' + ('false' if i == 2 else 'true') + '); __enNext();')
 pO.js('__click("#enres-home")')
-pO.js('__click("#en-hw [data-hw-level=\\"g1\\"]")')
+pO.js('__click("#en-learn-hw"); __click("#en-hw [data-hw-level=\\"g1\\"]")')
 for i in range(10):
     pO.js('__enPick(' + ('false' if i == 3 else 'true') + '); __enNext();')
 pO.js('__click("#enres-hub")')
@@ -1237,9 +1265,10 @@ check('O1.5 4 rounds recorded in cwen_stats (+4 rounds, +36 answered, +32 correc
       and sorted(v.get('stage') for k, v in stO.items() if k.startswith('cwq_history_') and k not in FIX43) == ['E4', 'E5', 'E6', 'HW'],
       stO.get('cwen_stats'))
 pO.js('__click(".subject-card[data-subject=\\"ko\\"]")')
-check('O2.1 Korean home intact: summary 3 tiles, 3 levels, 7 category cards, 1000 words note',
-      pO.js('__qa("#summary-strip .sum-tile").length') == 3 and pO.js('__qa("#level-grid .level-card").length') == 3
-      and pO.js('__qa("#cat-grid .cat-card").length') == 7 and '1000개' in pO.js('__byId("levels-note").textContent'))
+check('O2.1 Korean home intact: summary 3 tiles, 7 category cards, 1000 words note + 맞춤법 Level 3 에 3 levels',
+      pO.js('__qa("#summary-strip .sum-tile").length') == 3 and pO.js('__qa("#cat-grid .cat-card").length') == 7
+      and '1000개' in pO.js('__byId("levels-note").textContent')
+      and (pO.js('__click("[data-ko-mode=\\"quiz\\"]")') or True) and pO.js('__qa("#level-grid .level-card").length') == 3)
 pO.js('__click(".level-card[data-level=\\"easy\\"]")')
 check('O2.2 Korean round still launches (1 / 10) after E4–E6 + HW work', pO.js('__byId("screen-play").hidden') is False
       and pO.js('__byId("play-count").textContent') == '1 / 10')
@@ -1255,8 +1284,10 @@ check('O2.4 records: English block shows 5 rounds (1 existing + 4 new) · 8트�
 pO.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('O2.5 Korean dex tab still renders 1,000 words (120 first page)', pO.js('__qa("#view-dex .dex-tile").length') == 120)
 pO.js('__click(".dock-btn[data-tab=\\"today\\"]"); __click(".subject-card[data-subject=\\"ma\\"]")')
-check('O2.6 Math home intact: 26 unit cards', pO.js('__byId("ma-home").hidden') is False
-      and pO.js('__qa("#ma-units .ma-unit").length') == 26)
+check('O2.6 Math home intact: unified learning cards + 단원 학습 Level 3 에 전체 26유닛', pO.js('__byId("ma-home").hidden') is False
+      and pO.js('!!__byId("ma-learn-daily")') and pO.js('!!__byId("ma-learn-units")')
+      and (pO.js('__click("#ma-learn-units")') or True) and (pO.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
+      and pO.js('__qa("#path-level .ma-unit").length') == 26)
 
 print('\n============================================')
 print('PASSED %d / %d' % (len(PASS), len(PASS) + len(FAIL)))

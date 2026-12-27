@@ -328,3 +328,12 @@ python3 work/mini-apps/clay-word-quiz-tools/build_index.py
 ### 그림 생성 (선택)
 
 `gen_images_v40.py` / `finish_v40_images.py`는 원래 작업공간의 이미지 생성 명령을 병렬 실행해 `clay-word-quiz-images/`에 PNG를 채우고, 빌드·테스트까지 이어서 실행한다. 새 그림 생성에는 사용량 크레딧이 들며, 이 저장소만으로는 실행되지 않는다. 프롬프트 원본은 `tools/additions_v40_{a,b,c}.py`의 `PROMPTS_40*`에 있다.
+
+---
+
+## 진입경로 통일 IA (2026-12-27)
+
+- 과목(허브 `#hub-home`) → 학습(국어·수학·영어 홈) → 난이도·나이(공통 Level 3 `#path-level`, 읽기는 `#ko-readlist`) 3단계 구조. 설계·매핑·플로우 문서: `docs/entry-path-ia.md`.
+- 나이(band `age5`~`g3`)는 기존 저장 키 `cwq_band`를 그대로 쓰며, 추천 난이도(easy/mid/hard)는 배지로만 안내한다(잠금 없음). 새 저장 키 없음.
+- `sw.js` CACHE v3.
+- 검증: `tools/test_entry_path.py` (진입경로 IA 66검사 · 52키 보존) · 기존 `tools/test_*.py` 10종 · `tools/verify_entry_path.py` (Playwright 360/390/412, 가로 넘침 0·터치 44px·콘솔 오류 0).

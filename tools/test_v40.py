@@ -12,9 +12,28 @@ import esprima
 import quickjs
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
-TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_UP = _HERE
+while _UP and not os.path.isdir(os.path.join(_UP, 'mini-apps')):
+    _P = os.path.dirname(_UP)
+    if _P == _UP:
+        break
+    _UP = _P
+ROOT = _UP
+if os.path.exists(os.path.join(os.path.dirname(_HERE), 'index.html')):
+    APP = os.path.dirname(_HERE)
+    TOOLS = _HERE
+else:
+    APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
+    TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+
+_ORIG_WALK = os.walk
+def _walk_app(top):
+    # 레포(tools/·README)는 배포 번들에 포함되지 않는다 — 배포 파일만 센다.
+    for _r, _d, _f in _ORIG_WALK(top):
+        _d[:] = [x for x in _d if x not in ('tools', '.git', '__pycache__')]
+        yield _r, _d, [x for x in _f if x not in ('README.md', '.gitignore')]
+
 DAY = 86400000
 TOTAL = 1000
 PENDING_PATH = os.path.join(TOOLS, 'pending-images-v40.json')
@@ -280,11 +299,13 @@ print('\n=== 3. INITIAL LOAD ===')
 p = Page()
 check('T3.1 zero localStorage writes on initial load', p.js('__writeLog()') == '[]', p.js('__writeLog()'))
 check('T3.2 storage still empty', p.js('localStorage.length') == 0)
-check('T3.3 3 level cards', p.js('__qa("#level-grid .level-card").length') == 3)
+p.js('__click("[data-ko-mode=\\"quiz\\"]")')
+check('T3.3 3 level cards (맞춤법 학습 Level 3)', p.js('__qa("#level-grid .level-card").length') == 3)
 check('T3.4 7 category focus cards', p.js('__qa("#cat-grid .cat-card").length') == 7)
 check('T3.5 summary strip has 3 tiles', p.js('__qa("#summary-strip .sum-tile").length') == 3)
 meta0 = texts(p, '#level-grid .level-meta')
 check('T3.6 level card counts show 334/333/333', '낱말 334개' in meta0[0] and '낱말 333개' in meta0[1] and '낱말 333개' in meta0[2], meta0)
+p.js('__click("#path-back")')
 check('T3.7 levels note shows 1000', '1000개' in p.js('__byId("levels-note").textContent'))
 cat_names = texts(p, '#cat-grid .cat-name')
 check('T3.8 category names include 7 types',
@@ -349,7 +370,7 @@ check('T4.22 result has retry & home buttons', bool(p.js('!!__byId("res-retry") 
 
 print('\n=== 4b. CONTEXT CARD & CATEGORY FOCUS (170 morph) ===')
 p.js('__byId("res-home").click()')
-p.js('__click(".cat-card[data-cat=\\"morph\\"]")')
+p.js('__click(".cat-card[data-cat=\\"morph\\"]"); __click("#path-level [data-path-tier=\\"all\\"]")')
 check('T4b.1 category focus chip 어법·형태', p.js('__byId("play-chip").textContent') == '어법·형태')
 check('T4b.2 morph round has 10 questions (170 available)', '/ 10' in p.js('__byId("play-count").textContent'))
 found_ctx = False
@@ -368,7 +389,7 @@ for i in range(10):
         break
 check('T4b.5 context card encountered in morph focus round', found_ctx)
 p.js('__byId("res-home") && __byId("res-home").click()')
-p.js('__click(".cat-card[data-cat=\\"loan\\"]")')
+p.js('__click(".cat-card[data-cat=\\"loan\\"]"); __click("#path-level [data-path-tier=\\"all\\"]")')
 found_img = False
 for i in range(10):
     if p.js('!!__q(".photo-frame #q-img")'):
@@ -385,6 +406,7 @@ check('T4b.7 image card encountered in loan focus round', found_img)
 
 print('\n=== 4c. QUIT MID-ROUND ===')
 p2 = Page()
+p2.js('__click(".subject-card[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"quiz\\"]")')
 p2.js('__click(".level-card[data-level=\\"hard\\"]")')
 p2.js('__answer(true)')
 p2.js('__byId("btn-quit").click()')
@@ -396,7 +418,7 @@ check('T4c.2 quit returns home', p2.js('__byId("screen-home").hidden') is False)
 
 print('\n=== 4d. OPTIONAL TTS ===')
 pt = Page(tts=True)
-pt.js('__click(".cat-card[data-cat=\\"batchim\\"]")')
+pt.js('__click(".cat-card[data-cat=\\"batchim\\"]"); __click("#path-level [data-path-tier=\\"mid\\"]")')
 check('T4d.1 TTS supported + non-vowel -> listen button visible',
       pt.js('__byId("btn-listen").hidden') is False)
 pt.js('__byId("btn-listen").click()')
@@ -405,7 +427,7 @@ q0 = json.loads(pt.js('JSON.stringify(__curQ())'))
 check('T4d.2 listen button speaks sentence with 빈칸 placeholder in ko-KR',
       any(s[0] == 'speak' and s[1] == q0['sentence'].replace('___', '빈칸') and s[2] == 'ko-KR' for s in spoken), spoken)
 pt.js('__byId("btn-quit").click()')
-pt.js('__click(".cat-card[data-cat=\\"vowel\\"]")')
+pt.js('__click(".cat-card[data-cat=\\"vowel\\"]"); __click("#path-level [data-path-tier=\\"mid\\"]")')
 check('T4d.3 vowel category never shows listen button even when TTS exists',
       pt.js('__byId("btn-listen").hidden') is True)
 check('T4d.4 vowel question still renders normally under TTS stub',
@@ -753,7 +775,7 @@ check('T10.6 search CSS present', '.dex-q' in HTML)
 check('T10.6b pagination CSS + DEX_PAGE present', '.dex-more' in HTML and 'var DEX_PAGE = 120' in INLINE)
 check('T10.6c no stale 600-item UI copy', '600개의 낱말' not in HTML and '600낱말' not in HTML and '600개 낱말' not in HTML)
 app_files = []
-for root, dirs, files in os.walk(APP):
+for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 print('  app files:', len(app_files), sorted(app_files))
@@ -826,6 +848,7 @@ pa.ctx.eval(SFX_STUB)
 pa.init()
 check('T11.7 AudioContext is created lazily only when a sound plays',
       pa.js('__AUDIO__.created') == 0 and pa.js('__writeLog()') == '[]')
+pa.js('__click(".subject-card[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"quiz\\"]")')
 pa.js('__click(".level-card[data-level=\\"easy\\"]")')
 pa.ctx.eval('__AUDIO__.osc.length = 0')
 pa.js('__answer(true)')
@@ -883,6 +906,7 @@ check('T11.16 next-bar exists, hidden before answering; CSS pins it fixed above 
       and re.search(r'\.next-bar\{[^}]*position:\s*fixed', HTML) is not None
       and re.search(r'\.next-bar\{[^}]*bottom:\s*calc\(10px \+ var\(--dock-h\)', HTML) is not None
       and 'z-index: 55' in HTML)
+pc.js('__click(".subject-card[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"quiz\\"]")')
 pc.js('__click(".level-card[data-level=\\"easy\\"]")')
 check('T11.17 during play before answering, next-bar stays hidden', pc.js('__byId("next-bar").hidden') is True)
 pc.js('__answer(true)')
@@ -916,6 +940,7 @@ check('T11.21d coming back mid-round restores is-playing and the same next butto
 pc.js('__byId("btn-quit").click()')
 check('T11.22 quitting mid-round hides the pinned next-bar',
       pc.js('__byId("next-bar").hidden') is True and pc.js('!!__byId("btn-next")') is False)
+pc.js('__click("[data-ko-mode=\\"quiz\\"]")')
 pc.js('__click(".level-card[data-level=\\"easy\\"]")')
 for _ in range(9):
     pc.js('__answerAndNext(true)')

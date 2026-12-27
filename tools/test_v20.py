@@ -12,9 +12,28 @@ import esprima
 import quickjs
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
-TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_UP = _HERE
+while _UP and not os.path.isdir(os.path.join(_UP, 'mini-apps')):
+    _P = os.path.dirname(_UP)
+    if _P == _UP:
+        break
+    _UP = _P
+ROOT = _UP
+if os.path.exists(os.path.join(os.path.dirname(_HERE), 'index.html')):
+    APP = os.path.dirname(_HERE)
+    TOOLS = _HERE
+else:
+    APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
+    TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+
+_ORIG_WALK = os.walk
+def _walk_app(top):
+    # 레포(tools/·README)는 배포 번들에 포함되지 않는다 — 배포 파일만 센다.
+    for _r, _d, _f in _ORIG_WALK(top):
+        _d[:] = [x for x in _d if x not in ('tools', '.git', '__pycache__')]
+        yield _r, _d, [x for x in _f if x not in ('README.md', '.gitignore')]
+
 DAY = 86400000
 
 HTML = open(os.path.join(APP, 'index.html'), encoding='utf-8').read()
@@ -629,7 +648,7 @@ check('T10.3 CSS keeps dark mode & reduced motion',
 check('T10.4 all dock tabs have views', all(('id="view-%s"' % t) in HTML for t in ['today', 'review', 'dex', 'records']))
 check('T10.5 four dock buttons', p.js('__qa(".dock-btn").length') == 4)
 app_files = []
-for root, dirs, files in os.walk(APP):
+for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 print('  app files:', len(app_files), sorted(app_files))

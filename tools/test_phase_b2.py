@@ -32,9 +32,28 @@ import quickjs
 import numpy as np
 from PIL import Image
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
-TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_UP = _HERE
+while _UP and not os.path.isdir(os.path.join(_UP, 'mini-apps')):
+    _P = os.path.dirname(_UP)
+    if _P == _UP:
+        break
+    _UP = _P
+ROOT = _UP
+if os.path.exists(os.path.join(os.path.dirname(_HERE), 'index.html')):
+    APP = os.path.dirname(_HERE)
+    TOOLS = _HERE
+else:
+    APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
+    TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+
+_ORIG_WALK = os.walk
+def _walk_app(top):
+    # 레포(tools/·README)는 배포 번들에 포함되지 않는다 — 배포 파일만 센다.
+    for _r, _d, _f in _ORIG_WALK(top):
+        _d[:] = [x for x in _d if x not in ('tools', '.git', '__pycache__')]
+        yield _r, _d, [x for x in _f if x not in ('README.md', '.gitignore')]
+
 
 DAY = 86400000
 INTERVALS = [0, 1, 3, 7, 14, 30]
@@ -750,7 +769,7 @@ check('F1.5 no setInterval / countdown timer pressure', 'setInterval' not in INL
 check('F1.6 key prefixes: cwen_card_ · cwen_stats · en:l: · en:w: · en:gpc: · en:s: + sub:en',
       all(x in INLINE for x in ("'cwen_card_'", "'cwen_stats'", "'en:l:'", "'en:w:'", "'en:gpc:'", "'en:s:'", "sub: 'en'")))
 app_files = []
-for root, dirs, files in os.walk(APP):
+for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 runtime_files = [f for f in app_files if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-')
@@ -785,51 +804,55 @@ check('G1.1 load with Maxi 23 keys: zero localStorage writes, byte-identical', p
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
 check('G1.2 English home loads with zero writes and hub hidden', p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True and p.js('__writeLog()') == '[]')
 head = p.js('__text("#en-head")')
-stages_all = p.js('__text("#en-stages")')
-check('G1.3 English home head: E0~E6 + 하트워드 chip + stat row (600 · 220 · 64 · 528 · 91 · 26 · 1001) / stage cards carry per-stage counts (E1 70 · E2 100 · E3 110 · E4 100 · E5 95 · E6 125)',
+check('G1.3 English home head: E0~E6 + 하트워드 chip + stat row (600 · 220 · 64 · 528 · 91 · 26 · 1001) / Level 3 세부 단계 칩이 단계별 수치를 달고 있다',
       'E0~E6 + 하트워드' in head
       and all(x in head for x in ('600', '220', '64', '528', '91', '26', '1001',
                                   '단어', '하트워드', '소리·글자', '최소대립쌍', '문장', '알파벳'))
-      and all(x in stages_all for x in ('CVC 70단어', 'CVC 100단어', '110단어', 'VCe 100단어', '95단어', '125단어')), head[:240])
-stages_txt = p.jsj('__texts("#en-stages .en-stage-card")')
-check('G1.4 stage picker shows 7 unlocked stages E0–E6 (E1 selected by default, aria-pressed true)',
-      len(stages_txt) == 7 and all(p.js('!!__q("#en-stages [data-en-stage=\\"%s\\"]")' % s) for s in ('E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'))
-      and p.js('__q("#en-stages .en-stage-card.is-sel").getAttribute("data-en-stage")') == 'E1'
-      and p.js('__q("#en-stages [data-en-stage=\\"E1\\"]").getAttribute("aria-pressed")') == 'true'
-      and '선택됨' in stages_txt[1] and '마스터' in stages_txt[0], stages_txt)
+      and (p.js('__click("#en-learn-gpc")') or True)
+      and p.js('__qa("#path-level [data-en-stage-chip]").length') == 7
+      and '알파벳 26글자' in (p.js('__q("#path-level [data-en-stage-chip=\\"E0\\"]").getAttribute("aria-label")') or '')
+      and all(('소리 ' + str(n) + '개') in (p.js('__q("#path-level [data-en-stage-chip=\\"' + s_ + '\\"]").getAttribute("aria-label")') or '') for s_, n in (('E1', 8), ('E2', 18), ('E3', 12), ('E4', 5), ('E5', 6), ('E6', 15)))
+      and (p.js('__click("#path-back")') or True), head[:240])
 modes_e1 = p.jsj('__texts("#en-modes .en-mode")')
-check('G1.5 default E1 modes keep the 3 B-1 activities (소리·글자 음소 8 · 단어 듣기 70단어 최소대립쌍 75쌍 · 짧은 문장 11문장)',
-      len(modes_e1) == 3 and all(p.js('!!__byId("%s")' % b) for b in ('en-start-gpc', 'en-start', 'en-start-sent'))
-      and '소리·글자' in modes_e1[0] and '음소 8' in modes_e1[0]
-      and '단어 듣기' in modes_e1[1] and '70단어' in modes_e1[1] and '최소대립쌍 75쌍' in modes_e1[1] and '10문제' in modes_e1[1]
-      and '짧은 문장' in modes_e1[2] and '11문장' in modes_e1[2], modes_e1)
+check('G1.4 four unified learning cards with age recommendation (초1 추천: 보통)',
+      len(modes_e1) == 4 and all(p.js('!!__byId("%s")' % b) for b in ('en-learn-gpc', 'en-learn-word', 'en-learn-sent', 'en-learn-hw'))
+      and all('초1 추천' in m for m in modes_e1), modes_e1)
+check('G1.5 소리·글자 Level 3: 3 tier cards + 추천 보통(is-reco) + whole counts',
+      (p.js('__click("#en-learn-gpc")') or True)
+      and p.js('__qa("#path-level [data-path-tier]").length') == 3
+      and p.js('__q("#path-level [data-path-tier=\\"mid\\"]").classList.contains("is-reco")')
+      and '소리 26개' in p.js('__text("#path-level [data-path-tier=\\"easy\\"]")')
+      and '소리 17개' in p.js('__text("#path-level [data-path-tier=\\"mid\\"]")')
+      and '소리 21개' in p.js('__text("#path-level [data-path-tier=\\"hard\\"]")')
+      and (p.js('__click("#path-back")') or True), p.js('__text("#path-level")')[:200])
 road = p.jsj('__texts("#en-roadmap .en-road-tag")')
 check('G1.6 roadmap shows a single curriculum-complete card (no locked E4/E5/E6 chips anymore)',
       road == ['7단계 + 하트워드'] and p.js('__qa("#en-roadmap .en-road-card.is-done").length') == 1
       and p.js('__qa("#en-roadmap .en-road-card.is-next").length') == 0
       and p.jsj('__texts("#en-roadmap .en-road-id")') == ['★'], road)
 check('G1.7 initial audio src stays en-sprite-e1.mp3 (lazy: only E1 preloaded)', p.js('__audioSrc()') == 'en-sprite-e1.mp3')
-p.js('__click("#en-stages [data-en-stage=\\"E0\\"]")')
-modes_e0 = p.jsj('__texts("#en-modes .en-mode")')
-check('G1.8 tap E0: two activities (알파벳 소리 짝짓기 · 첫소리 찾기), stage state E0, sprite switches to en-sprite-e0.mp3, zero writes',
-      p.js('__enState().enStage') == 'E0' and len(modes_e0) == 2
+p.js('__click("#en-learn-gpc")')
+p.js('__click("#path-level [data-en-stage-chip=\\"E0\\"]")')
+modes_e0 = p.jsj('__texts("#path-e0-modes .en-mode")')
+check('G1.8 E0 단계 칩: Level 3 에 E0 활동 2개(알파벳 소리 짝짓기 · 첫소리 찾기), 아직 연습 아님, enStage E0, sprite e0, zero writes',
+      p.js('__enState().enStage') == 'E0' and p.js('__byId("en-play").hidden') is True and len(modes_e0) == 2
       and '알파벳 소리 짝짓기' in modes_e0[0] and '26글자' in modes_e0[0] and '첫소리 찾기' in modes_e0[1]
       and p.js('!!__byId("en-start-first")') and p.js('__audioSrc()') == 'en-sprite-e0.mp3'
       and p.js('__writeLog()') == '[]', modes_e0)
-p.js('__click("#en-stages [data-en-stage=\\"E2\\"]")')
-modes_e2 = p.jsj('__texts("#en-modes .en-mode")')
-check('G1.9 tap E2: 3 activities (음소 18 · 100단어 최소대립쌍 114쌍 · 16문장), sprite en-sprite-e2.mp3',
-      p.js('__enState().enStage') == 'E2' and len(modes_e2) == 3 and '음소 18' in modes_e2[0]
-      and '단어 듣기' in modes_e2[1] and '100단어' in modes_e2[1] and '최소대립쌍 114쌍' in modes_e2[1] and '10문제' in modes_e2[1]
-      and '짧은 문장' in modes_e2[2] and '16문장' in modes_e2[2]
-      and p.js('__audioSrc()') == 'en-sprite-e2.mp3', modes_e2)
-p.js('__click("#en-stages [data-en-stage=\\"E3\\"]")')
-modes_e3 = p.jsj('__texts("#en-modes .en-mode")')
-check('G1.10 tap E3: 3 activities (음소 12 · 110단어 최소대립쌍 87쌍 · 16문장), sprite en-sprite-e3.mp3',
-      p.js('__enState().enStage') == 'E3' and len(modes_e3) == 3 and '음소 12' in modes_e3[0]
-      and '110단어' in modes_e3[1] and '최소대립쌍 87쌍' in modes_e3[1] and '16문장' in modes_e3[2]
-      and p.js('__audioSrc()') == 'en-sprite-e3.mp3', modes_e3)
-p.js('__click("#en-stages [data-en-stage=\\"E2\\"]")')
+p.js('__click("#path-back")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E2\\"]")')
+check('G1.9 E2 단계 칩: E2 소리·글자 바로 시작 (1 / 10), enStage E2, sprite en-sprite-e2.mp3',
+      p.js('__enState().enStage') == 'E2' and p.js('__byId("en-play").hidden') is False
+      and p.js('__byId("en-play-chip").textContent') == 'E2 소리·글자' and p.js('__byId("en-play-count").textContent') == '1 / 10'
+      and p.js('__audioSrc()') == 'en-sprite-e2.mp3')
+p.js('__click("#en-btn-quit")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E3\\"]")')
+check('G1.10 E3 단계 칩: E3 소리·글자 바로 시작 (1 / 12), enStage E3, sprite en-sprite-e3.mp3',
+      p.js('__enState().enStage') == 'E3' and p.js('__byId("en-play-chip").textContent') == 'E3 소리·글자'
+      and p.js('__byId("en-play-count").textContent') == '1 / 12'
+      and p.js('__audioSrc()') == 'en-sprite-e3.mp3')
+p.js('__click("#en-btn-quit")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E2\\"]"); __click("#en-btn-quit")')
 p.js('__click("#en-spike-toggle")')
 check('G1.11 audio check drawer collapsed by default · toggles open without writes · diag shows selected stage E2 sprite',
       p.js('__byId("en-spike-panel").hidden') is False
@@ -839,18 +862,18 @@ check('G1.11 audio check drawer collapsed by default · toggles open without wri
       and '문장 16개' in p.js('__text("#en-diag-out")') and '전체 7단계' in p.js('__text("#en-diag-out")') and '하트워드' in p.js('__text("#en-diag-out")')
       and p.js('__writeLog()') == '[]')
 p.js('__click("#en-spike-toggle")')
-p.js('__click("#en-stages [data-en-stage=\\"E1\\"]")')
-check('G1.12 tap E1 returns to E1 modes and sprite en-sprite-e1.mp3', p.js('__enState().enStage') == 'E1'
-      and p.js('__audioSrc()') == 'en-sprite-e1.mp3' and p.js('__text("#en-play-chip")') is not None
-      and p.js('!!__byId("en-start-sent")'))
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E1\\"]")')
+check('G1.12 E1 단계 칩: E1 소리·글자 바로 시작 (1 / 8), enStage E1, sprite en-sprite-e1.mp3', p.js('__enState().enStage') == 'E1'
+      and p.js('__audioSrc()') == 'en-sprite-e1.mp3' and p.js('__byId("en-play-chip").textContent') == 'E1 소리·글자'
+      and p.js('__enState().enRound.mode') == 'gpc')
 
 # ============================================================================
 # H. E0 알파벳 소리 짝짓기
 # ============================================================================
 print('\n=== H. MOCK-DOM: E0 LETTER-SOUND MATCH ===')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-stages [data-en-stage=\\"E0\\"]")')
-p.js('__click("#en-start-gpc")')
+p.js('__click("#en-btn-quit")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E0\\"]"); __click("#en-start-gpc")')
 check('H1.1 E0 소리·글자 opens English play: 1 / 10, chip E0 소리·글자, prompt 첫소리, sprite e0',
       p.js('__byId("en-play").hidden') is False and p.js('__byId("en-play-count").textContent') == '1 / 10'
       and p.js('__byId("en-play-chip").textContent') == 'E0 소리·글자' and '첫소리를 듣고' in p.js('__byId("en-prompt").textContent')
@@ -912,7 +935,7 @@ p.js('__click("#en-btn-quit")')
 # ============================================================================
 print('\n=== I. MOCK-DOM: E0 FIRST-SOUND FIND ===')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start-first")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E0\\"]"); __click("#en-start-first")')
 check('I1.1 E0 첫소리 찾기 opens 1 / 10, chip E0 첫소리, prompt asks for the word of that sound',
       p.js('__byId("en-play-count").textContent') == '1 / 10' and p.js('__byId("en-play-chip").textContent') == 'E0 첫소리'
       and '글자의 소리를 듣고' in p.js('__byId("en-prompt").textContent') and p.js('__enState().enRound.mode') == 'first')
@@ -952,9 +975,8 @@ p.js('__click("#enres-home")')
 print('\n=== J. MOCK-DOM: E2 ROUNDS ===')
 p = Page(dict(FIX23))
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
-p.js('__click("#en-stages [data-en-stage=\\"E2\\"]")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start-gpc")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E2\\"]")')
 check('J1.1 E2 소리·글자 opens 1 / 10, chip E2 소리·글자, sprite e2', p.js('__byId("en-play-count").textContent') == '1 / 10'
       and p.js('__byId("en-play-chip").textContent') == 'E2 소리·글자' and p.js('__audioSrc()') == 'en-sprite-e2.mp3')
 gq2 = p.jsj('__enState().enRound.qs')
@@ -979,7 +1001,7 @@ check('J1.4 E2 소리·글자 finishes 10/10 · E2 소리·글자 chip; history 
       and sum(v['a'] for k, v in stJ['cwen_stats']['bySkill'].items() if k.startswith('E2:gpc-')) == 10)
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start")')
+p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E2\\"]")')
 check('J2.1 E2 단어 듣기 opens 1 / 10, chip E2 단어, prompt 소리를 듣고', p.js('__byId("en-play-count").textContent') == '1 / 10'
       and p.js('__byId("en-play-chip").textContent') == 'E2 단어' and '소리를 듣고' in p.js('__byId("en-prompt").textContent'))
 wq2 = p.jsj('__enState().enRound.qs')
@@ -1012,7 +1034,7 @@ check('J2.4 E2 word round finished: 10/10 chip E2 단어; cards en:w:<word> incl
       and all(('cwen_card_en:w:' + q['target']) in stJ2 for q in wq2), [q['target'] for q in wq2 if ('cwen_card_en:w:' + q['target']) not in stJ2])
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start-sent")')
+p.js('__click("[data-en-learn=\\"sent\\"]"); __click("#path-level [data-en-stage-chip=\\"E2\\"]")')
 check('J3.1 E2 짧은 문장 opens 1 / 10, chip E2 문장', p.js('__byId("en-play-count").textContent') == '1 / 10'
       and p.js('__byId("en-play-chip").textContent') == 'E2 문장')
 sq2 = p.jsj('__enState().enRound.qs')
@@ -1046,9 +1068,8 @@ p.js('__click("#enres-home")')
 print('\n=== K. MOCK-DOM: E3 ROUNDS ===')
 p = Page(dict(FIX23))
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
-p.js('__click("#en-stages [data-en-stage=\\"E3\\"]")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start-gpc")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E3\\"]")')
 check('K1.1 E3 소리·글자 opens 1 / 12, chip E3 소리·글자, sprite e3', p.js('__byId("en-play-count").textContent') == '1 / 12'
       and p.js('__byId("en-play-chip").textContent') == 'E3 소리·글자' and p.js('__audioSrc()') == 'en-sprite-e3.mp3')
 gq3 = p.jsj('__enState().enRound.qs')
@@ -1067,7 +1088,7 @@ check('K1.4 E3 소리·글자 finishes 12/12 · E3 소리·글자 chip; history 
       and any(v.get('stage') == 'E3' and v.get('mode') == 'en-gpc' for k, v in stK1.items() if k.startswith('cwq_history_') and k not in FIX23))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start")')
+p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E3\\"]")')
 check('K2.1 E3 단어 듣기 opens 1 / 10, chip E3 단어', p.js('__byId("en-play-count").textContent') == '1 / 10'
       and p.js('__byId("en-play-chip").textContent') == 'E3 단어')
 wq3 = p.jsj('__enState().enRound.qs')
@@ -1092,7 +1113,7 @@ check('K2.4 E3 word round finished 10/10 · cards en:w:<word> · history en-word
       and any(v.get('stage') == 'E3' and v.get('mode') == 'en-word' for k, v in stK2.items() if k.startswith('cwq_history_') and k not in FIX23))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("#en-start-sent")')
+p.js('__click("[data-en-learn=\\"sent\\"]"); __click("#path-level [data-en-stage-chip=\\"E3\\"]")')
 sq3 = p.jsj('__enState().enRound.qs')
 check('K3.1 E3 짧은 문장 opens 1 / 10 chip E3 문장; 10 of the 16 E3 sentences (e3 sids); auto-play E3 sentence clip',
       p.js('__byId("en-play-chip").textContent') == 'E3 문장' and len(sq3) == 10
@@ -1280,27 +1301,27 @@ rawA = pN.jsj('__storageRaw()')
 check('N1.1 load: 23 keys byte-identical, zero writes', pN.js('__writeLog()') == '[]' and rawA == FIX23)
 pN.js('__click(".subject-card[data-subject=\\"en\\"]")')
 # E0 gpc
-pN.js('__click("#en-stages [data-en-stage=\\"E0\\"]"); __click("#en-start-gpc")')
+pN.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E0\\"]"); __click("#en-start-gpc")')
 for i in range(10):
     pN.js('__enPick(' + ('false' if i == 0 else 'true') + '); __enNext();')
 pN.js('__click("#enres-home")')
 # E0 first
-pN.js('__click("#en-start-first")')
+pN.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E0\\"]"); __click("#en-start-first")')
 for i in range(10):
     pN.js('__enPick(' + ('false' if i == 1 else 'true') + '); __enNext();')
 pN.js('__click("#enres-home")')
 # E1 word
-pN.js('__click("#en-stages [data-en-stage=\\"E1\\"]"); __click("#en-start")')
+pN.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E1\\"]")')
 for i in range(10):
     pN.js('__enPick(' + ('false' if i == 0 else 'true') + '); __enNext();')
 pN.js('__click("#enres-home")')
 # E2 sent
-pN.js('__click("#en-stages [data-en-stage=\\"E2\\"]"); __click("#en-start-sent")')
+pN.js('__click("[data-en-learn=\\"sent\\"]"); __click("#path-level [data-en-stage-chip=\\"E2\\"]")')
 for i in range(10):
     pN.js('__enPick(' + ('false' if i == 2 else 'true') + '); __enNext();')
 pN.js('__click("#enres-home")')
 # E3 word
-pN.js('__click("#en-stages [data-en-stage=\\"E3\\"]"); __click("#en-start")')
+pN.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E3\\"]")')
 for i in range(10):
     pN.js('__enPick(' + ('false' if i == 3 else 'true') + '); __enNext();')
 pN.js('__click("#enres-hub")')
@@ -1335,9 +1356,10 @@ check('N1.4 5 English rounds recorded in cwen_stats (rounds +5, answered +50, co
       stN.get('cwen_stats'))
 # 국어·수학 그대로
 pN.js('__click(".subject-card[data-subject=\\"ko\\"]")')
-check('N2.1 Korean home intact: summary 3 tiles, 3 levels, 7 category cards, 1000 words note',
-      pN.js('__qa("#summary-strip .sum-tile").length') == 3 and pN.js('__qa("#level-grid .level-card").length') == 3
-      and pN.js('__qa("#cat-grid .cat-card").length') == 7 and '1000개' in pN.js('__byId("levels-note").textContent'))
+check('N2.1 Korean home intact: summary 3 tiles, 7 category cards, 1000 words note + 맞춤법 Level 3 에 3 levels',
+      pN.js('__qa("#summary-strip .sum-tile").length') == 3 and pN.js('__qa("#cat-grid .cat-card").length') == 7
+      and '1000개' in pN.js('__byId("levels-note").textContent')
+      and (pN.js('__click("[data-ko-mode=\\"quiz\\"]")') or True) and pN.js('__qa("#level-grid .level-card").length') == 3)
 pN.js('__click(".level-card[data-level=\\"easy\\"]")')
 check('N2.2 Korean round still launches (1 / 10) after 4-stage English work', pN.js('__byId("screen-play").hidden') is False
       and pN.js('__byId("play-count").textContent') == '1 / 10')
@@ -1356,10 +1378,13 @@ check('N2.4 records: Korean summary 9 rounds, English block still 5 rounds · 8�
 pN.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('N2.5 Korean dex tab still renders 1,000 words (120 first page)', pN.js('__qa("#view-dex .dex-tile").length') == 120)
 pN.js('__click(".dock-btn[data-tab=\\"today\\"]"); __click(".subject-card[data-subject=\\"ma\\"]")')
-check('N2.6 Math home intact: 26 unit cards', pN.js('__byId("ma-home").hidden') is False
-      and pN.js('__qa("#ma-units .ma-unit").length') == 26)
+check('N2.6 Math home intact: unified learning cards + 단원 학습 Level 3 에 전체 26유닛',
+      pN.js('__byId("ma-home").hidden') is False and pN.js('!!__byId("ma-learn-daily")') and pN.js('!!__byId("ma-learn-units")')
+      and (pN.js('__click("#ma-learn-units")') or True) and (pN.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
+      and pN.js('__qa("#path-level .ma-unit").length') == 26
+      and (pN.js('__click("#path-back")') or True))
 rawN3 = pN.jsj('__storageRaw()')
-pN.js('__click("#ma-start-daily")')
+pN.js('__click("#ma-learn-daily"); __click("#path-level [data-path-tier=\\"mid\\"]")')
 rawN4 = pN.jsj('__storageRaw()')
 check('N2.7 Math daily round still launches; starting it writes nothing and Korean/math keys stay byte-identical',
       pN.js('__byId("ma-play").hidden') is False and '1 /' in pN.js('__byId("ma-play-count").textContent')

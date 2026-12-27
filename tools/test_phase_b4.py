@@ -21,9 +21,28 @@ import esprima
 import quickjs
 import numpy as np
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
-TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_UP = _HERE
+while _UP and not os.path.isdir(os.path.join(_UP, 'mini-apps')):
+    _P = os.path.dirname(_UP)
+    if _P == _UP:
+        break
+    _UP = _P
+ROOT = _UP
+if os.path.exists(os.path.join(os.path.dirname(_HERE), 'index.html')):
+    APP = os.path.dirname(_HERE)
+    TOOLS = _HERE
+else:
+    APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
+    TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+
+_ORIG_WALK = os.walk
+def _walk_app(top):
+    # 레포(tools/·README)는 배포 번들에 포함되지 않는다 — 배포 파일만 센다.
+    for _r, _d, _f in _ORIG_WALK(top):
+        _d[:] = [x for x in _d if x not in ('tools', '.git', '__pycache__')]
+        yield _r, _d, [x for x in _f if x not in ('README.md', '.gitignore')]
+
 
 PINNED_NOW = 1797837300000   # 2026-12-21 16:15 KST
 
@@ -718,7 +737,7 @@ check('F2 zero external URLs in index.html / en-audio-e1..e6.js',
       all('http://' not in x and 'https://' not in x and '//cdn' not in x for x in (HTML, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS)))
 check('F3 no alert/confirm/prompt calls in inline', not re.search(r'\b(alert|confirm|prompt)\s*\(', INLINE))
 app_files = []
-for root, dirs, files in os.walk(APP):
+for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 check('F4 folder file count under 80 limit', len(app_files) < 80, len(app_files))
@@ -749,37 +768,35 @@ check('G2 hub English card: live button · E0~E6 + 하트워드 · key counts in
       and all(x in hub for x in ('단어', '하트워드', '문장')), hub[:220])
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
 head = p.js('__text("#en-head")')
-stages_all = p.js('__text("#en-stages")')
-check('G3 English home head: stat row (600 · 220 · 64 · 528 · 91 · 26 · 카드 1001개) / stage cards E1 70~E6 125',
+check('G3 English home head: stat row (600 · 220 · 64 · 528 · 91 · 26 · 카드 1001개) / Level 3 세부 단계 칩이 단계별 소리 수를 달고 있다',
       'E0~E6 + 하트워드' in head
       and all(x in head for x in ('600', '220', '64', '528', '91', '26', '1001',
                                   '단어', '하트워드', '소리·글자', '최소대립쌍', '문장', '알파벳'))
-      and all(x in stages_all for x in ('CVC 70단어', 'CVC 100단어', '110단어', 'VCe 100단어', '95단어', '125단어')), head[:240])
-subs = p.jsj('__texts("#en-stages .en-stage-card .en-stage-body span")')
-# 각 카드 sub는 .en-stage-body 안 두 번째 span
-cards_txt = p.jsj('__texts("#en-stages .en-stage-card")')
-check('G4 stage cards show updated word/sentence counts (E1 70·문장 11 / E2 100·16 / E3 110·16 / E4 100·16 / E5 95·16 / E6 125·16)',
-      all(x in cards_txt[1] for x in ('CVC 70단어', '문장 11')) and all(x in cards_txt[2] for x in ('CVC 100단어', '문장 16'))
-      and all(x in cards_txt[3] for x in ('110단어', '문장 16')) and all(x in cards_txt[4] for x in ('VCe 100단어', '문장 16'))
-      and all(x in cards_txt[5] for x in ('95단어', '문장 16')) and all(x in cards_txt[6] for x in ('125단어', '문장 16')), cards_txt)
-check('G5 E1 default modes: 소리·글자 음소 8 · 단어 듣기 70단어 최소대립쌍 75쌍 · 짧은 문장 11문장',
-      '70단어' in p.jsj('__texts("#en-modes .en-mode")')[1] and '최소대립쌍 75쌍' in p.jsj('__texts("#en-modes .en-mode")')[1]
-      and '11문장' in p.jsj('__texts("#en-modes .en-mode")')[2])
+      and (p.js('__click("#en-learn-gpc")') or True)
+      and '알파벳 26글자' in (p.js('__q("#path-level [data-en-stage-chip=\\"E0\\"]").getAttribute("aria-label")') or '')
+      and all(('소리 ' + str(n) + '개') in (p.js('__q("#path-level [data-en-stage-chip=\\"' + s_ + '\\"]").getAttribute("aria-label")') or '') for s_, n in (('E1', 8), ('E2', 18), ('E3', 12), ('E4', 5), ('E5', 6), ('E6', 15)))
+      and (p.js('__click("#path-back")') or True), head[:240])
+check('G4 세부 단계 칩이 단계별 단어·문장 수를 반영 (E1 75쌍·11문장 / E2 114·16 / E3 87·16 / E4 79·16 / E5 83·16 / E6 90·16)',
+      (p.js('__click("#en-learn-word")') or True)
+      and all(('최소대립쌍 ' + str(n) + '쌍') in (p.js('__q("#path-level [data-en-stage-chip=\\"' + s_ + '\\"]").getAttribute("aria-label")') or '') for s_, n in (('E1', 75), ('E2', 114), ('E3', 87), ('E4', 79), ('E5', 83), ('E6', 90)))
+      and (p.js('__click("#path-back")') or True)
+      and (p.js('__click("#en-learn-sent")') or True)
+      and all(('문장 ' + str(n) + '개') in (p.js('__q("#path-level [data-en-stage-chip=\\"' + s_ + '\\"]").getAttribute("aria-label")') or '') for s_, n in (('E1', 11), ('E2', 16), ('E3', 16), ('E4', 16), ('E5', 16), ('E6', 16)))
+      and (p.js('__click("#path-back")') or True))
+mode_txt = p.jsj('__texts("#en-modes .en-mode")')
+check('G5 4 unified learning cards with whole counts (소리·글자 64소리·26글자 · 단어 듣기 528쌍·600단어 · 짧은 문장 91문장 · 하트워드 220)',
+      len(mode_txt) == 4 and '소리·글자' in mode_txt[0] and '소리 64개' in mode_txt[0] and '알파벳 26글자' in mode_txt[0]
+      and '단어 듣기' in mode_txt[1] and '최소대립쌍 528쌍' in mode_txt[1] and '600개' in mode_txt[1]
+      and '짧은 문장' in mode_txt[2] and '문장 91개' in mode_txt[2]
+      and '하트워드 220' in mode_txt[3], mode_txt)
 
-MODE_EXPECT = {
-    'E2': ('100단어', '최소대립쌍 114쌍', '16문장'),
-    'E3': ('110단어', '최소대립쌍 87쌍', '16문장'),
-    'E4': ('100단어', '최소대립쌍 79쌍', '16문장'),
-    'E5': ('95단어', '최소대립쌍 83쌍', '16문장'),
-    'E6': ('125단어', '최소대립쌍 90쌍', '16문장'),
-}
 for st in ('E2', 'E3', 'E4', 'E5', 'E6'):
-    p.js('__click("#en-stages [data-en-stage=\\"%s\\"]")' % st)
-    modes = p.jsj('__texts("#en-modes .en-mode")')
-    check('G6.%s tap %s: stage/sprite/modes updated (%s)' % (st, st, ' · '.join(MODE_EXPECT[st])),
+    p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"' + st + '\\"]")')
+    check('G6.%s E%s 단계 칩: enStage %s · sprite · chip %s 소리·글자 · gpc 라운드' % (st, st[1:], st, st),
           p.js('__enState().enStage') == st and p.js('__audioSrc()') == 'en-sprite-%s.mp3' % st.lower()
-          and all(x in modes[1] for x in MODE_EXPECT[st][:2]) and MODE_EXPECT[st][2] in modes[2]
-          and p.js('__writeLog()') == '[]', modes)
+          and p.js('__byId("en-play-chip").textContent') == st + ' 소리·글자'
+          and p.js('__enState().enRound.mode') == 'gpc' and p.js('__writeLog()') == '[]')
+    p.js('__click("#en-btn-quit")')
 
 # 단계별 단어·문장 라운드
 round_bad = []
@@ -787,9 +804,8 @@ stats_probe = {}
 for st in STAGE_ORDER:
     d = STAGES[st]
     sl = st.lower()
-    p.js('__click("#en-stages [data-en-stage=\\"%s\\"]")' % st)
     p.ctx.eval('__AUDIO2__.plays.length = 0')
-    p.js('__click("#en-start")')
+    p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"' + st + '\\"]")')
     qs = p.jsj('__enState().enRound.qs')
     if len(qs) != 10 or not all(q['type'] == 'word' and q['stage'] == st for q in qs):
         round_bad.append(st + ':word-q')
@@ -802,10 +818,6 @@ for st in STAGE_ORDER:
     pl = p.jsj('__plays()')
     if not (pl and abs(pl[-1][0] - info['start']) < 1e-9 and pl[-1][2] == 'en-sprite-%s.mp3' % sl):
         round_bad.append(st + ':word-play')
-    # 선택지에 정답·등록 쌍
-    choices = p.jsj('__enQ().choices')
-    if len(choices) != 2 and q0.get('type') == 'word':
-        pass
     for i in range(10):
         p.js('__enPickQ(__enQ(), true); __enNext()')
     stv = p.jsj('__storage()')
@@ -817,7 +829,7 @@ for st in STAGE_ORDER:
     p.js('__click("#enres-home")')
     # 문장 라운드
     p.ctx.eval('__AUDIO2__.plays.length = 0')
-    p.js('__click("#en-start-sent")')
+    p.js('__click("[data-en-learn=\\"sent\\"]"); __click("#path-level [data-en-stage-chip=\\"' + st + '\\"]")')
     sq = p.jsj('__enState().enRound.qs')
     exp_n = 5 if st == 'E1' else 10
     sids = {s['id'] for s in d['sentences']}
@@ -840,7 +852,7 @@ for st in STAGE_ORDER:
     stv = p.jsj('__storage()')
     if p.js('__q("#en-result .score-big").textContent') != str(exp_n) or st + ' 문장' not in p.js('__text("#en-result")'):
         round_bad.append(st + ':sent-result')
-    if stv['cwen_stats']['bySkill'].get(st + ':sent') is None if st != 'E1' else stv['cwen_stats']['bySkill'].get('sent') is None:
+    if (stv['cwen_stats']['bySkill'].get(st + ':sent') is None if st != 'E1' else stv['cwen_stats']['bySkill'].get('sent') is None):
         round_bad.append(st + ':sent-stat')
     if not any(v.get('stage') == st and v.get('mode') == 'en-sent' for k, v in stv.items() if k.startswith('cwq_history_') and k not in FIX45):
         round_bad.append(st + ':sent-hist')
@@ -935,11 +947,16 @@ check('H9 records tab read-only (zero writes)', pR.js('__writeLog()') == '[]')
 # 국어·수학 화면 불변
 pR.js('__click(".dock-btn[data-tab=\\"today\\"]")')
 pR.js('__click(".subject-card[data-subject=\\"ko\\"]")')
-check('H10 Korean home intact (3 tiles, 3 levels, 7 categories, 1000개 note)',
-      pR.js('__qa("#summary-strip .sum-tile").length') == 3 and pR.js('__qa("#level-grid .level-card").length') == 3
-      and pR.js('__qa("#cat-grid .cat-card").length') == 7 and '1000개' in pR.js('__byId("levels-note").textContent'))
+check('H10 Korean home intact (3 tiles, 7 categories, 1000개 note) + 맞춤법 Level 3 에 3 levels',
+      pR.js('__qa("#summary-strip .sum-tile").length') == 3 and pR.js('__qa("#cat-grid .cat-card").length') == 7
+      and '1000개' in pR.js('__byId("levels-note").textContent')
+      and (pR.js('__click("[data-ko-mode=\\"quiz\\"]")') or True) and pR.js('__qa("#level-grid .level-card").length') == 3
+      and (pR.js('__click("#path-back")') or True))
 pR.js('__click(".dock-btn[data-tab=\\"today\\"]"); __click(".subject-card[data-subject=\\"ma\\"]")')
-check('H11 Math home intact (26 unit cards)', pR.js('__byId("ma-home").hidden') is False and pR.js('__qa("#ma-units .ma-unit").length') == 26)
+check('H11 Math home intact: unified learning cards + 단원 학습 Level 3 에 전체 26유닛', pR.js('__byId("ma-home").hidden') is False
+      and pR.js('!!__byId("ma-learn-daily")') and pR.js('!!__byId("ma-learn-units")')
+      and (pR.js('__click("#ma-learn-units")') or True) and (pR.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
+      and pR.js('__qa("#path-level .ma-unit").length') == 26)
 pR.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('H12 Korean dex tab intact (120 first-page tiles)', pR.js('__qa("#view-dex .dex-tile").length') == 120)
 

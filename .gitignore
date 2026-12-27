@@ -22,3 +22,4 @@ state_*.json
 state_before.hash
 list_after.txt
 pull_out.txt
+state_*.txt

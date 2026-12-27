@@ -19,9 +19,28 @@ import time as _time
 import esprima
 import quickjs
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
-TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_UP = _HERE
+while _UP and not os.path.isdir(os.path.join(_UP, 'mini-apps')):
+    _P = os.path.dirname(_UP)
+    if _P == _UP:
+        break
+    _UP = _P
+ROOT = _UP
+if os.path.exists(os.path.join(os.path.dirname(_HERE), 'index.html')):
+    APP = os.path.dirname(_HERE)
+    TOOLS = _HERE
+else:
+    APP = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz')
+    TOOLS = os.path.join(ROOT, 'mini-apps', 'clay-word-quiz-tools')
+
+_ORIG_WALK = os.walk
+def _walk_app(top):
+    # 레포(tools/·README)는 배포 번들에 포함되지 않는다 — 배포 파일만 센다.
+    for _r, _d, _f in _ORIG_WALK(top):
+        _d[:] = [x for x in _d if x not in ('tools', '.git', '__pycache__')]
+        yield _r, _d, [x for x in _f if x not in ('README.md', '.gitignore')]
+
 
 # 2026-12-21 18:00 KST (모든 fixture 기록보다 뒤, 같은 날)
 PINNED_NOW = 1797843600000
@@ -252,7 +271,7 @@ check('A5 Phase D markers present: sGet/sSet/sRemove/sKeys · cwq_children · 7 
       all(x in INLINE for x in ('function sGet(', 'function sSet(', 'function sRemove(', 'function sKeys(',
                                  'cwq_children', '7 × 8 = ?', 'mallang-backup-', 'data-d-gate', 'accept=".json,application/json"')))
 app_files = []
-for root, dirs, files in os.walk(APP):
+for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 uploaded = [f for f in app_files if not f.startswith('docs/')]
@@ -374,6 +393,7 @@ chip_text = p.js('__text("#d-child-chip")')
 check('C8 hub header shows compact child chip (🐰 둘째 ▾) when ≥2 children',
       chip_text is not None and '🐰' in chip_text and '둘째' in chip_text and '▾' in chip_text, chip_text)
 p.js('__click(\'.subject-card[data-subject="ko"]\')')
+p.js('__click(\'[data-ko-mode="quiz"]\')')
 p.js('__click(\'#level-grid .level-card[data-level="easy"]\')')
 for i in range(10):
     p.js('__answerNext(%s)' % ('false' if i == 0 else 'true'))
@@ -610,7 +630,7 @@ deep_cases = [
     ('ko-dict|', 'state().koScreen === "play" && state().koRound.mode === "ko-dict"'),
     ('ko-vocab|', 'state().koScreen === "play" && state().koRound.mode === "ko-vocab"'),
     ('ko-diag|', 'state().koScreen === "play" && state().koRound.mode === "ko-diag"'),
-    ('ko-read|L2', 'state().koScreen === "readlist" && state().koReadFilter === "L2"'),
+    ('ko-read|L2', 'state().path && state().path.subject === "ko" && state().path.learn === "read" && state().koReadFilter === "L2"'),
     ('en-hw|pre', 'state().enRound.mode === "hw" && state().enRound.stage === "HW" && state().enRound.hwLevel === "pre"'),
     ('en-gpc|E2', 'state().enRound.mode === "gpc" && state().enRound.stage === "E2"'),
     ('en-sent|E2', 'state().enRound.mode === "sent" && state().enRound.stage === "E2"'),
@@ -631,10 +651,11 @@ pd2.js('__click(\'#d-weekly .wd-go[data-d-link="ko-cat|vowel"]\')')
 pd3 = Page(dict(SEED_W))
 unlock(pd3)
 pd3.js('CWQ_TEST.d.runDeepLink("ko-read|L2")')
+on_chip_txt = pd3.js('__text("#ko-readlist .ko-read-chip.is-on")')
 check('D12 read L2 deep-link opens read list pre-filtered to 보통 15 (is-on chip)',
-      pd3.js('__text("#ko-readlist .ko-read-chip.is-on")') == '보통 15'
-      and pd3.js('__qa("#ko-readlist .ko-read-card").length') == 15,
-      pd3.js('__text("#ko-readlist .ko-read-chip.is-on")'))
+      '보통' in (on_chip_txt or '') and '15' in (on_chip_txt or '')
+      and pd3.js('__q("#ko-readlist .ko-read-chip.is-on").getAttribute("data-read-filter")') == 'L2'
+      and pd3.js('__qa("#ko-readlist .ko-read-card").length') == 15, on_chip_txt)
 # 약한 영역 없음 / 1개만 있을 때도 안전
 pe = Page(dict(FIX45))
 unlock(pe)
