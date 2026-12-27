@@ -331,6 +331,24 @@ python3 work/mini-apps/clay-word-quiz-tools/build_index.py
 
 ---
 
+## 상업용 앱 1~2탭 전면 리뉴얼 (2026-12-28, sw.js v6)
+
+「앱 열자마자 1탭, 원하는 코스도 최대 2탭」 — 상업용 키즈 교육 앱 수준으로 진입 경로를 단순화하고 학습 모드를 정리했다. 전문: `docs/entry-path-ia.md` 「0-A」 절.
+
+- **하단 내비 4탭**: **학습**(`today` 통합 홈) · **복습** · **도감** · **보호자**(`records`). `data-tab` 값은 유지, 라벨·아이콘만 변경.
+- **통합 학습 홈**: 슬림 헤더(앱 이름 + 스트릭 배지) → **나이 알약 6개**(1탭 변경) → **히어로 CTA 「이어하기/바로 시작하기」**(1탭 즉시 플레이 · 최근 코스 기억 — 새 저장 키 없이 `state.lastCourse`→`cwq_history_*` 복원) → **과목 세그먼트 탭 `국어 · 수학 · 영어`**(1탭 패널 스왑) → 핵심 코스 카드.
+  - **국어 핵심 3**: 맞춤법 퀴즈 · 받아쓰기 · 짧은 글 읽기. 어휘 관계 300 · 배치 진단 12 · 오류 유형 7장은 접힌 `<details id="ko-more">` 「더 보기 (보조 학습)」 안으로.
+  - **수학**: 「오늘의 수학」 UI 없음 · 5그룹·26단원 카드 펼침(내 나이 그룹 맨 위 `is-mine` 강조) · 단원 카드 1탭 → 바로 해당 단원 풀이(내 나이 추천 단계). 그룹 「단계별 보기 ›」→ 보조 난이도 화면(4칩·유닛 목록).
+  - **영어 핵심 3**: **그림 낱말 300**(히어로 카드 · 대표 그림 + `Kore 오프라인 음원` + `300단어` 배지) · 소리·글자 · 하트워드 220. 짧은 문장 · 단어 듣기(최소대립쌍) · 하트워드 단계·목록은 `<details id="en-more">` 안으로.
+- **1탭 바로 풀이**: 핵심 카드·수학 단원 카드 탭은 중간 Level 3(`#path-level`)을 거치지 않고 `startLevel`/`koStartDict`/`startMathUnit`/`startEnPicPath`/`startEnPathRound`/`startEnHwGroup` 을 바로 호출. `#path-level`·`#ko-readlist` DOM 은 보조 학습·그룹 보기·기존 테스트 호환용으로만 남겨 **메인 동선 노출 0회**.
+- **풀이 화면 상단 난이도 칩**: `#quiz-tiers` · `#ko-play-tiers` · `#ma-play-tiers`(단계 1·2·3 + 「다음 단원 →」) · `#en-play-tiers`(난이도 3칩 + 세부 단계 E0~E6 · 하트워드 단계 칩 · 「전체 220」) — 1탭으로 다른 난이도 새 판.
+- **과목 시그니처 컬러**(국어 코랄/피치 · 수학 민트/스카이 · 영어 라벤더/블루), 카드 큰 아이콘·진행률 막대·누름 애니메이션, `prefers-reduced-motion` 존중. 360×640에서 헤더·나이·이어하기·과목 탭·핵심 카드가 스크롤 없이 한눈에.
+- **보존**: 그림 낱말 300 클레이 그림 + `Kore` 오프라인 음원 · 문장제 테이프 모델 · 기존 `localStorage` 52키 체계(새 키 0 · 로드 무쓰기) · 기존 내부 함수/`CWQ_TEST` 훅(`CWQ_TEST.continueCourse`·`lastCourse`·`path.open` 추가).
+- **`sw.js` CACHE `mallang-word-quiz-v6`**.
+- **검증**: 신규 `tools/test_simple_ux.py` 32/32 · `tools/verify_simple_ux.py` Playwright 120/120 (360×640·390×720·412×780, 가로 스크롤 0px·콘솔 오류 0·터치 ≥44px·정답 누설 0; 스크린샷 `/workspace/downloads/simple-ux-shots/`: `360-home-ko.png`·`360-home-ma.png`·`360-home-en.png`·`360-play-en-pic.png`·`390-home-en.png`) · 기존 스위트 전부 통과(`test_entry_path` 71/71 새 구조 기준 갱신 · `test_phase_a` 123 · `b0` 111 · `b1` 130 · `b2` 203 · `b3` 245 · `b4` 82 · `c1` 101 · `d` 73 · `v40` 215 · `optimization` 47 · `en_pic300` 34 · `en_audio_pic` 24).
+
+---
+
 ## 진입경로 통일 IA (2026-12-27)
 
 - 과목(허브 `#hub-home`) → 학습(국어·수학·영어 홈) → 난이도·나이(공통 Level 3 `#path-level`, 읽기는 `#ko-readlist`) 3단계 구조. 설계·매핑·플로우 문서: `docs/entry-path-ia.md`.

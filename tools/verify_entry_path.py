@@ -133,7 +133,7 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
     r.screen('hub', shot='hub')
 
     # 1) 국어 홈
-    p.click('.subject-card[data-subject="ko"]')
+    p.click('.subject-tab[data-subject="ko"]')
     p.wait_for_timeout(80)
     check('%s 국어 홈: 헤더·학습 카드 5·오류 유형 섹션 분리' % vp,
           p.is_visible('#ko-home') and p.locator('#ko-modes [data-ko-mode]').count() == 5
@@ -219,7 +219,7 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
     p.wait_for_timeout(60)
 
     # 8) 수학 홈 — '오늘의 수학' 제거 · 단원 학습 5그룹/26단원 카드가 접힘 없이 바로 펼쳐짐 (2026-12-28)
-    p.click('.subject-card[data-subject="ma"]')
+    p.click('.subject-tab[data-subject="ma"]')
     p.wait_for_timeout(80)
     check('%s 수학 홈: 헤더 · 오늘의 수학 없음 · 단원 학습 5그룹(age5·age6·g1·g2·g3) · 26단원 카드 바로 보임 · 접힘(details) 0' % vp,
           p.is_visible('#ma-home') and p.locator('#ma-learn-daily').count() == 0
@@ -259,7 +259,7 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
     p.wait_for_timeout(60)
 
     # 11) 영어 홈
-    p.click('.subject-card[data-subject="en"]')
+    p.click('.subject-tab[data-subject="en"]')
     p.wait_for_timeout(80)
     check('%s 영어 홈: 학습 카드 4개 먼저(그림 낱말 퀴즈·소리·글자·짧은 문장·하트워드 220) · 로드맵·오디오 점검 하단' % vp,
           p.is_visible('#en-home') and p.locator('#en-modes [data-en-learn]').count() == 4

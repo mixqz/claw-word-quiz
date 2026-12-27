@@ -198,11 +198,12 @@ def check(name, cond, detail=''):
 
 
 def open_subject(p, sub):
-    p.js("__click('.subject-card[data-subject=\"%s\"]')" % sub)
+    p.js("__click('.subject-tab[data-subject=\"%s\"]')" % sub)
 
 
 def open_pic(p):
-    p.js("__click('#en-learn-pic')")
+    # 1~2탭 구조: 메인 카드는 곧장 풀이로 시작한다. 이 테스트는 난이도 선택 화면(보조 경로)의 동작을 검증한다.
+    p.js("CWQ_TEST.path.open('en', 'pic')")
 
 
 # ============================================================================
@@ -285,8 +286,8 @@ pos = [HTML.index('<script src="%s"></script>' % f) for f in PIC_FILES]
 check('P0.9 index loads en-pic-data.js + en-imgdata-pic-1..4.js after en-imgdata-e456.js',
       all(p > HTML.index('<script src="en-imgdata-e456.js"></script>') for p in pos) and pos == sorted(pos))
 PIC_AUDIO_FILES = ['en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js']
-check('P0.10 sw.js CACHE v5 and ASSETS list the 5 pic files + 3 pic audio sprite files',
-      "var CACHE = 'mallang-word-quiz-v5'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
+check('P0.10 sw.js CACHE v6 and ASSETS list the 5 pic files + 3 pic audio sprite files',
+      "var CACHE = 'mallang-word-quiz-v6'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
 
 # ============================================================================
 # 1. 영어 홈 재편
@@ -295,22 +296,23 @@ print('\n=== 1. ENGLISH HOME REORG ===')
 p = Page()
 open_subject(p, 'en')
 modes = p.jsj('__texts("#en-modes .en-mode")')
-check('P1.1 English home 4 learning cards: 그림 낱말 퀴즈 · 소리·글자 · 짧은 문장 · 하트워드 220 (fig pic first)',
-      p.jsj('__attrs("#en-modes [data-en-learn]", "data-en-learn")') == ['pic', 'gpc', 'sent', 'hw']
-      and p.jsj('__attrs("#en-modes .en-mode", "id")') == ['en-learn-pic', 'en-learn-gpc', 'en-learn-sent', 'en-learn-hw']
-      and '그림 낱말 퀴즈' in modes[0] and '300단어' in modes[0]
-      and '소리·글자' in modes[1] and '짧은 문장' in modes[2] and '하트워드 220' in modes[3], modes)
-check('P1.2 old 단어 듣기 card is no longer on English home (deduplicated); general vocab unified into 그림 낱말 퀴즈',
-      '단어 듣기' not in p.js('__text("#en-modes")') and '최소대립쌍 528쌍' not in p.js('__text("#en-modes")'))
-p.js("__click('#en-learn-gpc')")
+check('P1.1 English panel 3 core learning cards: 그림 낱말 300 · 소리·글자 · 하트워드 220 (fig pic first hero) + 3 aux cards in 더 보기',
+      p.jsj('__attrs("#en-modes [data-en-learn]", "data-en-learn")') == ['pic', 'gpc', 'hw']
+      and p.jsj('__attrs("#en-modes .en-mode", "id")') == ['en-learn-pic', 'en-learn-gpc', 'en-learn-hw']
+      and '그림 낱말 300' in modes[0] and '300단어' in modes[0] and 'Kore 오프라인 음원' in modes[0]
+      and '소리·글자' in modes[1] and '하트워드 220' in modes[2]
+      and p.jsj('__attrs("#en-aux-modes [data-en-learn]", "data-en-learn")') == ['sent', 'word', 'hwlist'], modes)
+check('P1.2 단어 듣기(최소대립쌍) is no longer a core card (moved into 더 보기 as aux); general vocab unified into 그림 낱말 300',
+      '단어 듣기' not in p.js('__text("#en-modes")') and '최소대립쌍 528쌍' not in p.js('__text("#en-modes")')
+      and '단어 듣기' in p.js('__text("#en-aux-modes")'))
+p.js("CWQ_TEST.path.open('en', 'gpc')")
 check('P1.3 기존 단어 듣기(최소대립쌍) is preserved as an auxiliary mode inside 소리·글자 Level 3',
       p.js("!!__byId('path-en-word-aux')")
       and p.js("__qa('#path-en-word-aux [data-en-word-aux]').length") == 3
       and p.js("__qa('#path-en-word-aux [data-en-word-chip]').length") == 6
       and '단어 듣기' in p.js("__text('#path-en-word-aux')"))
 p.js("__click('#path-back')")
-p.js("__click('#en-back')")
-p.js("__click('.subject-card[data-subject=\"en\"]')")
+p.js("__click('.subject-tab[data-subject=\"en\"]')")
 p.js("__click('#en-en')") if False else None
 
 # ============================================================================
@@ -356,7 +358,6 @@ g2_ok = (p.js("(__q('#path-level .is-reco[data-path-tier]') || {getAttribute:fun
 check('P2.8 changing age chip on Level 3 updates recommendation immediately (age5→easy · g2→hard) and writes only cwq_band',
       age5_ok and g2_ok and [w[1] for w in w1] == ['cwq_band'] and p.js("localStorage.getItem('cwq_band')") == 'g2', w1)
 p.js("__click('#path-back')")
-p.js("__click('#en-back')")
 
 # ============================================================================
 # 3. 난이도 필터 · 4지선다 규칙
@@ -515,7 +516,6 @@ open_subject(p, 'en')
 open_pic(p)
 p.js("__click('#path-level [data-path-band=\"age5\"]')")
 p.js("__click('#path-back')")
-p.js("__click('#en-back')")
 raw1 = p.jsj('__storageRaw()')
 # age5 칩 클릭 1건(cwq_band) 외 쓰기 없음
 wlog = json.loads(p.js('__writeLog()'))

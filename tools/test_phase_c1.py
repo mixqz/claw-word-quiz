@@ -581,24 +581,29 @@ p = Page(dict(FIX45))
 raw0 = p.jsj('__storageRaw()')
 check('D1 load with Maxi 45 keys: zero localStorage writes, byte-identical',
       p.js('__writeLog()') == '[]' and raw0 == FIX45)
-hub = p.js('__text("#subject-grid")')
-check('D2 hub Korean card mentions expanded activities (맞춤법 1,000 · 받아쓰기 · 읽기)',
-      '맞춤법 1,000' in hub and '받아쓰기' in hub and '읽기' in hub, hub[:180])
-p.js('__click(".subject-card[data-subject=\\"ko\\"]")')
+hub = p.js('__text("#ko-modes")')
+check('D2 Korean panel core cards mention 맞춤법 퀴즈 · 받아쓰기 · 짧은 글 읽기 (1,000낱말)',
+      '맞춤법 퀴즈' in hub and '받아쓰기' in hub and '짧은 글 읽기' in hub and '1,000낱말' in hub, hub[:180])
+p.js('__click(".subject-tab[data-subject=\\"ko\\"]")')
 cards = p.jsj('__texts("#ko-modes [data-ko-mode]")')
-check('D3 Korean home: 5 mode cards (맞춤법 퀴즈 · 자모 받아쓰기 · 어휘 관계 · 읽기 · 배치 진단) with counts 1,000 / 300 / 40편 / 12문항',
-      p.js('__qa("#ko-modes [data-ko-mode]").length') == 5
+aux_cards = p.jsj('__texts("#ko-aux-modes [data-ko-mode]")')
+check('D3 Korean panel: 3 core cards (맞춤법 퀴즈 · 받아쓰기 · 짧은 글 읽기) + 2 aux cards in 더 보기 (어휘 관계 300 · 배치 진단 12문항)',
+      p.js('__qa("#ko-modes [data-ko-mode]").length') == 3
       and all(x in cards[0] for x in ('맞춤법 퀴즈', '1,000'))
-      and all(x in cards[1] for x in ('자모 받아쓰기', '1,000'))
-      and all(x in cards[2] for x in ('어휘 관계', '300'))
-      and all(x in cards[3] for x in ('읽기', '40편', '쉬움 15'))
-      and all(x in cards[4] for x in ('배치 진단', '12문항')), cards)
-check('D4 existing Korean home intact: 3 tiles, 7 categories, 1000개 note + 맞춤법 Level 3 에 3 levels',
+      and all(x in cards[1] for x in ('받아쓰기', '1,000'))
+      and all(x in cards[2] for x in ('짧은 글 읽기', '40편'))
+      and p.js('__qa("#ko-aux-modes [data-ko-mode]").length') == 2
+      and all(x in aux_cards[0] for x in ('어휘 관계', '300'))
+      and all(x in aux_cards[1] for x in ('배치 진단', '12문항')), (cards, aux_cards))
+check('D4 existing Korean panel intact: 3 tiles, 7 categories, 1000개 note + tapping 맞춤법 퀴즈 starts play directly with 3 difficulty chips (mid is-on)',
       p.js('__qa("#summary-strip .sum-tile").length') == 3 and p.js('__qa("#cat-grid .cat-card").length') == 7
       and '1000개' in p.js('__byId("levels-note").textContent')
-      and (p.js('__click("[data-ko-mode=\\"quiz\\"]")') or True) and p.js('__qa("#level-grid .level-card").length') == 3)
-p.js('__click("#path-back")')
-p.js('__click("[data-ko-mode=\\"dict\\"]"); __click("#path-level [data-path-tier=\\"mid\\"]")')
+      and (p.js('__click("[data-ko-mode=\\"quiz\\"]")') or True) and p.js('__byId("screen-play").hidden') is False
+      and p.js('__byId("path-level").hidden') is True
+      and p.js('__qa("#quiz-tiers [data-path-tier]").length') == 3
+      and p.js('__q("#quiz-tiers [data-path-tier=\\"mid\\"]").classList.contains("is-on")'))
+p.js('__click("#btn-quit")')
+p.js('__click("[data-ko-mode=\\"dict\\"]")')
 qs = p.jsj('__koState().koRound.qs')
 check('D5 dictation round: 8 questions (6 with Korean audio + 2 picture/context fallback), all 1~3 syllables',
       p.js('__koState().koRound.mode') == 'ko-dict' and len(qs) == 8
@@ -669,7 +674,7 @@ check('D18 existing 45 keys untouched after dictation flow',
 
 # ---- 틀림·힌트·지우기 동작 ----
 p2 = Page(dict(FIX45))
-p2.js('__click(".subject-card[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"dict\\"]"); __click("#path-level [data-path-tier=\\"mid\\"]")')
+p2.js('__click(".subject-tab[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"dict\\"]")')
 p2.js('__koDictPick("cho", true)')
 wrong_jung = p2.js('__koDictPick("jung", false)')
 p2.js('__koDictPick("jong", true)')
@@ -706,7 +711,7 @@ check('D23 round with 1 imperfect word scores 7 / 8 on result', p2.js('__text("#
 # ============================================================================
 print('\n=== E. MOCK-DOM: VOCAB RELATIONS (300) · SRS · VOCAB REVIEW ===')
 p3 = Page(dict(FIX45))
-p3.js('__click(".subject-card[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"vocab\\"]"); __click("#path-level [data-path-tier=\\"mid\\"]")')
+p3.js('__click(".subject-tab[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"vocab\\"]"); __click("#path-level [data-path-tier=\\"mid\\"]")')
 vqs = p3.jsj('__koState().koRound.qs')
 vrel = Counter(x['item']['rel'] for x in vqs)
 check('E1 vocab round: 10 questions = 반의어 4 + 유의어 3 + 포함·분류 3; chip 어휘 관계; count 1 / 10',
@@ -740,7 +745,7 @@ check('E5 completing 10/10 → result 10, stats cwq_ko_vocab (1판 · 10문항 �
       and any(v.get('mode') == 'ko-vocab' and v.get('sub') == 'ko' and v.get('score') == 10 for k, v in stV.items() if k.startswith('cwq_history_') and k not in FIX45))
 # 틀린 답 → 박스 0 · 정답 표시 · 팁
 p3b = Page(dict(FIX45))
-p3b.js('__click(".subject-card[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"vocab\\"]"); __click("#path-level [data-path-tier=\\"mid\\"]")')
+p3b.js('__click(".subject-tab[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"vocab\\"]"); __click("#path-level [data-path-tier=\\"mid\\"]")')
 wq = p3b.jsj('__koState().koRound.qs[0].item')
 p3b.js('__koPickChoice(false)')
 stWv = p3b.jsj('__storage()')
@@ -778,7 +783,7 @@ check('E10 vocab review advances both cards 0→1 and records ko-vocab history',
 # ============================================================================
 print('\n=== F. MOCK-DOM: READING 40 PASSAGES ===')
 p4 = Page(dict(FIX45))
-p4.js('__click(".subject-card[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"read\\"]")')
+p4.js('__click(".subject-tab[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"read\\"]")')
 check('F1 reading Level 3: #ko-readlist visible, 초1 추천 보통(L2) 15편, 4 level filter chips, summary 읽은 글 0 / 40편',
       p4.js('__byId("ko-readlist").hidden') is False and p4.js('__qa("#ko-readlist .ko-read-card").length') == 15
       and p4.js('__qa("#ko-readlist [data-read-filter]").length') == 4
@@ -838,7 +843,7 @@ check('F10 목록으로 → list again: 읽은 글 2 / 40편, r01·r02 marked is
 # ============================================================================
 print('\n=== G. MOCK-DOM: PLACEMENT DIAGNOSTIC 12 ===')
 p5 = Page(dict(FIX45))
-p5.js('__click(".subject-card[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"diag\\"]")')
+p5.js('__click(".subject-tab[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"diag\\"]")')
 dqs = p5.jsj('__koState().koRound.qs')
 dkind = Counter(x['item']['kind'] for x in dqs)
 check('G1 diagnostic round: 12 items (spell 4 · vocab 4 · read/dict 4), chip 배치 진단, count 1 / 12',
@@ -862,7 +867,7 @@ check('G3 all correct → result recommends 어려움 · 초2~3, score 12, cwq_p
       and any(v.get('mode') == 'ko-diag' and v.get('sub') == 'ko' for k, v in stG.items() if k.startswith('cwq_history_') and k not in FIX45), place)
 # 5문항만 맞힘 → 보통(초1)
 p5b = Page(dict(FIX45))
-p5b.js('__click(".subject-card[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"diag\\"]")')
+p5b.js('__click(".subject-tab[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"diag\\"]")')
 for i in range(12):
     p5b.js('__koPickChoice(' + ('true' if i < 5 else 'false') + ')')
     p5b.js('__click("#btn-next")')
@@ -871,7 +876,7 @@ check('G4 5/12 → recommends 보통 · 초1 (cwq_place_ko band 보통)', stG2['
       and '보통 · 초1' in p5b.js('__text("#ko-result")') and stG2['cwq_place_ko']['correct'] == 5, stG2.get('cwq_place_ko'))
 # 0~4 → 쉬움(만5~6)
 p5c = Page(dict(FIX45))
-p5c.js('__click(".subject-card[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"diag\\"]")')
+p5c.js('__click(".subject-tab[data-subject=\\"ko\\"]"); __click("[data-ko-mode=\\"diag\\"]")')
 for i in range(12):
     p5c.js('__koPickChoice(' + ('true' if i < 3 else 'false') + ')')
     p5c.js('__click("#btn-next")')
@@ -880,10 +885,11 @@ check('G5 3/12 → recommends 쉬움 · 만5~6세; result says 추천일 뿐 (no
       stG3['cwq_place_ko']['band'] == '쉬움' and '쉬움 · 만5~6세' in p5c.js('__text("#ko-result")')
       and '추천일 뿐' in p5c.js('__text("#ko-result")'))
 p5c.js('__click("#kores-home")')
-cards_g = p5c.jsj('__texts("#ko-modes [data-ko-mode]")')
-check('G6 back to Korean home: home card shows 추천: 쉬움 · 만5~6세 and all 5 mode cards still enabled (no mode locked)',
-      p5c.js('__byId("ko-home").hidden') is False and '추천: 쉬움 · 만5~6세' in cards_g[4]
-      and all(p5c.js('__qa("#ko-modes [data-ko-mode]")[%d].disabled' % k) is False for k in range(5)), cards_g[4][-40:])
+cards_g = p5c.jsj('__texts("#ko-aux-modes [data-ko-mode]")')
+check('G6 back to Korean panel: aux diag card shows 추천: 쉬움 · 만5~6세 and all 5 mode cards still enabled (no mode locked)',
+      p5c.js('__byId("ko-home").hidden') is False and '추천: 쉬움 · 만5~6세' in cards_g[1]
+      and all(p5c.js('__qa("#ko-modes [data-ko-mode]")[%d].disabled' % k) is False for k in range(3))
+      and all(p5c.js('__qa("#ko-aux-modes [data-ko-mode]")[%d].disabled' % k) is False for k in range(2)), cards_g[1][-40:])
 
 # ============================================================================
 # H. mock-DOM — 기존 과목 불변 · 기록 라벨 · 키 보존
@@ -891,28 +897,27 @@ check('G6 back to Korean home: home card shows 추천: 쉬움 · 만5~6세 and a
 print('\n=== H. MOCK-DOM: EXISTING SUBJECTS INTACT · RECORDS · KEY PRESERVATION ===')
 # H1: 기존 국어 맞춤법 한 판이 새 모드와 안 섞이고 그대로 동작
 p6 = Page(dict(FIX45))
-p6.js('__click(".subject-card[data-subject=\\"ko\\"]")')
-p6.js('__click("[data-ko-mode=\\"quiz\\"]"); __click("#level-grid .level-card[data-level=\\"easy\\"]")')
+p6.js('__click(".subject-tab[data-subject=\\"ko\\"]")')
+p6.js('__click("[data-ko-mode=\\"quiz\\"]"); __click("#quiz-tiers [data-play-tier=\\"easy\\"]")')
 check('H1 existing Korean spelling round launches after C-1 (screen-play visible, 1 / 10, ko-play hidden, koScreen null)',
       p6.js('__byId("screen-play").hidden') is False and p6.js('__text("#play-count")') == '1 / 10'
       and p6.js('__byId("ko-play").hidden') is True and p6.js('__koState().koScreen') is None
       and p6.js('document.body.classList.contains("ko-playing")') is False)
 # H2: 수학·영어 홈 그대로
 p6.js('__click("#btn-quit")')
-p6.js('__click("#ko-back")')
-p6.js('__click(".subject-card[data-subject=\\"ma\\"]")')
+p6.js('__click(".subject-tab[data-subject=\\"ma\\"]")')
 check('H2 Math home intact: unified learning cards + 단원 학습 Level 3 에 전체 26유닛', p6.js('__byId("ma-home").hidden') is False
       and p6.js('__byId("ma-learn-daily") === null') and p6.js('__byId("ma-learn-units") === null')
       and (p6.js('__click("#ma-learn-units-g1")') or True) and (p6.js('__click("#path-level [data-path-tier=\\"all\\"]")') or True)
       and p6.js('__qa("#path-level .ma-unit").length') == 26
       and (p6.js('__click("#path-back")') or True))
-p6.js('__click("#ma-back")')
-p6.js('__click(".subject-card[data-subject=\\"en\\"]")')
-check('H3 English home intact (600 words stat row, 4 unified learning cards + gpc Level 3 에 단계 칩 7개)',
+p6.js('__click(".subject-tab[data-subject=\\"en\\"]")')
+check('H3 English panel intact (600 words stat row, 3 core learning cards + gpc play toolbar stage chips 7개)',
       all(x in p6.js('__text("#en-head")') for x in ('600', '단어'))
-      and p6.js('__qa("#en-modes [data-en-learn]").length') == 4
-      and (p6.js('__click("#en-learn-gpc")') or True) and p6.js('__qa("#path-level [data-en-stage-chip]").length') == 7
-      and (p6.js('__click("#path-back")') or True))
+      and p6.js('__qa("#en-modes [data-en-learn]").length') == 3
+      and (p6.js('__click("#en-learn-gpc")') or True) and p6.js('__byId("en-play").hidden') is False
+      and p6.js('__qa("#en-play [data-en-stage-chip]").length') == 7
+      and (p6.js('__click("#en-btn-quit")') or True))
 p6.js('__click(".dock-btn[data-tab=\\"dex\\"]")')
 check('H4 Korean dex tab intact (120 first-page tiles)', p6.js('__qa("#view-dex .dex-tile").length') == 120)
 # H5: 기록 탭 — 새 국어 모드 라벨 + 기존 기록 그대로
@@ -930,9 +935,11 @@ check('H5 records tab: Korean new-mode history rows labelled 자모 받아쓰기
 check('H6 records tab read-only (zero localStorage writes)', pH.js('__writeLog()') == '[]')
 # H7: 45키 최종 보존 — 모든 새 모드 흐름을 거쳐도 기존 키는 그대로
 p7 = Page(dict(FIX45))
-p7.js('__click(".subject-card[data-subject=\\"ko\\"]")')
+p7.js('__click(".subject-tab[data-subject=\\"ko\\"]")')
 for mode in ('dict', 'vocab'):
-    p7.js('__click("[data-ko-mode=\\"%s\\"]"); __click("#path-level [data-path-tier=\\"mid\\"]")' % mode)
+    p7.js('__click("[data-ko-mode=\\"%s\\"]")' % mode)
+    if mode == 'vocab':
+        p7.js('__click("#path-level [data-path-tier=\\"mid\\"]")')
     if mode == 'dict':
         for i in range(8):
             p7.js('__koDictSolveAll(); __click("#btn-next")')

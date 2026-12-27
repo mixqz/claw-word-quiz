@@ -505,34 +505,34 @@ check('C2.2 classifyError never maps a correct answer to a tag',
       EC.eval('CWM.classifyError({unit:"m_add2_carry",answer:42,errMap:{"32":"forgot_carry"}}, 42)') is None)
 
 # ============================================================================
-# D. mock-DOM — 허브 · 과목 전환 · 밴드 · 하루 상한 · 기존 14키 호환
+# D. mock-DOM — 통합 학습 홈 · 과목 세그먼트 탭 · 이어하기 · 밴드 · 하루 상한 · 기존 14키 호환
 # ============================================================================
-print('\n=== D. MOCK-DOM: HUB, BAND, CAP, 14-KEY BACKWARD COMPAT ===')
+print('\\n=== D. MOCK-DOM: UNIFIED HOME, SUBJECT TABS, BAND, CAP, 14-KEY BACKWARD COMPAT ===')
 p = Page(dict(FIX14))
 raw0 = p.jsj('__storageRaw()')
 check('D1.1 load with 14 Maxi keys: zero localStorage writes', p.js('__writeLog()') == '[]', p.js('__writeLog()'))
 check('D1.2 storage is byte-identical to the 14-key fixture after load', raw0 == FIX14,
       {k: (raw0.get(k), FIX14.get(k)) for k in FIX14 if raw0.get(k) != FIX14.get(k)})
-check('D1.3 hub landing visible by default (subject null), ko/ma panels hidden',
-      p.js('__byId("hub-home").hidden') is False and p.js('__byId("ko-home").hidden') is True and p.js('__byId("ma-home").hidden') is True)
-check('D1.4 3 subject cards (국어/수학/영어)', p.js('__qa("#subject-grid .subject-card").length') == 3)
-check('D1.5 Korean/math hub cards live; English card is now the live E0~E6 + 하트워드 stage (Phase B-4)',
-      p.js('!!__q(".subject-card[data-subject=\\"ko\\"]") && !!__q(".subject-card[data-subject=\\"ma\\"]")')
-      and p.js('!!__q("button.subject-card[data-subject=\\"en\\"]")')
-      and p.js('__q(".subject-card[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None
-      and 'E0~E6 + 하트워드' in p.js('__text(".subject-card[data-subject=\\"en\\"]")'))
-en_chips = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip")')
-en_live = p.jsj('__texts(".subject-card[data-subject=\\"en\\"] .en-chip.is-live")')
-check('D1.6 English card previews E0~E6 (7 chips; all 7 live in Phase B-3) without broken links (no <a>)',
-      len(en_chips) == 7 and en_chips[0].startswith('E0') and en_chips[6].startswith('E6')
-      and len(en_live) == 7 and [t[:2] for t in en_live] == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
-      and p.js('__qa("#hub-home a").length') == 0, en_chips)
-check('D1.7 hub shows Korean master 0/1000 from fixture + math 0/54 (stable data-stat selectors)',
-      p.js('__q("#subject-grid [data-stat-row=\\"ko\\"] [data-stat=\\"mastered\\"] b").textContent') == '0'
-      and p.js('__q("#subject-grid [data-stat-row=\\"ko\\"] [data-stat=\\"total\\"] b").textContent') == '1000'
-      and p.js('__q("#subject-grid [data-stat-row=\\"ma\\"] [data-stat=\\"mastered\\"] b").textContent') == '0'
-      and p.js('__q("#subject-grid [data-stat-row=\\"ma\\"] [data-stat=\\"total\\"] b").textContent') == '54'
-      and '마스터' in p.js('__texts("#subject-grid .stat-row")[0]'))
+check('D1.3 unified home visible by default with the Korean panel (tab 국어); math/en panels hidden',
+      p.js('__byId("hub-home").hidden') is False and p.js('__byId("ko-home").hidden') is False
+      and p.js('__byId("ma-home").hidden') is True and p.js('__byId("en-home").hidden') is True)
+check('D1.4 3 subject segment tabs (국어/수학/영어)', p.js('__qa("#subject-tabs .subject-tab").length') == 3)
+check('D1.5 Korean/math/English tabs live (no disabled) · English badge E0~E6 + 하트워드 in en-head',
+      p.js('!!__q(".subject-tab[data-subject=\\"ko\\"]") && !!__q(".subject-tab[data-subject=\\"ma\\"]")')
+      and p.js('!!__q("button.subject-tab[data-subject=\\"en\\"]")')
+      and p.js('__q(".subject-tab[data-subject=\\"en\\"]").getAttribute("aria-disabled")') is None
+      and p.js('__q(".subject-tab[data-subject=\\"en\\"]").disabled') is False
+      and 'E0~E6 + 하트워드' in p.js('__text("[data-testid=\\"en-badge\\"]")'))
+check('D1.6 English panel head has 6 stat chips (단어 600 · 하트워드 220 · 문장 91) · no <a> in home',
+      p.js('__qa("#en-head [data-stat-row=\\"en-head\\"] .stat-item").length') == 6
+      and p.js('__text("#en-head [data-stat-row=\\"en-head\\"] [data-stat=\\"words\\"] b")') == '600'
+      and p.js('__text("#en-head [data-stat-row=\\"en-head\\"] [data-stat=\\"hw\\"] b")') == '220'
+      and p.js('__text("#en-head [data-stat-row=\\"en-head\\"] [data-stat=\\"sentences\\"] b")') == '91'
+      and p.js('__qa("#hub-home a").length') == 0)
+check('D1.7 home shows Korean master 0/1000 (quiz card) + math 26 units / 54 skills (ma-head)',
+      '마스터 0 / 1000' in p.js('__text("#ko-modes [data-ko-mode=\\"quiz\\"] .ko-mode-stat")')
+      and '26단원' in p.js('__text("#ma-head")') and '스킬 54개' in p.js('__text("#ma-head")')
+      and '마스터' in p.js('__text("#ko-modes [data-ko-mode=\\"quiz\\"]")'))
 band_chips = p.jsj('__texts("#hub-greet .band-chip")')
 check('D1.8 band chips: 만 5세 ~ 초3 (6) · default suggested 초1 without writing cwq_band',
       band_chips == ['만 5세', '만 6세', '만 7세', '초1', '초2', '초3'] and p.js('__q("#hub-greet .band-chip.is-on").textContent') == '초1'
@@ -542,37 +542,43 @@ check('D1.9 daily cap indicator shown (g1 default 15분), no countdown timer any
       and '15분 기준' in p.js('__text("#hub-today [data-testid=\\"cap-note\\"]")')
       and '타이머로 재촉하지 않아요' in p.js('__text("#hub-today [data-testid=\\"cap-note\\"]")')
       and 'setInterval' not in INLINE and 'countdown' not in INLINE.lower())
-check('D1.10 tapping the English card opens the E1 home with zero storage writes',
-      p.js('__click(".subject-card[data-subject=\\"en\\"]")') is True
-      and p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True
-      and p.js('__qa("#en-modes [data-en-learn]").length') == 4 and p.js('__byId("en-learn-pic") !== null')
+check('D1.10 tapping the English tab switches the panel in place with zero storage writes (hub stays)',
+      p.js('__click(".subject-tab[data-subject=\\"en\\"]")') is True
+      and p.js('__byId("en-home").hidden') is False and p.js('__byId("ko-home").hidden') is True
+      and p.js('__byId("hub-home").hidden') is False
+      and p.js('__qa("#en-modes [data-en-learn]").length') == 3 and p.js('__byId("en-learn-pic") !== null')
       and p.js('__storageRaw().cwq_band') is None
       and p.js('__writeLog()') == '[]')
 
-# 과목 전환: 국어 홈
-p.js('__click(".subject-card[data-subject=\\"ko\\"]")')
-check('D2.1 Korean card opens existing Korean home seamlessly', p.js('__byId("ko-home").hidden') is False and p.js('__byId("hub-home").hidden') is True)
-check('D2.2 Korean home keeps summary strip, 7 categories, 1000 words note; 맞춤법 학습 → Level 3 에 3 levels',
+# 과목 전환: 국어 패널 (세그먼트 탭 1탭)
+p.js('__click(".subject-tab[data-subject=\\"ko\\"]")')
+check('D2.1 Korean tab switches panel in place (ko panel visible, hub header/tabs remain)', p.js('__byId("ko-home").hidden') is False and p.js('__byId("hub-home").hidden') is False and p.js('__byId("en-home").hidden') is True)
+check('D2.2 Korean panel: summary strip 3 tiles · 7 categories · 1000 words note · 3 core cards(quiz·dict·read) · aux(vocab·diag) in 더 보기',
       p.js('__qa("#summary-strip .sum-tile").length') == 3 and p.js('__qa("#cat-grid .cat-card").length') == 7
       and '1000개' in p.js('__byId("levels-note").textContent')
-      and p.js('__click("[data-ko-mode=\\"quiz\\"]")') is True
-      and p.js('__qa("#level-grid .level-card").length') == 3
-      and p.js('__qa("#path-level .is-reco[data-path-tier]").length') >= 1)
-p.js('__click("#path-back")')
-p.js('__click("#ko-back")')
-check('D2.3 back returns to hub', p.js('__byId("hub-home").hidden') is False)
+      and p.jsj('Array.prototype.map.call(__qa("#ko-modes [data-ko-mode]"), function(e){ return e.getAttribute("data-ko-mode"); })') == ['quiz', 'dict', 'read']
+      and p.jsj('Array.prototype.map.call(__qa("#ko-aux-modes [data-ko-mode]"), function(e){ return e.getAttribute("data-ko-mode"); })') == ['vocab', 'diag'])
+check('D2.2b tapping 맞춤법 퀴즈 starts play directly (no path-level) — play toolbar shows 3 difficulty chips, mid is-on (초1)',
+      p.js('__click("[data-ko-mode=\\"quiz\\"]")') is True
+      and p.js('__byId("screen-play").hidden') is False and p.js('__byId("path-level").hidden') is True
+      and p.js('__qa("#quiz-tiers [data-path-tier]").length') == 3
+      and p.js('__q("#quiz-tiers [data-path-tier=\\"mid\\"]").classList.contains("is-on")')
+      and p.js('CWQ_TEST.state().round.mode') == 'level' and p.js('CWQ_TEST.state().round.level') == 'medium')
+p.js('__click("#btn-quit")')
+check('D2.3 quit returns to the unified home (ko panel visible, play hidden)', p.js('__byId("hub-home").hidden') is False and p.js('__byId("ko-home").hidden') is False and p.js('__byId("screen-play").hidden') is True)
 
-# 밴드 선택 → cwq_band 저장 → 수학 홈 추천 유닛 변화
+# 밴드 선택 → cwq_band 저장 → 수학 패널 추천·정렬 변화
 p.js('__click("#hub-greet .band-chip[data-band=\\"age5\\"]")')
-check('D3.1 tapping band saves cwq_band=age5 and reflects on hub', p.js('__storageRaw().cwq_band') == 'age5' and p.js('__q("#hub-greet .band-chip.is-on").textContent') == '만 5세')
-p.js('__click(".subject-card[data-subject=\\"ma\\"]")')
-check('D3.2 math card opens math home: 오늘의 수학 없음 · 단원 학습 5그룹(age5·age6·g1·g2·g3)과 26단원 카드가 접힘 없이 바로 보임',
+check('D3.1 tapping band saves cwq_band=age5 and reflects on home', p.js('__storageRaw().cwq_band') == 'age5' and p.js('__q("#hub-greet .band-chip.is-on").textContent') == '만 5세')
+p.js('__click(".subject-tab[data-subject=\\"ma\\"]")')
+check('D3.2 math panel: 오늘의 수학 없음 · 단원 학습 5그룹·26단원 카드가 접힘 없이 바로 보임 + 내 나이 그룹(age5) 맨 위 하이라이트',
       p.js('__byId("ma-home").hidden') is False and p.js('__byId("ma-learn-daily") === null') and p.js('__byId("ma-learn-units") === null')
       and p.jsj('Array.prototype.map.call(__qa("#ma-modes [data-ma-group]"), function(e){ return e.getAttribute("data-ma-group"); })') == ['age5', 'age6', 'g1', 'g2', 'g3']
-      and p.js('__qa("#ma-home .ma-unit").length') == 26)
+      and p.js('__qa("#ma-home .ma-unit").length') == 26
+      and p.js('__q("#ma-group-age5").classList.contains("is-mine")'))
 p.js('__click("#ma-learn-units-age5")')
 age5_units = [u['id'] for u in UNITS if 'age5' in u['bands']]
-check('D3.2b 단원 학습 Level 3 defaults to age5 추천(쉬움) 8유닛 + 전체 칩으로 26유닛',
+check('D3.2b 단계별 보기 → Level 3 defaults to age5 추천(쉬움) 8유닛 + 전체 칩으로 26유닛',
       p.js('__qa("#path-level [data-ma-unit]").length') == 8
       and p.js('__q("#path-level [data-path-tier=\\"easy\\"]").classList.contains("is-reco")')
       and p.js('__q("#path-level [data-path-tier=\\"mid\\"]") !== null'))
@@ -580,17 +586,17 @@ band_units = json.loads(p.js('JSON.stringify(Array.prototype.map.call(__qa("#pat
 check('D3.3 age5 band highlights exactly the 4 누리과정 units', sorted(band_units) == sorted(age5_units) and len(band_units) == 4, band_units)
 check('D3.4 math head recommends age5 with 5-question round', '만 5세' in p.js('__text("#ma-head")') and '5문제' in p.js('__text("#ma-head")'))
 p.js('__click("#path-back")')
-p.js('__click("#ma-back")')
 p.js('__click("#hub-greet .band-chip[data-band=\\"g3\\"]")')
 g3_units = [u['id'] for u in UNITS if 'g3' in u['bands']]
 check('D3.5 switching to 초3 saves cwq_band=g3', p.js('__storageRaw().cwq_band') == 'g3')
-p.js('__click(".subject-card[data-subject=\\"ma\\"]")')
+check('D3.5b 내 나이 그룹(초3=g3)이 맨 위로 정렬된다',
+      p.jsj('Array.prototype.map.call(__qa("#ma-modes [data-ma-group]"), function(e){ return e.getAttribute("data-ma-group"); })') == ['g3', 'age5', 'age6', 'g1', 'g2']
+      and p.js('__q("#ma-group-g3").classList.contains("is-mine")'))
 p.js('__click("#ma-learn-units-g3")')
 p.js('__click("#path-level [data-path-tier=\\"all\\"]")')
 check('D3.6 all unit cards carry number, standard code and mastery bar (전체 26유닛)',
       p.js('__qa("#path-level .ma-unit .ma-unit-std").length') == 26 and p.js('__qa("#path-level .ma-unit .mini-bar").length') == 26)
 p.js('__click("#path-back")')
-p.js('__click("#ma-back")')
 
 # 하루 상한 칩
 p.js('__click("#hub-today .cap-chip[data-cap=\\"20\\"]")')
@@ -607,11 +613,13 @@ check('D4.2 rounds reaching the cap show gentle cap-reached note (no penalty)',
 check('D4.3 existing 14 fixture keys untouched by settings interactions',
       all(p.jsj('__storageRaw()')[k] == FIX14[k] for k in FIX14))
 
-# 국어 흐름이 허브 구조에서도 그대로 + 기존 키 의미 불변
-p.js('__click(".subject-card[data-subject=\\"ko\\"]")')
+# 국어 흐름이 통합 홈 구조에서도 그대로 + 기존 키 의미 불변
+p.js('__click(".subject-tab[data-subject=\\"ko\\"]")')
 p.js('__click("[data-ko-mode=\\"quiz\\"]")')
-p.js('__click(".level-card[data-level=\\"easy\\"]")')
-check('D5.1 Korean round still launches from Korean home', p.js('__byId("screen-play").hidden') is False and p.js('__byId("play-count").textContent') == '1 / 10')
+p.js('__click("#quiz-tiers [data-play-tier=\\"easy\\"]")')
+check('D5.1 Korean round still launches from Korean panel (difficulty chip restarts easy)',
+      p.js('__byId("screen-play").hidden') is False and p.js('__byId("play-count").textContent') == '1 / 10'
+      and p.js('CWQ_TEST.state().round.level') == 'easy')
 p.js('__answer(false)')
 p.js('__byId("btn-next").click()')
 for _ in range(9):
@@ -641,7 +649,7 @@ seed = dict(FIX14)
 seed['cwq_band'] = 'g1'
 p = Page(seed)
 now_ms = int(datetime.datetime.now().timestamp() * 1000)
-p.js('__click(".subject-card[data-subject=\\"ma\\"]")')
+p.js('__click(".subject-tab[data-subject=\\"ma\\"]")')
 p.js('CWQ_TEST.ma.open("ma", "daily")')
 p.js('__click("#path-level [data-path-tier=\\"mid\\"]")')
 check('E1.1 today\'s math round starts (g1: 8 questions, 4 on screen)',
@@ -705,7 +713,7 @@ check('E1.14 streak written (shared across subjects) and existing 14 keys untouc
       and all(st2[k] == json.loads(FIX14[k]) for k in FIX14), [k for k in FIX14 if st2.get(k) != json.loads(FIX14[k])])
 check('E1.15 result screen lists the missed question with friendly tag label and retry button',
       '이번에 틀린 문제' in p.js('__text("#ma-result")') and p.js('!!__byId("mares-mistakes")')
-      and p.js('!!__byId("mares-retry")') and p.js('!!__byId("mares-home")') and p.js('!!__byId("mares-hub")'))
+      and p.js('!!__byId("mares-retry")') and p.js('!!__byId("mares-home")'))
 p.js('__click("#mares-mistakes")')
 check('E1.16 retry-mistakes launches round with only the missed question',
       p.js('__byId("ma-play").hidden') is False and '/ 1' in p.js('__byId("ma-play-count").textContent'))
@@ -871,7 +879,7 @@ check('F3.1 dex tab unchanged: 120 first page tiles of 1000', p.js('__qa("#dex-g
 print('\n--- F4. SFX + sticky next-bar in math ---')
 p = Page(sfx_stub=True)
 check('F4.1 AudioContext still lazy on load (not created)', p.js('__AUDIO__.created') == 0 and p.js('__writeLog()') == '[]')
-p.js('__click(".subject-card[data-subject=\\"ma\\"]")')
+p.js('__click(".subject-tab[data-subject=\\"ma\\"]")')
 p.js('__click("#ma-learn-units-g1")')
 p.js('__click("#path-level [data-path-tier=\\"all\\"]")')
 p.js('__click("#path-level [data-ma-unit=\\"m_mul_meaning\\"]")')

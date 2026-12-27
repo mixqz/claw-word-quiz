@@ -73,7 +73,7 @@ def run_vp(browser, vw, vh, url):
     page.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' else None)
     page.goto(url, wait_until='load')
     page.wait_for_timeout(300)
-    page.click('.subject-card[data-subject="ma"]')
+    page.click('.subject-tab[data-subject="ma"]')
     page.wait_for_timeout(150)
 
     home = page.evaluate("""() => ({

@@ -251,8 +251,8 @@ check('B4 lazy loading: pic audio scripts are NOT in initial markup; en-audio-pi
       '<script src="en-audio-pic-' not in HTML
       and "'en-audio-pic-' + tier + '.js'" in INLINE
       and 'enPicAudioEnsure(tier, go)' in INLINE)
-check('B5 sw.js CACHE v5 · ASSETS lists en-audio-pic-easy/mid/hard.js (offline cache)',
-      "var CACHE = 'mallang-word-quiz-v5'" in SW
+check('B5 sw.js CACHE v6 · ASSETS lists en-audio-pic-easy/mid/hard.js (offline cache)',
+      "var CACHE = 'mallang-word-quiz-v6'" in SW
       and all(("'./%s'" % AUDIO_FILES[t]) in SW for t in TIERS))
 
 # ============================================================================
@@ -336,7 +336,7 @@ def jsj(ctx, code):
 
 
 ctx = new_page()
-ctx.eval("__click('.subject-card[data-subject=\"en\"]'); __click('#en-learn-pic');")
+ctx.eval("__click('.subject-tab[data-subject=\"en\"]'); CWQ_TEST.path.open('en', 'pic');")
 tier_runtime = {}
 for t in TIERS:
     ctx.eval("__click('#path-level [data-path-tier=\"%s\"]')" % t)
@@ -377,11 +377,11 @@ for t in TIERS:
                and blobs[-1][1] == exp_size and blobs[-1][2] == 'audio/mpeg')
     check('C1.%s %s pic round: 10/10 words play CWQ_EN_AUDIO_PIC.%s map[word] at 1.0x & 0.75x (Blob URL = tier sprite %d bytes · src "pic")' % (t, t, t, exp_size),
           ok_start and qcount == 10 and not bad and blob_ok, (r['mode'], r['group'], bad[:4], blobs[-1:] if blobs else None))
-    ctx.eval("__click('#en-btn-quit'); __click('#en-learn-pic');")
+    ctx.eval("__click('#en-btn-quit'); CWQ_TEST.path.open('en', 'pic');")
 
 # 복습 경로(pic 카드)도 새 스프라이트 사용
 ctx2 = new_page()
-ctx2.eval("__click('.subject-card[data-subject=\"en\"]'); __click('#en-learn-pic'); __click('#path-level [data-path-tier=\"easy\"]');")
+ctx2.eval("__click('.subject-tab[data-subject=\"en\"]'); CWQ_TEST.path.open('en', 'pic'); __click('#path-level [data-path-tier=\"easy\"]');")
 q0 = jsj(ctx2, '__enQ()')
 ctx2.eval("(function(){ var q=__enQ(); var btns=document.querySelectorAll('#en-choices .en-pic-choice'); for (var i=0;i<btns.length;i++){ if (btns[i].textContent !== q.word){ btns[i].click(); break; } } })()")
 ctx2.eval("__click('#en-btn-quit'); __click('.dock-btn[data-tab=\"review\"]');")

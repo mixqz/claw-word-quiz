@@ -303,8 +303,9 @@ p = Page(dict(FIX45))
 raw0 = p.jsj('__storageRaw()')
 check('B1 load with Maxi 45 keys: zero localStorage writes, byte-identical, no cwq_children created',
       p.js('__writeLog()') == '[]' and raw0 == FIX45 and 'cwq_children' not in raw0, p.js('__writeLog()'))
-check('B2 single child (default): hub has NO child chip; hub title intact',
-      p.js('!__byId("d-child-chip")') and '무엇을 배워 볼까' in (p.js('__text("#hub-greet")') or ''))
+check('B2 single child (default): hub has NO child chip; slim header band pills + 이어하기 CTA intact',
+      p.js('!__byId("d-child-chip")') and p.js('__qa("#hub-greet .band-chip").length') == 6
+      and p.js('!!__byId("continue-cta")') and '이어하기' in (p.js('__text("#hub-today")') or '') or '바로 시작하기' in (p.js('__text("#hub-today")') or ''))
 p.js('__click(\'.dock-btn[data-tab="records"]\')')
 check('B3 records tab: parent gate shown (7 × 8 = ? with 4 options), dashboard hidden, zero writes',
       p.js('!!__byId("d-gate")') and p.js('__text("#d-gate-q")') == '7 × 8 = ?'
@@ -393,9 +394,9 @@ p.js('__click(\'.dock-btn[data-tab="today"]\')')
 chip_text = p.js('__text("#d-child-chip")')
 check('C8 hub header shows compact child chip (🐰 둘째 ▾) when ≥2 children',
       chip_text is not None and '🐰' in chip_text and '둘째' in chip_text and '▾' in chip_text, chip_text)
-p.js('__click(\'.subject-card[data-subject="ko"]\')')
+p.js('__click(\'.subject-tab[data-subject="ko"]\')')
 p.js('__click(\'[data-ko-mode="quiz"]\')')
-p.js('__click(\'#level-grid .level-card[data-level="easy"]\')')
+p.js('__click(\'#quiz-tiers [data-play-tier="easy"]\')')
 for i in range(10):
     p.js('__answerNext(%s)' % ('false' if i == 0 else 'true'))
 rawRound = p.jsj('__storageRaw()')

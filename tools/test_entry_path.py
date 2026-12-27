@@ -185,6 +185,7 @@ class Page:
             self.ctx.eval(s)
         self.ctx.eval(HELPERS)
         self.ctx.eval(INLINE)
+        self.ctx.eval("if (!window.CWQ_EN_AUDIO_PIC) window.CWQ_EN_AUDIO_PIC = { easy: { map: {} }, mid: { map: {} }, hard: { map: {} } };")
 
     def js(self, code):
         return self.ctx.eval(code)
@@ -207,20 +208,21 @@ def check(name, cond, detail=''):
 
 
 def open_subject(p, sub):
-    p.js("__click('.subject-card[data-subject=\"%s\"]')" % sub)
+    p.js("__click('.subject-tab[data-subject=\"%s\"]')" % sub)
 
 
 def go_tier(p, tier):
-    p.js("__click('#path-level [data-path-tier=\"%s\"]')" % tier)
+    # 보조 난이도 화면(#path-level)이 열려 있으면 거기서, 핵심 코스 바로 풀이 중이면 풀이 툴바의 난이도 칩으로 바꾼다.
+    if p.js("__byId('path-level').hidden") is False:
+        p.js("__click('#path-level [data-path-tier=\"%s\"]')" % tier)
+    else:
+        p.js("__click('.play-tier[data-play-tier=\"%s\"]')" % tier)
 
 
 def is_reco_tier(p):
     return p.js("(__q('#path-level .is-reco[data-path-tier]') || {getAttribute:function(){return null;}}).getAttribute('data-path-tier')")
 
 
-# ============================================================================
-# E0. 정적 구조
-# ============================================================================
 print('\n=== E0. STATIC STRUCTURE ===')
 try:
     esprima.parseScript(INLINE)
@@ -228,21 +230,26 @@ try:
 except Exception as e:
     parse_ok = str(e)
 check('E0.1 index inline script parses (esprima)', parse_ok is True, parse_ok)
-check('E0.2 hub/과목 홈/Level 3 DOM 골격: #hub-home · #ko-home(#ko-head,#ko-modes,.ko-cat-section) · #ma-home(#ma-head,#ma-modes) · #en-home(#en-head,#en-modes,#en-roadmap,#en-spike) · #path-level · #ko-readlist',
-      all(x in BODY for x in ('id="hub-home"', 'id="ko-head"', 'id="ko-modes"', 'class="ko-cat-section"', 'id="ko-cat-section"',
-                              'id="ma-head"', 'id="ma-modes"', 'id="en-head"', 'id="en-modes"', 'id="en-roadmap"',
-                              'id="en-spike"', 'id="path-level"', 'id="ko-readlist"'))
+check('E0.2 통합 학습 홈 DOM 골격: #hub-home(#hub-greet,#hub-today,#continue-cta,#subject-tabs) · #ko-home(#ko-modes,#ko-aux-modes,#ko-more,#ko-head) · #ma-home(#ma-modes,#ma-head) · #en-home(#en-modes,#en-aux-modes,#en-more,#en-roadmap,#en-head,#en-spike) · 풀이 툴바(#quiz-tiers,#ko-play-tiers,#ma-play-tiers,#en-play-tiers) · #path-level · #ko-readlist',
+      all(x in BODY for x in ('id="hub-home"', 'id="hub-greet"', 'id="hub-today"', 'id="subject-tabs"',
+                              'id="ko-head"', 'id="ko-modes"', 'id="ko-aux-modes"', 'id="ko-more"', 'id="ko-cat-section"',
+                              'id="ma-head"', 'id="ma-modes"', 'id="en-head"', 'id="en-modes"', 'id="en-aux-modes"',
+                              'id="en-more"', 'id="en-roadmap"', 'id="en-spike"', 'id="path-level"', 'id="ko-readlist"',
+                              'id="quiz-tiers"', 'id="ko-play-tiers"', 'id="ma-play-tiers"', 'id="en-play-tiers"'))
       and 'id="ko-levels"' not in BODY and 'id="en-stages"' not in BODY and 'id="en-hw"' not in BODY
-      and BODY.index('id="en-head"') < BODY.index('id="en-modes"') < BODY.index('id="en-roadmap"'))
-check('E0.3 sw.js CACHE bumped to v5', "var CACHE = 'mallang-word-quiz-v5'" in SW)
+      and 'id="ko-back"' not in BODY and 'id="ma-back"' not in BODY and 'id="en-back"' not in BODY
+      and BODY.index('id="en-modes"') < BODY.index('id="en-roadmap"') < BODY.index('id="en-head"') < BODY.index('id="en-spike"'))
+check('E0.3 sw.js CACHE bumped to v6', "var CACHE = 'mallang-word-quiz-v6'" in SW)
 check('E0.4 bandToTier mapping function + PATH constants present (age5/6→easy · age7/g1→mid · g2/g3→hard)',
       "function bandToTier(" in INLINE and "PATH_EN_GROUPS" in INLINE and "PATH_HW_GROUPS" in INLINE
-      and "id === 'age5' || bandId === 'age6'" in INLINE.replace('bandId', 'bandId')
-      or ("bandId === 'age5' || bandId === 'age6'" in INLINE and "bandId === 'age7' || bandId === 'g1'" in INLINE
-          and "bandId === 'g2' || bandId === 'g3'" in INLINE))
+      and ("bandId === 'age5' || bandId === 'age6'" in INLINE and "bandId === 'age7' || bandId === 'g1'" in INLINE
+           and "bandId === 'g2' || bandId === 'g3'" in INLINE))
+dock_labels = [p_x for p_x in ('학습', '복습', '도감', '보호자')]
+check('E0.5 하단 내비 4탭 라벨: 학습 · 복습 · 도감 · 보호자',
+      all(('>' + d + '<') in BODY for d in dock_labels))
 
 # ============================================================================
-# A. 나이 6단계 → 추천 난이도 매핑 (허브·국어·수학·영어)
+# A. 나이 6단계 → 추천 난이도 매핑 (통합 홈 탭 · 국어/수학/영어 패널 · 보조 난이도 화면)
 # ============================================================================
 print('\n=== A. BAND -> TIER MAPPING (6 bands x 3 subjects) ===')
 for band, bname, tier, tname in BANDS:
@@ -256,16 +263,19 @@ for band, bname, tier, tname in BANDS:
     ko_band = p.js("__text('[data-testid=\"ko-head-band\"]')")
     quiz_stat = p.js("__text('[data-ko-mode=\"quiz\"] .ko-mode-stat')")
     p.js("__click('[data-ko-mode=\"quiz\"]')")
+    direct = (p.js("__byId('screen-play').hidden") is False and p.js("__byId('path-level').hidden") is True
+              and p.js("__st().round.level") == {'easy': 'easy', 'mid': 'medium', 'hard': 'hard'}[tier])
+    p.js("__click('#btn-quit')")
+    p.js("CWQ_TEST.path.open('ko','quiz')")
     ko_reco = is_reco_tier(p)
     ko_badge = p.js("(__q('#path-level .is-reco [data-testid=\"reco-badge\"]') || {textContent:''}).textContent")
     ko_reco_txt = p.js("__text('#path-reco')")
     ko_cur = p.js("__text('#path-band-current')")
-    a2 = (ko_reco == tier and '내 나이 추천' in ko_badge and bname in ko_reco_txt and tname in ko_reco_txt
+    a2 = (direct and ko_reco == tier and '내 나이 추천' in ko_badge and bname in ko_reco_txt and tname in ko_reco_txt
           and bname in ko_cur and bname in ko_band and ('추천 난이도: ' + tname) in ko_head
           and ('내 나이 추천: ' + tname) in quiz_stat and p.js("__byId('path-level').hidden") is False)
     p.js("__click('#path-back')")
     a2b = p.js("__byId('ko-home').hidden") is False
-    p.js("__click('#ko-back')")
     open_subject(p, 'ma')
     ma_head = p.js("__text('#ma-head')")
     ma_band = p.js("__text('[data-testid=\"ma-head-band\"]')")
@@ -273,68 +283,72 @@ for band, bname, tier, tname in BANDS:
     ma_reco = is_reco_tier(p)
     a3 = ma_reco == tier and ('추천: ' + tname) in ma_head and bname in ma_band and p.js("__byId('path-level').hidden") is False
     p.js("__click('#path-back')")
-    p.js("__click('#ma-back')")
     open_subject(p, 'en')
     en_band = p.js("__text('[data-testid=\"en-head-band\"]')")
-    p.js("__click('#en-learn-pic')")
+    p.js("CWQ_TEST.path.open('en','pic')")
     en_reco = is_reco_tier(p)
     en_reco_txt = p.js("__text('#path-reco')")
     a4 = en_reco == tier and bname in en_band and tname in en_band and bname in en_reco_txt and tname in en_reco_txt
-    check('A.%s %s → 추천 %s (%s): 허브·국어 홈/Level 3·수학 홈/Level 3·영어 홈/Level 3 배지 모두 일치' % (band, bname, tier, tname),
+    check('A.%s %s → 추천 %s (%s): 통합 홈 탭·국어 패널/보조 난이도·수학 패널/보조 난이도·영어 패널/보조 난이도 배지 모두 일치' % (band, bname, tier, tname),
           a1 and a2 and a2b and a3 and a4, (hub_tiers, hub_txt, ko_reco, ko_badge, ko_reco_txt, ko_cur, ma_reco, en_reco, en_reco_txt))
 
 # 잠금 없음: 추천이 아닌 난이도도 모두 누를 수 있다
 p = Page({'cwq_band': 'g1'})
 open_subject(p, 'ko')
 p.js("__click('[data-ko-mode=\"quiz\"]')")
-tier_btns = p.jsj("__qa('#path-level [data-path-tier]').map(function(b){ return [b.getAttribute('data-path-tier'), b.disabled === true, b.getAttribute('aria-disabled')]; })")
-check('A.7 어떤 난이도도 잠그지 않는다 (g1 추천 mid, easy/hard 모두 활성·aria-disabled 없음)',
+tier_btns = p.jsj("__qa('#quiz-tiers [data-path-tier]').map(function(b){ return [b.getAttribute('data-path-tier'), b.disabled === true, b.getAttribute('aria-disabled')]; })")
+check('A.7 어떤 난이도도 잠그지 않는다 (g1 추천 mid, 풀이 툴바 easy/mid/hard 모두 활성·aria-disabled 없음)',
       [t[0] for t in tier_btns] == ['easy', 'mid', 'hard'] and all((not t[1]) and t[2] is None for t in tier_btns), tier_btns)
 
 # ============================================================================
-# B. 3단계 경로 — 과목 → 학습 → 난이도 (전 과목 전 학습)
+# B. 1~2탭 진입 — 통합 학습 홈(과목 탭) → 핵심 코스 1탭 즉시 풀이 · 보조는 더 보기/난이도 화면
 # ============================================================================
-print('\n=== B. THREE-STEP PATH FOR ALL LEARNINGS ===')
+print('\n=== B. 1~2 TAP ENTRY FOR ALL LEARNINGS ===')
 p = Page()   # 기본 band: 초1 → 보통
-check('B1 hub: 3 subject cards live + each card shows current band recommendation (초1 추천 · 보통)',
-      p.js("__qa('.subject-card[data-subject]').length") == 3
+check('B1 통합 학습 홈: 과목 탭 3개(국어·수학·영어) live + 탭마다 현재 나이 추천(초1 · 보통) + 기본 국어 패널 · 이어하기 CTA · 나이 알약 6개 · 스트릭 배지',
+      p.js("__qa('.subject-tab[data-subject]').length") == 3
       and p.jsj("['ko','ma','en'].map(function(s){ return __q('[data-testid=\"hub-reco-' + s + '\"]').getAttribute('data-reco-tier'); })") == ['mid', 'mid', 'mid']
-      and '초1 추천' in p.js("__text('[data-testid=\"hub-reco-ko\"]')") and p.js("__byId('hub-home').hidden") is False
-      and p.js("__byId('ko-home').hidden") is True and p.js("__byId('path-level').hidden") is True)
+      and '초1 · 보통' in p.js("__text('[data-testid=\"hub-reco-ko\"]')")
+      and p.js("__byId('hub-home').hidden") is False and p.js("__byId('ko-home').hidden") is False
+      and p.js("__byId('ma-home').hidden") is True and p.js("__byId('en-home').hidden") is True
+      and p.js("!!__byId('continue-cta')") and p.js("__qa('#hub-greet .band-chip').length") == 6
+      and p.js("!!__byId('streak-badge')") and p.js("__byId('path-level').hidden") is True)
 
-# ---- 국어 홈 (Level 2) ----
+# ---- 국어 패널 ----
 open_subject(p, 'ko')
-check('B2 국어 홈(Level 2): 뒤로가기 #ko-back · 과목 헤더 #ko-head(초1 뱃지·추천 난이도·복습 바로가기) · 학습 카드 5개 · 오류 유형 섹션 분리(7장)',
-      p.js("__byId('ko-home').hidden") is False and p.js("__text('#ko-back')") is not None
+check('B2 국어 패널: 슬림 현황 #ko-head(초1 · 초1 뱃지·추천 난이도 보통·복습 바로가기) · 핵심 3카드(맞춤법 퀴즈·받아쓰기·짧은 글 읽기) · 보조 2카드+오류 유형 7장은 접힌 더 보기 안',
+      p.js("__byId('ko-home').hidden") is False and p.js("__byId('ko-back') === null")
       and '초1' in p.js("__text('[data-testid=\"ko-head-band\"]')") and '추천 난이도: 보통' in p.js("__text('#ko-head')")
       and p.js("!!__byId('ko-head-review')")
-      and p.jsj("__attrs('#ko-modes [data-ko-mode]', 'data-ko-mode')") == ['quiz', 'dict', 'vocab', 'read', 'diag']
+      and p.jsj("__attrs('#ko-modes [data-ko-mode]', 'data-ko-mode')") == ['quiz', 'dict', 'read']
+      and p.jsj("__attrs('#ko-aux-modes [data-ko-mode]', 'data-ko-mode')") == ['vocab', 'diag']
       and p.js("__qa('.ko-cat-section #cat-grid .cat-card').length") == 7
+      and p.js("!!__byId('ko-more')") and p.js("__byId('ko-more').getAttribute('open') === null")
       and p.js("__byId('path-level').hidden") is True)
 
-# 국어 학습별 Level 3
-ko_learns = [
-    ('quiz', '맞춤법 퀴즈', 3),
-    ('dict', '자모 받아쓰기', 3),
-    ('vocab', '어휘 관계', 3),
-]
-for learn, title, ntiers in ko_learns:
-    p.js("__click('[data-ko-mode=\"%s\"]')" % learn)
-    ok = (p.js("__byId('path-level').hidden") is False and p.js("__byId('ko-home').hidden") is True
-          and p.js("__text('#path-back')") == '← 국어 홈'
-          and p.js("__text('#path-crumb')") is None and '국어' in p.js("__text('.path-crumb')") and title in p.js("__text('.path-crumb')")
-          and p.js("__text('#path-title')") == title
-          and p.js("__qa('#path-level [data-path-tier]').length") == ntiers
-          and is_reco_tier(p) == 'mid' and p.js("!!__byId('path-band')") and p.js("!!__byId('path-reco')")
-          and p.js("__qa('#path-level [data-path-band]').length") == 6)
-    p.js("__click('#path-back')")
-    ok2 = p.js("__byId('ko-home').hidden") is False and p.js("__byId('path-level').hidden") is True
-    check('B3.국어-%s: 과목 홈 → 학습 카드 → Level 3 (뒤로가기 · 경로표시 · 나이 추천 보통 · 난이도 3장) → 뒤로가기 시 국어 홈' % learn, ok and ok2,
-          [p.js("__text('#path-title')"), is_reco_tier(p), p.js("__text('#path-back')")])
-
-# 읽기 Level 3 (#ko-readlist 호스트)
+# 국어 핵심 카드 → 1탭 즉시 풀이 (#path-level 우회) + 풀이 툴바 난이도 칩
+p.js("__click('[data-ko-mode=\"quiz\"]')")
+check('B3.국어-quiz: 맞춤법 퀴즈 카드 1탭 → #path-level 없이 바로 풀이(screen-play) · 상단 난이도 칩 3개(쉬움/보통/어려움, 추천 mid is-on · is-reco) · 보통 난이도 10문제',
+      p.js("__byId('screen-play').hidden") is False and p.js("__byId('path-level').hidden") is True
+      and p.jsj("__attrs('#quiz-tiers [data-play-tier]', 'data-play-tier')") == ['easy', 'mid', 'hard']
+      and p.js("__q('#quiz-tiers .is-on[data-play-tier]').getAttribute('data-play-tier')") == 'mid'
+      and p.js("__q('#quiz-tiers .is-reco[data-play-tier]').getAttribute('data-play-tier')") == 'mid'
+      and p.js("__st().round.level") == 'medium' and len(p.jsj("__st().round.qs")) == 10,
+      [p.js("__byId('screen-play').hidden"), p.jsj("__attrs('#quiz-tiers [data-play-tier]', 'data-play-tier')")])
+p.js("__click('#btn-quit')")
+check('B3.국어-quiz-quit: 그만두기 → 통합 홈 국어 패널 (해시 화면 아님 · hub 유지)',
+      p.js("__byId('ko-home').hidden") is False and p.js("__byId('hub-home').hidden") is False
+      and p.js("__byId('screen-play').hidden") is True and p.js("__byId('path-level').hidden") is True)
+p.js("__click('[data-ko-mode=\"dict\"]')")
+check('B3.국어-dict: 받아쓰기 카드 1탭 → 바로 풀이(ko-play) · 난이도 칩 3개(보통 is-on) · 자모 받아쓰기 8문제',
+      p.js("__byId('ko-play').hidden") is False and p.js("__byId('path-level').hidden") is True
+      and p.js("__koRound().mode") == 'ko-dict' and p.js("__koRound().tier") == 'mid' and len(p.jsj("__koRound().qs")) == 8
+      and p.jsj("__attrs('#ko-play-tiers [data-play-tier]', 'data-play-tier')") == ['easy', 'mid', 'hard']
+      and p.js("__q('#ko-play-tiers .is-on[data-play-tier]').getAttribute('data-play-tier')") == 'mid')
+p.js("__click('#ko-btn-quit')")
+# 읽기 (기존 #ko-readlist)
 p.js("__click('[data-ko-mode=\"read\"]')")
-check('B3.국어-read: Level 3 이 기존 #ko-readlist 로 열리고 경로표시·나이 추천(L2) 칩 4개 · 기본 L2 15편 · 뒤로가기 ← 국어 홈',
+check('B3.국어-read: 짧은 글 읽기 카드 1탭 → 기존 #ko-readlist 로 열림 · 나이 추천(L2) 칩 4개 · 기본 L2 15편 · 뒤로가기 ← 국어 홈',
       p.js("__byId('ko-readlist').hidden") is False and p.js("__byId('path-level').hidden") is True
       and p.js("__text('#ko-readlist-back')") == '← 국어 홈'
       and '국어' in p.js("__text('#ko-readlist .path-crumb')") and '읽기' in p.js("__text('#ko-readlist .path-crumb')")
@@ -344,39 +358,55 @@ check('B3.국어-read: Level 3 이 기존 #ko-readlist 로 열리고 경로표�
       and p.js("__qa('#ko-readlist [data-path-band]').length") == 6
       and '지금 초1' in p.js("__text('#ko-readlist #path-band-current')"))
 p.js("__click('#ko-readlist-back')")
-check('B3.국어-read-back: 읽기 Level 3 뒤로가기 → 국어 홈', p.js("__byId('ko-home').hidden") is False and p.js("__byId('ko-readlist').hidden") is True)
+check('B3.국어-read-back: 읽기 뒤로가기 → 국어 패널', p.js("__byId('ko-home').hidden") is False and p.js("__byId('ko-readlist').hidden") is True)
 
-# 오류 유형 집중 → Level 3 (4 난이도 칩)
+# 보조: 어휘 관계 (더 보기 안) → 기존 난이도 화면
+p.js("__click('[data-ko-mode=\"vocab\"]')")
+check('B3.국어-vocab: 보조 카드(더 보기) 어휘 관계 → 기존 난이도 화면 (어휘 관계 · 3+전체? 3칩) · 추천 보통',
+      p.js("__byId('path-level').hidden") is False and p.js("__text('#path-title')") == '어휘 관계'
+      and '국어' in p.js("__text('#path-level .path-crumb')") and '어휘 관계' in p.js("__text('#path-level .path-crumb')")
+      and p.js("__qa('#path-level [data-path-tier]').length") == 3
+      and is_reco_tier(p) == 'mid' and p.js("__qa('#path-level [data-path-band]').length") == 6
+      and p.js("__text('#path-back')") == '← 국어 홈',
+      [p.js("__byId('path-level').hidden"), p.js("__text('#path-title')"), p.js("__text('#path-level .path-crumb')"), p.js("__qa('#path-level [data-path-tier]').length"), is_reco_tier(p), p.js("__qa('#path-level [data-path-band]').length"), p.js("__text('#path-back')")])
+p.js("__click('#path-back')")
+# 오류 유형 집중 → 난이도 화면 (4 난이도 칩)
 p.js("__click('#cat-grid .cat-card[data-cat=\"vowel\"]')")
-check('B3.국어-오류유형: 유형 카드 클릭 → Level 3 (오류 유형 집중 · 모음 ㅐ·ㅔ) · 난이도 3+전체 4칩 · 추천 보통',
+check('B3.국어-오류유형: 유형 카드 클릭 → 난이도 화면 (오류 유형 집중 · 모음 ㅐ·ㅔ) · 난이도 3+전체 4칩 · 추천 보통',
       p.js("__byId('path-level').hidden") is False and '오류 유형 집중 · 모음 ㅐ·ㅔ' == p.js("__text('#path-title')")
       and p.jsj("__attrs('#path-level [data-path-tier]', 'data-path-tier')") == ['easy', 'mid', 'hard', 'all']
       and is_reco_tier(p) == 'mid')
 p.js("__click('#path-back')")
-
-# 배치 진단 — 추천 진단: 예외적으로 바로 시작
+# 배치 진단 — 바로 시작
 p.js("__click('[data-ko-mode=\"diag\"]')")
-check('B3.국어-diag: 배치 진단은 예외적으로 Level 3 없이 바로 시작 (12문항, 경로 화면 닫힘)',
+check('B3.국어-diag: 배치 진단은 난이도 화면 없이 바로 시작 (12문항, 경로 화면 닫힘)',
       p.js("__koRound().mode") == 'ko-diag' and len(p.jsj("__koRound().qs")) == 12
       and p.js("__byId('path-level').hidden") is True and p.js("__byId('ko-play').hidden") is False)
 p.js("__click('#ko-btn-quit')")
-check('B4 국어 그만두기 → 국어 홈 (허브 아님)', p.js("__byId('ko-home').hidden") is False and p.js("__byId('hub-home').hidden") is True
+check('B4 국어 그만두기 → 통합 홈 국어 패널 (허브·패널 유지)', p.js("__byId('ko-home').hidden") is False and p.js("__byId('hub-home').hidden") is False
       and p.js("__byId('path-level').hidden") is True)
-p.js("__click('#ko-back')")
-check('B5 국어 홈 뒤로가기 → 허브', p.js("__byId('hub-home').hidden") is False)
+# 과목 탭 1탭 전환: 국어 → 수학 → 영어 (새 페이지 없음)
+p.js("__click('.subject-tab[data-subject=\"ma\"]')")
+m_swap = p.js("__byId('ma-home').hidden") is False and p.js("__byId('ko-home').hidden") is True and p.js("__byId('hub-home').hidden") is False
+p.js("__click('.subject-tab[data-subject=\"en\"]')")
+e_swap = p.js("__byId('en-home').hidden") is False and p.js("__byId('ma-home').hidden") is True
+p.js("__click('.subject-tab[data-subject=\"ko\"]')")
+check('B5 과목 탭 1탭 전환: 국어→수학→영어→국어 패널만 즉시 스왑 · 통합 홈 헤더 유지 · path-level 안 뜸',
+      m_swap and e_swap and p.js("__byId('ko-home').hidden") is False and p.js("__byId('path-level').hidden") is True)
 
-# ---- 수학 홈 (Level 2) — 2026-12-28: '오늘의 수학' 제거, 단원 학습을 group(age5·age6·g1·g2·g3)별로 펼침 ----
+# ---- 수학 패널 (내 나이 그룹 우선 정렬 · 오늘의 수학 없음 · 26단원 펼침) ----
 open_subject(p, 'ma')
-check('B6 수학 홈(Level 2): #ma-head(초1 추천 보통) · 오늘의 수학 없음 · 단원 학습 5그룹(age5·age6·g1·g2·g3)과 26단원 카드가 접힘 없이 바로 보임 · 복습 대기 없으면 복습 카드 숨김',
+check('B6 수학 패널: #ma-head(초1 추천 보통) · 오늘의 수학 없음 · 5그룹과 26단원 카드 접힘 없이 펼침(내 나이 초1 그룹이 맨 위 is-mine) · 복습 대기 없으면 복습 카드 숨김',
       p.js("__byId('ma-home').hidden") is False and '추천: 보통' in p.js("__text('#ma-head')")
       and p.js("__byId('ma-learn-daily') === null") and p.js("__byId('ma-learn-units') === null")
       and p.js("!!__byId('ma-learn-review')") is False
-      and p.jsj("__attrs('#ma-modes [data-ma-group]', 'data-ma-group')") == ['age5', 'age6', 'g1', 'g2', 'g3']
+      and p.jsj("__attrs('#ma-modes [data-ma-group]', 'data-ma-group')") == ['g1', 'age5', 'age6', 'g2', 'g3']
+      and p.js("__q('#ma-modes .ma-group.is-mine').getAttribute('data-ma-group-block')") == 'g1'
       and p.js("__qa('#ma-modes [data-ma-learn]').length") == 5
       and p.js("__qa('#ma-home .ma-unit-grid .ma-unit').length") == 26
       and p.js("__qa('#ma-home details').length") == 0)
 p.js("__click('#ma-learn-units-g1')")
-check('B6a 수학 단원 그룹(g1) → Level 3: 나이 추천 보통 · 난이도 3+전체 4칩 · 7유닛 카드 · 유닛마다 diff 2 · 뒤로가기 ← 수학 홈',
+check('B6a 수학 그룹 단계별 보기(g1) → 보조 난이도 화면: 나이 추천 보통 · 난이도 3+전체 4칩 · 7유닛 카드 · 유닛마다 diff 2 · 뒤로가기 ← 수학 홈',
       p.js("__byId('path-level').hidden") is False and p.js("__text('#path-back')") == '← 수학 홈'
       and p.js("__text('#path-title')") == '단원 학습'
       and p.jsj("__attrs('#path-level [data-path-tier]', 'data-path-tier')") == ['easy', 'mid', 'hard', 'all']
@@ -385,58 +415,88 @@ check('B6a 수학 단원 그룹(g1) → Level 3: 나이 추천 보통 · 난이�
       and p.js("__qa('#ma-unit-list .ma-unit').length") == 7
       and p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-diff')") == ['2'] * 7)
 p.js("__click('#path-back')")
-check('B6b 수학 홈의 단원 카드 탭 → 그 단원의 그룹 tier Level 3 (해당 유닛 is-focus 강조 · g1 단원이면 추천/선택 보통 · 7유닛)',
+check('B6b 수학 단원 카드 1탭 → #path-level 없이 그 단원 즉시 풀이 (내 나이 추천 diff 2 · 툴바 단계 칩 3개 + 다음 단원 버튼)',
       p.js("__qa('#ma-modes .ma-unit').filter(function(e){ return e.getAttribute('data-ma-unit') === 'm_add2_carry'; }).length") == 1
       and (p.js("(function(){ var arr=__qa('#ma-modes .ma-unit'); for (var i=0;i<arr.length;i++) if (arr[i].getAttribute('data-ma-unit') === 'm_add2_carry'){ arr[i].click(); return true; } return false; })()") or True)
-      and p.js("__byId('path-level').hidden") is False
-      and p.jsj("__attrs('#path-level [data-path-tier]', 'data-path-tier')") == ['easy', 'mid', 'hard', 'all']
-      and is_reco_tier(p) == 'mid'
-      and p.js("__q('#ma-unit-list .ma-unit.is-focus').getAttribute('data-ma-unit')") == 'm_add2_carry'
-      and p.js("__q('#path-level .path-tier.is-sel').getAttribute('data-path-tier')") == 'mid'
-      and p.js("__qa('#ma-unit-list .ma-unit').length") == 7)
-p.js("__click('#path-back')")
-p.js("__click('#ma-back')")
-check('B6c 수학 홈 뒤로가기 → 허브', p.js("__byId('hub-home').hidden") is False)
+      and p.js("__byId('ma-play').hidden") is False and p.js("__byId('path-level').hidden") is True
+      and p.js("__maRound().mode") == 'ma-unit' and p.js("__maRound().unit") == 'm_add2_carry'
+      and p.js("__maRound().diff") == 2
+      and p.jsj("__attrs('#ma-play-tiers [data-ma-diff]', 'data-ma-diff')") == ['1', '2', '3']
+      and p.js("__q('#ma-play-tiers .is-on[data-ma-diff]').getAttribute('data-ma-diff')") == '2'
+      and p.js("!!__byId('ma-next-unit')"),
+      [p.js("__byId('ma-play').hidden"), p.js("__maRound() ? __maRound().unit : null"), p.js("__maRound() ? __maRound().diff : null")])
+p.js("__click('#ma-btn-quit')")
+check('B6c 수학 그만두기 → 통합 홈 수학 패널 유지', p.js("__byId('hub-home').hidden") is False and p.js("__byId('ma-home').hidden") is False
+      and p.js("__byId('ma-play').hidden") is True)
 
 # 수학 복습 카드는 복습 대기 있을 때만
 due_ma = {'cwma_card_ma:s:add2_carry.ones': json.dumps({'box': 0, 'due': PINNED_NOW - 1000, 'wrongCount': 0, 'okCount': 0, 'last': 0, 'manual': False, 'err': {}})}
 pd = Page(due_ma)
 open_subject(pd, 'ma')
-check('B6d 수학 복습 대기 카드가 있을 때만 Learning Level 2 에 수학 복습 카드 표시 (그룹 5 + 복습 1 = 6)',
+check('B6d 수학 복습 대기 카드가 있을 때만 수학 패널에 수학 복습 카드 표시 (그룹 5 + 복습 1 = 6)',
       pd.js("!!__byId('ma-learn-review')") and pd.js("__qa('#ma-modes [data-ma-learn]').length") == 6
-      and pd.js("__q('#ma-modes [data-ma-learn=\\\"review\\\"]').id") == 'ma-learn-review')
+      and pd.js("__q('#ma-modes [data-ma-learn=\"review\"]').id") == 'ma-learn-review')
 
-# ---- 영어 홈 (Level 2) ----
+# ---- 영어 패널 ----
 open_subject(p, 'en')
-check('B7 영어 홈(Level 2): 학습 카드 4개(그림 낱말 퀴즈 · 소리·글자 · 짧은 문장 · 하트워드 220)가 먼저, 로드맵·오디오 점검은 그 아래 · 단계(E0~E6) 선택은 Level 3 으로',
+check('B7 영어 패널: 핵심 3카드(그림 낱말 300 히어로 · 소리·글자 · 하트워드 220) · 보조 3카드(짧은 문장·단어 듣기·하트워드 단계·목록)는 더 보기 안 · 로드맵·오디오 점검 그 아래',
       p.js("__byId('en-home').hidden") is False
-      and p.jsj("__attrs('#en-modes [data-en-learn]', 'data-en-learn')") == ['pic', 'gpc', 'sent', 'hw']
-      and p.jsj("__attrs('#en-modes .en-mode', 'id')") == ['en-learn-pic', 'en-learn-gpc', 'en-learn-sent', 'en-learn-hw']
+      and p.jsj("__attrs('#en-modes [data-en-learn]', 'data-en-learn')") == ['pic', 'gpc', 'hw']
+      and p.jsj("__attrs('#en-modes .en-mode', 'id')") == ['en-learn-pic', 'en-learn-gpc', 'en-learn-hw']
+      and p.jsj("__attrs('#en-aux-modes [data-en-learn]', 'data-en-learn')") == ['sent', 'word', 'hwlist']
       and p.js("__qa('#en-home .en-stage-card').length") == 0
       and p.js("__byId('en-roadmap') !== null") and p.js("__byId('en-spike-toggle') !== null")
-      and '그림 낱말 퀴즈' in p.js("__text('#en-learn-pic')") and '300단어' in p.js("__text('#en-learn-pic')")
+      and '그림 낱말 300' in p.js("__text('#en-learn-pic')") and '300단어' in p.js("__text('#en-learn-pic')")
+      and 'Kore 오프라인 음원' in p.js("__text('#en-learn-pic')")
       and '단어 듣기' not in p.js("__text('#en-modes')")
       and '추천: 보통' in p.js("__text('[data-testid=\"en-head-band\"]')"))
-for learn, title in (('pic', '그림 낱말 퀴즈'), ('gpc', '소리·글자'), ('sent', '짧은 문장')):
-    p.js("__click('#en-learn-%s')" % learn)
-    ok = (p.js("__byId('path-level').hidden") is False and p.js("__text('#path-back')") == '← 영어 홈'
-          and p.js("__text('#path-title')") == title
-          and p.js("__qa('#path-level [data-path-tier]').length") == 3
-          and is_reco_tier(p) == 'mid')
-    if learn == 'pic':
-        ok = ok and (p.js("__qa('#path-level [data-en-stage-chip]').length") == 0
-                     and p.js("!!__byId('path-pic-info')") and '300단어' in p.js("__text('#path-pic-info')")
-                     and p.js("__qa('#path-level [data-path-band]').length") == 6)
-    else:
-        ok = ok and (p.js("__qa('#path-level [data-en-stage-chip]').length") == 7
-                     and p.jsj("__attrs('#path-level [data-en-stage-chip]', 'data-en-stage-chip')") == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'])
-        if learn == 'gpc':
-            ok = ok and p.js("!!__byId('path-en-word-aux')") and p.js("__qa('#path-en-word-aux [data-en-word-aux]').length") == 3 and p.js("__qa('#path-en-word-aux [data-en-word-chip]').length") == 6
-    p.js("__click('#path-back')")
-    check('B8.영어-%s: 영어 홈 → 학습 카드 → Level 3 (난이도 3장%s) → 뒤로가기 시 영어 홈' % (learn, ' + 주제 정보' if learn == 'pic' else ' + 세부 단계 칩 E0~E6'),
-          ok and p.js("__byId('en-home').hidden") is False, [p.js("__text('#path-title')"), is_reco_tier(p)])
+
+# 영어 핵심 3카드 → 1탭 즉시 풀이
+p.js("__click('#en-learn-pic')")
+check('B8.영어-pic: 그림 낱말 300 카드 1탭 → 바로 그림 낱말 풀이(en-play) · 난이도 칩 3개(보통 is-on) · 10문제',
+      p.js("__byId('en-play').hidden") is False and p.js("__byId('path-level').hidden") is True
+      and p.js("__enRound().mode") == 'pic' and p.js("__enRound().group") == 'mid' and len(p.jsj("__enRound().qs")) == 10
+      and p.jsj("__attrs('#en-play-tiers [data-play-tier]', 'data-play-tier')") == ['easy', 'mid', 'hard']
+      and p.js("__q('#en-play-tiers .is-on[data-play-tier]').getAttribute('data-play-tier')") == 'mid')
+p.js("__click('#en-btn-quit')")
+p.js("CWQ_TEST.path.open('en','pic')")
+check('B8.영어-pic-legacy: 보조 난이도 화면에도 주제/300단어 정보 · 나이 칩 6개 · 난이도 3칩 · 추천 보통',
+      p.js("__byId('path-level').hidden") is False and '그림 낱말' in p.js("__text('#path-title')")
+      and p.js("__qa('#path-level [data-en-stage-chip]').length") == 0
+      and p.js("!!__byId('path-pic-info')") and '300단어' in p.js("__text('#path-pic-info')")
+      and p.js("__qa('#path-level [data-path-band]').length") == 6 and is_reco_tier(p) == 'mid')
+p.js("__click('#path-back')")
+p.js("__click('#en-learn-gpc')")
+check('B8.영어-gpc: 소리·글자 카드 1탭 → 바로 풀이 · 툴바에 세부 단계 칩 7개(E0~E6) · 보통 묶음 10문제',
+      p.js("__byId('en-play').hidden") is False and p.js("__byId('path-level').hidden") is True
+      and p.js("__enRound().mode") == 'gpc' and p.js("__enRound().group") == 'mid'
+      and p.jsj("__attrs('#en-play [data-en-stage-chip]', 'data-en-stage-chip')") == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
+      and p.js("__qa('#en-play-tiers [data-play-tier]').length") == 3, p.jsj("__attrs('#en-play [data-en-stage-chip]', 'data-en-stage-chip')"))
+p.js("__click('#en-btn-quit')")
+p.js("CWQ_TEST.path.open('en','gpc')")
+check('B8.영어-gpc-legacy: 보조 난이도 화면에 단계 칩 7개 · 추천 보통 · 안쪽 단어 듣기(최소대립쌍) 보조 모드 3묶음+6단계',
+      p.js("__byId('path-level').hidden") is False and p.js("__text('#path-title')") == '소리·글자'
+      and p.js("__qa('#path-level [data-path-tier]').length") == 3 and is_reco_tier(p) == 'mid'
+      and p.js("__qa('#path-level [data-en-stage-chip]').length") == 7
+      and p.js("!!__byId('path-en-word-aux')") and p.js("__qa('#path-en-word-aux [data-en-word-aux]').length") == 3
+      and p.js("__qa('#path-en-word-aux [data-en-word-chip]').length") == 6)
+p.js("__click('#path-back')")
+p.js("__click('#en-learn-sent')")
+check('B8.영어-sent(보조): 짧은 문장 → 보조 난이도 화면 (난이도 3칩 + 세부 단계 칩 E0~E6) · 추천 보통',
+      p.js("__byId('path-level').hidden") is False and p.js("__text('#path-title')") == '짧은 문장'
+      and p.js("__qa('#path-level [data-path-tier]').length") == 3 and is_reco_tier(p) == 'mid'
+      and p.jsj("__attrs('#path-level [data-en-stage-chip]', 'data-en-stage-chip')") == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
+      and p.js("__text('#path-back')") == '← 영어 홈')
+p.js("__click('#path-back')")
 p.js("__click('#en-learn-hw')")
-check('B8.영어-hw: 하트워드 Level 3 — 난이도 3+전체 4칩 · 추천 보통 · #en-hw 안에 시작 버튼·단계 5개·220낱말 목록',
+check('B8.영어-hw: 하트워드 220 카드 1탭 → 바로 풀이 · 툴바에 전체 220 + 5단계 칩(Pre~G3) · 보통 그룹(Grade 1) 10문제',
+      p.js("__byId('en-play').hidden") is False and p.js("__byId('path-level').hidden") is True
+      and p.js("__enRound().mode") == 'hw' and p.js("__enRound().group") == 'mid'
+      and p.js("!!__byId('en-play-hw-all')") and p.js("__qa('#en-play [data-hw-level]').length") == 5
+      and set(p.jsj("__enRound().qs.map(function(q){ return q.level; })")) == {'g1'})
+p.js("__click('#en-btn-quit')")
+p.js("__click('#en-learn-hwlist')")
+check('B8.영어-hwlist(보조): 하트워드 단계·목록 → 보조 난이도 화면 — 4칩 · 추천 보통 · #en-hw 안에 시작 버튼·단계 5개·220낱말 목록',
       p.js("__byId('path-level').hidden") is False and p.js("__text('#path-title')") == '하트워드 220'
       and p.jsj("__attrs('#path-level [data-path-tier]', 'data-path-tier')") == ['easy', 'mid', 'hard', 'all']
       and is_reco_tier(p) == 'mid'
@@ -444,80 +504,75 @@ check('B8.영어-hw: 하트워드 Level 3 — 난이도 3+전체 4칩 · 추천 
       and p.js("__qa('#path-level #en-hw [data-hw-word]').length") == 220
       and p.js("!!__byId('en-start-hw')"))
 p.js("__click('#path-back')")
-p.js("__click('#en-back')")
-check('B8b 영어 홈 뒤로가기 → 허브', p.js("__byId('hub-home').hidden") is False)
+check('B8b 영어 패널 유지 (허브 유지 · en-home 보임)', p.js("__byId('hub-home').hidden") is False and p.js("__byId('en-home').hidden") is False)
 
 # ============================================================================
-# C. Level 3 에서 나이 직접 변경 → 추천 즉시 갱신 + 허브 동기화
+# C. 통합 홈 나이 알약으로 즉시 변경 → 추천·패널 즉시 갱신 + cwq_band 동기화
 # ============================================================================
-print('\n=== C. LIVE BAND CHANGE ON LEVEL 3 ===')
+print('\n=== C. LIVE BAND CHANGE ON UNIFIED HOME ===')
 p = Page({'cwq_band': 'g1'})
 open_subject(p, 'ko')
-p.js("__click('[data-ko-mode=\"quiz\"]')")
-p.js("__click('[data-path-band=\"age5\"]')")
+p.js("__click('#hub-greet [data-band=\"age5\"]')")
 writes = json.loads(p.js("__writeLog()"))
-check('C1 퀴즈 Level 3 에서 만 5세 선택 → 추천 easy(쉬움) 로 즉시 변경 · 배지/문구 갱신 · 화면 유지',
-      is_reco_tier(p) == 'easy' and p.js("__byId('path-level').hidden") is False
-      and '내 나이 추천' in p.js("__text('#path-level .is-reco [data-testid=\"reco-badge\"]')")
-      and '만 5세' in p.js("__text('#path-reco')") and '쉬움' in p.js("__text('#path-reco')")
-      and '만 5세' in p.js("__text('#path-band-current')")
-      and p.js("__q('#path-band-row .is-on[data-path-band]').getAttribute('data-path-band')") == 'age5'
-      and p.js("__q('[data-path-band=\"age5\"]').getAttribute('aria-pressed')") == 'true',
-      [is_reco_tier(p), p.js("__text('#path-reco')")])
+check('C1 통합 홈 나이 알약에서 만 5세 선택 → 세 과목 탭 추천 easy(쉬움) 로 즉시 변경 · 국어 패널 헤더·퀴즈 카드 문구 갱신 · 탭/알약 상태 반영',
+      p.jsj("['ko','ma','en'].map(function(s){ return __q('[data-testid=\"hub-reco-' + s + '\"]').getAttribute('data-reco-tier'); })") == ['easy', 'easy', 'easy']
+      and '만 5세' in p.js("__text('[data-testid=\"hub-reco-ko\"]')") and '쉬움' in p.js("__text('[data-testid=\"hub-reco-ko\"]')")
+      and p.js("__text('#hub-greet .band-chip.is-on')") == '만 5세'
+      and p.js("__q('#hub-greet [data-band=\"age5\"]').getAttribute('aria-pressed')") == 'true'
+      and '만 5세' in p.js("__text('[data-testid=\"ko-head-band\"]')") and '추천 난이도: 쉬움' in p.js("__text('#ko-head')")
+      and '내 나이 추천: 쉬움' in p.js("__text('[data-ko-mode=\"quiz\"] .ko-mode-stat')"),
+      [p.js("__text('#hub-greet .band-chip.is-on')"), p.js("__text('#ko-head')")])
 check('C2 나이 변경은 기존 저장 키 cwq_band 하나만 쓴다 (새 키 없음, 값 age5)',
       [w[1] for w in writes] == ['cwq_band'] and all(w[0] == 'set' for w in writes) and p.js("localStorage.getItem('cwq_band')") == 'age5', writes)
-p.js("__click('[data-path-band=\"g3\"]')")
-check('C3 초3 선택 → 추천 hard(어려움), cwq_band=g3', is_reco_tier(p) == 'hard'
-      and '초3' in p.js("__text('#path-reco')") and '어려움' in p.js("__text('#path-reco')")
+p.js("__click('#hub-greet [data-band=\"g3\"]')")
+check('C3 초3 선택 → 탭 추천 hard(어려움) · cwq_band=g3', p.js("__q('[data-testid=\"hub-reco-ko\"]').getAttribute('data-reco-tier')") == 'hard'
+      and '초3' in p.js("__text('[data-testid=\"hub-reco-ko\"]')") and '어려움' in p.js("__text('[data-testid=\"hub-reco-ko\"]')")
       and p.js("localStorage.getItem('cwq_band')") == 'g3')
-p.js("__click('[data-path-band=\"g2\"]')")
-c_g2 = is_reco_tier(p) == 'hard' and '초2' in p.js("__text('#path-band-current')")
-p.js("__click('[data-path-band=\"age7\"]')")
-c_a7 = is_reco_tier(p) == 'mid' and '만 7세' in p.js("__text('#path-band-current')") and p.js("localStorage.getItem('cwq_band')") == 'age7'
-p.js("__click('[data-path-band=\"age6\"]')")
-c_a6 = is_reco_tier(p) == 'easy' and p.js("localStorage.getItem('cwq_band')") == 'age6'
-p.js("__click('[data-path-band=\"age7\"]')")
-check('C4 여섯 나이 모두 Level 3 칩에서 즉시 추천 갱신 (g2→hard · age7→mid · age6→easy)', c_g2 and c_a7 and c_a6)
-p.js("__click('#path-back')")
-check('C5 뒤로가기 → 국어 홈 헤더·퀴즈 카드도 바뀐 나이(만 7세 · 보통)로 갱신',
+p.js("__click('#hub-greet [data-band=\"g2\"]')")
+c_g2 = p.js("__q('[data-testid=\"hub-reco-ko\"]').getAttribute('data-reco-tier')") == 'hard' and p.js("__text('#hub-greet .band-chip.is-on')") == '초2'
+p.js("__click('#hub-greet [data-band=\"age7\"]')")
+c_a7 = p.js("__q('[data-testid=\"hub-reco-ko\"]').getAttribute('data-reco-tier')") == 'mid' and p.js("__text('#hub-greet .band-chip.is-on')") == '만 7세' and p.js("localStorage.getItem('cwq_band')") == 'age7'
+p.js("__click('#hub-greet [data-band=\"age6\"]')")
+c_a6 = p.js("__q('[data-testid=\"hub-reco-ko\"]').getAttribute('data-reco-tier')") == 'easy' and p.js("localStorage.getItem('cwq_band')") == 'age6'
+p.js("__click('#hub-greet [data-band=\"age7\"]')")
+check('C4 여섯 나이 모두 나이 알약에서 즉시 추천 갱신 (g2→hard · age7→mid · age6→easy)', c_g2 and c_a7 and c_a6)
+check('C5 국어 패널 헤더·퀴즈 카드도 바뀐 나이(만 7세 · 보통)로 갱신',
       '만 7세' in p.js("__text('[data-testid=\"ko-head-band\"]')") and '추천 난이도: 보통' in p.js("__text('#ko-head')")
       and '내 나이 추천: 보통' in p.js("__text('[data-ko-mode=\"quiz\"] .ko-mode-stat')"))
-p.js("__click('#ko-back')")
-check('C6 허브 동기화: band 칩 is-on=만 7세 · 허브 과목 카드 추천(mid) · cwq_band=age7',
+check('C6 허브 동기화: band 알약 is-on=만 7세 · 세 과목 탭 추천(mid) · 탭 문구 만 7세 · 보통 · cwq_band=age7',
       p.js("__text('#hub-greet .band-chip.is-on')") == '만 7세'
       and p.jsj("['ko','ma','en'].map(function(s){ return __q('[data-testid=\"hub-reco-' + s + '\"]').getAttribute('data-reco-tier'); })") == ['mid', 'mid', 'mid']
-      and '만 7세 추천 · 보통' in p.js("__text('[data-testid=\"hub-reco-ko\"]')")
+      and '만 7세 · 보통' in p.js("__text('[data-testid=\"hub-reco-ko\"]')")
       and p.js("localStorage.getItem('cwq_band')") == 'age7')
 
 # 읽기: 나이 변경 → 필터도 추천 레벨로 즉시
-open_subject(p, 'ko')
 p.js("__click('[data-ko-mode=\"read\"]')")
-p.js("__click('[data-path-band=\"age5\"]')")
+p.js("__click('#ko-readlist [data-path-band=\"age5\"]')")
 c7 = (p.js("__q('#ko-readlist .is-on[data-read-filter]').getAttribute('data-read-filter')") == 'L1'
       and p.js("__qa('#ko-readlist .ko-read-card').length") == 15
       and p.js("__q('#ko-readlist .is-reco[data-path-tier]').getAttribute('data-read-filter')") == 'L1')
-p.js("__click('[data-path-band=\"g2\"]')")
+p.js("__click('#ko-readlist [data-path-band=\"g2\"]')")
 c8 = (p.js("__q('#ko-readlist .is-on[data-read-filter]').getAttribute('data-read-filter')") == 'L3'
       and p.js("__qa('#ko-readlist .ko-read-card').length") == 10
       and p.js("__q('#ko-readlist .is-reco[data-path-tier]').getAttribute('data-read-filter')") == 'L3')
-check('C7 읽기 Level 3 에서 나이 변경 → 목록 필터가 추천 레벨로 즉시 이동 (만 5세 L1 15편 · 초2 L3 10편)', c7 and c8,
+check('C7 읽기 목록에서 나이 변경 → 목록 필터가 추천 레벨로 즉시 이동 (만 5세 L1 15편 · 초2 L3 10편)', c7 and c8,
       [p.js("__q('#ko-readlist .is-on[data-read-filter]').getAttribute('data-read-filter')")])
 p.js("__click('#ko-readlist-back')")
-p.js("__click('#ko-back')")
 
-# 영어: 나이 변경 → 추천 갱신, 세부 단계 선택 초기화
+# 영어: 나이 변경 → 추천 갱신 + 바로 시작 난이도도 hard
 open_subject(p, 'en')
-p.js("__click('#en-learn-gpc')")
-p.js("__click('[data-path-band=\"g2\"]')")
-c9 = is_reco_tier(p) == 'hard' and p.js("__st().path.stage") is None
-p.js("__click('#path-back')")
-p.js("__click('#en-back')")
-check('C8 영어 홈·허브도 나이 변경 후 뒤로가기에서 동기화 (허브 band=초2 · en·ma·ko 추천 hard)',
+p.js("__click('#hub-greet [data-band=\"g2\"]')")
+p.js("__click('#en-learn-pic')")
+c9 = (p.js("__q('#en-play-tiers .is-on[data-play-tier]').getAttribute('data-play-tier')") == 'hard'
+      and p.js("__enRound().group") == 'hard')
+p.js("__click('#en-btn-quit')")
+check('C8 초2 변경 후 영어 패널·통합 홈 동기화 (허브 알약=초2 · 탭 추천 hard · 그림 낱말 바로 시작도 hard)',
       c9 and p.js("__text('#hub-greet .band-chip.is-on')") == '초2'
+      and '초2' in p.js("__text('[data-testid=\"en-head-band\"]')") and '추천: 어려움' in p.js("__text('[data-testid=\"en-head-band\"]')")
       and p.jsj("['ko','ma','en'].map(function(s){ return __q('[data-testid=\"hub-reco-' + s + '\"]').getAttribute('data-reco-tier'); })") == ['hard', 'hard', 'hard'])
 
 # ============================================================================
-# D. 난이도 선택 → 실제 출제 문제/레벨 반영
+# D. 난이도 선택(풀이 툴바 칩 · 보조 난이도 화면) → 실제 출제 문제/레벨 반영
 # ============================================================================
 print('\n=== D. DIFFICULTY SELECTION ACTUALLY FILTERS QUESTIONS ===')
 EASY_MA_UNITS = {u['id'] for u in MA_UNITS if u.get('group') in ('age5', 'age6')}
@@ -526,7 +581,7 @@ HARD_MA_UNITS = {u['id'] for u in MA_UNITS if u.get('group') in ('g2', 'g3')}
 
 p = Page({'cwq_band': 'g1'})
 open_subject(p, 'ko')
-# D1 맞춤법 퀴즈
+# D1 맞춤법 퀴즈 — 풀이 툴바 칩으로 즉시 재시작
 p.js("__click('[data-ko-mode=\"quiz\"]')")
 go_tier(p, 'hard')
 qs = p.jsj("__st().round.qs.map(function(x){ return x.q.level; })")
@@ -537,9 +592,9 @@ go_tier(p, 'easy')
 qs2 = p.jsj("__st().round.qs.map(function(x){ return x.q.level; })")
 d1b = p.js("__st().round.level") == 'easy' and len(qs2) == 10 and set(qs2) == {'easy'}
 p.js("__click('#btn-quit')")
-check('D1 맞춤법 퀴즈: 어려움→어려움 낱말 10문제 · 쉬움→쉬움 낱말 10문제 (round.level 일치)', d1a and d1b, (qs[:5], qs2[:5]))
+check('D1 맞춤법 퀴즈: 풀이 중 난이도 칩 어려움→어려움 낱말 10문제 · 쉬움→쉬움 낱말 10문제 (round.level 일치)', d1a and d1b, (qs[:5], qs2[:5]))
 
-# D2 자모 받아쓰기
+# D2 자모 받아쓰기 — 풀이 툴바 칩
 for tier, lv in (('easy', 'easy'), ('mid', 'medium'), ('hard', 'hard')):
     p.js("__click('[data-ko-mode=\"dict\"]')")
     go_tier(p, tier)
@@ -550,7 +605,7 @@ for tier, lv in (('easy', 'easy'), ('mid', 'medium'), ('hard', 'hard')):
     check('D2 자모 받아쓰기 [%s]: %s 낱말 8문제(소리 6 · 그림 2)만 출제' % (tier, lv), ok, r)
     p.js("__click('#ko-btn-quit')")
 
-# D3 어휘 관계
+# D3 어휘 관계 — 보조 난이도 화면
 for tier, lv in (('easy', 'easy'), ('mid', 'medium'), ('hard', 'hard')):
     p.js("__click('[data-ko-mode=\"vocab\"]')")
     go_tier(p, tier)
@@ -588,9 +643,6 @@ d5b = len(r2) == 10 and set(r2) == {'vowel'} and p.js("__st().round.tier") == 'a
 p.js("__click('#btn-quit')")
 check('D5 오류 유형 집중: 쉬움 → 모음 유형의 쉬움 낱말만 · 전체 → 난이도 무관 10문제', d5a and d5b, r)
 
-# 셀프: 국어 홈으로
-p.js("__click('#ko-back')")
-
 # D6 수학 내부 혼합(ma-mix, 구 '오늘의 수학' — 홈 UI는 제거, 내부 경로는 CWQ_TEST.ma.open 으로 확인)
 open_subject(p, 'ma')
 p.js("CWQ_TEST.ma.open('ma', 'daily')")
@@ -606,7 +658,7 @@ d6b = r2['mode'] == 'ma-mix' and r2['tier'] == 'hard' and r2['diff'] == 3 and r2
 p.js("__click('#ma-btn-quit')")
 check('D6 수학 내부 혼합(ma-mix): 쉬움→누리과정 유닛만·diff 1 · 어려움→초2~3 유닛만·diff 3 (문제 수는 현재 나이 8문제)', d6a and d6b, (r, r2))
 
-# D7 수학 단원 학습
+# D7 수학 단원 학습 (그룹 단계별 보기 → 보조 난이도 화면)
 p.js("__click('#ma-learn-units-g1')")
 u_mid = p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-unit')")
 d_mid = p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-diff')")
@@ -644,9 +696,8 @@ d7q = p.jsj("(function(){ var r=__maRound(); return r.qs.map(function(x){ return
 p.js("__click('#ma-btn-quit')")
 check('D7b 단원 시작 시 고른 난이도가 문제 생성 diff 로 반영 (전체→추천 diff2 · 어려움→diff3 · 쉬움→diff1 · 문제 8개 생성)',
       d7b and d7c and d7d and d7q and len(d7q) == 8 and all(x[0] == first_easy and x[1] > 0 for x in d7q), (d7b, d7c, d7d, d7q and d7q[:2]))
-p.js("__click('#ma-back')")
 
-# D8 영어 소리·글자
+# D8 영어 소리·글자 — 핵심 카드(바로 풀이) + 툴바 단계 칩
 open_subject(p, 'en')
 p.js("__click('#en-learn-gpc')")
 go_tier(p, 'easy')
@@ -659,12 +710,12 @@ r2 = p.jsj("(function(){ var r=__enRound(); return { stage:r.stage, group:r.grou
 d8b = r2['group'] == 'hard' and r2['n'] == 10 and set(r2['sts']) <= {'E5', 'E6'} and r2['chip'] == '어려움 소리·글자'
 p.js("__click('#en-btn-quit')")
 p.js("__click('#en-learn-gpc')")
-p.js("__click('#path-level [data-en-stage-chip=\"E4\"]')")
+p.js("__click('#en-play [data-en-stage-chip=\"E4\"]')")
 r3 = p.jsj("(function(){ var r=__enRound(); return { mode:r.mode, stage:r.stage, group:r.group, n:r.qs.length, sts:r.qs.map(function(q){ return q.stage; }), chip:r.chip }; })()")
 d8c = r3['mode'] == 'gpc' and r3['stage'] == 'E4' and r3['group'] is None and r3['n'] == 5 and set(r3['sts']) == {'E4'} and r3['chip'] == 'E4 소리·글자'
 p.js("__click('#en-btn-quit')")
 p.js("__click('#en-learn-gpc')")
-p.js("__click('#path-level [data-en-stage-chip=\"E0\"]')")
+p.js("__click('#en-play [data-en-stage-chip=\"E0\"]')")
 d8d = p.js("__byId('en-play').hidden") is True and p.js("__st().enStage") == 'E0' and p.js("__qa('#path-e0-modes .en-mode').length") == 2
 p.js("__click('#en-start-gpc')")
 r4 = p.jsj("(function(){ var r=__enRound(); return { mode:r.mode, stage:r.stage, n:r.qs.length, sts:r.qs.map(function(q){ return q.stage; }) }; })()")
@@ -673,25 +724,25 @@ p.js("__click('#en-btn-quit')")
 check('D8 영어 소리·글자: 쉬움→E0~E2 묶음 10문제 · 어려움→E5~E6 10문제 · 세부 칩 E4→E4 5문제 · E0→알파벳 활동 2개(소리 짝짓기 10문제)',
       d8a and d8b and d8c and d8d and d8e, (r, r2, r3, r4))
 
-# D9 영어 단어 듣기 (소리·글자 Level 3 안의 보조 모드로 재편)
-p.js("__click('#en-learn-gpc')")
-p.js("__click('#path-level [data-en-word-aux=\"easy\"]')")
+# D9 영어 단어 듣기 (더 보기 보조 모드 → 보조 난이도 화면 안의 묶음/단계 칩)
+p.js("__click('[data-en-learn=\"word\"]')")
+go_tier(p, 'easy')
 r = p.jsj("(function(){ var r=__enRound(); return { mode:r.mode, group:r.group, chip:r.chip, n:r.qs.length, sts:r.qs.map(function(q){ return q.stage; }) }; })()")
 d9a = r['mode'] == 'word' and r['group'] == 'easy' and r['chip'] == '쉬움 단어' and r['n'] == 10 and set(r['sts']) <= {'E1', 'E2'}
 p.js("__click('#en-btn-quit')")
-p.js("__click('#en-learn-gpc')")
-p.js("__click('#path-level [data-en-word-aux=\"hard\"]')")
+p.js("__click('[data-en-learn=\"word\"]')")
+go_tier(p, 'hard')
 r2 = p.jsj("__enRound().qs.map(function(q){ return q.stage; })")
 d9b = p.js("__enRound().group") == 'hard' and set(r2) <= {'E5', 'E6'} and p.js("__text('#en-play-chip')") == '어려움 단어'
 p.js("__click('#en-btn-quit')")
-p.js("__click('#en-learn-gpc')")
-p.js("__click('#path-level [data-en-word-chip=\"E3\"]')")
+p.js("__click('[data-en-learn=\"word\"]')")
+p.js("__click('#path-level [data-en-stage-chip=\"E3\"]')")
 r3 = p.jsj("__enRound().qs.map(function(q){ return q.stage; })")
 d9c = p.js("__enRound().stage") == 'E3' and set(r3) == {'E3'} and p.js("__text('#en-play-chip')") == 'E3 단어'
 p.js("__click('#en-btn-quit')")
 check('D9 영어 단어 듣기(보조): 쉬움→E1~E2 쌍만 · 어려움→E5~E6 쌍만 · 세부 칩 E3→E3 쌍만', d9a and d9b and d9c, (r, r2, r3))
 
-# D10 영어 짧은 문장
+# D10 영어 짧은 문장 (보조)
 p.js("__click('#en-learn-sent')")
 go_tier(p, 'easy')
 r = p.jsj("(function(){ var r=__enRound(); return { mode:r.mode, group:r.group, chip:r.chip, n:r.qs.length, sts:r.qs.map(function(q){ return q.stage; }) }; })()")
@@ -709,7 +760,7 @@ d10c = p.js("__enRound().stage") == 'E4' and set(r3) == {'E4'} and p.js("__text(
 p.js("__click('#en-btn-quit')")
 check('D10 영어 짧은 문장: 쉬움→E1~E2 문장만 · 어려움→E5~E6 문장만 · 세부 칩 E4→E4 문장만', d10a and d10b and d10c, (r, r2, r3))
 
-# D11 영어 하트워드 220
+# D11 영어 하트워드 220 — 핵심 카드 바로 풀이 + 툴바 칩
 p.js("__click('#en-learn-hw')")
 go_tier(p, 'easy')
 r = p.jsj("(function(){ var r=__enRound(); return { mode:r.mode, group:r.group, hw:r.hwLevel, chip:r.chip, n:r.qs.length, lv:r.qs.map(function(q){ return q.level; }) }; })()")
@@ -726,45 +777,45 @@ r3 = p.jsj("(function(){ var r=__enRound(); return { group:r.group, lv:r.qs.map(
 d11c = r3['group'] == 'mid' and set(r3['lv']) == {'g1'}
 p.js("__click('#en-btn-quit')")
 p.js("__click('#en-learn-hw')")
-p.js("__click('#en-start-hw')")
+p.js("__click('#en-play-hw-all')")
 d11d = p.js("__enRound().mode") == 'hw' and p.js("__text('#en-play-chip')") == '하트워드 220' and p.js("__enRound().hwLevel") is None and p.js("__enRound().group") is None and len(p.jsj("__enRound().qs")) == 10
 p.js("__click('#en-btn-quit')")
 p.js("__click('#en-learn-hw')")
-p.js("__click('#en-hw [data-hw-level=\"pre\"]')")
+p.js("__click('#en-play [data-hw-level=\"pre\"]')")
 r5 = p.jsj("__enRound().qs.map(function(q){ return q.level; })")
 d11e = p.js("__enRound().hwLevel") == 'pre' and set(r5) == {'pre'} and p.js("__text('#en-play-chip')") == 'Pre-Primer 하트워드'
 p.js("__click('#en-btn-quit')")
-check('D11 하트워드: 쉬움→Pre-Primer+Primer · 보통→Grade 1 · 어려움→Grade 2+3 · 전체 시작 버튼→220 전체 · Pre-Primer 칩→Pre-Primer만',
+check('D11 하트워드: 쉬움→Pre-Primer+Primer · 보통→Grade 1 · 어려움→Grade 2+3 · 전체(툴바 전체 220)→220 전체 · Pre-Primer 칩→Pre-Primer만',
       d11a and d11b and d11c and d11d and d11e, (r, r2, r3, r5))
-p.js("__click('#en-back')")
 
 # ============================================================================
-# E. 뒤로가기 · 그만두기 · 결과 홈 복귀 일관성
+# E. 그만두기 · 결과 홈 복귀 일관성
 # ============================================================================
-print('\n=== E. BACK / QUIT / RESULT RETURN CONSISTENCY ===')
+print('\n=== E. QUIT / RESULT RETURN CONSISTENCY ===')
 p = Page({'cwq_band': 'g1'})
 open_subject(p, 'ko')
 p.js("__click('[data-ko-mode=\"quiz\"]')")
-p.js("__click('#path-back')")
-e1 = p.js("__byId('ko-home').hidden") is False and p.js("__byId('path-level').hidden") is True and p.js("__byId('hub-home').hidden") is True
+e1 = (p.js("__byId('screen-play').hidden") is False and p.js("__byId('path-level').hidden") is True
+      and p.js("__byId('hub-home').hidden") is False and p.js("__st().round") is not None)
+p.js("__click('#btn-quit')")
+e1q = p.js("__byId('ko-home').hidden") is False and p.js("__st().round") is None and p.js("__st().path") is None
 p.js("__click('[data-ko-mode=\"quiz\"]')")
 go_tier(p, 'mid')
 p.js("__click('#btn-quit')")
 e2 = p.js("__byId('ko-home').hidden") is False and p.js("__byId('path-level').hidden") is True and p.js("__st().path") is None and p.js("__st().round") is None
-# 한 판 끝까지 → 결과 → 국어 홈
+# 한 판 끝까지 → 결과 → 국어 패널
 p.js("__click('[data-ko-mode=\"quiz\"]')")
 go_tier(p, 'mid')
 for i in range(10):
     p.js("__answerKo(true); var nb=__byId('btn-next'); if (nb) nb.click();")
 e3 = p.js("__byId('screen-result').hidden") is False
 p.js("__click('#res-home')")
-e3b = p.js("__byId('ko-home').hidden") is False and p.js("__byId('hub-home').hidden") is True and p.js("__byId('path-level').hidden") is True and p.js("__st().path") is None
-check('E1 국어: Level 3 뒤로가기→국어 홈 · 그만두기→국어 홈 · 결과 국어 홈으로→국어 홈 (허브 아님)', e1 and e2 and e3 and e3b, (e1, e2, e3, e3b))
+e3b = p.js("__byId('ko-home').hidden") is False and p.js("__byId('hub-home').hidden") is False and p.js("__byId('path-level').hidden") is True and p.js("__st().path") is None
+check('E1 국어: 핵심 카드 1탭 즉시 풀이 · 그만두기→통합 홈 국어 패널 · 결과 국어 홈으로→통합 홈 국어 패널', e1 and e1q and e2 and e3 and e3b, (e1, e1q, e2, e3, e3b))
 
 p.js("__click('[data-ko-mode=\"read\"]')")
 p.js("__click('#ko-readlist-back')")
 e4 = p.js("__byId('ko-home').hidden") is False and p.js("__byId('ko-readlist').hidden") is True
-p.js("__click('#ko-back')")
 
 open_subject(p, 'ma')
 p.js("CWQ_TEST.ma.open('ma', 'daily')")
@@ -778,8 +829,7 @@ for i in range(8):
 e6 = p.js("__byId('ma-result').hidden") is False
 p.js("__click('#mares-home')")
 e6b = p.js("__byId('ma-home').hidden") is False and p.js("__byId('path-level').hidden") is True and p.js("__st().path") is None
-p.js("__click('#ma-back')")
-check('E2 수학: 내부 혼합(ma-mix) 그만두기→수학 홈 · 결과 수학 홈으로→수학 홈', e5 and e5 and e6 and e6b, (e5, e6, e6b))
+check('E2 수학: 내부 혼합(ma-mix) 그만두기→수학 패널 · 결과 수학 탭으로→수학 패널', e5 and e6 and e6b, (e5, e6, e6b))
 
 open_subject(p, 'en')
 p.js("__click('#en-learn-gpc')")
@@ -787,15 +837,14 @@ go_tier(p, 'mid')
 p.js("__click('#en-btn-quit')")
 e7 = p.js("__byId('en-home').hidden") is False and p.js("__byId('path-level').hidden") is True and p.js("__st().path") is None
 p.js("__click('#en-learn-gpc')")
-p.js("__click('#path-level [data-en-stage-chip=\"E1\"]')")
+p.js("__click('#en-play [data-en-stage-chip=\"E1\"]')")
 for i in range(8):
     p.js("__enPick(true); var nb=__byId('btn-next'); if (nb) nb.click();")
 e8 = p.js("__byId('en-result').hidden") is False
 p.js("__click('#enres-home')")
 e8b = p.js("__byId('en-home').hidden") is False and p.js("__byId('path-level').hidden") is True and p.js("__st().path") is None
-p.js("__click('#en-back')")
-check('E3 영어: 소리·글자 그만두기→영어 홈 · 결과 영어 홈으로→영어 홈 · 영어 홈 뒤로가기→허브', e7 and e8 and e8b and p.js("__byId('hub-home').hidden") is False, (e7, e8, e8b))
-check('E4 읽기 Level 3 뒤로가기→국어 홈', e4)
+check('E3 영어: 소리·글자 그만두기→영어 패널 · 결과 영어 탭으로→영어 패널 · 통합 홈 유지', e7 and e8 and e8b and p.js("__byId('hub-home').hidden") is False, (e7, e8, e8b))
+check('E4 읽기 뒤로가기→국어 패널', e4)
 
 # ============================================================================
 # F. localStorage 52키 보존 (로드/탐색 무쓰기 · 새 저장 키 없음)
@@ -805,17 +854,15 @@ p = Page(dict(FIX52))
 raw0 = p.jsj("__storageRaw()")
 check('F1 52키 로드: zero writes · 52키 바이트 동일', p.js("__writeLog()") == '[]' and raw0 == FIX52,
       [k for k in FIX52 if raw0.get(k) != FIX52[k]][:5])
-# 모든 Level 1→2→3 화면 탐색(문제 풀이 시작 없이)
+# 모든 보조 화면 탐색(문제 풀이 시작 없이) — 과목 탭 전환 + 더 보기 보조 + 읽기 목록 필터 + 수학 그룹 난이도 화면
 open_subject(p, 'ko')
-for m in ('quiz', 'dict', 'vocab'):
-    p.js("__click('[data-ko-mode=\"%s\"]')" % m)
-    p.js("__click('#path-back')")
+p.js("__click('[data-ko-mode=\"vocab\"]')")
+p.js("__click('#path-back')")
 p.js("__click('[data-ko-mode=\"read\"]')")
 p.js("__click('#ko-readlist .path-tier[data-read-filter=\"L1\"]')")
 p.js("__click('#ko-readlist-back')")
 p.js("__click('#cat-grid .cat-card[data-cat=\"batchim\"]')")
 p.js("__click('#path-back')")
-p.js("__click('#ko-back')")
 open_subject(p, 'ma')
 p.js("CWQ_TEST.ma.open('ma', 'daily')")
 p.js("__click('#path-back')")
@@ -824,17 +871,16 @@ p.js("__click('#path-level .path-tier[data-path-tier=\"easy\"]')")
 p.js("__click('#path-level .path-tier[data-path-tier=\"hard\"]')")
 p.js("__click('#path-level .path-tier[data-path-tier=\"all\"]')")
 p.js("__click('#path-back')")
-p.js("__click('#ma-back')")
 open_subject(p, 'en')
-for l in ('pic', 'gpc', 'sent', 'hw'):
+for l in ('sent', 'word', 'hwlist'):
     p.js("__click('#en-learn-%s')" % l)
     p.js("__click('#path-back')")
-p.js("__click('#en-back')")
+open_subject(p, 'ko')
 raw1 = p.jsj("__storageRaw()")
-check('F2 허브→3과목 홈→13개 학습 Level 3→난이도 칩 탐색: 여전히 zero writes · 52키 바이트 동일',
+check('F2 과목 탭 스왑 + 더 보기 보조·읽기 목록·수학 그룹 난이도 화면 탐색: 여전히 zero writes · 52키 바이트 동일',
       p.js("__writeLog()") == '[]' and raw1 == FIX52, (p.js("__writeLog()"), [k for k in FIX52 if raw1.get(k) != FIX52[k]][:5]))
 
-# 실제 한 판씩(국어 맞춤법 · 자모 받아쓰기 · 어휘) 풀어도 기존 키 체계 밖 새 키가 생기지 않는다
+# 실제 한 판씩(국어 맞춤법 · 어휘) 풀어도 기존 키 체계 밖 새 키가 생기지 않는다
 open_subject(p, 'ko')
 p.js("__click('[data-ko-mode=\"quiz\"]')")
 go_tier(p, 'mid')
@@ -848,12 +894,12 @@ for i in range(10):
 p.js("__click('#kores-home')")
 raw2 = p.jsj("__storageRaw()")
 new_keys = sorted(set(raw2) - set(FIX52))
-allowed_prefix = ('cwq_card_', 'cwq_history_', 'cwen_card_', 'cwma_card_', 'cwma_err_')
+allowed_prefix = ('cwq_card_', 'cwq_history_', 'cwen_card_', 'cwen_best_', 'cwma_card_', 'cwma_err_')
 allowed_exact = {'cwq_stats', 'cwq_streak', 'cwq_best_easy', 'cwq_best_medium', 'cwq_best_hard', 'cwq_ko_vocab', 'cwq_ko_dict',
                  'cwq_read_stats', 'cwq_place_ko', 'cwen_stats', 'cwma_stats'}
 bad_new = [k for k in new_keys if not (k.startswith(allowed_prefix) or k in allowed_exact)]
-ia_new = [k for k in (set(raw2) - set(FIX52)) if any(w in k.lower() for w in ('path', 'tier', 'entry', 'ia_', 'level3', 'band2'))]
-check('F3 한 판 풀이 후 새 키는 기존 키 체계(cwq_card_·cwq_history_·cwq_ko_vocab·cwq_streak 등)만 — 진입경로용 새 저장 키 0개',
+ia_new = [k for k in (set(raw2) - set(FIX52)) if any(w in k.lower() for w in ('path', 'tier', 'entry', 'ia_', 'level3', 'band2', 'last', 'course', 'continue'))]
+check('F3 한 판 풀이 후 새 키는 기존 키 체계(cwq_card_·cwq_history_·cwq_ko_vocab·cwq_streak 등)만 — 진입경로·이어하기용 새 저장 키 0개',
       not bad_new and not ia_new, (bad_new[:8], ia_new[:8]))
 check('F4 cwq_band 는 저장된 값(age7) 그대로 — 진입경로 선택은 저장 키를 새로 만들지 않는다',
       raw2.get('cwq_band') == FIX52.get('cwq_band') and 'cwq_band' not in new_keys, raw2.get('cwq_band'))

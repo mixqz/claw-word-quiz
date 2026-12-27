@@ -118,7 +118,7 @@ def run_vp(browser, vw, vh):
     page.wait_for_timeout(300)
 
     # 1) hub → English home
-    page.click('.subject-card[data-subject="en"]')
+    page.click('.subject-tab[data-subject="en"]')
     page.wait_for_timeout(150)
     check('%s en-home visible · 4 learning cards (pic/gpc/sent/hw)' % vp,
           page.is_visible('#en-home') and page.locator('#en-modes [data-en-learn]').count() == 4

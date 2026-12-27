@@ -71,7 +71,7 @@ def run_vp(browser, vw, vh, tmpdir, base_url):
     ox_ok(page, vp + ' hub', None)
 
     # 1) 국어 — 맞춤법 퀴즈 (난이도 화면 → easy → 문제 → 피드백 → 다음)
-    page.click('.subject-card[data-subject="ko"]')
+    page.click('.subject-tab[data-subject="ko"]')
     check('%s ko home visible' % vp, page.is_visible('#ko-home'))
     check('%s 5 activity cards' % vp, page.locator('#ko-modes [data-ko-mode]').count() == 5)
     ox_ok(page, vp + ' ko-home', None)
@@ -98,7 +98,7 @@ def run_vp(browser, vw, vh, tmpdir, base_url):
     check('%s back to hub after ko quiz quit' % vp, page.is_visible('#hub-home'))
 
     # 2) 국어 — 자모 받아쓰기: 첫 낱말 조립 완료까지
-    page.click('.subject-card[data-subject="ko"]')
+    page.click('.subject-tab[data-subject="ko"]')
     page.click('[data-ko-mode="dict"]')
     page.wait_for_timeout(150)
     check('%s dict play has 3 tile rows' % vp, page.locator('#ko-dict-tray .ko-tile-row').count() == 3,
@@ -135,7 +135,7 @@ def run_vp(browser, vw, vh, tmpdir, base_url):
     if not page.is_visible('#ko-home'):
         page.click('.dock-btn[data-tab="today"]')
         page.evaluate("document.querySelector('#ko-back') && document.querySelector('#ko-back').click()")
-        page.click('.subject-card[data-subject="ko"]')
+        page.click('.subject-tab[data-subject="ko"]')
     page.click('[data-ko-mode="read"]')
     page.wait_for_timeout(120)
     check('%s read list 40 cards' % vp, page.locator('#ko-readlist .ko-read-card').count() == 40,
@@ -164,7 +164,7 @@ def run_vp(browser, vw, vh, tmpdir, base_url):
     if not page.is_visible('#ko-home'):
         page.click('.dock-btn[data-tab="today"]')
         page.evaluate("document.querySelector('#ko-back') && document.querySelector('#ko-back').click()")
-        page.click('.subject-card[data-subject="ko"]')
+        page.click('.subject-tab[data-subject="ko"]')
     page.click('[data-ko-mode="vocab"]')
     page.wait_for_timeout(120)
     check('%s vocab play has 3 choices' % vp, page.locator('#ko-choices .ko-choice').count() == 3,
@@ -181,7 +181,7 @@ def run_vp(browser, vw, vh, tmpdir, base_url):
     page.click('.dock-btn[data-tab="today"]')
     if not page.is_visible('#hub-home'):
         page.evaluate("document.querySelector('#ko-back') && document.querySelector('#ko-back').click()")
-    page.click('.subject-card[data-subject="ma"]')
+    page.click('.subject-tab[data-subject="ma"]')
     check('%s math home with 26 units' % vp, page.is_visible('#ma-home') and page.locator('#ma-units [data-ma-unit]').count() == 26,
           page.locator('#ma-units [data-ma-unit]').count())
     ox_ok(page, vp + ' ma-home', None)
@@ -205,7 +205,7 @@ def run_vp(browser, vw, vh, tmpdir, base_url):
     page.click('.dock-btn[data-tab="today"]')
     if not page.is_visible('#hub-home'):
         page.evaluate("document.querySelector('#ma-back') && document.querySelector('#ma-back').click()")
-    page.click('.subject-card[data-subject="en"]')
+    page.click('.subject-tab[data-subject="en"]')
     page.wait_for_timeout(150)
     check('%s en home visible with stage cards' % vp, page.is_visible('#en-home') and
           page.locator('#en-stages [data-en-stage]').count() >= 7, page.locator('#en-stages [data-en-stage]').count())
@@ -239,7 +239,7 @@ def run_vp(browser, vw, vh, tmpdir, base_url):
     # 7) 영어 — E2 문장 모드
     if not page.is_visible('#en-home'):
         page.click('.dock-btn[data-tab="today"]')
-        page.click('.subject-card[data-subject="en"]')
+        page.click('.subject-tab[data-subject="en"]')
         page.wait_for_timeout(120)
     page.click('#en-stages [data-en-stage="E2"]')
     page.wait_for_timeout(100)

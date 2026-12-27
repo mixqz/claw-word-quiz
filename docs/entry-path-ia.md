@@ -1,10 +1,87 @@
 # Information Architecture: 말랑 낱말 퀴즈 — 진입경로 통일 (과목 → 학습 → 난이도·나이)
 
-> 작성 2026-12-27 · 대상 앱: 말랑 낱말 퀴즈 (`index.html` 단일 페이지, 오프라인 PWA + GitHub Pages)
+> 작성 2026-12-27 · **갱신 2026-12-28 (1~2탭 전면 리뉴얼 — 아래 「0-A」 절이 현재 구조이며, 이후 절은 2026-12-27 3단계 구조의 배경 기록이다)** · 대상 앱: 말랑 낱말 퀴즈 (`index.html` 단일 페이지, 오프라인 PWA + GitHub Pages)
 > 관련 문서: `docs/kor-eng-math-master-plan.md` (콘텐츠 기준), `docs/code-review-optimization.md` (번들·성능 기준)
 > 설계 기준: `custom-skills/information-architecture` 템플릿 · `custom-skills/ui-ux-pro-max`(44px 터치·대비 4.5:1·모바일 우선) · `skills/mini-app`(localStorage 보존·상대 경로·외부 URL 없음)
 
-## 0. 왜 바꿨나 (Before → After 요약)
+## 0-A. 2026-12-28 — 1~2탭 전면 리뉴얼 (현재 구조)
+
+**목표**: 「앱 열자마자 1탭, 원하는 코스도 최대 2탭」 — 상업용 키즈 교육 앱(듀오링고 키즈·칸아카데미 키즈)처럼 첫 화면에서 바로 놀잇감(이어하기)이 보이고, 과목 전환·난이도 변경이 화면 이동 없이 1탭으로 끝나게 했다. 기존 3단계(허브 → 과목 홈 → 난이도 Level 3) 왕복을 없앴다.
+
+### 전/후 진입 경로(탭 수)
+
+| 코스 | 이전(3단계 IA) | 지금(1~2탭 IA) |
+|------|------------------|-------------------|
+| 이어서 하던 학습 | 허브 → 과목 카드 → 학습 카드 → (Level 3) → 난이도 카드 → 문제 (**4~5탭**) | 통합 홈 「이어하기」 CTA 1탭 → 문제 (**1탭**) |
+| 국어 맞춤법 퀴즈 | 허브 → 국어 홈 → 맞춤법 카드 → Level 3 난이도 → 문제 (**3~4탭**) | 통합 홈(국어 기본) → 「맞춤법 퀴즈」 카드 → 문제 (**1탭**) |
+| 국어 받아쓰기 · 짧은 글 읽기 | 허브 → 국어 홈 → 카드 → (Level 3) → 문제 (**3~4탭**) | 국어 탭 → 카드 → 문제/읽기 목록 (**1~2탭**) |
+| 국어 보조(어휘 관계 · 배치 진단 · 오류 유형 7종) | 국어 홈 카드/유형 카드 → Level 3 → 문제 | 더 보기(보조 학습) 안 → 카드 → (보조 난이도 화면) → 문제 (**2~3탭**) |
+| 수학 단원 학습 | 허브 → 수학 홈 → 단원 카드 → Level 3 유닛 → 문제 (**3~4탭**) | 수학 탭(단원 펼침) → 단원 카드 → 문제 (**2탭**, 내 나이 그룹이 맨 위) |
+| 영어 그림 낱말 300 | 허브 → 영어 홈 → 카드 → Level 3 난이도 → 문제 (**3~4탭**) | 영어 탭 → 히어로 카드 → 문제 (**2탭**) |
+| 영어 소리·글자 · 하트워드 220 | 허브 → 영어 홈 → 카드 → Level 3 → 문제 (**3~4탭**) | 영어 탭 → 카드 → 문제 (**2탭**) |
+| 영어 보조(짧은 문장 · 단어 듣기(최소대립쌍) · 하트워드 단계·목록) | 영어 홈 카드/섹션 → Level 3 → 문제 | 더 보기(보조 학습) 안 → 카드 → 보조 난이도 화면 → 문제 (**2~3탭**) |
+| 난이도 변경 | 뒤로 가기 → Level 3 → 다른 난이도 → 문제 (**2~3탭**) | 풀이 화면 상단 난이도 칩(쉬움/보통/어려움) **1탭** → 새 판 (수학은 단계 칩 1·2·3 + 「다음 단원 →」) |
+| 나이/학년 변경 | 과목 홈 → Level 3 상단 band 칩 | 통합 홈 헤더 나이 알약 6개 **1탭** (또는 보조 난이도 화면·읽기 목록의 band 칩) |
+
+### 통합 `학습` 홈 (하단 내비 4탭: **학습 · 복습 · 도감 · 보호자**)
+
+하단 독의 `data-tab` 값은 기존(`today`·`review`·`dex`·`records`) 그대로 두고 라벨/아이콘만 바꿨다 — 2026-12-28 개편 후 `today` 라벨이 「오늘」에서 「학습」으로, `records` 라벨이 「기록」에서 「보호자」로 바뀌었다.
+
+1. **상단 슬림 헤더** `header.brand` — 앱 이름 + 스트릭 배지 `#streak-badge`(`#streak-num`). (기존 태그라인 `<p>` 제거)
+2. **나이 선택 알약** `#hub-greet .band-chip[data-band]` 6개(만 5세·만 6세·만 7세·초1·초2·초3) — 1탭 변경 → `setBand()` → `cwq_band` 1건 쓰기 → 세 과목 탭 추천·패널이 즉시 갱신. 360px에서도 스크롤 없이 6개가 한 줄에 들어간다.
+3. **히어로 CTA 1버튼 「이어하기 / 바로 시작하기」** `#hub-today > button#continue-cta` (`data-testid="continue-cta"`, `#continue-title`·`#continue-sub`)
+   - 최근 풀던 코스 기억: 메모리 `state.lastCourse`(방금 푼 코스) → 없으면 최신 비복습 `cwq_history_*` 항목의 `mode`/`sub`/`tier` 로 복원 → 첫 사용자는 `defaultFirstCourse()`(만 5·6세·영어 국면=「그림 낱말 300 easy」, 그 외=「맞춤법 퀴즈 내 나이 난이도」).
+   - **새 저장 키 없음**: 이어하기용 전용 키를 만들지 않는다.
+4. `#hub-today` 나머지: 복습 대기 줄(`#hub-review-cta`/`data-testid=due-line`) + 접힌 `<details id="hub-today-more">` 안에 오늘 기록(3타일 `#summary-strip`)·하루 상한(10/15/20분 `.cap-chip[data-cap]`)·주간 요약(`#hub-week-summary`).
+5. **과목 세그먼트 탭** `#subject-tabs .subject-tab.subj-ko|ma|en[role=tab][data-subject]` — `국어 · 수학 · 영어` 1탭 전환.<br>각 탭에 추천 배지 `[data-testid=hub-reco-<subj>][data-reco-tier]`("초1 · 보통"). `openSubject()` 가 `state.subject` 만 바꾸고 아래 패널(`#ko-home`/`#ma-home`/`#en-home`)을 제자리에서 스왑 — **새 화면으로 넘어가지 않는다**.
+6. **국어 패널** `#ko-home.subj-panel.subj-ko` — 핵심 3코스만:
+   - `#ko-modes [data-ko-mode]`: `맞춤법 퀴즈`(quiz) · `받아쓰기`(dict) · `짧은 글 읽기`(read). 카드마다 큰 아이콘 + 굵은 이름 + 한 줄 설명 + 진행률 `.mini-bar` + 추천 난이도 문구.
+   - 접힌 `<details class="more-learning" id="ko-more"><summary>더 보기 (보조 학습)</summary>` 안: `#ko-aux-modes` 2카드(`어휘 관계 300` vocab · `배치 진단 12문항` diag) + 오류 유형 7장 `.ko-cat-section#ko-cat-section` · `#cat-grid .cat-card[data-cat]`.
+   - 맨 아래 슬림 현황 카드 `#ko-head` (나이 뱃지 `[data-testid=ko-head-band]` · "추천 난이도: 보통" · 맞춤법 마스터 · 복습 바로가기 `#ko-head-review`).
+7. **수학 패널** `#ma-home.subj-panel.subj-ma` — **「오늘의 수학」 UI 없음**(내부 `ma-mix` 경로는 `CWQ_TEST.ma.open` 으로만 유지). 5그룹(`age5`·`age6`·`g1`·`g2`·`g3`)과 26단원 카드 `button.ma-unit[data-ma-unit][data-ma-tier]` 를 접힘 없이 펼친다.
+   - **내 나이 그룹 맨 위 + 하이라이트**: `myMaGroup(bandId)`(만 7세→`g1`) 그룹을 `maGroupOrder()` 맨 앞으로 올리고 `section.ma-group.is-mine[data-ma-group-block]`.
+   - 단원 카드 탭 → `startMathUnit(id, PATH_TIER_DIFF[추천])` **곧장 문제** (Level 3 없음).
+   - 그룹 헤더의 `단계별 보기 ›` `button.ma-group-more#ma-learn-units-<gid>[data-ma-learn=units][data-ma-group][data-ma-group-tier]` → 보조 난이도 화면 `#path-level`(4칩 + 유닛 목록).
+   - 복습 대기 있을 때만 `#ma-learn-review` 카드.
+8. **영어 패널** `#en-home.subj-panel.subj-en` — 핵심 3코스:
+   - `#en-modes [data-en-learn]`: **`그림 낱말 300` 히어로 카드** `#en-learn-pic.en-pic-hero`(대표 클레이 썸네일 + `.en-audio-badge` "Kore 오프라인 음원" + `.en-pic-n-badge` "300단어" + 진행률) · `소리·글자` `#en-learn-gpc` · `하트워드 220` `#en-learn-hw`.
+   - 접힌 `<details id="en-more">` 안: `#en-aux-modes [data-en-learn]` 3카드 — `짧은 문장`(sent) · `단어 듣기 (최소대립쌍)`(word) · `하트워드 220 단계·목록`(hwlist → `pathOpen('en','hw')` 로 220 목록·#en-start-hw 유지) + `#en-roadmap` 로드맵.
+   - 현황 카드 `#en-head`(나이 뱃지 `[data-testid=en-head-band]` · 통계 행 `[data-stat-row=en-head]` · 복습 바로가기 `#en-head-review`) · 오디오 점검 도구 `#en-spike`(접힘).
+9. **풀이 화면 상단 툴바 난이도 칩** — 모든 풀이 화면 `.progress` 위에 `.play-tiers`:
+   - `#quiz-tiers`(맞춤법·오류유형) · `#ko-play-tiers`(받아쓰기·어휘) · `#ma-play-tiers`(수학: 단계 `.play-tier[data-ma-diff=1|2|3]` + `#ma-next-unit` "다음 단원 →") · `#en-play-tiers`(그림 낱말·소리·글자·하트워드: 난이도 칩 + 세부 단계 칩 `[data-en-stage-chip]`/`[data-en-word-chip]`/`[data-hw-level]` + `#en-play-hw-all` "전체 220").
+   - 칩은 `.play-tier[data-path-tier][data-play-tier]` `.is-on`(현재) / `.is-reco`(내 나이 추천 ★) — 1탭이면 같은 학습을 다른 난이도로 **새 판** 시작.
+10. **보조 난이도 화면 `#path-level` / 읽기 `#ko-readlist`** 는 삭제하지 않고 그대로 둔다 — 더 보기 보조 학습·그룹 `단계별 보기`·E0 알파벳 선택·기존 테스트/CWQ_TEST 호환용. **메인 동선(핵심 카드·수학 단원 카드)에서는 0회 노출된다.**
+11. **결과 화면**: `#res-home` 「학습 홈으로」 · `#mares-home` 「수학 탭으로」 · `#enres-home` 「영어 탭으로」 — 과목 홈이 곧 통합 홈의 탭 패널이므로 `*-hub`(과목 고르기) 버튼은 제거(`#mares-hub`·`#enres-hub` 없음).
+12. **옛 뒤로가기 제거**: `#ko-back`·`#ma-back`·`#en-back` 및 `#subject-grid`/`.subject-card` 없음.
+13. **`CWQ_TEST` 확장**: `CWQ_TEST.continueCourse()` · `CWQ_TEST.lastCourse()` · `CWQ_TEST.path.open(subject, learn, opts)`(보조 난이도 화면 열기) · `CWQ_TEST.state().lastCourse`.
+
+### 보존·검증
+
+- 보존: 그림 낱말 300 클레이 그림(`en-imgdata-pic-1..4.js`) + `Kore` 단일 목소리 오프라인 음원(`en-audio-pic-easy/mid/hard.js`) · 문장제 테이프 모델(`svgTape`/`m_word2step`) · 기존 `localStorage` 키 체계(새 저장 키 0, 로드 무쓰기 — 52키 fixture 바이트 동일) · 기존 내부 함수/`CWQ_TEST` 훅.
+- `sw.js` `CACHE = 'mallang-word-quiz-v6'`.
+- 테스트: 신규 `tools/test_simple_ux.py`(32검사) · `tools/verify_simple_ux.py`(Playwright 360×640·390×720·412×780, 120검사, 스크린샷 `/workspace/downloads/simple-ux-shots/`) · 기존 퀵JS 스위트 전부 통과(아래 표).
+
+| 도구 | 결과 |
+|------|------|
+| `tools/test_simple_ux.py` (신규) | 32 / 32 |
+| `tools/test_entry_path.py` | 71 / 71 (새 1~2탭 구조 기준으로 갱신) |
+| `tools/test_phase_a.py` | 123 / 123 |
+| `tools/test_phase_b0.py` | 111 / 111 |
+| `tools/test_phase_b1.py` | 130 / 130 |
+| `tools/test_phase_b2.py` | 203 / 203 |
+| `tools/test_phase_b3.py` | 245 / 245 |
+| `tools/test_phase_b4.py` | 82 / 82 |
+| `tools/test_phase_c1.py` | 101 / 101 |
+| `tools/test_phase_d.py` | 73 / 73 |
+| `tools/test_v40.py` | 215 / 215 |
+| `tools/test_optimization.py` | 47 / 47 |
+| `tools/test_en_pic300.py` | 34 / 34 |
+| `tools/test_en_audio_pic.py` | 24 / 24 |
+| `tools/verify_simple_ux.py` (Playwright) | 120 / 120 |
+
+---
+
+## 0. 왜 바꿨나 (Before → After 요약 — 2026-12-27 3단계 IA 당시 기록)
 
 기존 진입경로는 과목마다 깊이와 순서가 달랐다. 국어는 과목 홈에 난이도 카드 3장과 7개 유형 카드가 한 화면에 통째로 쏟아졌고, 수학은 홈이 26유닛 목록 그 자체였으며, 영어는 반대로 "단계(E0~E6) 고르기 → 활동 고르기" 순서로 학습보다 단계가 먼저였다. 아이가 '무엇을 배울지' 고르기 전에 난이도·단계·유닛을 마주하는 구조였다.
 
