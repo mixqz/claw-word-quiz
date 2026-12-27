@@ -252,7 +252,7 @@ try:
 except Exception as e:
     parse_ok = str(e)
 check('S0.1 index inline script parses (esprima)', parse_ok is True, parse_ok)
-check('S0.2 sw.js CACHE v6 + ASSETS lists pic files & pic audio', "var CACHE = 'mallang-word-quiz-v6'" in SW
+check('S0.2 sw.js CACHE v7 + ASSETS lists pic files & pic audio', "var CACHE = 'mallang-word-quiz-v7'" in SW
       and all(("'./%s'" % f) in SW for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js',
                                               'en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js')))
 check('S0.3 통합 학습 홈 정적 골격: #hub-today · #subject-tabs · #ko-more/#en-more <details> · 풀이 툴바 4개 · 옛 뒤로가기(#ko-back/#ma-back/#en-back) 없음',
@@ -267,10 +267,10 @@ check('S0.4 하단 내비 4탭: 학습 · 복습 · 도감 · 보호자',
 # ============================================================================
 print('\n=== S1. UNIFIED LEARNING HOME ===')
 p = Page()
-check('S1.1 통합 학습 홈 첫 화면: 헤더(스트릭 배지) + 나이 알약 6개(만 5세~초3) + 이어하기 CTA 1버튼 + 과목 탭 3개(국어·수학·영어, role=tab)',
+check('S1.1 통합 학습 홈 첫 화면: 헤더(스트릭 배지) + 나이 알약 6개(만 5세~초3) + 이어하기 CTA 1버튼 + 과목 탭 4개(국어·수학·영어·놀이, role=tab)',
       p.js("__qa('#hub-greet .band-chip').length") == 6
-      and p.js("__qa('#subject-tabs .subject-tab[role=\"tab\"]').length") == 3
-      and p.jsj("__attrs('#subject-tabs .subject-tab', 'data-subject')") == ['ko', 'ma', 'en']
+      and p.js("__qa('#subject-tabs .subject-tab[role=\"tab\"]').length") == 4
+      and p.jsj("__attrs('#subject-tabs .subject-tab', 'data-subject')") == ['ko', 'ma', 'en', 'play']
       and p.js("!!__byId('streak-badge')") and p.js("!!__byId('continue-cta')")
       and p.js("__qa('#subject-tabs .subject-tab[aria-selected=\"true\"]').length") == 1
       and p.js("__q('#subject-tabs .subject-tab.is-on').getAttribute('data-subject')") == 'ko')

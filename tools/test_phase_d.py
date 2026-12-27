@@ -284,8 +284,8 @@ print('  app files: %d (docs %d, uploaded %d) · runtime: %d bytes (%.3f MiB)' %
     len(app_files), len(app_files) - len(uploaded), len(uploaded), runtime_bytes, runtime_bytes / 1048576))
 check('A6 runtime bundle strictly under 14.0 MiB (pic300 audio sprites 2.75 MiB added)', runtime_bytes < int(14.0 * 1024 * 1024), runtime_bytes)
 check('A7 folder file count under 80 limit', len(app_files) < 80, len(app_files))
-check('A8 uploaded (non-docs) files: 56 files (48 + pic300 5 files + pic audio 3) · 10 mp3 · fonts unbundled',
-      len(uploaded) == 56 and len([f for f in uploaded if f.endswith('.mp3')]) == 10
+check('A8 uploaded (non-docs) files: 58 files (56 + play-data/engine 2) · 10 mp3 · fonts unbundled',
+      len(uploaded) == 58 and len([f for f in uploaded if f.endswith('.mp3')]) == 10
       and not any(f.startswith('fonts/') for f in uploaded)
       and len([f for f in uploaded if f.startswith('ko-') or f.startswith('en-') or f.startswith('imgdata-') or f.endswith('.mp3') or f in ('math-units.js', 'math-engine.js')]) > 0, len(uploaded))
 check('A9 privacy: Phase D has no tel/email inputs, only nickname(≤10) + file(.json) inputs',

@@ -130,10 +130,11 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
     # 0) 첫 로드 — 통합 학습 홈(국어 탭)
     nkeys = p.evaluate('localStorage.length')
     check('%s 첫 로드 localStorage 쓰기 0' % vp, nkeys == 0, nkeys)
-    check('%s 통합 학습 홈: 헤더·스트릭 배지·나이 알약 6개·이어하기 CTA·과목 탭 3개(국어·수학·영어)',
+    check('%s 통합 학습 홈: 헤더·스트릭 배지·나이 알약 6개·이어하기 CTA·과목 탭 4개(국어·수학·영어·놀이)',
           p.is_visible('#hub-home') and p.is_visible('#continue-cta') and p.is_visible('#streak-badge')
           and p.locator('#hub-greet .band-chip').count() == 6
-          and p.locator('#subject-tabs .subject-tab[role="tab"]').count() == 3
+          and p.locator('#subject-tabs .subject-tab[role="tab"]').count() == 4
+          and p.locator('#subject-tabs .subject-tab[data-subject="play"]').count() == 1
           and p.inner_text('#subject-tabs .subject-tab.is-on').find('국어') != -1)
     check('%s 국어 탭 핵심 3코스 카드 + 이어하기 CTA + 과목 탭이 첫 화면에 보인다 (360×640: 카드 2장 이상 스크롤 없이)',
           p.locator('#ko-modes [data-ko-mode]').count() == 3

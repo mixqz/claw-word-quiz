@@ -516,7 +516,8 @@ check('D1.2 storage is byte-identical to the 14-key fixture after load', raw0 ==
 check('D1.3 unified home visible by default with the Korean panel (tab 국어); math/en panels hidden',
       p.js('__byId("hub-home").hidden') is False and p.js('__byId("ko-home").hidden') is False
       and p.js('__byId("ma-home").hidden') is True and p.js('__byId("en-home").hidden') is True)
-check('D1.4 3 subject segment tabs (국어/수학/영어)', p.js('__qa("#subject-tabs .subject-tab").length') == 3)
+check('D1.4 4 subject segment tabs (국어/수학/영어/놀이)', p.js('__qa("#subject-tabs .subject-tab").length') == 4
+      and p.jsj('__qa("#subject-tabs .subject-tab").map(function(e){ return e.getAttribute("data-subject"); })') == ['ko', 'ma', 'en', 'play'])
 check('D1.5 Korean/math/English tabs live (no disabled) · English badge E0~E6 + 하트워드 in en-head',
       p.js('!!__q(".subject-tab[data-subject=\\"ko\\"]") && !!__q(".subject-tab[data-subject=\\"ma\\"]")')
       and p.js('!!__q("button.subject-tab[data-subject=\\"en\\"]")')

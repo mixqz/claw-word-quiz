@@ -81,6 +81,52 @@
 
 ---
 
+## 0-B. 2026-12-28 — 놀이 학습 5종 추가 (`놀이` 4번째 탭 · sw.js v7)
+
+**요청**: `#33 그림자 맞추기`, `#29 도형 퍼즐`, `#30 패턴 이어 붙이기`, `#13 3컷 순서 배열`, `#41 생활 안전 O/X` — "후속작업으로, 너가 지금 언급한 것들 모두 이 앱에 넣도록 해. 충분히 다양한 학습 경험을 할 수 있도록 신경써서."
+
+### IA 변경 — 과목 탭 4개(`국어 · 수학 · 영어 · 놀이`)
+
+- `#subject-tabs` 가 `grid-template-columns: repeat(4, minmax(0, 1fr))` 로 360px 폭에서도 4탭이 **한 줄**에 들어온다(탭 내부 가로 스크롤 0px · 탭 높이 64px).
+- 4번째 탭 `#subject-tab-play.subj-play` — 라벨 `놀이`, 시그니처 컬러 앰버(라이트 `#FFF1C9/#7A4E00`, 다크 `#4A3610/#FFE6A8`). 추천 배지 `[data-testid=hub-reco-play][data-reco-tier]` 는 다른 과목과 같은 `나이 · 난이도` 표기.
+- `#play-home.subj-panel.subj-play` → `#play-modes` 에 **클레이 코스 카드 5장** `button.pg-card[data-play-game]`:
+
+| 순서 | 게임 | id | 번호 | 한 줄 설명 | 시그니처 |
+|------|------|----|------|-----------|---------|
+| 1 | 그림자 맞추기 | `shadow` | #33 | 까만 그림자를 보고 어떤 물건일까 찾아봐 | 슬레이트 블루 · 고양이 실루엣 아이콘 |
+| 2 | 도형 퍼즐 | `shape` | #29 | 빈칸에 맞는 도형을 찾고, 모양을 이어 붙여요 | 민트 · 기하 도형 아이콘 |
+| 3 | 패턴 이어 붙이기 | `pattern` | #30 | 알록달록 규칙을 찾아 다음 모양을 이어 붙여요 | 앰버 · 구슬 아이콘 |
+| 4 | 3컷 순서 배열 | `story` | #13 | 세 장면을 차례로 눌러 이야기 순서를 맞춰요 | 라벤더 · 이야기 3컷 아이콘 |
+| 5 | 생활 안전 O/X | `safety` | #41 | 안전한지 위험한지 O와 X로 골라요 | 그린 · 체크/안전 아이콘 |
+
+- 카드마다 **대표 아이콘 · 이름 · 번호 · 한 줄 설명 · 추천 난이도(나이 연동) · 진행률**(`.mini-bar`, 최근 기록의 최고 정답률) · 완료 판수/최고 점수. 카드 **1탭 → 중간 화면 없이** `#pg-play` 로 바로 시작.
+- **나이 연동**: `bandToTier(getBandId())` — 만 5·6세 → `easy`, 만 7세·초1 → `mid`, 초2·초3 → `hard`. 추천은 잠그지 않는다.
+- **이어하기 CTA**: 마지막으로 플레이한 놀이(`state.lastCourse = { sub:'play', learn:<gameId>, tier }`) 또는 최신 `cwq_history_*`( `sub:'play'`, `mode:'play-<gameId>'`, `game`, `tier`)를 복원 → `이어하기 · 놀이 · <게임 이름> · <난이도> · N문제`. **새 저장 키 없음.**
+- 하단 고정 4탭(`학습 · 복습 · 도감 · 보호자`) 그대로.
+
+### 놀이 풀이 화면 `#pg-play`
+
+- 구조: `.play-top`(`#pg-btn-quit` · `#pg-play-chip` · `#pg-play-count`) → `#pg-play-tiers`(상단 콤팩트 난이도 칩 3개: `쉬움/보통/어려움` · `.play-tier[data-pg-tier][data-path-tier][data-play-tier]` · 현재 `.is-on` · 추천 `.is-reco ★` · **1탭 새 판**) → `#pg-progress` → `.pg-grid`(`#pg-stage` + `.pg-side` 의 `#pg-prompt` · `#pg-choices` · `#pg-feedback`).
+- 피드백은 기존 풀이와 같은 `showAnswerFeedback` · 고정 `#next-bar`(`#btn-next`) 를 공유한다. 결과는 `#pg-result`.
+
+| 게임 | 문제 구성 | 인터랙션 |
+|------|-----------|----------|
+| `shadow` | 판당 8문항 · 풀 74단어(기존 클레이 그림 재사용 + 사전 추출 실루엣 220px WebP 74개) · easy 3지선다 정방향(다른 주제) · mid 4지선다 정방향(같은 주제·비슷한 모양) · hard 4지선다 + 좌우반전 또는 ±15~25° 회전 | 보기 그림 2×2/3열 탭 → 정답 공개 시 실루엣이 부드럽게 사라지고 **진짜 컬러 클레이 그림**이 짠! (`prefers-reduced-motion` 존중). 실루엣 `alt="그림자"`, 보기 `alt=""`·`aria-label="N번 그림"` |
+| `shape` | 30문항(easy 10 · mid 10 · hard 10) · 3유형 혼합: **A 빈칸 조각**(점선 빈칸에 맞는 도형 · easy 5·mid 4·hard 3) · **B 특징 보고 찾기**(변/꼭짓점·힌트 · easy 5·mid 3·hard 3) · **C 합치기/나누기**(세모 2개→마름모, 원 반→반원, 네모 대각선→세모 … mid·hard) · 10가지 SVG 도형(원·세모·네모·직사각형·마름모·오각형·육각형·별·하트·반원) | 도형 카드 탭(3/4지선다) · 정답 도형에 해설(`why`) |
+| `pattern` | **36개 규칙 변형**(easy 8 · mid 14 · hard 14) + 시드 생성기로 매 판 새로움(판당 8문항) · easy: AB·AAB·ABB·ABA(색 또는 모양 1속성) · mid: ABC·AABB·**중간 빈칸** · hard: 색+모양 이중 규칙 · 크기 커짐/작아짐 · ABCD · 45°/90° 회전 · 중간 빈칸 | 패턴 줄의 `?` 빈칸에 들어갈 SVG 토큰 탭(3/4지선다) · 규칙 설명 피드백 |
+| `story` | **18개 오리지널 3컷 이야기**(easy 6 · mid 6 · hard 6 · 판당 6문항) — 씨앗→꽃 / 아침 준비 / 구름→비→무지개 / 알→병아리→닭 / 손 씻기 / 사과 먹기 / 케이크 / 눈사람 / 우산 / 버스 / 빨래 / 편지 / 토마토 / 종이비행기 / 해바라기 / 학교 준비 / 이 닦기 / 생일 · 각 컷마다 인라인 SVG 일러스트 + 난이도별 짧은 캡션(18컷 SVG × 3 = 54장면) | **드래그 없이 카드 탭으로 1 → 2 → 3 번호 붙이기**(다시 탭하면 해제 `·`) → 세 장 채우면 `#pg-story-check` 활성 → 채점 후 틀린 컷 `.is-wrong` 표시 + 세 컷 모두 `.is-right-order` 와 `정답 N번` 배지로 **올바른 순서 하이라이트** + 올바른 순서 문장 피드백 |
+| `safety` | **36개 문항**(easy 12 · mid 12 · hard 12 · 판당 8문항) — 교통·집 안·외출·공공장소·재난·응급 4영역 · 상황마다 인라인 SVG 상황 카드 + 큰 **O(안전해요) / X(위험해요)** 버튼(높이 86px ≥ 64px) | O/X 탭 → 즉시 `"X가 정답! <이유>"` 한 줄 이유 + `실천 규칙` 표시 |
+
+### 저장 · 파일 · 검증
+
+- **새 저장 키 0**: 기록은 기존 `cwq_history_<ts>` 에 `{ sub:'play', mode:'play-<gameId>', game, tier, score, total, t }` 로 남고, `cwq_streak` 만 갱신한다. `listHistory()` 가 `sub:'play'` 를 인식해 `courseFromHistory` → 이어하기로 이어진다. (52키 fixture 바이트 동일 · 로드/탐색 무쓰기 유지.)
+- **새 파일**: `play-games-data.js`(321,721B — 5게임 데이터 + 실루엣 74개 WebP 98,226B 인라인) · `play-games.js`(46,734B — 엔진) · `tools/build_play_data.py`(데이터 빌더 · 기존 클레이 그림에서 GrabCut 실루엣 추출) · `tools/test_play_games.py` · `tools/verify_play_games.py`.
+- 추가 이미지/오디오 생성 **0** (기존 clay 그림 + 인라인 SVG만).
+- **`sw.js` CACHE `mallang-word-quiz-v7`** + ASSETS 에 `play-games-data.js` · `play-games.js` 추가.
+- **검증**: `tools/test_play_games.py` 66/66 · `tools/verify_play_games.py` Playwright 144/144 (360×640·390×720·412×780: 4탭 한 줄·가로 스크롤 0px·콘솔 오류 0·터치 ≥44px·정답 누설 0·5종 실제 응답→피드백→결과; 스크린샷 `/workspace/downloads/play-games-shots/`: `360-home-play.png`·`360-game-shadow.png`·`360-game-shape.png`·`360-game-pattern.png`·`360-game-story.png`·`360-game-safety.png`) · 기존 스위트 전부 통과(`test_simple_ux` 32 · `test_entry_path` 71 · `test_phase_a` 123 · `b0` 111 · `b1` 130 · `b2` 203 · `b3` 245 · `b4` 82 · `c1` 101 · `d` 73 · `v40` 211 · `optimization` 47 · `en_pic300` 34 · `en_audio_pic` 24 · `test_play_games` 66).
+
+---
+
 ## 0. 왜 바꿨나 (Before → After 요약 — 2026-12-27 3단계 IA 당시 기록)
 
 기존 진입경로는 과목마다 깊이와 순서가 달랐다. 국어는 과목 홈에 난이도 카드 3장과 7개 유형 카드가 한 화면에 통째로 쏟아졌고, 수학은 홈이 26유닛 목록 그 자체였으며, 영어는 반대로 "단계(E0~E6) 고르기 → 활동 고르기" 순서로 학습보다 단계가 먼저였다. 아이가 '무엇을 배울지' 고르기 전에 난이도·단계·유닛을 마주하는 구조였다.

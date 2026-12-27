@@ -239,7 +239,7 @@ check('E0.2 통합 학습 홈 DOM 골격: #hub-home(#hub-greet,#hub-today,#conti
       and 'id="ko-levels"' not in BODY and 'id="en-stages"' not in BODY and 'id="en-hw"' not in BODY
       and 'id="ko-back"' not in BODY and 'id="ma-back"' not in BODY and 'id="en-back"' not in BODY
       and BODY.index('id="en-modes"') < BODY.index('id="en-roadmap"') < BODY.index('id="en-head"') < BODY.index('id="en-spike"'))
-check('E0.3 sw.js CACHE bumped to v6', "var CACHE = 'mallang-word-quiz-v6'" in SW)
+check('E0.3 sw.js CACHE bumped to v7', "var CACHE = 'mallang-word-quiz-v7'" in SW)
 check('E0.4 bandToTier mapping function + PATH constants present (age5/6→easy · age7/g1→mid · g2/g3→hard)',
       "function bandToTier(" in INLINE and "PATH_EN_GROUPS" in INLINE and "PATH_HW_GROUPS" in INLINE
       and ("bandId === 'age5' || bandId === 'age6'" in INLINE and "bandId === 'age7' || bandId === 'g1'" in INLINE
@@ -305,8 +305,9 @@ check('A.7 어떤 난이도도 잠그지 않는다 (g1 추천 mid, 풀이 툴바
 # ============================================================================
 print('\n=== B. 1~2 TAP ENTRY FOR ALL LEARNINGS ===')
 p = Page()   # 기본 band: 초1 → 보통
-check('B1 통합 학습 홈: 과목 탭 3개(국어·수학·영어) live + 탭마다 현재 나이 추천(초1 · 보통) + 기본 국어 패널 · 이어하기 CTA · 나이 알약 6개 · 스트릭 배지',
-      p.js("__qa('.subject-tab[data-subject]').length") == 3
+check('B1 통합 학습 홈: 과목 탭 4개(국어·수학·영어·놀이) live + 탭마다 현재 나이 추천(초1 · 보통) + 기본 국어 패널 · 이어하기 CTA · 나이 알약 6개 · 스트릭 배지',
+      p.js("__qa('.subject-tab[data-subject]').length") == 4
+      and p.jsj("__attrs('#subject-tabs .subject-tab', 'data-subject')") == ['ko', 'ma', 'en', 'play']
       and p.jsj("['ko','ma','en'].map(function(s){ return __q('[data-testid=\"hub-reco-' + s + '\"]').getAttribute('data-reco-tier'); })") == ['mid', 'mid', 'mid']
       and '초1 · 보통' in p.js("__text('[data-testid=\"hub-reco-ko\"]')")
       and p.js("__byId('hub-home').hidden") is False and p.js("__byId('ko-home').hidden") is False

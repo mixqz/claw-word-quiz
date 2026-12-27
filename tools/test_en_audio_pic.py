@@ -251,8 +251,8 @@ check('B4 lazy loading: pic audio scripts are NOT in initial markup; en-audio-pi
       '<script src="en-audio-pic-' not in HTML
       and "'en-audio-pic-' + tier + '.js'" in INLINE
       and 'enPicAudioEnsure(tier, go)' in INLINE)
-check('B5 sw.js CACHE v6 · ASSETS lists en-audio-pic-easy/mid/hard.js (offline cache)',
-      "var CACHE = 'mallang-word-quiz-v6'" in SW
+check('B5 sw.js CACHE v7 · ASSETS lists en-audio-pic-easy/mid/hard.js (offline cache)',
+      "var CACHE = 'mallang-word-quiz-v7'" in SW
       and all(("'./%s'" % AUDIO_FILES[t]) in SW for t in TIERS))
 
 # ============================================================================
