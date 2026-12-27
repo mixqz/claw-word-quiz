@@ -72,6 +72,7 @@ HW_JS = open(os.path.join(APP, 'en-audio-hw.js'), encoding='utf-8').read()
 IMG1_JS = open(os.path.join(APP, 'en-imgdata-e1.js'), encoding='utf-8').read()
 IMG23_JS = open(os.path.join(APP, 'en-imgdata-e23.js'), encoding='utf-8').read()
 IMG456_JS = open(os.path.join(APP, 'en-imgdata-e456.js'), encoding='utf-8').read()
+PIC_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
 UNITS_JS = open(os.path.join(APP, 'math-units.js'), encoding='utf-8').read()
 ENG_JS = open(os.path.join(APP, 'math-engine.js'), encoding='utf-8').read()
 MOCKDOM = open(os.path.join(TOOLS, 'mockdom.js'), encoding='utf-8').read()
@@ -85,7 +86,7 @@ INLINE = inline_scripts[0]
 IMGDATA_FILES = sorted((f for f in os.listdir(APP) if f.startswith('imgdata-') and f.endswith('.js')),
                        key=lambda x: int(x.split('-')[1].split('.')[0]))
 IMGDATA = [open(os.path.join(APP, f), encoding='utf-8').read() for f in IMGDATA_FILES]
-APP_JS = [UNITS_JS, ENG_JS, E0_JS, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS, IMG1_JS, IMG23_JS, IMG456_JS]
+APP_JS = [UNITS_JS, ENG_JS, E0_JS, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS, IMG1_JS, IMG23_JS, IMG456_JS] + PIC_JS
 
 EC = quickjs.Context()
 EC.eval('var window = globalThis;')
@@ -713,7 +714,7 @@ runtime_files = [f for f in app_files if f == 'index.html' or f.startswith('imgd
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in runtime_files)
 print('  app files: %d (incl. docs %d) · runtime bundle: %d bytes (%.2f MB) · new sprites %.2f MB' % (
     len(app_files), len([f for f in app_files if f.startswith('docs/')]), runtime_bytes, runtime_bytes / 1024 / 1024, total_sprite / 1024 / 1024))
-check('G1.7 total mini-app folder file count well under 80', len(app_files) < 70, len(app_files))
+check('G1.7 total deploy folder file count (GitHub Pages · 53 runtime + docs/tools)', len(app_files) < 90, len(app_files))
 check('G1.8 runtime bundle under 11.0 MB (index+data+images+8 sprites)', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
 check('G1.9 only the 8 stage sprites are mp3', sorted(f for f in app_files if f.endswith('.mp3')) == mp3s)
 check('G1.10 index has no <video> and no external script src', '<video' not in HTML and 'src="http' not in HTML)
@@ -747,8 +748,8 @@ check('H1.3 head: E0~E6 + 하트워드 chip + stat row (600 · 220 · 64 · 528 
       and all(('소리 ' + str(n) + '개') in (p.js('__q("#path-level [data-en-stage-chip=\\"' + s_ + '\\"]").getAttribute("aria-label")') or '') for s_, n in (('E4', 5), ('E5', 6), ('E6', 15)))
       and (p.js('__click("#path-back")') or True), head)
 modes_h = p.jsj('__texts("#en-modes .en-mode")')
-check('H1.4 4 unified learning cards (소리·글자 · 단어 듣기 · 짧은 문장 · 하트워드 220) + gpc Level 3 에 단계 칩 7개 · 난이도 카드 3개',
-      len(modes_h) == 4 and all(p.js('!!__byId("%s")' % b) for b in ('en-learn-gpc', 'en-learn-word', 'en-learn-sent', 'en-learn-hw'))
+check('H1.4 4 unified learning cards (그림 낱말 퀴즈 · 소리·글자 · 짧은 문장 · 하트워드 220) + gpc Level 3 에 단계 칩 7개 · 난이도 카드 3개',
+      len(modes_h) == 4 and all(p.js('!!__byId("%s")' % b) for b in ('en-learn-pic', 'en-learn-gpc', 'en-learn-sent', 'en-learn-hw'))
       and (p.js('__click("#en-learn-gpc")') or True)
       and p.js('__qa("#path-level [data-en-stage-chip]").length') == 7
       and p.js('__qa("#path-level [data-path-tier]").length') == 3
@@ -782,7 +783,7 @@ check('H1.9 E4 단계 칩: E4 소리·글자 바로 시작 (1 / 5), sprite en-sp
       and p.js('__byId("en-play-count").textContent') == '1 / 5'
       and p.js('__audioSrc()') == 'en-sprite-e4.mp3' and p.js('__writeLog()') == '[]')
 p.js('__click("#en-btn-quit")')
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E5\\"]")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-word-chip=\\"E5\\"]")')
 check('H1.10 E5 단계 칩: E5 단어 듣기 바로 시작 (1 / 10), sprite en-sprite-e5.mp3',
       p.js('__enState().enStage') == 'E5' and p.js('__byId("en-play-chip").textContent') == 'E5 단어'
       and p.js('__byId("en-play-count").textContent') == '1 / 10'
@@ -830,7 +831,7 @@ check('I1.4 E4 gpc round finishes 4/5 · cards en:gpc:<pattern> · history en-gp
       and any(v.get('stage') == 'E4' and v.get('mode') == 'en-gpc' for k, v in stI.items() if k.startswith('cwq_history_') and k not in FIX43))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E4\\"]")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-word-chip=\\"E4\\"]")')
 wq4 = p.jsj('__enState().enRound.qs')
 check('I1.5 E4 단어 듣기: 10 questions from 10 distinct pairs (of 54), chip E4 단어, sprite e4',
       len(wq4) == 10 and len({q['pairId'] for q in wq4}) == 10 and all(q['stage'] == 'E4' for q in wq4)
@@ -895,7 +896,7 @@ check('J1.3 E5 gpc round finishes 5/6 · cards en:gpc:<ar…or> · history en-gp
       and any(v.get('stage') == 'E5' and v.get('mode') == 'en-gpc' for k, v in stJ.items() if k.startswith('cwq_history_') and k not in FIX43))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E5\\"]")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-word-chip=\\"E5\\"]")')
 wq5 = p.jsj('__enState().enRound.qs')
 check('J1.4 E5 단어 듣기: 10 questions from 10 distinct pairs (of 45), chip E5 단어, sprite e5',
       len(wq5) == 10 and len({q['pairId'] for q in wq5}) == 10 and all(q['stage'] == 'E5' for q in wq5)
@@ -954,7 +955,7 @@ check('K1.3 E6 gpc round finishes 9/10 · cards en:gpc:<team> · history en-gpc 
       and any(v.get('stage') == 'E6' and v.get('mode') == 'en-gpc' for k, v in stK.items() if k.startswith('cwq_history_') and k not in FIX43))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E6\\"]")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-word-chip=\\"E6\\"]")')
 wq6 = p.jsj('__enState().enRound.qs')
 check('K1.4 E6 단어 듣기: 10 questions from 10 distinct pairs (of 48), chip E6 단어, sprite e6',
       len(wq6) == 10 and len({q['pairId'] for q in wq6}) == 10 and all(q['stage'] == 'E6' for q in wq6)
@@ -1221,7 +1222,7 @@ pO = Page(dict(FIX43))
 rawA = pO.jsj('__storageRaw()')
 check('O1.1 load: 43 keys byte-identical, zero writes', pO.js('__writeLog()') == '[]' and rawA == FIX43)
 pO.js('__click(".subject-card[data-subject=\\"en\\"]")')
-pO.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E4\\"]")')
+pO.js('__click("#en-learn-gpc"); __click("#path-level [data-en-word-chip=\\"E4\\"]")')
 for i in range(10):
     pO.js('__enPick(' + ('false' if i == 0 else 'true') + '); __enNext();')
 pO.js('__click("#enres-home")')

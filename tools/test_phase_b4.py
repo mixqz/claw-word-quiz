@@ -58,6 +58,7 @@ HW_JS = open(os.path.join(APP, 'en-audio-hw.js'), encoding='utf-8').read()
 IMG1_JS = open(os.path.join(APP, 'en-imgdata-e1.js'), encoding='utf-8').read()
 IMG23_JS = open(os.path.join(APP, 'en-imgdata-e23.js'), encoding='utf-8').read()
 IMG456_JS = open(os.path.join(APP, 'en-imgdata-e456.js'), encoding='utf-8').read()
+PIC_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
 UNITS_JS = open(os.path.join(APP, 'math-units.js'), encoding='utf-8').read()
 ENG_JS = open(os.path.join(APP, 'math-engine.js'), encoding='utf-8').read()
 MOCKDOM = open(os.path.join(TOOLS, 'mockdom.js'), encoding='utf-8').read()
@@ -71,7 +72,7 @@ INLINE = inline_scripts[0]
 IMGDATA_FILES = sorted((f for f in os.listdir(APP) if f.startswith('imgdata-') and f.endswith('.js')),
                        key=lambda x: int(x.split('-')[1].split('.')[0]))
 IMGDATA = [open(os.path.join(APP, f), encoding='utf-8').read() for f in IMGDATA_FILES]
-APP_JS = [UNITS_JS, ENG_JS, E0_JS, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS, IMG1_JS, IMG23_JS, IMG456_JS]
+APP_JS = [UNITS_JS, ENG_JS, E0_JS, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS, IMG1_JS, IMG23_JS, IMG456_JS] + PIC_JS
 
 EC = quickjs.Context()
 EC.eval('var window = globalThis;')
@@ -777,16 +778,16 @@ check('G3 English home head: stat row (600 · 220 · 64 · 528 · 91 · 26 · �
       and all(('소리 ' + str(n) + '개') in (p.js('__q("#path-level [data-en-stage-chip=\\"' + s_ + '\\"]").getAttribute("aria-label")') or '') for s_, n in (('E1', 8), ('E2', 18), ('E3', 12), ('E4', 5), ('E5', 6), ('E6', 15)))
       and (p.js('__click("#path-back")') or True), head[:240])
 check('G4 세부 단계 칩이 단계별 단어·문장 수를 반영 (E1 75쌍·11문장 / E2 114·16 / E3 87·16 / E4 79·16 / E5 83·16 / E6 90·16)',
-      (p.js('__click("#en-learn-word")') or True)
-      and all(('최소대립쌍 ' + str(n) + '쌍') in (p.js('__q("#path-level [data-en-stage-chip=\\"' + s_ + '\\"]").getAttribute("aria-label")') or '') for s_, n in (('E1', 75), ('E2', 114), ('E3', 87), ('E4', 79), ('E5', 83), ('E6', 90)))
+      (p.js('__click("#en-learn-gpc")') or True)
+      and all(('최소대립쌍 ' + str(n) + '쌍') in (p.js('__q("#path-level [data-en-word-chip=\\"' + s_ + '\\"]").getAttribute("aria-label")') or '') for s_, n in (('E1', 75), ('E2', 114), ('E3', 87), ('E4', 79), ('E5', 83), ('E6', 90)))
       and (p.js('__click("#path-back")') or True)
       and (p.js('__click("#en-learn-sent")') or True)
       and all(('문장 ' + str(n) + '개') in (p.js('__q("#path-level [data-en-stage-chip=\\"' + s_ + '\\"]").getAttribute("aria-label")') or '') for s_, n in (('E1', 11), ('E2', 16), ('E3', 16), ('E4', 16), ('E5', 16), ('E6', 16)))
       and (p.js('__click("#path-back")') or True))
 mode_txt = p.jsj('__texts("#en-modes .en-mode")')
-check('G5 4 unified learning cards with whole counts (소리·글자 64소리·26글자 · 단어 듣기 528쌍·600단어 · 짧은 문장 91문장 · 하트워드 220)',
-      len(mode_txt) == 4 and '소리·글자' in mode_txt[0] and '소리 64개' in mode_txt[0] and '알파벳 26글자' in mode_txt[0]
-      and '단어 듣기' in mode_txt[1] and '최소대립쌍 528쌍' in mode_txt[1] and '600개' in mode_txt[1]
+check('G5 4 unified learning cards (그림 낱말 퀴즈 300단어 · 소리·글자 64소리·26글자 · 짧은 문장 91문장 · 하트워드 220)',
+      len(mode_txt) == 4 and '그림 낱말 퀴즈' in mode_txt[0] and '300단어' in mode_txt[0]
+      and '소리·글자' in mode_txt[1] and '소리 64개' in mode_txt[1] and '알파벳 26글자' in mode_txt[1]
       and '짧은 문장' in mode_txt[2] and '문장 91개' in mode_txt[2]
       and '하트워드 220' in mode_txt[3], mode_txt)
 
@@ -805,7 +806,7 @@ for st in STAGE_ORDER:
     d = STAGES[st]
     sl = st.lower()
     p.ctx.eval('__AUDIO2__.plays.length = 0')
-    p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"' + st + '\\"]")')
+    p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-word-chip=\\"' + st + '\\"]")')
     qs = p.jsj('__enState().enRound.qs')
     if len(qs) != 10 or not all(q['type'] == 'word' and q['stage'] == st for q in qs):
         round_bad.append(st + ':word-q')

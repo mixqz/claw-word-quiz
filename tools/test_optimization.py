@@ -4,7 +4,7 @@
 검사 항목
   A. 번들: 업로드 파일 48개 · 런타임 < 10.0 MiB(11 MiB 대비 여유) · 폴더 전체 < 80파일
   B. 글꼴: fonts/ 번들 없음 · @font-face 없음 · Jua/Pretendard 이름은 유지
-  C. PWA: sw.js CACHE 버전 v2 · ASSETS 가 실제 파일과 일치 · fonts 경로 없음
+  C. PWA: sw.js CACHE 버전 v4 · ASSETS 가 실제 파일과 일치 · fonts 경로 없음
   D. 오디오: 영어 8개 스프라이트 gap 0.25s · 디코드 길이/비트레이트/무음 · data↔index↔pre_b4 일치
   E. 코드: sSet 예외 보호 · readCardOne O(1) 카드 조회
   F. 레이아웃 도구: optimize_audio_sprites.py --check 가 이미 최적화된 파일을 거부
@@ -72,14 +72,14 @@ total = sum(os.path.getsize(os.path.join(APP, f)) for f in uploaded)
 mib = total / 1048576.0
 print('  uploaded: %d files · %d bytes · %.3f MiB (headroom to 11 MiB: %.3f MiB)' % (
     len(uploaded), total, mib, 11.0 - mib))
-check('A1 runtime file count = 48 (deploy files incl docs = %d)' % len(app_files),
-      len(uploaded) == 48, (len(uploaded), len(app_files)))
-check('A2 runtime bundle < 10.0 MiB (≤ 11 MiB platform limit)', total < int(10.0 * 1024 * 1024), total)
+check('A1 runtime file count = 53 (48 + en-pic-data + 4 en-imgdata-pic; deploy files incl docs = %d)' % len(app_files),
+      len(uploaded) == 53, (len(uploaded), len(app_files)))
+check('A2 runtime bundle < 11.0 MiB (GitHub Pages — no 11 MiB platform limit; keep loading fast)', total < int(11.0 * 1024 * 1024), total)
 check('A3 no bundled font files (fonts/ removed)', not any(f.startswith('fonts/') for f in uploaded),
       [f for f in uploaded if f.startswith('fonts/')])
-check('A4 per-category caps: mp3 < 5.8 MiB · imgdata < 2.8 MiB · html < 0.9 MiB (entry-path IA adds ~40KB)',
+check('A4 per-category caps: mp3 < 5.8 MiB · imgdata < 3.3 MiB · html < 0.9 MiB (pic300 adds ~440KB)',
       sum(os.path.getsize(os.path.join(APP, f)) for f in uploaded if f.endswith('.mp3')) < int(5.8 * 1048576)
-      and sum(os.path.getsize(os.path.join(APP, f)) for f in uploaded if f.startswith(('imgdata-', 'en-imgdata-'))) < int(2.8 * 1048576)
+      and sum(os.path.getsize(os.path.join(APP, f)) for f in uploaded if f.startswith(('imgdata-', 'en-imgdata-'))) < int(3.3 * 1048576)
       and os.path.getsize(os.path.join(APP, 'index.html')) < int(0.9 * 1048576))
 
 # ============================================================================
@@ -98,7 +98,7 @@ check('B4 no woff2/ttf/otf files in the bundle', not any(f.lower().endswith(('.w
 # ============================================================================
 print('\n=== C. SERVICE WORKER ===')
 cache_ver = re.search(r"var CACHE = '([^']+)'", SW)
-check('C1 sw cache name bumped (v3)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v3', cache_ver and cache_ver.group(1))
+check('C1 sw cache name bumped (v4)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v4', cache_ver and cache_ver.group(1))
 listed = re.findall(r"'\./([^']*)'", SW)
 assets = set(x for x in listed if x and x != '' and x != 'imgdata-')
 for i in range(1, 17):

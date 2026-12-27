@@ -70,7 +70,8 @@ EN_HW_JS = open(os.path.join(APP, 'en-audio-hw.js'), encoding='utf-8').read()
 EN_IMG_JS = open(os.path.join(APP, 'en-imgdata-e1.js'), encoding='utf-8').read()
 EN_IMG23_JS = open(os.path.join(APP, 'en-imgdata-e23.js'), encoding='utf-8').read()
 EN_IMG456_JS = open(os.path.join(APP, 'en-imgdata-e456.js'), encoding='utf-8').read()
-MATHJS = [UNITS_JS, ENG_JS, EN_E0_JS, EN_JS, EN_E2_JS, EN_E3_JS, EN_E4_JS, EN_E5_JS, EN_E6_JS, EN_HW_JS, EN_IMG_JS, EN_IMG23_JS, EN_IMG456_JS]
+EN_PIC_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
+MATHJS = [UNITS_JS, ENG_JS, EN_E0_JS, EN_JS, EN_E2_JS, EN_E3_JS, EN_E4_JS, EN_E5_JS, EN_E6_JS, EN_HW_JS, EN_IMG_JS, EN_IMG23_JS, EN_IMG456_JS] + EN_PIC_JS
 KOJS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('ko-vocab.js', 'ko-read.js', 'ko-diag.js', 'ko-dict-audio.js')]
 
 # ---- 엔진 단독 컨텍스트 (생성기·분류기 검증용) ----
@@ -544,7 +545,7 @@ check('D1.9 daily cap indicator shown (g1 default 15분), no countdown timer any
 check('D1.10 tapping the English card opens the E1 home with zero storage writes',
       p.js('__click(".subject-card[data-subject=\\"en\\"]")') is True
       and p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True
-      and p.js('__qa("#en-modes [data-en-learn]").length') == 4 and p.js('__byId("en-learn-word") !== null')
+      and p.js('__qa("#en-modes [data-en-learn]").length') == 4 and p.js('__byId("en-learn-pic") !== null')
       and p.js('__storageRaw().cwq_band') is None
       and p.js('__writeLog()') == '[]')
 

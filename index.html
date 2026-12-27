@@ -3066,6 +3066,46 @@ button.subject-card:active{
   .path-tiers{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .path-e0-modes{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ==========================================================================
+   영어 그림 낱말 퀴즈 300단어 (pic) — 그림 낱말 학습 카드·Level 3·풀이 화면
+   ========================================================================== */
+.en-mode-glyph.g-pic{ background: #8A4FBF; }
+.path-pic-info{ margin-top: 2px; padding: 12px 13px; border-radius: 22px; background: var(--card-2); display: flex; flex-direction: column; gap: 6px; }
+.path-pic-total{ margin-left: 6px; padding: 1px 8px; border-radius: 999px; background: var(--hint-bg); color: var(--hint-ink); font-size: 11px; font-weight: 800; }
+.path-pic-row{ display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 800; }
+.path-pic-tier{ min-width: 38px; font-family: var(--font-display); font-weight: 400; font-size: 15px; color: var(--ink); }
+.path-pic-n{ color: var(--ink); font-variant-numeric: tabular-nums; }
+.path-pic-topics-txt{ color: var(--ink-soft); font-weight: 700; font-size: 11.5px; }
+.en-word-aux-tiers{ display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 8px; }
+.en-word-aux-chips{ flex-direction: row; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+
+/* 그림 낱말 풀이 화면 */
+.en-stage-pic{ padding: 12px 12px 10px; gap: 8px; }
+.en-pic-frame{
+  width: min(100%, 300px); max-width: 100%; aspect-ratio: 1 / 1;
+  padding: 6px; border-radius: 30px; background: var(--frame);
+  box-shadow: 0 6px 0 var(--frame-edge), 0 14px 20px var(--shadow), inset 0 2px 0 var(--hi);
+}
+.en-pic-img{ width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 24px; background: var(--frame-inner); }
+.en-pic-choices{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.en-pic-choice{ min-height: 56px; padding: 6px 10px; border-radius: 22px; }
+.en-pic-word{ font-size: clamp(20px, 6vw, 28px); letter-spacing: .01em; }
+.en-pic-fb-word{ margin: 4px 0 4px; }
+.en-pic-fb-word .en-word.is-big{ font-size: clamp(30px, 9vw, 40px); }
+
+@media (max-width: 719px){
+  #en-play .en-pic-choices{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  #en-play #en-stage .en-stage-pic{ gap: 5px; padding: clamp(4px, 1dvh, 7px) 10px 6px; }
+  #en-play .en-pic-frame{ width: min(100%, 36dvh, 260px); padding: 5px; border-radius: 26px; }
+  #en-play .en-pic-img{ border-radius: 21px; }
+  #en-play .en-pic-choice{ min-height: clamp(46px, 8.4dvh, 56px); padding: 4px 8px; border-radius: 20px; }
+  #en-play .en-pic-word{ font-size: clamp(19px, 5.6vw, 26px); }
+  #en-play .en-stage-pic .en-stage-hint{ display: none; }
+}
+@media (min-width: 720px){
+  .en-pic-frame{ width: min(100%, 360px); }
+}
 </style>
 </head>
 <body>
@@ -3303,6 +3343,11 @@ button.subject-card:active{
 <script src="en-imgdata-e1.js"></script>
 <script src="en-imgdata-e23.js"></script>
 <script src="en-imgdata-e456.js"></script>
+<script src="en-pic-data.js"></script>
+<script src="en-imgdata-pic-1.js"></script>
+<script src="en-imgdata-pic-2.js"></script>
+<script src="en-imgdata-pic-3.js"></script>
+<script src="en-imgdata-pic-4.js"></script>
 <script src="ko-vocab.js"></script>
 <script src="ko-read.js"></script>
 <script src="ko-diag.js"></script>
@@ -3419,6 +3464,8 @@ button.subject-card:active{
   for (var _enik in EN_IMG23) if (Object.prototype.hasOwnProperty.call(EN_IMG23, _enik)) EN_IMG[_enik] = EN_IMG23[_enik];
   var EN_IMG456 = window.CWQ_EN_IMG456 || {}; // 영어 E4·E5·E6 신규 클레이 그림 36장 (en-imgdata-e456.js)
   for (var _enik2 in EN_IMG456) if (Object.prototype.hasOwnProperty.call(EN_IMG456, _enik2)) EN_IMG[_enik2] = EN_IMG456[_enik2];
+  var EN_PIC = window.CWQ_EN_PIC || null;     // 영어 그림 낱말 퀴즈 300단어 (en-pic-data.js)
+  var EN_PIC_IMG = window.CWQ_EN_PIC_IMG || {}; // 그림 낱말 퀴즈 신규·여분 클레이 그림 (en-imgdata-pic-*.js)
 
   /* ============ 크기와 저장 규칙 ============ */
   var ROUND_SIZE = 10;       // 한 판에 뽑는 문제 수 (낱말이 더 적으면 있는 만큼)
@@ -4804,7 +4851,7 @@ button.subject-card:active{
           continue;
         }
         if (v.sub === 'en'){
-          var em = (v.mode === 'en-gpc' || v.mode === 'en-sent' || v.mode === 'en-review' || v.mode === 'en-first' || v.mode === 'en-hw') ? v.mode : 'en-word';
+          var em = (v.mode === 'en-pic' || v.mode === 'en-gpc' || v.mode === 'en-sent' || v.mode === 'en-review' || v.mode === 'en-first' || v.mode === 'en-hw') ? v.mode : 'en-word';
           arr.push({
             key: k,
             t: +v.t || 0,
@@ -6511,7 +6558,7 @@ button.subject-card:active{
   var PATH_LEARN_NAMES = {
     ko: { quiz: '맞춤법 퀴즈', dict: '자모 받아쓰기', vocab: '어휘 관계', read: '읽기', cat: '오류 유형 집중', diag: '배치 진단' },
     ma: { daily: '오늘의 수학', units: '단원 학습', review: '수학 복습' },
-    en: { gpc: '소리·글자', word: '단어 듣기', sent: '짧은 문장', hw: '하트워드 220' }
+    en: { pic: '그림 낱말 퀴즈', gpc: '소리·글자', word: '단어 듣기', sent: '짧은 문장', hw: '하트워드 220' }
   };
   var PATH_TIER_SUBS = {
     quiz: { easy: '만 5~6세 추천', mid: '만 7세·초1 추천', hard: '초2~3 추천', all: '전체 낱말' },
@@ -6521,6 +6568,7 @@ button.subject-card:active{
     cat: { easy: '만 5~6세 추천', mid: '만 7세·초1 추천', hard: '초2~3 추천', all: '유형 전체' },
     daily: { easy: '만 5~6세 기초', mid: '만 7세·초1', hard: '초2~3 도전', all: '26유닛 전체' },
     units: { easy: '만 5~6세 · 누리과정', mid: '만 7세·초1', hard: '초2~3', all: '26유닛 전체' },
+    pic: { easy: 'E1~E2 수준 · 만 5~6세 추천', mid: 'E3~E4 수준 · 만 7세·초1 추천', hard: 'E5~E6 수준 · 초2~3 추천', all: '전체 300단어' },
     gpc: { easy: 'E0~E2 · 만 5~6세 추천', mid: 'E3~E4 · 만 7세·초1 추천', hard: 'E5~E6 · 초2~3 추천' },
     word: { easy: 'E0~E2 · 만 5~6세 추천', mid: 'E3~E4 · 만 7세·초1 추천', hard: 'E5~E6 · 초2~3 추천' },
     sent: { easy: 'E0~E2 · 만 5~6세 추천', mid: 'E3~E4 · 만 7세·초1 추천', hard: 'E5~E6 · 초2~3 추천' },
@@ -6651,6 +6699,7 @@ button.subject-card:active{
     if (learn === 'cat') return '고른 오류 유형 안에서 난이도를 골라 집중 연습해요';
     if (learn === 'daily') return '오늘의 추천 혼합 문제 · 고른 난이도 그룹 유닛 위주로 내요';
     if (learn === 'units') return '고른 난이도의 유닛을 보여 줘요 · 유닛을 누르면 그 난이도로 시작해요';
+    if (learn === 'pic') return '그림을 크게 보고, 맞는 영어 낱말을 골라요 · 300단어';
     if (learn === 'gpc') return '소리를 듣고 맞는 글자를 골라요 · E0~E6 7단계';
     if (learn === 'word') return '최소대립쌍 두 낱말 중 들은 낱말의 철자를 골라요';
     if (learn === 'sent') return '문장을 듣고 빈칸에 들어갈 낱말을 골라요';
@@ -6713,6 +6762,10 @@ button.subject-card:active{
         var units = pathMaUnitsForTier(t);
         var band = maBandById(getBandId());
         meta = units.length + '유닛 · 스킬 ' + pathMaSkillCount(units) + '개 · 한 판 ' + band.roundSize + '문제';
+      } else if (learn === 'pic'){
+        var pn = enPicTierCount(t);
+        var ptp = enPicTopics(t);
+        meta = pn + '단어 · 주제 ' + ptp.slice(0, 4).join('·') + (ptp.length > 4 ? ' 등' : '') + ' · 한 판 ' + Math.min(ROUND_SIZE, pn) + '문제';
       } else if (learn === 'gpc'){
         var gs = pathEnTierStats('gpc', t);
         meta = gs.letters ? ('알파벳 ' + gs.letters + '글자 · 소리 ' + gs.phonemes + '개') : ('소리 ' + gs.phonemes + '개');
@@ -6742,6 +6795,7 @@ button.subject-card:active{
       var diff = PATH_TIER_DIFF[pth.tier] || PATH_TIER_DIFF[pathRecoTier()];
       return '<p class="path-note" id="path-note">유닛을 누르면 지금 고른 난이도 diff ' + diff + '(으)로 문제가 나와요 · 위 칩으로 난이도를 바꿀 수 있어요.</p>';
     }
+    if (learn === 'pic') return '<p class="path-note" id="path-note">그림을 보고 맞는 영어 낱말을 고르는 퀴즈예요. 난이도를 누르면 바로 시작하고, 추천은 나이에 맞춘 안내일 뿐 어떤 난이도도 잠그지 않아요.</p>';
     if (learn === 'gpc' || learn === 'word' || learn === 'sent') return '<p class="path-note" id="path-note">큰 덩어리(나이 추천 묶음)를 누르면 그 묶음에서 바로 시작하고, 아래에서 세부 단계를 콕 집어 시작할 수도 있어요.</p>';
     if (learn === 'hw') return '<p class="path-note" id="path-note">난이도 묶음은 Dolch 단계(Pre-Primer 40 · Primer 52 · Grade 1 41 · Grade 2 46 · Grade 3 41)를 나눈 것이에요.</p>';
     return '';
@@ -6975,6 +7029,54 @@ button.subject-card:active{
     return html;
   }
 
+  function pathEnPicInfoHtml(){
+    var tiers = ['easy', 'mid', 'hard'];
+    var rows = '';
+    for (var i = 0; i < tiers.length; i++){
+      var t = tiers[i];
+      rows += '<div class="path-pic-row">' +
+        '<b class="path-pic-tier">' + pathTierName(t) + '</b>' +
+        '<span class="path-pic-n">' + enPicTierCount(t) + '단어</span>' +
+        '<span class="path-pic-topics-txt">' + esc(enPicTopics(t).join(' · ')) + '</span>' +
+      '</div>';
+    }
+    return '<div class="path-block path-pic-info" id="path-pic-info">' +
+      '<p class="path-block-title">그림 낱말 퀴즈 구성 <span class="path-pic-total">' + enPicTotalCount() + '단어</span></p>' +
+      rows +
+      '<p class="en-stage-chip-sub">큰 클레이 그림을 보고 맞는 영어 낱말을 골라요 (4지선다) · 그림별 주제와 단계가 아래처럼 나눠져 있어요</p>' +
+    '</div>';
+  }
+  function pathEnWordAuxHtml(){
+    var tiers = ['easy', 'mid', 'hard'];
+    var btns = '';
+    for (var i = 0; i < tiers.length; i++){
+      var t = tiers[i];
+      var sts = PATH_EN_GROUPS[t];
+      var n = enWordAuxCount(t);
+      btns += '<button type="button" class="en-stage-chip en-word-aux-btn" data-en-word-aux="' + t + '">' + pathTierName(t) + ' ' + sts.join('~') + ' · ' + n + '쌍</button>';
+    }
+    var chips = '';
+    for (var j = 1; j < EN_STAGE_ORDER.length; j++){
+      var sid = EN_STAGE_ORDER[j];
+      var c = enStageCounts(sid);
+      chips += '<button type="button" class="en-stage-chip" data-en-word-chip="' + sid + '" aria-label="' + sid + ' 단어 듣기 · 최소대립쌍 ' + c.pairs + '쌍"' + (c.pairs > 0 ? '' : ' disabled aria-disabled="true"') + '>' + sid + '</button>';
+    }
+    return '<div class="path-block" id="path-en-word-aux">' +
+      '<p class="path-block-title">최소대립쌍으로 소리 구분하기 (단어 듣기)</p>' +
+      '<p class="en-stage-chip-sub">비슷한 소리의 두 낱말을 듣고 맞는 철자를 골라요 — 그림 낱말 퀴즈와 함께 쓰는 소리 구분 보조 모드</p>' +
+      '<div class="en-word-aux-tiers" role="group" aria-label="단어 듣기 난이도">' + btns + '</div>' +
+      '<div class="en-stage-lines en-word-aux-chips" role="group" aria-label="단어 듣기 단계">' + chips + '</div>' +
+    '</div>';
+  }
+  function enWordAuxCount(tier){
+    var sts = PATH_EN_GROUPS[tier] || [];
+    var n = 0;
+    for (var i = 0; i < sts.length; i++){
+      var st = enStageData(sts[i]);
+      if (st && st.pairs) n += st.pairs.length;
+    }
+    return n;
+  }
   function pathLevelHtml(pth){
     var learn = pth.learn;
     var rec = pathRecoTier();
@@ -7008,10 +7110,12 @@ button.subject-card:active{
       html += pathTierCardHtml(o.tier, o, { reco: o.tier === rec, sel: sel });
     }
     html += '</div>' + pathTierNote(pth);
+    if (learn === 'pic') html += pathEnPicInfoHtml();
     if (learn === 'units') html += pathMaUnitsHtml(pth);
     if (learn === 'gpc' || learn === 'word' || learn === 'sent'){
       html += pathEnStageChipsHtml(pth);
       if (learn === 'gpc' && pth.stage === 'E0') html += pathE0ModesHtml();
+      if (learn === 'gpc') html += pathEnWordAuxHtml();
     }
     return '<div class="path-level-wrap">' + html + '</div>';
   }
@@ -7091,6 +7195,7 @@ button.subject-card:active{
     } else if (pth.subject === 'ma'){
       if (pth.learn === 'daily') return startMathDaily(tier);
     } else if (pth.subject === 'en'){
+      if (pth.learn === 'pic') return startEnPicPath(tier);
       if (pth.learn === 'hw'){
         if (tier === 'all') return startEnHwRound(null);
         return startEnHwGroup(tier);
@@ -7155,6 +7260,24 @@ button.subject-card:active{
     for (i = 0; i < arr.length; i++){
       if (arr[i].disabled) continue;
       arr[i].onclick = function(){ pathStageChipTap(pth, this.getAttribute('data-en-stage-chip')); };
+    }
+    arr = target.querySelectorAll('[data-en-word-aux]');
+    for (i = 0; i < arr.length; i++){
+      arr[i].onclick = function(){
+        var t = this.getAttribute('data-en-word-aux');
+        var sts = PATH_EN_GROUPS[t] || [];
+        if (sts.length){ state.enStage = sts[0]; enStopAll(); enEnsureSprite(sts[0]); }
+        startEnPathRound('word', t);
+      };
+    }
+    arr = target.querySelectorAll('[data-en-word-chip]');
+    for (i = 0; i < arr.length; i++){
+      if (arr[i].disabled) continue;
+      arr[i].onclick = function(){
+        var sid = this.getAttribute('data-en-word-chip');
+        state.enStage = sid; enStopAll(); enEnsureSprite(sid);
+        startEnWordRound(sid);
+      };
     }
     arr = target.querySelectorAll('[data-hw-level]');
     for (i = 0; i < arr.length; i++){
@@ -8164,6 +8287,62 @@ button.subject-card:active{
     if (CWQ_IMG[id]) return CWQ_IMG[id];
     return null;
   }
+  /* ---------- 영어 그림 낱말 퀴즈 (300단어) 데이터 도우미 ---------- */
+  var __enPicMap = null, __enPicNear = null;
+  function enPicItems(){
+    return (EN_PIC && EN_PIC.items) ? EN_PIC.items : [];
+  }
+  function enPicMap(){
+    if (__enPicMap) return __enPicMap;
+    __enPicMap = {};
+    var its = enPicItems();
+    for (var i = 0; i < its.length; i++) __enPicMap[its[i].w] = its[i];
+    return __enPicMap;
+  }
+  function enPicByWord(w){
+    var m = enPicMap();
+    return w && m[w] ? m[w] : null;
+  }
+  function enPicByTier(tier){
+    var out = [], its = enPicItems();
+    for (var i = 0; i < its.length; i++) if (its[i].tier === tier) out.push(its[i]);
+    return out;
+  }
+  function enPicImgSrc(item){
+    if (!item) return null;
+    if (EN_PIC_IMG[item.img]) return EN_PIC_IMG[item.img];
+    return enImgSrc(item.img);
+  }
+  function enPicNear(a, b){
+    if (!__enPicNear){
+      __enPicNear = {};
+      var np = (EN_PIC && EN_PIC.near) ? EN_PIC.near : [];
+      for (var i = 0; i < np.length; i++){
+        var p = np[i];
+        if (!p || p.length < 2) continue;
+        __enPicNear[p[0] + '|' + p[1]] = 1;
+        __enPicNear[p[1] + '|' + p[0]] = 1;
+      }
+    }
+    return !!(a && b && __enPicNear[a + '|' + b]);
+  }
+  function enPicTierCount(tier){
+    if (EN_PIC && EN_PIC.tiers && typeof EN_PIC.tiers[tier] === 'number') return EN_PIC.tiers[tier];
+    return enPicByTier(tier).length;
+  }
+  function enPicTotalCount(){
+    if (EN_PIC && typeof EN_PIC.total === 'number' && EN_PIC.total > 0) return EN_PIC.total;
+    return enPicItems().length;
+  }
+  function enPicTopics(tier){
+    var out = [], seen = {}, lst = enPicByTier(tier);
+    for (var i = 0; i < lst.length; i++){
+      var tp = lst[i].topic || '사물';
+      if (seen[tp]) continue;
+      seen[tp] = 1; out.push(tp);
+    }
+    return out;
+  }
   function enHwInfo(word){
     if (EN_HW && EN_HW.words && EN_HW.words[word]) return EN_HW.words[word];
     return null;
@@ -8491,6 +8670,11 @@ button.subject-card:active{
       if (enFindLetter(le)) return { type: 'letter', key: le, id: id, stage: 'E0' };
       return null;
     }
+    if (id.indexOf('en:p:') === 0){
+      var pw = id.slice(5);
+      if (enPicByWord(pw)) return { type: 'pic', key: pw, id: id, stage: 'PIC' };
+      return null;
+    }
     if (id.indexOf('en:w:') === 0){
       var w = id.slice(5);
       var stg = enWordStage(w);
@@ -8648,16 +8832,16 @@ button.subject-card:active{
 
     $('en-modes').innerHTML =
       '<div class="en-mode-grid" role="group" aria-label="영어 학습">' +
+        '<button type="button" class="en-mode clay" data-en-learn="pic" id="en-learn-pic">' +
+          '<span class="en-mode-glyph g-pic" aria-hidden="true">🖼</span>' +
+          '<span class="en-mode-body"><b>그림 낱말 퀴즈</b><span>그림 보고 영어 낱말 고르기 · ' + enPicTotalCount() + '단어 · 쉬움/보통/어려움</span>' +
+          '<span class="en-learn-reco">' + esc(band.name) + ' 추천: ' + recName + ' · ' + enPicTierCount(rec) + '단어</span></span>' +
+          '<span class="en-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
+        '</button>' +
         '<button type="button" class="en-mode clay" data-en-learn="gpc" id="en-learn-gpc">' +
           '<span class="en-mode-glyph g-gpc" aria-hidden="true">Aa</span>' +
           '<span class="en-mode-body"><b>소리·글자</b><span>파닉스 · E0~E6 7단계 · 소리 ' + counts.phonemes + '개 · 알파벳 ' + counts.letters + '글자</span>' +
           '<span class="en-learn-reco">' + esc(band.name) + ' 추천: ' + recName + ' · ' + recStages + '</span></span>' +
-          '<span class="en-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
-        '</button>' +
-        '<button type="button" class="en-mode clay" data-en-learn="word" id="en-learn-word">' +
-          '<span class="en-mode-glyph g-word" aria-hidden="true">cat</span>' +
-          '<span class="en-mode-body"><b>단어 듣기</b><span>최소대립쌍 ' + counts.pairs + '쌍 · E1~E6 · 단어 ' + counts.words + '개</span>' +
-          '<span class="en-learn-reco">' + esc(band.name) + ' 추천: ' + recName + ' · ' + (rec === 'easy' ? 'E1~E2' : recStages) + '</span></span>' +
           '<span class="en-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
         '</button>' +
         '<button type="button" class="en-mode clay" data-en-learn="sent" id="en-learn-sent">' +
@@ -8781,6 +8965,60 @@ button.subject-card:active{
     launchEnRound(qs, { mode: 'word', stage: stageId, chip: stageId + ' 단어', prompt: '소리를 듣고, 맞는 철자를 골라 봐!' });
   }
   function startEnRound(){ return startEnWordRound('E1'); }   // Phase B-0 이름 호환
+
+  // 그림 낱말 퀴즈 — 큰 클레이 그림을 보고 맞는 영어 낱말 고르기 (4지선다)
+  function enPicChoices(item, tier){
+    var pool = enPicByTier(tier), out = [], i, j;
+    for (i = 0; i < pool.length; i++){
+      var c = pool[i];
+      if (c.w === item.w) continue;
+      if (c.img && c.img === item.img) continue;
+      if (c.ko === item.ko) continue;
+      if (enPicNear(c.w, item.w)) continue;
+      if (!enPicImgSrc(c)) continue;
+      out.push(c.w);
+    }
+    shuffle(out);
+    var picks = [];
+    // 가급적 첫 글자가 겹치지 않게 3개를 먼저 골라 혼동을 줄인다
+    for (i = 0; i < out.length && picks.length < 3; i++){
+      var cand = out[i], clash = false;
+      if (cand.charAt(0) === item.w.charAt(0)) clash = true;
+      for (j = 0; j < picks.length; j++) if (picks[j].charAt(0) === cand.charAt(0)) clash = true;
+      if (clash) continue;
+      picks.push(cand);
+    }
+    for (i = 0; i < out.length && picks.length < 3; i++) if (picks.indexOf(out[i]) < 0) picks.push(out[i]);
+    var choices = [item.w].concat(picks);
+    shuffle(choices);
+    return choices;
+  }
+  function enMakePicQuestion(item, tier){
+    tier = tier || item.tier || 'easy';
+    return { type: 'pic', word: item.w, target: item.w, answer: item.w, ko: item.ko, ipa: item.ipa || '',
+             stage: (item.st || null), img: item.img, tier: tier, topic: item.topic || '',
+             choices: enPicChoices(item, tier), skill: 'en-pic:' + tier,
+             skillLabel: '그림 낱말 · ' + pathTierName(tier) };
+  }
+  function enPicQs(tier, limit){
+    tier = tier || 'easy';
+    var pool = enPicByTier(tier), ready = [], qs = [], i;
+    for (i = 0; i < pool.length; i++) if (enPicImgSrc(pool[i])) ready.push(pool[i]);
+    shuffle(ready);
+    var n = Math.min(limit || (EN && EN.roundSize) || 10, ready.length);
+    for (i = 0; i < n; i++) qs.push(enMakePicQuestion(ready[i], tier));
+    return qs;
+  }
+  function startEnPicPath(tier){
+    tier = tier || pathRecoTier();
+    if (!PATH_TIER_NAMES[tier] || tier === 'all') tier = pathRecoTier();
+    var qs = enPicQs(tier);
+    if (!qs.length) return;
+    state.enStage = 'E1';
+    enEnsureSprite('E1');
+    launchEnRound(qs, { mode: 'pic', stage: 'PIC', group: tier, chip: pathTierName(tier) + ' 그림 낱말', prompt: '그림을 보고, 맞는 영어 낱말을 골라 봐!' });
+  }
+  function startEnPicRound(tier){ return startEnPicPath(tier); }
 
   // 소리·글자 — 음소(첫소리 cue 단어)를 듣고 맞는 글자 고르기 (4지선다)
   function enGpcQs(stageId, limit){
@@ -8980,13 +9218,17 @@ button.subject-card:active{
     if (!res || !res.mistakes.length) return;
     var qs = [];
     for (var i = 0; i < res.mistakes.length && i < 10; i++) qs.push(res.mistakes[i]);
-    launchEnRound(qs, { mode: res.mode || 'word', stage: res.stage || 'E1', chip: res.chip || 'E1', prompt: res.prompt || '틀린 문제를 다시 풀어 봐!' });
+    launchEnRound(qs, { mode: res.mode || 'word', stage: res.stage || 'E1', group: (res.mode === 'pic' ? (res.group || null) : null), chip: res.chip || 'E1', prompt: res.prompt || '틀린 문제를 다시 풀어 봐!' });
   }
 
   // 복습 카드 하나 → 같은 형식의 문제로
   function enQuestionFromCard(it){
     var info = it.info;
     if (!info) return null;
+    if (info.type === 'pic'){
+      var pit0 = enPicByWord(info.key);
+      return pit0 ? enMakePicQuestion(pit0, pit0.tier) : null;
+    }
     var stageId = info.stage;
     var st = enStageData(stageId);
     if (!st) return null;
@@ -9001,6 +9243,11 @@ button.subject-card:active{
       var lchoices = [L.letter, oth[0], oth[1], oth[2]];
       shuffle(lchoices);
       return { type: 'gpc', stage: 'E0', letter: L.letter, answer: L.letter, ipa: L.ipa, hint: L.hint, desc: L.desc, cue: L.cue, cueKo: L.cueKo, cuePos: L.cuePos, choices: lchoices, skill: L.skill, skillLabel: L.label };
+    }
+    if (info.type === 'pic'){
+      var pit = enPicByWord(info.key);
+      if (!pit) return null;
+      return enMakePicQuestion(pit, pit.tier);
     }
     if (info.type === 'word'){
       var fp = enFindPair(info.key, stageId);
@@ -9078,6 +9325,7 @@ button.subject-card:active{
     if (t === 'first') return q.cue;
     if (t === 'sent') return q.answer;
     if (t === 'hw') return q.target;
+    if (t === 'pic') return q.word;
     return q.target;
   }
   function enPlayQuestion(q, opts){
@@ -9090,6 +9338,11 @@ button.subject-card:active{
     if (t === 'first') return enPlayLetter(q.letter, opts);
     if (t === 'sent') return enPlaySentence(q.sid, opts, q.stage);
     if (t === 'hw') return enPlayWord(q.target, opts, 'HW');
+    if (t === 'pic'){
+      var pico = enPlayWord(q.word, opts, q.stage || undefined);
+      if (!pico && enHasEnVoice()) pico = enSpeakTTS(q.word);
+      return pico;
+    }
     return enPlayWord(q.target, opts, q.stage);
   }
   function enQPrompt(q){
@@ -9098,6 +9351,7 @@ button.subject-card:active{
     if (t === 'first') return '글자의 소리를 듣고, 맞는 낱말을 골라 봐!';
     if (t === 'sent') return '문장을 듣고, 빈칸에 들어갈 낱말을 골라 봐!';
     if (t === 'hw') return '소리를 듣고, 맞는 낱말의 철자를 골라 봐!';
+    if (t === 'pic') return '그림을 보고, 맞는 영어 낱말을 골라 봐!';
     return '소리를 듣고, 맞는 철자를 골라 봐!';
   }
   function enGpcChoiceText(q, ch){
@@ -9121,18 +9375,23 @@ button.subject-card:active{
     bar.setAttribute('aria-valuenow', String(r.i));
     if ($('en-prompt')) $('en-prompt').textContent = enQPrompt(item);
 
-    var ttsBtn = enHasEnVoice() ? '<button type="button" class="en-tts-mini" id="en-tts-btn">기기 음성(비교)</button>' : '';
+    var ttsBtn = (qt !== 'pic' && enHasEnVoice()) ? '<button type="button" class="en-tts-mini" id="en-tts-btn">기기 음성(비교)</button>' : '';
     var stageInner = '';
     if (qt === 'sent') stageInner += '<p class="en-sent-text" id="en-sent-text">' + sentenceHtml(item.display) + '</p>';
     if (qt === 'first') stageInner += '<div class="en-first-card" id="en-first-card"><span class="en-first-letter">' + esc(String(item.letter).toUpperCase() + ' ' + item.letter) + '</span><span class="en-first-note">이 글자로 시작하는 낱말은?</span></div>';
     if (qt === 'hw') stageInner += '<div class="en-hw-qcard" id="en-hw-qcard"><span class="en-hw-qbadge">♥ ' + esc(item.levelName || '하트워드') + ' 하트워드</span><span class="en-first-note">들은 낱말의 철자를 골라 봐요</span></div>';
+    if (qt === 'pic'){
+      var picSrc = enPicImgSrc(enPicByWord(item.word) || { img: item.img });
+      stageInner += '<div class="en-pic-frame" id="en-pic-frame"><img class="en-pic-img" id="en-pic-img" src="' + (picSrc || '') + '" alt="그림" width="360" height="360" decoding="async"></div>';
+    }
     var hint = qt === 'gpc' ? ((item.stage === 'E4' || item.stage === 'E5' || item.stage === 'E6') ? '가운데 소리를 귀 기울여 듣고, 맞는 글자를 골라 보세요' : '첫소리를 귀 기울여 듣고, 맞는 글자를 골라 보세요') :
                qt === 'first' ? '글자를 보고, 그 소리를 귀 기울여 들어서 맞는 낱말을 골라 보세요' :
                qt === 'sent' ? '문장을 듣고, 빈칸에 들어갈 낱말을 골라 보세요' :
                qt === 'hw' ? '하트워드 소리를 듣고, 맞는 철자를 골라 보세요' :
+               qt === 'pic' ? '그림에 맞는 영어 낱말을 골라 보세요' :
                '소리를 귀 기울여 듣고, 맞는 철자를 골라 보세요';
     $('en-stage').innerHTML =
-      '<div class="en-stage clay" id="en-frame">' +
+      '<div class="en-stage clay' + (qt === 'pic' ? ' en-stage-pic' : '') + '" id="en-frame">' +
         stageInner +
         '<div class="en-stage-btns">' +
           '<button type="button" class="en-speaker-btn" id="en-play-word" aria-label="소리 다시 듣기">' + ICON_SPEAKER + '<span>다시 듣기</span></button>' +
@@ -9149,14 +9408,15 @@ button.subject-card:active{
     };
 
     var box = $('en-choices');
+    box.className = 'choices en-choices' + (qt === 'pic' ? ' en-pic-choices' : '');
     box.innerHTML = '';
     for (var i = 0; i < item.choices.length; i++){
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'choice en-choice clay' + (qt === 'gpc' ? ' en-gpc-choice' : '') + (qt === 'first' ? ' en-first-choice' : '') + (qt === 'hw' ? ' en-hw-choice' : '');
+      b.className = 'choice en-choice clay' + (qt === 'gpc' ? ' en-gpc-choice' : '') + (qt === 'first' ? ' en-first-choice' : '') + (qt === 'hw' ? ' en-hw-choice' : '') + (qt === 'pic' ? ' en-pic-choice' : '');
       b.setAttribute('aria-label', (i + 1) + '번: ' + (qt === 'gpc' ? enGpcChoiceText(item, item.choices[i]) : item.choices[i]));
       var w = document.createElement('span');
-      w.className = 'en-choice-word' + (qt === 'gpc' ? ' en-gpc-letter' : '');
+      w.className = 'en-choice-word' + (qt === 'gpc' ? ' en-gpc-letter' : '') + (qt === 'pic' ? ' en-pic-word' : '');
       w.textContent = qt === 'gpc' ? enGpcChoiceText(item, item.choices[i]) : item.choices[i];
       var ic = document.createElement('span');
       ic.className = 'choice-icon';
@@ -9286,6 +9546,7 @@ button.subject-card:active{
     else if (qt === 'first') cardId = 'en:l:' + item.letter;
     else if (qt === 'sent') cardId = 'en:s:' + item.sid;
     else if (qt === 'hw') cardId = 'en:hw:' + item.target;
+    else if (qt === 'pic') cardId = 'en:p:' + item.word;
     else cardId = 'en:w:' + item.target;
     enRecordCard(cardId, ok);
     r.results.push({ type: qt, target: answer, skill: item.skill, ok: ok });
@@ -9312,7 +9573,15 @@ button.subject-card:active{
     var answer = enQuestionAnswer(item);
     var html = '';
 
-    if (qt === 'gpc'){
+    if (qt === 'pic'){
+      if (ok) html += '<div class="fb-title">딩동댕! <strong>' + esc(item.word) + '</strong> — ' + esc(item.ko) + '</div>';
+      else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(item.word) + '</strong> — ' + esc(item.ko) + '</div>';
+      html += '<div class="en-fb-word en-pic-fb-word"><span class="en-word is-big"><span class="en-plain">' + esc(item.word) + '</span></span>' +
+        (item.ipa ? '<span class="en-fb-ipa">' + esc(item.ipa) + '</span>' : '') +
+        '<span class="en-fb-ko">' + esc(item.ko) + '</span></div>';
+      html += '<div><span class="fb-rule">그림에 맞는 낱말은 <strong>' + esc(item.word) + '</strong> — ' + esc(item.ko) + (item.ipa ? ' (' + esc(item.ipa) + ')' : '') + '.</span></div>';
+      html += '<p class="fb-tip">' + (ok ? '그림과 낱말을 잘 짝지었어요!' : ('정답 낱말 ' + esc(item.word) + ' — ' + esc(item.ko) + '. 그림을 보며 소리 내어 읽어 봐요.')) + '</p>';
+    } else if (qt === 'gpc'){
       var isV = !!EN.vowelGuide[item.letter];
       var isE0 = (item.stage === 'E0');
       var letterDisp = isE0 ? (String(item.letter).toUpperCase() + ' ' + item.letter) : item.letter;
@@ -9457,7 +9726,7 @@ button.subject-card:active{
     var pips = '';
     for (var i = 0; i < res.total; i++) pips += '<span class="pip' + (i < res.score ? ' is-on' : '') + '"></span>';
     var detail = '';
-    var missHead = (res.mode === 'gpc') ? '이번에 틀린 소리·글자' : (res.mode === 'sent' ? '이번에 틀린 문장' : (res.mode === 'first' ? '이번에 틀린 낱말' : (res.mode === 'hw' ? '이번에 틀린 하트워드' : '이번에 틀린 단어')));
+    var missHead = (res.mode === 'gpc') ? '이번에 틀린 소리·글자' : (res.mode === 'sent' ? '이번에 틀린 문장' : (res.mode === 'first' ? '이번에 틀린 낱말' : (res.mode === 'hw' ? '이번에 틀린 하트워드' : (res.mode === 'pic' ? '이번에 틀린 그림 낱말' : '이번에 틀린 단어'))));
     if (res.mistakes.length){
       var rows = '';
       for (var m = 0; m < res.mistakes.length; m++){
@@ -9479,6 +9748,12 @@ button.subject-card:active{
         } else if (mt === 'hw'){
           inner = '<div class="en-res-word">' + enHeartHtml(it.target, it.heart, false) +
             '<span class="en-res-ko">' + esc(it.tip || '') + '</span></div>';
+        } else if (mt === 'pic'){
+          var pitm = enPicByWord(it.word) || { img: it.img, ko: it.ko, ipa: it.ipa };
+          var psrcm = enPicImgSrc(pitm);
+          inner = (psrcm ? '<img src="' + psrcm + '" alt="그림" width="44" height="44">' : '') +
+            '<div class="en-res-word"><span class="en-word"><span class="en-plain">' + esc(it.word) + '</span></span>' +
+            '<span class="en-res-ko">' + esc(it.ko || '') + ' ' + esc(it.ipa || '') + '</span></div>';
         } else {
           var w = enWordInfo(it.target) || { ko: '', ipa: '' };
           var srcw = enImgSrc(w.img);
@@ -9527,6 +9802,7 @@ button.subject-card:active{
     }
     $('enres-retry').onclick = function(){
       var stg = res.stage || 'E1';
+      if (res.mode === 'pic'){ startEnPicPath(res.group || pathRecoTier()); return; }
       if (res.group && res.mode === 'hw'){ startEnHwGroup(res.group); return; }
       if (res.group && (res.mode === 'gpc' || res.mode === 'word' || res.mode === 'sent')){ startEnPathRound(res.mode, res.group); return; }
       if (res.mode === 'gpc'){ if (stg === 'E0') startEnE0GpcRound(); else startEnGpcRound(stg); }
@@ -9544,6 +9820,7 @@ button.subject-card:active{
   function enCardShortLabel(info){
     if (!info) return '영어';
     if (info.type === 'letter'){ var L = enFindLetter(info.key); return L ? (String(info.key).toUpperCase() + ' ' + info.key) : info.key; }
+    if (info.type === 'pic') return info.key;
     if (info.type === 'word') return info.key;
     if (info.type === 'hw') return info.key;
     if (info.type === 'gpc'){ var ph = enFindPhoneme(info.key); return ph ? (ph.ph.letter + ' ' + ph.ph.ipa) : info.key; }
@@ -9561,6 +9838,14 @@ button.subject-card:active{
       sub = L.ipa + ' · ' + L.cue + '(' + L.cueKo + ') ' + (L.cuePos === 'end' ? '끝소리' : '첫소리');
       chipLabel = '알파벳';
       pic = '<div class="srs-pic"><span class="srs-ctx en-ctx-tile">' + esc(up + info.key) + '</span></div>';
+    } else if (info.type === 'pic'){
+      var pit2 = enPicByWord(info.key) || {};
+      title = info.key;
+      sub = (pit2.ko || '') + ' ' + (pit2.ipa || '') + ' · 그림 낱말';
+      chipLabel = '그림 낱말';
+      var psrc = enPicImgSrc(pit2);
+      pic = psrc ? '<div class="srs-pic"><img src="' + psrc + '" alt="그림" width="360" height="360"></div>'
+                : '<div class="srs-pic"><span class="srs-ctx en-ctx-tile">Aa</span></div>';
     } else if (info.type === 'word'){
       var w = enWordInfo(info.key) || {};
       title = info.key;
@@ -9688,6 +9973,7 @@ button.subject-card:active{
 
   /* ---------- 기록 탭: 영어 부모 요약 ---------- */
   function enModeLabel(mode){
+    if (mode === 'en-pic') return '그림 낱말';
     if (mode === 'en-gpc') return '소리·글자';
     if (mode === 'en-sent') return '짧은 문장';
     if (mode === 'en-first') return '첫소리 찾기';
@@ -11514,6 +11800,7 @@ button.subject-card:active{
   }
   function dEnSkillLink(sk){
     if (!sk) return null;
+    if (sk.indexOf('en-pic:') === 0) return { token: 'en-pic|' + sk.slice(7), detail: '영어 그림 낱말 퀴즈 · ' + pathTierName(sk.slice(7)) };
     if (sk.indexOf('HW:') === 0){
       return { token: 'en-hw|' + sk.slice(3), detail: '영어 하트워드' };
     }
@@ -12034,6 +12321,7 @@ button.subject-card:active{
       if (kind === 'ko-dict'){ if (KO_DIAG || KO_VOCAB || KO_READ) { koStartDict(); return true; } return false; }
       if (kind === 'ko-vocab'){ if (KO_VOCAB) { koStartVocab(); return true; } return false; }
       if (kind === 'ko-read'){ if (KO_READ) { state.koReadFilter = arg || 'all'; koOpenReadList(true); return true; } return false; }
+      if (kind === 'en-pic'){ startEnPicPath(arg || pathRecoTier()); return true; }
       if (kind === 'en-word'){ startEnWordRound(arg || 'E1'); return true; }
       if (kind === 'en-gpc'){ if (arg === 'E0') startEnE0GpcRound(); else startEnGpcRound(arg || 'E1'); return true; }
       if (kind === 'en-first'){ startEnE0FirstRound(); return true; }

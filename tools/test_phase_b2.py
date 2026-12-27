@@ -70,6 +70,7 @@ HW_JS = open(os.path.join(APP, 'en-audio-hw.js'), encoding='utf-8').read()
 IMG1_JS = open(os.path.join(APP, 'en-imgdata-e1.js'), encoding='utf-8').read()
 IMG23_JS = open(os.path.join(APP, 'en-imgdata-e23.js'), encoding='utf-8').read()
 IMG456_JS = open(os.path.join(APP, 'en-imgdata-e456.js'), encoding='utf-8').read()
+PIC_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
 # 테스트 시계 고정 (2026-12-21 16:15 KST — FIX23 응답 시점)
 PINNED_NOW = 1797837300000
 UNITS_JS = open(os.path.join(APP, 'math-units.js'), encoding='utf-8').read()
@@ -85,7 +86,7 @@ INLINE = inline_scripts[0]
 IMGDATA_FILES = sorted((f for f in os.listdir(APP) if f.startswith('imgdata-') and f.endswith('.js')),
                        key=lambda x: int(x.split('-')[1].split('.')[0]))
 IMGDATA = [open(os.path.join(APP, f), encoding='utf-8').read() for f in IMGDATA_FILES]
-APP_JS = [UNITS_JS, ENG_JS, E0_JS, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS, IMG1_JS, IMG23_JS, IMG456_JS]
+APP_JS = [UNITS_JS, ENG_JS, E0_JS, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS, IMG1_JS, IMG23_JS, IMG456_JS] + PIC_JS
 
 # ---- CWEN_* / CWQ_EN_IMG* (quickjs 컨텍스트) ----
 EC = quickjs.Context()
@@ -778,7 +779,7 @@ runtime_files = [f for f in app_files if f == 'index.html' or f.startswith('imgd
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in runtime_files)
 print('  app files: %d (incl. docs %d) · runtime bundle: %d bytes (%.2f MB)' % (
     len(app_files), len([f for f in app_files if f.startswith('docs/')]), runtime_bytes, runtime_bytes / 1024 / 1024))
-check('F1.7 total mini-app folder file count well under 80', len(app_files) < 70, len(app_files))
+check('F1.7 total deploy folder file count (GitHub Pages · 53 runtime + docs/tools)', len(app_files) < 90, len(app_files))
 check('F1.8 runtime bundle under 11.0 MB for 600-word stages + heart words', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
 check('F1.9 only the stage sprites are mp3 (E0~E6 + hw)', sorted(f for f in app_files if f.endswith('.mp3')) == mp3s)
 check('F1.10 index has no <video> and no external script src', '<video' not in HTML and 'src="http' not in HTML)
@@ -815,7 +816,7 @@ check('G1.3 English home head: E0~E6 + 하트워드 chip + stat row (600 · 220 
       and (p.js('__click("#path-back")') or True), head[:240])
 modes_e1 = p.jsj('__texts("#en-modes .en-mode")')
 check('G1.4 four unified learning cards with age recommendation (초1 추천: 보통)',
-      len(modes_e1) == 4 and all(p.js('!!__byId("%s")' % b) for b in ('en-learn-gpc', 'en-learn-word', 'en-learn-sent', 'en-learn-hw'))
+      len(modes_e1) == 4 and all(p.js('!!__byId("%s")' % b) for b in ('en-learn-pic', 'en-learn-gpc', 'en-learn-sent', 'en-learn-hw'))
       and all('초1 추천' in m for m in modes_e1), modes_e1)
 check('G1.5 소리·글자 Level 3: 3 tier cards + 추천 보통(is-reco) + whole counts',
       (p.js('__click("#en-learn-gpc")') or True)
@@ -1001,7 +1002,7 @@ check('J1.4 E2 소리·글자 finishes 10/10 · E2 소리·글자 chip; history 
       and sum(v['a'] for k, v in stJ['cwen_stats']['bySkill'].items() if k.startswith('E2:gpc-')) == 10)
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E2\\"]")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-word-chip=\\"E2\\"]")')
 check('J2.1 E2 단어 듣기 opens 1 / 10, chip E2 단어, prompt 소리를 듣고', p.js('__byId("en-play-count").textContent') == '1 / 10'
       and p.js('__byId("en-play-chip").textContent') == 'E2 단어' and '소리를 듣고' in p.js('__byId("en-prompt").textContent'))
 wq2 = p.jsj('__enState().enRound.qs')
@@ -1088,7 +1089,7 @@ check('K1.4 E3 소리·글자 finishes 12/12 · E3 소리·글자 chip; history 
       and any(v.get('stage') == 'E3' and v.get('mode') == 'en-gpc' for k, v in stK1.items() if k.startswith('cwq_history_') and k not in FIX23))
 p.js('__click("#enres-home")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E3\\"]")')
+p.js('__click("#en-learn-gpc"); __click("#path-level [data-en-word-chip=\\"E3\\"]")')
 check('K2.1 E3 단어 듣기 opens 1 / 10, chip E3 단어', p.js('__byId("en-play-count").textContent') == '1 / 10'
       and p.js('__byId("en-play-chip").textContent') == 'E3 단어')
 wq3 = p.jsj('__enState().enRound.qs')
@@ -1311,7 +1312,7 @@ for i in range(10):
     pN.js('__enPick(' + ('false' if i == 1 else 'true') + '); __enNext();')
 pN.js('__click("#enres-home")')
 # E1 word
-pN.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E1\\"]")')
+pN.js('__click("#en-learn-gpc"); __click("#path-level [data-en-word-chip=\\"E1\\"]")')
 for i in range(10):
     pN.js('__enPick(' + ('false' if i == 0 else 'true') + '); __enNext();')
 pN.js('__click("#enres-home")')
@@ -1321,7 +1322,7 @@ for i in range(10):
     pN.js('__enPick(' + ('false' if i == 2 else 'true') + '); __enNext();')
 pN.js('__click("#enres-home")')
 # E3 word
-pN.js('__click("[data-en-learn=\\"word\\"]"); __click("#path-level [data-en-stage-chip=\\"E3\\"]")')
+pN.js('__click("#en-learn-gpc"); __click("#path-level [data-en-word-chip=\\"E3\\"]")')
 for i in range(10):
     pN.js('__enPick(' + ('false' if i == 3 else 'true') + '); __enNext();')
 pN.js('__click("#enres-hub")')

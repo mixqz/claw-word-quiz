@@ -63,6 +63,7 @@ HW_JS = open(os.path.join(APP, 'en-audio-hw.js'), encoding='utf-8').read()
 IMG1_JS = open(os.path.join(APP, 'en-imgdata-e1.js'), encoding='utf-8').read()
 IMG23_JS = open(os.path.join(APP, 'en-imgdata-e23.js'), encoding='utf-8').read()
 IMG456_JS = open(os.path.join(APP, 'en-imgdata-e456.js'), encoding='utf-8').read()
+PIC_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
 MOCKDOM = open(os.path.join(TOOLS, 'mockdom.js'), encoding='utf-8').read()
 D_BLOCK_SRC = open(os.path.join(TOOLS, 'd_phase_block.js'), encoding='utf-8').read()
 D_CSS_SRC = open(os.path.join(TOOLS, 'd_phase.css'), encoding='utf-8').read()
@@ -80,7 +81,7 @@ IMGDATA_FILES = sorted((f for f in os.listdir(APP) if f.startswith('imgdata-') a
                        key=lambda x: int(x.split('-')[1].split('.')[0]))
 IMGDATA = [open(os.path.join(APP, f), encoding='utf-8').read() for f in IMGDATA_FILES]
 
-APP_JS = [UNITS_JS, ENG_JS, E0_JS, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS, IMG1_JS, IMG23_JS, IMG456_JS,
+APP_JS = [UNITS_JS, ENG_JS, E0_JS, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS, IMG1_JS, IMG23_JS, IMG456_JS] + PIC_JS + [
           VOCAB_JS, READ_JS, DIAG_JS, AUDIO_JS]
 
 
@@ -281,10 +282,10 @@ rt_files = [f for f in app_files if f == 'index.html' or f.startswith('imgdata-'
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in rt_files)
 print('  app files: %d (docs %d, uploaded %d) · runtime: %d bytes (%.3f MiB)' % (
     len(app_files), len(app_files) - len(uploaded), len(uploaded), runtime_bytes, runtime_bytes / 1048576))
-check('A6 runtime bundle strictly under 10.6 MiB', runtime_bytes < int(10.6 * 1024 * 1024), runtime_bytes)
+check('A6 runtime bundle strictly under 11.0 MiB', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
 check('A7 folder file count under 80 limit', len(app_files) < 80, len(app_files))
-check('A8 uploaded (non-docs) files: 48 files · 10 mp3 (PWA icons/manifest/sw + 0 new images, 0 new audio, fonts unbundled)',
-      len(uploaded) == 48 and len([f for f in uploaded if f.endswith('.mp3')]) == 10
+check('A8 uploaded (non-docs) files: 53 files (48 + pic300 5 files) · 10 mp3 · fonts unbundled',
+      len(uploaded) == 53 and len([f for f in uploaded if f.endswith('.mp3')]) == 10
       and not any(f.startswith('fonts/') for f in uploaded)
       and len([f for f in uploaded if f.startswith('ko-') or f.startswith('en-') or f.startswith('imgdata-') or f.endswith('.mp3') or f in ('math-units.js', 'math-engine.js')]) > 0, len(uploaded))
 check('A9 privacy: Phase D has no tel/email inputs, only nickname(≤10) + file(.json) inputs',

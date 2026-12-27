@@ -2,7 +2,7 @@
 """진입경로 통일 IA — 과목(Level 1) → 학습(Level 2) → 난이도·나이(Level 3) 검증.
 
 검사 항목
-  E0. 정적 구조: 인라인 스크립트 파싱 · 허브/과목 홈/Level 3 DOM 골격 · sw.js CACHE v3
+  E0. 정적 구조: 인라인 스크립트 파싱 · 허브/과목 홈/Level 3 DOM 골격 · sw.js CACHE v4
   A. 나이(band) 6단계 → 추천 난이도(easy/mid/hard) 매핑: 허브·국어·수학·영어 홈/Level 3 배지
   B. 3과목 모든 주요 학습이 과목 → 학습 → 난이도 3단계 경로를 타는지(뒤로가기·과목 홈 복귀 포함)
   C. Level 3 에서 나이를 직접 바꿨을 때 추천 배지·난이도 즉시 갱신 + 허브 cwq_band 동기화
@@ -57,7 +57,8 @@ MATH_EN_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in (
     'math-units.js', 'math-engine.js',
     'en-audio-e0.js', 'en-audio-e1.js', 'en-audio-e2.js', 'en-audio-e3.js',
     'en-audio-e4.js', 'en-audio-e5.js', 'en-audio-e6.js', 'en-audio-hw.js',
-    'en-imgdata-e1.js', 'en-imgdata-e23.js', 'en-imgdata-e456.js')]
+    'en-imgdata-e1.js', 'en-imgdata-e23.js', 'en-imgdata-e456.js',
+    'en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
 
 FIX52 = json.load(open(os.path.join(TOOLS, 'state_52keys_values.json'), encoding='utf-8'))
 assert len(FIX52) == 52, len(FIX52)
@@ -233,7 +234,7 @@ check('E0.2 hub/과목 홈/Level 3 DOM 골격: #hub-home · #ko-home(#ko-head,#k
                               'id="en-spike"', 'id="path-level"', 'id="ko-readlist"'))
       and 'id="ko-levels"' not in BODY and 'id="en-stages"' not in BODY and 'id="en-hw"' not in BODY
       and BODY.index('id="en-head"') < BODY.index('id="en-modes"') < BODY.index('id="en-roadmap"'))
-check('E0.3 sw.js CACHE bumped to v3', "var CACHE = 'mallang-word-quiz-v3'" in SW)
+check('E0.3 sw.js CACHE bumped to v4', "var CACHE = 'mallang-word-quiz-v4'" in SW)
 check('E0.4 bandToTier mapping function + PATH constants present (age5/6→easy · age7/g1→mid · g2/g3→hard)',
       "function bandToTier(" in INLINE and "PATH_EN_GROUPS" in INLINE and "PATH_HW_GROUPS" in INLINE
       and "id === 'age5' || bandId === 'age6'" in INLINE.replace('bandId', 'bandId')
@@ -275,7 +276,7 @@ for band, bname, tier, tname in BANDS:
     p.js("__click('#ma-back')")
     open_subject(p, 'en')
     en_band = p.js("__text('[data-testid=\"en-head-band\"]')")
-    p.js("__click('#en-learn-word')")
+    p.js("__click('#en-learn-pic')")
     en_reco = is_reco_tier(p)
     en_reco_txt = p.js("__text('#path-reco')")
     a4 = en_reco == tier and bname in en_band and tname in en_band and bname in en_reco_txt and tname in en_reco_txt
@@ -398,23 +399,32 @@ check('B6d 수학 복습 대기 카드가 있을 때만 Learning Level 2 에 수
 
 # ---- 영어 홈 (Level 2) ----
 open_subject(p, 'en')
-check('B7 영어 홈(Level 2): 학습 카드 4개(소리·글자 · 단어 듣기 · 짧은 문장 · 하트워드 220)가 먼저, 로드맵·오디오 점검은 그 아래 · 단계(E0~E6) 선택은 Level 3 으로',
+check('B7 영어 홈(Level 2): 학습 카드 4개(그림 낱말 퀴즈 · 소리·글자 · 짧은 문장 · 하트워드 220)가 먼저, 로드맵·오디오 점검은 그 아래 · 단계(E0~E6) 선택은 Level 3 으로',
       p.js("__byId('en-home').hidden") is False
-      and p.jsj("__attrs('#en-modes [data-en-learn]', 'data-en-learn')") == ['gpc', 'word', 'sent', 'hw']
-      and p.jsj("__attrs('#en-modes .en-mode', 'id')") == ['en-learn-gpc', 'en-learn-word', 'en-learn-sent', 'en-learn-hw']
+      and p.jsj("__attrs('#en-modes [data-en-learn]', 'data-en-learn')") == ['pic', 'gpc', 'sent', 'hw']
+      and p.jsj("__attrs('#en-modes .en-mode', 'id')") == ['en-learn-pic', 'en-learn-gpc', 'en-learn-sent', 'en-learn-hw']
       and p.js("__qa('#en-home .en-stage-card').length") == 0
       and p.js("__byId('en-roadmap') !== null") and p.js("__byId('en-spike-toggle') !== null")
+      and '그림 낱말 퀴즈' in p.js("__text('#en-learn-pic')") and '300단어' in p.js("__text('#en-learn-pic')")
+      and '단어 듣기' not in p.js("__text('#en-modes')")
       and '추천: 보통' in p.js("__text('[data-testid=\"en-head-band\"]')"))
-for learn, title in (('gpc', '소리·글자'), ('word', '단어 듣기'), ('sent', '짧은 문장')):
+for learn, title in (('pic', '그림 낱말 퀴즈'), ('gpc', '소리·글자'), ('sent', '짧은 문장')):
     p.js("__click('#en-learn-%s')" % learn)
     ok = (p.js("__byId('path-level').hidden") is False and p.js("__text('#path-back')") == '← 영어 홈'
           and p.js("__text('#path-title')") == title
           and p.js("__qa('#path-level [data-path-tier]').length") == 3
-          and is_reco_tier(p) == 'mid'
-          and p.js("__qa('#path-level [data-en-stage-chip]').length") == 7
-          and p.jsj("__attrs('#path-level [data-en-stage-chip]', 'data-en-stage-chip')") == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'])
+          and is_reco_tier(p) == 'mid')
+    if learn == 'pic':
+        ok = ok and (p.js("__qa('#path-level [data-en-stage-chip]').length") == 0
+                     and p.js("!!__byId('path-pic-info')") and '300단어' in p.js("__text('#path-pic-info')")
+                     and p.js("__qa('#path-level [data-path-band]').length") == 6)
+    else:
+        ok = ok and (p.js("__qa('#path-level [data-en-stage-chip]').length") == 7
+                     and p.jsj("__attrs('#path-level [data-en-stage-chip]', 'data-en-stage-chip')") == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'])
+        if learn == 'gpc':
+            ok = ok and p.js("!!__byId('path-en-word-aux')") and p.js("__qa('#path-en-word-aux [data-en-word-aux]').length") == 3 and p.js("__qa('#path-en-word-aux [data-en-word-chip]').length") == 6
     p.js("__click('#path-back')")
-    check('B8.영어-%s: 영어 홈 → 학습 카드 → Level 3 (난이도 3장 + 세부 단계 칩 E0~E6) → 뒤로가기 시 영어 홈' % learn,
+    check('B8.영어-%s: 영어 홈 → 학습 카드 → Level 3 (난이도 3장%s) → 뒤로가기 시 영어 홈' % (learn, ' + 주제 정보' if learn == 'pic' else ' + 세부 단계 칩 E0~E6'),
           ok and p.js("__byId('en-home').hidden") is False, [p.js("__text('#path-title')"), is_reco_tier(p)])
 p.js("__click('#en-learn-hw')")
 check('B8.영어-hw: 하트워드 Level 3 — 난이도 3+전체 4칩 · 추천 보통 · #en-hw 안에 시작 버튼·단계 5개·220낱말 목록',
@@ -488,7 +498,7 @@ p.js("__click('#ko-back')")
 
 # 영어: 나이 변경 → 추천 갱신, 세부 단계 선택 초기화
 open_subject(p, 'en')
-p.js("__click('#en-learn-word')")
+p.js("__click('#en-learn-gpc')")
 p.js("__click('[data-path-band=\"g2\"]')")
 c9 = is_reco_tier(p) == 'hard' and p.js("__st().path.stage") is None
 p.js("__click('#path-back')")
@@ -654,23 +664,23 @@ p.js("__click('#en-btn-quit')")
 check('D8 영어 소리·글자: 쉬움→E0~E2 묶음 10문제 · 어려움→E5~E6 10문제 · 세부 칩 E4→E4 5문제 · E0→알파벳 활동 2개(소리 짝짓기 10문제)',
       d8a and d8b and d8c and d8d and d8e, (r, r2, r3, r4))
 
-# D9 영어 단어 듣기
-p.js("__click('#en-learn-word')")
-go_tier(p, 'easy')
+# D9 영어 단어 듣기 (소리·글자 Level 3 안의 보조 모드로 재편)
+p.js("__click('#en-learn-gpc')")
+p.js("__click('#path-level [data-en-word-aux=\"easy\"]')")
 r = p.jsj("(function(){ var r=__enRound(); return { mode:r.mode, group:r.group, chip:r.chip, n:r.qs.length, sts:r.qs.map(function(q){ return q.stage; }) }; })()")
 d9a = r['mode'] == 'word' and r['group'] == 'easy' and r['chip'] == '쉬움 단어' and r['n'] == 10 and set(r['sts']) <= {'E1', 'E2'}
 p.js("__click('#en-btn-quit')")
-p.js("__click('#en-learn-word')")
-go_tier(p, 'hard')
+p.js("__click('#en-learn-gpc')")
+p.js("__click('#path-level [data-en-word-aux=\"hard\"]')")
 r2 = p.jsj("__enRound().qs.map(function(q){ return q.stage; })")
 d9b = p.js("__enRound().group") == 'hard' and set(r2) <= {'E5', 'E6'} and p.js("__text('#en-play-chip')") == '어려움 단어'
 p.js("__click('#en-btn-quit')")
-p.js("__click('#en-learn-word')")
-p.js("__click('#path-level [data-en-stage-chip=\"E3\"]')")
+p.js("__click('#en-learn-gpc')")
+p.js("__click('#path-level [data-en-word-chip=\"E3\"]')")
 r3 = p.jsj("__enRound().qs.map(function(q){ return q.stage; })")
 d9c = p.js("__enRound().stage") == 'E3' and set(r3) == {'E3'} and p.js("__text('#en-play-chip')") == 'E3 단어'
 p.js("__click('#en-btn-quit')")
-check('D9 영어 단어 듣기: 쉬움→E1~E2 쌍만 · 어려움→E5~E6 쌍만 · 세부 칩 E3→E3 쌍만', d9a and d9b and d9c, (r, r2, r3))
+check('D9 영어 단어 듣기(보조): 쉬움→E1~E2 쌍만 · 어려움→E5~E6 쌍만 · 세부 칩 E3→E3 쌍만', d9a and d9b and d9c, (r, r2, r3))
 
 # D10 영어 짧은 문장
 p.js("__click('#en-learn-sent')")
@@ -807,7 +817,7 @@ p.js("__click('#path-level .path-tier[data-path-tier=\"all\"]')")
 p.js("__click('#path-back')")
 p.js("__click('#ma-back')")
 open_subject(p, 'en')
-for l in ('gpc', 'word', 'sent', 'hw'):
+for l in ('pic', 'gpc', 'sent', 'hw'):
     p.js("__click('#en-learn-%s')" % l)
     p.js("__click('#path-back')")
 p.js("__click('#en-back')")

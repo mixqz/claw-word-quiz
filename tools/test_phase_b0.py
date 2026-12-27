@@ -77,7 +77,8 @@ EN_E5_JS = open(os.path.join(APP, 'en-audio-e5.js'), encoding='utf-8').read()
 EN_E6_JS = open(os.path.join(APP, 'en-audio-e6.js'), encoding='utf-8').read()
 EN_HW_JS = open(os.path.join(APP, 'en-audio-hw.js'), encoding='utf-8').read()
 EN_IMG456_JS = open(os.path.join(APP, 'en-imgdata-e456.js'), encoding='utf-8').read()
-MATHJS = [UNITS_JS, ENG_JS, EN_E0_JS, EN_JS, EN_E2_JS, EN_E3_JS, EN_E4_JS, EN_E5_JS, EN_E6_JS, EN_HW_JS, EN_IMG_JS, EN_IMG23_JS, EN_IMG456_JS]
+EN_PIC_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
+MATHJS = [UNITS_JS, ENG_JS, EN_E0_JS, EN_JS, EN_E2_JS, EN_E3_JS, EN_E4_JS, EN_E5_JS, EN_E6_JS, EN_HW_JS, EN_IMG_JS, EN_IMG23_JS, EN_IMG456_JS] + EN_PIC_JS
 
 # ---- CWEN_AUDIO 데이터 (quickjs 컨텍스트) ----
 EC = quickjs.Context()
@@ -466,8 +467,8 @@ check('D1.5 English home head: E0~E6 + 하트워드 chip + stat row (단어 600 
       and p.js('__q("[data-stat-row=\\"en-head\\"] [data-stat=\\"letters\\"] b").textContent') == '26'
       and '1001' in head_txt
       and p.js('__qa("#en-modes [data-en-learn]").length') == 4
-      and p.js('!!__byId("en-learn-gpc")') and p.js('!!__byId("en-learn-word")') and p.js('!!__byId("en-learn-sent")') and p.js('!!__byId("en-learn-hw")')
-      and '소리·글자' in p.js('__text("#en-learn-gpc")') and '단어 듣기' in p.js('__text("#en-learn-word")') and '짧은 문장' in p.js('__text("#en-learn-sent")') and '하트워드 220' in p.js('__text("#en-learn-hw")'), head_txt)
+      and p.js('!!__byId("en-learn-pic")') and p.js('!!__byId("en-learn-gpc")') and p.js('!!__byId("en-learn-sent")') and p.js('!!__byId("en-learn-hw")')
+      and '그림 낱말 퀴즈' in p.js('__text("#en-learn-pic")') and '300단어' in p.js('__text("#en-learn-pic")') and '소리·글자' in p.js('__text("#en-learn-gpc")') and '짧은 문장' in p.js('__text("#en-learn-sent")') and '하트워드 220' in p.js('__text("#en-learn-hw")'), head_txt)
 road_ids = p.jsj('__texts("#en-roadmap .en-road-id")')
 check('D1.6 roadmap shows curriculum-complete card (no locked roadmaps) while stage picker E0–E6 (7) is live',
       road_ids == ['★']
@@ -551,7 +552,7 @@ check('D3.4 speechSynthesis with only ko-KR voice -> no comparison button (en vo
 print('\n=== E. MOCK-DOM: E1 SAMPLE LESSON ===')
 p = Page(dict(FIX14))
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("[data-en-stage-chip=\\"E1\\"]")')
+p.js('__click("#en-learn-gpc"); __click("[data-en-word-chip=\\"E1\\"]")')
 check('E1.1 start opens English play screen: en-play visible, home panel hidden, 1 / 10, chip E1 단어',
       p.js('__byId("en-play").hidden') is False and p.js('__byId("screen-home").hidden') is True
       and p.js('__byId("en-home").hidden') is False and p.js('__byId("hub-home").hidden') is True
@@ -737,7 +738,7 @@ check('E1.34 영어 홈으로 -> en-home visible, play/result hidden, stats line
 check('E1.35 English home keeps 4 spike buttons + curriculum-complete card + stage picker (7) after returning', p.js('!!__byId("en-test-cat")')
       and p.js('__qa("#en-roadmap .en-road-card").length') == 1 and p.js('__qa("#en-modes [data-en-learn]").length') == 4)
 # --- 그만두기(중도 포기) ---
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("[data-en-stage-chip=\\"E1\\"]")')
+p.js('__click("#en-learn-gpc"); __click("[data-en-word-chip=\\"E1\\"]")')
 p.js('__enPick(true)')
 p.js('__click("#en-btn-quit")')
 stE4 = p.jsj('__storage()')
@@ -752,7 +753,7 @@ check('E1.37 back to hub: English card meta shows 3판 91%', p.js('__byId("hub-h
       and p.js('__byId("en-home").hidden') is True and '3판 91%' in hub_txt, hub_txt)
 # --- 과목 고르기 버튼 (enres-hub) ---
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("[data-en-stage-chip=\\"E1\\"]")')
+p.js('__click("#en-learn-gpc"); __click("[data-en-word-chip=\\"E1\\"]")')
 p.js('for (var i = 0; i < 10; i++){ __enPick(true); document.getElementById("btn-next").click(); }')
 check('E1.38 perfect round -> result title 완벽해요! 파닉스 천재! and 100%',
       p.js('__byId("en-result").hidden') is False and '완벽해요! 파닉스 천재!' in p.js('__text("#en-result")')
@@ -763,7 +764,7 @@ check('E1.39 과목 고르기 on result returns to the subject hub', p.js('__byI
 # --- Web Speech 비교 버튼 (영어 목소리 있을 때만) ---
 pt2 = Page(dict(FIX14), tts=True)
 pt2.js('__click(".subject-card[data-subject=\\"en\\"]")')
-pt2.js('__click("[data-en-learn=\\"word\\"]"); __click("[data-en-stage-chip=\\"E1\\"]")')
+pt2.js('__click("#en-learn-gpc"); __click("[data-en-word-chip=\\"E1\\"]")')
 check('E1.40 with en voice: lesson stage shows 기기 음성(비교) mini button; without voice it is absent',
       pt2.js('!!__byId("en-tts-btn")') is True and p.js('!!__byId("en-tts-btn")') is False)
 tq = pt2.jsj('__enQ()')
@@ -786,7 +787,7 @@ check('E1.43 feedback comparison button speaks the answered word in en-US',
 print('\n=== F. STORAGE PROTECTION & KOREAN/REVIEW COMPAT ===')
 p = Page(dict(FIX14))
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("[data-en-stage-chip=\\"E1\\"]")')
+p.js('__click("#en-learn-gpc"); __click("[data-en-word-chip=\\"E1\\"]")')
 # 영어에서 한 문제 틀려 box 0 due now 카드를 만든다
 p.js('__enPick(false); __byId("btn-next").click();')
 wrong_q = p.jsj('__enState().enRound.qs[0]')

@@ -81,7 +81,8 @@ EN_E5_JS = open(os.path.join(APP, 'en-audio-e5.js'), encoding='utf-8').read()
 EN_E6_JS = open(os.path.join(APP, 'en-audio-e6.js'), encoding='utf-8').read()
 EN_HW_JS = open(os.path.join(APP, 'en-audio-hw.js'), encoding='utf-8').read()
 EN_IMG456_JS = open(os.path.join(APP, 'en-imgdata-e456.js'), encoding='utf-8').read()
-MATHJS = [UNITS_JS, ENG_JS, EN_E0_JS, EN_JS, EN_E2_JS, EN_E3_JS, EN_E4_JS, EN_E5_JS, EN_E6_JS, EN_HW_JS, EN_IMG_JS, EN_IMG23_JS, EN_IMG456_JS]
+EN_PIC_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
+MATHJS = [UNITS_JS, ENG_JS, EN_E0_JS, EN_JS, EN_E2_JS, EN_E3_JS, EN_E4_JS, EN_E5_JS, EN_E6_JS, EN_HW_JS, EN_IMG_JS, EN_IMG23_JS, EN_IMG456_JS] + EN_PIC_JS
 # 테스트 시계 고정 (2026-12-21 16:15 KST — FIX14/FIX23 응답 시점): 시간이 흘러도 기한 기반 픽스처가 흔들리지 않게
 PINNED_NOW = 1797837300000
 
@@ -525,7 +526,7 @@ for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 print('  app files: %d (incl. docs %d)' % (len(app_files), len([f for f in app_files if f.startswith('docs/')])))
-check('D1.6 total mini-app folder file count well under 80', len(app_files) < 70, len(app_files))
+check('D1.6 total deploy folder file count (GitHub Pages · 53 runtime + docs/tools)', len(app_files) < 90, len(app_files))
 runtime_files = [f for f in app_files if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-')
                  or (f.startswith('en-audio-') and f.endswith('.js'))
                  or f in ('math-units.js', 'math-engine.js', 'en-sprite-e0.mp3', 'en-sprite-e1.mp3', 'en-sprite-e2.mp3', 'en-sprite-e3.mp3', 'en-sprite-e4.mp3', 'en-sprite-e5.mp3', 'en-sprite-e6.mp3', 'en-sprite-hw.mp3')]
@@ -562,17 +563,17 @@ check('E1.5 English home head: E0~E6 + 하트워드 chip + stat row (단어 600 
               for k, v in (('words', '600'), ('hw', '220'), ('phonemes', '64'), ('pairs', '528'), ('sentences', '91'), ('letters', '26')))
       and '1001' in head_txt, head_txt)
 modes = p.jsj('__texts("#en-modes .en-mode")')
-check('E1.6 four unified learning cards: 소리·글자 · 단어 듣기 · 짧은 문장 · 하트워드 220 (전체 수치)',
-      len(modes) == 4 and all(p.js('!!__byId("%s")' % b) for b in ('en-learn-gpc', 'en-learn-word', 'en-learn-sent', 'en-learn-hw'))
-      and '소리·글자' in modes[0] and '소리 64개' in modes[0]
-      and '단어 듣기' in modes[1] and '최소대립쌍 528쌍' in modes[1] and '600개' in modes[1]
+check('E1.6 four unified learning cards (이미지 위주 재편): 그림 낱말 퀴즈 300단어 · 소리·글자 · 짧은 문장 · 하트워드 220',
+      len(modes) == 4 and all(p.js('!!__byId("%s")' % b) for b in ('en-learn-pic', 'en-learn-gpc', 'en-learn-sent', 'en-learn-hw'))
+      and '그림 낱말 퀴즈' in modes[0] and '300단어' in modes[0]
+      and '소리·글자' in modes[1] and '소리 64개' in modes[1]
       and '짧은 문장' in modes[2] and '문장 91개' in modes[2]
       and '하트워드 220' in modes[3], modes)
 road = p.jsj('__texts("#en-roadmap .en-road-tag")')
-check('E1.7 roadmap + 단어 듣기 Level 3 의 세부 단계 칩 7개(E0~E6)와 단계별 수치(E1 75쌍)',
-      road == ['7단계 + 하트워드'] and (p.js('__click("#en-learn-word")') or True)
+check('E1.7 roadmap + 소리·글자 Level 3 의 세부 단계 칩 7개(E0~E6) · 안쪽 단어 듣기(최소대립쌍) 보조 모드 수치(E1 75쌍)',
+      road == ['7단계 + 하트워드'] and (p.js('__click("#en-learn-gpc")') or True)
       and p.jsj('__qa("#path-level [data-en-stage-chip]").map(function(e){return e.textContent;})') == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6']
-      and '최소대립쌍 75쌍' in (p.js('__q("#path-level [data-en-stage-chip=\\"E1\\"]").getAttribute("aria-label")') or '')
+      and '최소대립쌍 75쌍' in (p.js('__q("#path-level [data-en-word-chip=\\"E1\\"]").getAttribute("aria-label")') or '')
       and (p.js('__click("#path-back")') or True), road)
 check('E1.8 audio check drawer is collapsed by default (panel hidden, aria-expanded=false) and toggles open/closed without storage writes',
       p.js('__byId("en-spike-panel").hidden') is True
@@ -682,7 +683,7 @@ print('\n=== G. MOCK-DOM: WORD MINIMAL-PAIR ROUND ===')
 p = Page(dict(FIX14))
 p.js('__click(".subject-card[data-subject=\\"en\\"]")')
 p.ctx.eval('__AUDIO2__.plays.length = 0')
-p.js('__click("[data-en-learn=\\"word\\"]"); __click("[data-en-stage-chip=\\"E1\\"]")')
+p.js('__click("#en-learn-gpc"); __click("[data-en-word-chip=\\"E1\\"]")')
 check('G1.1 단어 듣기 opens 1 / 10, chip E1 단어, prompt asks to hear & pick spelling',
       p.js('__byId("en-play-count").textContent') == '1 / 10' and p.js('__byId("en-play-chip").textContent') == 'E1 단어'
       and '소리를 듣고' in p.js('__byId("en-prompt").textContent'))
@@ -933,7 +934,7 @@ rawA = pK.jsj('__storageRaw()')
 check('K1.1 load: 14 keys byte-identical, zero writes', pK.js('__writeLog()') == '[]' and rawA == FIX14)
 # 영어 세 활동 모두 한 바퀴
 pK.js('__click(".subject-card[data-subject=\\"en\\"]")')
-pK.js('__click("[data-en-learn=\\"word\\"]"); __click("[data-en-stage-chip=\\"E1\\"]")')
+pK.js('__click("#en-learn-gpc"); __click("[data-en-word-chip=\\"E1\\"]")')
 for i in range(10):
     pK.js('__enPick(' + ('false' if i == 0 else 'true') + '); __enNext();')
 pK.js('__click("#enres-home"); __click("#en-learn-gpc"); __click("#path-level [data-en-stage-chip=\\"E1\\"]")')

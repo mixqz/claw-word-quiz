@@ -67,6 +67,7 @@ HW_JS = open(os.path.join(APP, 'en-audio-hw.js'), encoding='utf-8').read()
 IMG1_JS = open(os.path.join(APP, 'en-imgdata-e1.js'), encoding='utf-8').read()
 IMG23_JS = open(os.path.join(APP, 'en-imgdata-e23.js'), encoding='utf-8').read()
 IMG456_JS = open(os.path.join(APP, 'en-imgdata-e456.js'), encoding='utf-8').read()
+PIC_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
 MOCKDOM = open(os.path.join(TOOLS, 'mockdom.js'), encoding='utf-8').read()
 WORDS = json.load(open(os.path.join(APP, 'docs', 'words-v40.json'), encoding='utf-8'))
 FIX45 = json.load(open(os.path.join(TOOLS, 'state_before_phase_c1_values.json'), encoding='utf-8'))
@@ -94,7 +95,7 @@ VOCAB_ITEMS = VOCAB['items']
 PASSAGES = READ['passages']
 DIAG_ITEMS = DIAG['items']
 
-APP_JS = [UNITS_JS, ENG_JS, E0_JS, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS, IMG1_JS, IMG23_JS, IMG456_JS,
+APP_JS = [UNITS_JS, ENG_JS, E0_JS, E1_JS, E2_JS, E3_JS, E4_JS, E5_JS, E6_JS, HW_JS, IMG1_JS, IMG23_JS, IMG456_JS] + PIC_JS + [
           VOCAB_JS, READ_JS, DIAG_JS, AUDIO_JS]
 
 HELPERS = r'''
@@ -566,7 +567,7 @@ uploaded = [f for f in app_files if not f.startswith('docs/')]
 print('  app files: %d (docs %d, uploaded %d) · runtime bundle: %d bytes (%.2f MiB)' % (
     len(app_files), len([f for f in app_files if f.startswith('docs/')]), len(uploaded), runtime_bytes, runtime_bytes / 1048576))
 check('C8 runtime bundle under 11.0 MiB (Korean sprites 1.7MB added)', runtime_bytes < int(11.0 * 1024 * 1024), runtime_bytes)
-check('C9 uploaded (non-docs) file count stays compact (≤ 50)', len(uploaded) <= 50, len(uploaded))
+check('C9 uploaded (non-docs) file count compact (≤ 55, GitHub Pages; pic300 adds 5)', len(uploaded) <= 55, len(uploaded))
 check('C10 no per-word Korean mp3 files (sprites only)',
       sorted(f for f in app_files if f.startswith('ko-sprite-')) == ['ko-sprite-dict.mp3', 'ko-sprite-read.mp3'])
 check('C11 HTML has mode-card host #ko-modes in #ko-home and one ko-play/ko-result/ko-readlist screen',

@@ -254,23 +254,25 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
     # 11) 영어 홈
     p.click('.subject-card[data-subject="en"]')
     p.wait_for_timeout(80)
-    check('%s 영어 홈: 학습 카드 4개 먼저(소리·글자·단어 듣기·짧은 문장·하트워드 220) · 로드맵·오디오 점검 하단' % vp,
+    check('%s 영어 홈: 학습 카드 4개 먼저(그림 낱말 퀴즈·소리·글자·짧은 문장·하트워드 220) · 로드맵·오디오 점검 하단' % vp,
           p.is_visible('#en-home') and p.locator('#en-modes [data-en-learn]').count() == 4
-          and p.is_visible('#en-learn-gpc') and p.is_visible('#en-learn-word')
+          and p.is_visible('#en-learn-pic') and p.is_visible('#en-learn-gpc')
           and p.is_visible('#en-learn-sent') and p.is_visible('#en-learn-hw')
           and p.is_visible('#en-roadmap') and p.is_visible('#en-spike-toggle'))
     r.screen('영어 홈', shot='en-home')
 
     # 12) 영어 Level 3 — 소리·글자 / 단어 / 문장
-    for learn, title in (('gpc', '소리·글자'), ('word', '단어 듣기'), ('sent', '짧은 문장')):
+    for learn, title in (('pic', '그림 낱말 퀴즈'), ('gpc', '소리·글자'), ('sent', '짧은 문장')):
         p.click('#en-learn-' + learn)
         p.wait_for_timeout(80)
-        check('%s 영어 %s Level 3: 난이도 3장 · 추천 보통 · 단계 칩 7개(E0~E6)' % (vp, title),
+        extra_ok = (p.locator('#path-pic-info').count() == 1 and p.locator('#path-level [data-en-stage-chip]').count() == 0) if learn == 'pic' \
+                   else (p.locator('#path-level [data-en-stage-chip]').count() == 7)
+        check('%s 영어 %s Level 3: 난이도 3장 · 추천 보통%s' % (vp, title, ' · 주제 정보' if learn == 'pic' else ' · 단계 칩 7개(E0~E6)'),
               p.is_visible('#path-level') and p.inner_text('#path-title').strip() == title
               and p.locator('#path-level [data-path-tier]').count() == 3
               and p.locator('#path-level .is-reco[data-path-tier]').get_attribute('data-path-tier') == 'mid'
-              and p.locator('#path-level [data-en-stage-chip]').count() == 7)
-        r.screen('영어 Level 3 ' + title, shot={'gpc': 'en-level3-gpc', 'word': 'en-level3-word', 'sent': 'en-level3-sent'}[learn])
+              and extra_ok)
+        r.screen('영어 Level 3 ' + title, shot={'gpc': 'en-level3-gpc', 'pic': 'en-level3-pic', 'sent': 'en-level3-sent'}[learn])
         p.click('#path-back')
         p.wait_for_timeout(50)
 
@@ -288,14 +290,14 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
     p.click('#path-back')
 
     # 14) 영어 한 판 시작 → 그만두기 → 영어 홈 → 뒤로가기 → 허브
-    p.click('#en-learn-word')
+    p.click('#en-learn-pic')
     p.wait_for_timeout(60)
     p.click('#path-level [data-path-tier="mid"]')
-    p.wait_for_timeout(100)
-    check('%s 영어 단어 묶음 시작(보통 E3~E4) → 1 / 10 · 칩 보통 단어' % vp,
+    p.wait_for_timeout(120)
+    check('%s 영어 그림 낱말 묶음 시작(보통 E3~E4) → 1 / 10 · 칩 보통 그림 낱말' % vp,
           p.is_visible('#en-play') and p.inner_text('#en-play-count').strip() == '1 / 10'
-          and p.inner_text('#en-play-chip').strip() == '보통 단어')
-    r.screen('영어 단어 풀이', shot=None)
+          and p.inner_text('#en-play-chip').strip() == '보통 그림 낱말')
+    r.screen('영어 그림 낱말 풀이', shot=None)
     p.click('#en-btn-quit')
     p.wait_for_timeout(60)
     check('%s 영어 그만두기 → 영어 홈' % vp, p.is_visible('#en-home') and not p.is_visible('#path-level'))
