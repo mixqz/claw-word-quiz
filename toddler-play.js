@@ -526,9 +526,8 @@
     var hist = [];
     try { hist = (HOOKS && HOOKS.listHistory) ? (HOOKS.listHistory() || []) : []; } catch (e) { hist = []; }
 
-    var html = '<section class="pg-home-head tt-home-head clay' + (age4 ? ' is-age4' : '') + '" id="tt-home-head">' +
-      '<h2 class="pg-home-title">🐣 만 4세 놀이터</h2>' +
-      '<p class="pg-home-sub">' + (age4 ? '같은 색·같은 그림을 찾고, 하나씩 톡톡 세어 봐요!' : '더 어린 친구 놀이 — 언제든 눌러서 놀아요!') + '</p>' +
+    var html = '<section class="pg-home-head tt-home-head' + (age4 ? ' is-age4' : '') + '" id="tt-home-head">' +
+      '<h2 class="pg-home-title">🐣 만 4세 놀이터 <span class="pg-home-count">' + DATA.games.length + '개</span></h2>' +
       '</section><div class="pg-cards tt-cards' + (age4 ? ' is-age4' : '') + '" id="tt-cards">';
     for (var i = 0; i < DATA.games.length; i++){
       var g = DATA.games[i];
@@ -546,10 +545,9 @@
         '" data-play-game="' + g.id + '" data-tt-game="' + g.id + '" aria-label="' + escText(g.name + ': ' + g.desc + ' · ' + (bandName ? bandName + ' · ' : '') + recoName + ' 추천') + '">' +
           '<span class="pg-card-icon" aria-hidden="true">' + ttIconSvg(g.glyph) + '</span>' +
           '<span class="pg-card-body">' +
-            '<span class="pg-card-top"><b class="pg-card-name">' + escText(g.name) + '</b><span class="pg-card-tag">만 4세 ♥</span></span>' +
+            '<span class="pg-card-top"><b class="pg-card-name">' + escText(g.name) + '</b><span class="pg-card-tag vh">만 4세 ♥</span><span class="pg-card-prog">' + escText(progTxt) + '</span></span>' +
             '<span class="pg-card-desc">' + escText(g.desc) + '</span>' +
-            '<span class="pg-card-meta"><span class="pg-card-tier">' + escText((bandName ? bandName + ' · ' : '') + recoName) + ' 추천</span>' +
-              ' · <span class="pg-card-prog">' + escText(progTxt) + '</span></span>' +
+            '<span class="pg-card-meta vh"><span class="pg-card-tier">' + escText((bandName ? bandName + ' · ' : '') + recoName) + ' 추천</span></span>' +
             '<span class="mini-bar" aria-hidden="true"><i style="width:' + bestPct + '%"></i></span>' +
           '</span>' +
           '<span class="pg-card-go" aria-hidden="true">▶</span>' +

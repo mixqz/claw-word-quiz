@@ -498,9 +498,8 @@
     var hist = [];
     try { hist = (HOOKS && HOOKS.listHistory) ? (HOOKS.listHistory() || []) : []; } catch (e) { hist = []; }
 
-    var html = '<section class="pg-home-head clay">' +
-      '<h2 class="pg-home-title">놀이 학습</h2>' +
-      '<p class="pg-home-sub">그림자 · 도형 · 패턴 · 이야기 · 안전 — 누르면 내 나이 난이도로 바로 시작해요!</p>' +
+    var html = '<section class="pg-home-head">' +
+      '<h2 class="pg-home-title">놀이 학습 <span class="pg-home-count">' + DATA.games.length + '개</span></h2>' +
       '</section><div class="pg-cards">';
     for (var i = 0; i < DATA.games.length; i++){
       var g = DATA.games[i];
@@ -520,10 +519,9 @@
         '" aria-label="' + escText(g.name + ': ' + g.desc + ' · 추천 ' + recoName) + '">' +
           '<span class="pg-card-icon" aria-hidden="true">' + gameIconSvg(g.glyph) + '</span>' +
           '<span class="pg-card-body">' +
-            '<span class="pg-card-top"><b class="pg-card-name">' + escText(g.name) + '</b><span class="pg-card-tag">#' + g.no + '</span></span>' +
+            '<span class="pg-card-top"><b class="pg-card-name">' + escText(g.name) + '</b><span class="pg-card-tag vh">#' + g.no + '</span><span class="pg-card-prog">' + escText(progTxt) + '</span></span>' +
             '<span class="pg-card-desc">' + escText(g.desc) + '</span>' +
-            '<span class="pg-card-meta"><span class="pg-card-tier">' + escText((bandName ? bandName + ' · ' : '') + recoName) + ' 추천</span>' +
-              ' · <span class="pg-card-prog">' + escText(progTxt) + '</span></span>' +
+            '<span class="pg-card-meta vh"><span class="pg-card-tier">' + escText((bandName ? bandName + ' · ' : '') + recoName) + ' 추천</span></span>' +
             '<span class="mini-bar" aria-hidden="true"><i style="width:' + bestPct + '%"></i></span>' +
           '</span>' +
           '<span class="pg-card-go" aria-hidden="true">▶</span>' +

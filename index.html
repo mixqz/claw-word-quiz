@@ -217,6 +217,8 @@
 
 *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden]{ display: none !important; }
+/* 화면에는 보이지 않지만 이름·접근성·호환용으로 남겨 두는 텍스트 (v12 UI 단순화) */
+.vh{ position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; border: 0 !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; }
 html{ -webkit-text-size-adjust: 100%; }
 body{
   margin: 0;
@@ -509,12 +511,12 @@ button:disabled{ cursor: default; }
 }
 
 .progress{
-  height: 16px;
+  height: 10px;
   border-radius: 999px;
   background: var(--track);
-  box-shadow: inset 0 3px 4px rgba(90,55,20,.18);
+  box-shadow: inset 0 2px 3px rgba(90,55,20,.18);
   overflow: hidden;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 .progress-fill{
   height: 100%;
@@ -567,13 +569,13 @@ button:disabled{ cursor: default; }
   text-align: center;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 22px;
+  font-size: 20px;
   letter-spacing: -.2px;
 }
 .choices{
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 .choice{
   position: relative;
@@ -883,6 +885,8 @@ button:disabled{ cursor: default; }
   color: var(--ink);
   box-shadow: inset 0 2px 0 var(--hi), 0 3px 0 var(--edge);
 }
+.dock-btn.is-active svg{ color: var(--primary); }
+.dock-btn.is-active > span:not(.dock-badge){ font-weight: 900; }
 .dock-badge{
   position: absolute;
   top: 4px;
@@ -1640,14 +1644,14 @@ body.is-playing #pg-play{ padding-bottom: calc(var(--dock-h) + var(--nextbar-h) 
 
 /* ---------- v4.1: 좁은 화면에서 퀴즈 카드 세로 여백을 살짝 줄여요 ---------- */
 @media (max-width: 719px){
-  .play-top{ margin-bottom: 8px; }
+  .play-top{ margin-bottom: 6px; }
   .play-meta{ gap: 6px; }
-  .progress{ margin-bottom: 12px; }
+  .progress{ margin-bottom: 10px; }
   .quiz-grid{ gap: 12px; }
   .photo-frame{ width: min(100%, 260px); }
   .q-caption{ margin-top: 8px; font-size: 13.5px; line-height: 1.5; }
-  .q-prompt{ margin-bottom: 8px; font-size: 20px; }
-  .choices{ gap: 10px; }
+  .q-prompt{ margin-bottom: 8px; font-size: 18px; }
+  .choices{ gap: 12px; }
   .choice{ padding: 9px 18px; }
 }
 
@@ -2468,7 +2472,7 @@ button.subject-card:active{
    국어 홈 모드 카드 + 국어 활동 화면(#ko-play · #ko-result · #ko-readlist)만 다룬다.
    기존 국어(맞춤법 1,000)·수학·영어 화면의 규칙은 건드리지 않는다.
    ========================================================================== */
-.ko-modes{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; margin: 4px 0 18px; }
+.ko-modes{ display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 2px 0 12px; }
 .ko-mode-card{
   display: flex; flex-direction: row; align-items: center; gap: 11px; width: 100%;
   min-height: 66px; padding: 11px 13px; border: none; border-radius: 22px;
@@ -3040,6 +3044,14 @@ button.subject-card:active{
 .hub-install-btn strong{ display: block; font-size: 14.5px; font-weight: 800; line-height: 1.25; }
 .hub-install-btn small{ display: block; font-size: 11.5px; font-weight: 700; line-height: 1.3; opacity: .85; }
 .hub-install-btn > span:last-child{ margin-left: auto; flex: none; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+/* v12: 홈 화면 설치·하루 상한이 옃긴 보호자 탭 맨 아래 '설정 · 안내' 카드 */
+.d-settings{ display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.d-set-row{ display: flex; flex-direction: column; gap: 6px; }
+.d-set-info{ display: flex; flex-direction: column; gap: 2px; }
+.d-set-title{ font-size: 13.5px; font-weight: 800; }
+.d-settings .cap-row{ margin-top: 0; }
+.d-settings .hub-install-btn{ margin-bottom: 0; }
+.d-install{ margin-top: 2px; }
 .d-week-head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .d-share-btn{
   min-height: 44px; padding: 6px 12px; border: none; border-radius: 14px;
@@ -3111,7 +3123,7 @@ button.subject-card:active{
 #ma-modes{ display: flex; flex-direction: column; gap: 12px; margin: 4px 0 18px; }
 #ma-home .section-title{ flex-wrap: wrap; row-gap: 2px; }
 #ma-home .section-title > .section-sub{ flex: 1 1 100%; }
-.ma-group{ display: flex; flex-direction: column; gap: 10px; padding: 12px 12px 14px; border-radius: 28px; background: var(--card); box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
+.ma-group{ display: flex; flex-direction: column; gap: 8px; padding: 8px 10px 12px; border-radius: 26px; background: var(--card); box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
 .ma-group-head{ display: flex; flex-direction: column; align-items: stretch; gap: 5px; width: 100%; min-height: 44px; padding: 4px 4px 6px; border: none; border-radius: 20px; background: transparent; color: var(--ink); font-family: inherit; text-align: left; cursor: pointer; }
 .ma-group-head:active{ transform: translateY(2px); }
 .ma-group-top{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -3267,23 +3279,22 @@ button.subject-card:active{
   .brand .d-child-chip-emoji{ font-size: 16px; }
 }
 .streak-badge{
-  flex: none; display: inline-flex; align-items: center; gap: 3px; margin-left: auto;
-  min-height: 34px; padding: 4px 11px 4px 8px; border-radius: 999px;
+  flex: none; display: inline-flex; align-items: center; gap: 2px;
+  min-height: 26px; padding: 2px 9px 2px 6px; border-radius: 999px;
   background: var(--hint-bg); color: var(--hint-ink);
-  font-family: var(--font-display); font-size: 14px; line-height: 1;
-  box-shadow: 0 3px 0 var(--hint-edge, #E8A628), inset 0 1px 0 rgba(255,255,255,.4);
+  font-family: var(--font-display); font-size: 12.5px; line-height: 1;
+  box-shadow: 0 2px 0 var(--hint-edge, #E8A628), inset 0 1px 0 rgba(255,255,255,.4);
 }
-.streak-badge svg{ width: 15px; height: 15px; display: block; color: #E2643A; }
-.streak-badge b{ font-size: 17px; font-weight: 400; }
-.hero-due-row{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.hero-due-row .hero-due{ flex: 1 1 150px; width: auto; min-width: 0; }
-.hero-due-row .streak-badge{ margin-left: auto; }
+.streak-badge svg{ width: 13px; height: 13px; display: block; color: #E2643A; }
+.streak-badge b{ font-size: 14.5px; font-weight: 400; }
+.hero-line{ display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.hero-line .streak-badge{ margin-left: auto; }
 
 /* ---------- 통합 학습 홈: 나이 알약 · 이어하기 히어로 · 과목 세그먼트 탭 ---------- */
 #hub-greet{ display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
 #hub-greet .band-row{ margin: 0; padding: 2px 0 4px; gap: 3px; overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
 #hub-greet .band-chip{ flex: 1 1 0; min-width: 0; padding: 6px 1px; font-size: 12px; letter-spacing: -.2px; white-space: nowrap; text-align: center; }
-#hub-today{ padding: 10px 10px 8px; border-radius: 26px; gap: 6px; margin-bottom: 10px; }
+#hub-today{ padding: 10px; border-radius: 26px; gap: 8px; margin-bottom: 10px; }
 .hero-cta{
   display: flex; align-items: center; gap: 11px; width: 100%; min-height: 66px;
   padding: 10px 14px 10px 11px; border: none; border-radius: 22px; text-align: left;
@@ -3296,49 +3307,44 @@ button.subject-card:active{
 .hero-play{ flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.22); box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
 .hero-play svg{ width: 22px; height: 22px; display: block; margin-left: 2px; }
 .hero-body{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.hero-title{ font-family: var(--font-display); font-weight: 400; font-size: 24px; line-height: 1.1; letter-spacing: -.2px; }
-.hero-sub{ font-size: 12px; font-weight: 800; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero-title{ font-family: var(--font-display); font-weight: 400; font-size: 23px; line-height: 1.1; letter-spacing: -.2px; }
+.hero-sub{ font-size: 11.5px; font-weight: 800; opacity: .95; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hero-go{ flex: none; font-weight: 900; font-size: 18px; display: grid; place-items: center; }
 .hero-go svg{ width: 18px; height: 18px; display: block; }
-.hero-due{
-  margin: 0; padding: 2px 4px; border: none; background: none; width: 100%;
+/* 오늘 복습 대기가 있을 때만 히어로 아래에 산뜻한 칩 1개 (0개면 침묵) */
+.hero-due-chip{
+  width: 100%; min-height: 44px; padding: 6px 14px; border: none; border-radius: 16px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  font-family: inherit; font-size: 12.5px; font-weight: 800; color: var(--ink-soft); text-align: left;
+  background: var(--done-bg); color: var(--done-ink); font-family: inherit; font-size: 13px; font-weight: 800; text-align: left;
+  box-shadow: 0 2px 0 var(--done-edge, #8CC9B4), inset 0 2px 0 rgba(255,255,255,.55);
 }
-.hero-due.is-link{ min-height: 44px; padding: 6px 10px; border-radius: 16px; background: var(--card-2); color: var(--ink); box-shadow: inset 0 1px 0 var(--hi); }
-.hero-due.is-link b{ color: var(--primary); }
-.hero-due-go{ flex: none; font-size: 12px; font-weight: 800; color: var(--primary); white-space: nowrap; }
-.hub-today-more summary{
-  display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px;
-  font-size: 12.5px; font-weight: 800; color: var(--ink-soft); cursor: pointer; list-style: none;
-}
-.hub-today-more summary::-webkit-details-marker{ display: none; }
-.hub-today-more summary::before{ content: '▸'; font-size: 11px; transition: transform .15s ease; }
-.hub-today-more[open] summary::before{ transform: rotate(90deg); }
-.hub-today-more .summary-strip{ margin: 2px 0 8px; }
+.hero-due-chip b{ font-weight: 900; }
+.hero-due-chip:active{ transform: translateY(1px); }
+.hero-due-go{ flex: none; font-size: 13px; font-weight: 900; color: var(--done-ink); white-space: nowrap; }
 
-.subject-tabs{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 0 0 12px; }
+.subject-tabs{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
 .subject-tab{
-  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
-  min-width: 0; min-height: 64px; padding: 6px 2px 5px; border: none; border-radius: 20px;
+  position: relative; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 4px;
+  min-width: 0; min-height: 48px; padding: 6px 4px; border: none; border-radius: 16px;
   background: var(--card); color: var(--ink-soft); font-family: inherit;
-  box-shadow: 0 4px 0 var(--edge), 0 6px 10px var(--shadow), inset 0 2px 0 var(--hi);
+  box-shadow: 0 3px 0 var(--edge), 0 5px 8px var(--shadow), inset 0 2px 0 var(--hi);
   transition: transform .14s cubic-bezier(.34,1.56,.64,1), box-shadow .14s ease, background-color .18s ease;
 }
 .subject-tab:active{ transform: scale(.97) translateY(2px); box-shadow: 0 2px 0 var(--edge); }
-.subject-tab-glyph{ display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; font-family: var(--font-display); font-size: 14px; line-height: 1; background: var(--card-2); color: var(--ink-soft); }
-.subject-tab-name{ font-family: var(--font-display); font-weight: 400; font-size: 17px; line-height: 1.15; color: var(--ink); }
-.subject-tab-reco{ font-size: 9.5px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; letter-spacing: -.25px; }
-.subject-tab.is-on.subj-ko{ background: var(--subj-ko-bg); box-shadow: 0 4px 0 var(--subj-ko-edge), 0 6px 10px var(--shadow), inset 0 2px 0 rgba(255,255,255,.5); }
+.subject-tab-glyph{ flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 7px; font-family: var(--font-display); font-size: 13px; line-height: 1; background: var(--card-2); color: var(--ink-soft); }
+.subject-tab-name{ font-family: var(--font-display); font-weight: 400; font-size: 15px; line-height: 1.15; color: var(--ink); white-space: nowrap; }
+/* 추천 배지 문구는 화면에 반복 노출하지 않고 접근성용으로만 남긴다 */
+.subject-tab-reco{ position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.subject-tab.is-on.subj-ko{ background: var(--subj-ko-bg); box-shadow: 0 3px 0 var(--subj-ko-edge), 0 5px 8px var(--shadow), inset 0 2px 0 rgba(255,255,255,.5); }
 .subject-tab.is-on.subj-ko .subject-tab-glyph{ background: var(--subj-ko); color: #FFF6EE; }
 .subject-tab.is-on.subj-ko .subject-tab-name, .subject-tab.is-on.subj-ko .subject-tab-reco{ color: var(--subj-ko-ink); }
-.subject-tab.is-on.subj-ma{ background: var(--subj-ma-bg); box-shadow: 0 4px 0 var(--subj-ma-edge), 0 6px 10px var(--shadow), inset 0 2px 0 rgba(255,255,255,.5); }
+.subject-tab.is-on.subj-ma{ background: var(--subj-ma-bg); box-shadow: 0 3px 0 var(--subj-ma-edge), 0 5px 8px var(--shadow), inset 0 2px 0 rgba(255,255,255,.5); }
 .subject-tab.is-on.subj-ma .subject-tab-glyph{ background: var(--subj-ma); color: #F1FCFA; }
 .subject-tab.is-on.subj-ma .subject-tab-name, .subject-tab.is-on.subj-ma .subject-tab-reco{ color: var(--subj-ma-ink); }
-.subject-tab.is-on.subj-en{ background: var(--subj-en-bg); box-shadow: 0 4px 0 var(--subj-en-edge), 0 6px 10px var(--shadow), inset 0 2px 0 rgba(255,255,255,.5); }
+.subject-tab.is-on.subj-en{ background: var(--subj-en-bg); box-shadow: 0 3px 0 var(--subj-en-edge), 0 5px 8px var(--shadow), inset 0 2px 0 rgba(255,255,255,.5); }
 .subject-tab.is-on.subj-en .subject-tab-glyph{ background: var(--subj-en); color: #F5F1FF; }
 .subject-tab.is-on.subj-en .subject-tab-name, .subject-tab.is-on.subj-en .subject-tab-reco{ color: var(--subj-en-ink); }
-.subject-tab.is-on.subj-play{ background: var(--subj-play-bg); box-shadow: 0 4px 0 var(--subj-play-edge), 0 6px 10px var(--shadow), inset 0 2px 0 rgba(255,255,255,.5); }
+.subject-tab.is-on.subj-play{ background: var(--subj-play-bg); box-shadow: 0 3px 0 var(--subj-play-edge), 0 5px 8px var(--shadow), inset 0 2px 0 rgba(255,255,255,.5); }
 .subject-tab.is-on.subj-play .subject-tab-glyph{ background: var(--subj-play); color: #FFF9E8; }
 .subject-tab.is-on.subj-play .subject-tab-name, .subject-tab.is-on.subj-play .subject-tab-reco{ color: var(--subj-play-ink); }
 .subject-tab[disabled]{ opacity: .45; }
@@ -3346,15 +3352,15 @@ button.subject-card:active{
 /* ---------- 과목 패널 공통 ---------- */
 .subj-panel{ display: block; animation: fadeUp .22s ease both; }
 .ko-core-modes{ margin: 0 0 10px; }
-.ko-core-modes .ko-mode-card{ min-height: 84px; padding: 11px 12px; border-radius: 24px; gap: 12px; box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi), inset 6px 0 0 var(--subj-ko); }
+.ko-core-modes .ko-mode-card{ min-height: 74px; padding: 9px 12px; border-radius: 22px; gap: 11px; box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi), inset 6px 0 0 var(--subj-ko); }
 .ko-core-modes .ko-mode-card:active, .en-mode.core-card:active, .en-pic-hero:active, .ko-aux-card:active{ transform: scale(.97) translateY(2px); box-shadow: 0 2px 0 var(--edge); }
-.ko-core-modes .ko-mode-icon{ width: 48px; height: 48px; border-radius: 16px; background: var(--subj-ko-bg); color: var(--subj-ko-ink); box-shadow: 0 3px 0 var(--subj-ko-edge), inset 0 2px 0 var(--hi); }
-.ko-core-modes .ko-mode-icon svg{ width: 26px; height: 26px; }
-.ko-core-modes .ko-mode-top b{ font-size: 21px; }
-.ko-core-modes .ko-mode-sub{ font-size: 12px; }
+.ko-core-modes .ko-mode-icon{ width: 44px; height: 44px; border-radius: 14px; background: var(--subj-ko-bg); color: var(--subj-ko-ink); box-shadow: 0 3px 0 var(--subj-ko-edge), inset 0 2px 0 var(--hi); }
+.ko-core-modes .ko-mode-icon svg{ width: 24px; height: 24px; }
+.ko-core-modes .ko-mode-top b{ font-size: 19px; }
+.ko-core-modes .ko-mode-sub{ font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ko-core-modes .ko-mode-stat{ font-size: 11.5px; }
-.ko-core-modes .mini-bar{ height: 7px; margin: 2px 0 1px; }
-.ko-core-modes .ko-mode-n{ background: var(--subj-ko-bg); color: var(--subj-ko-ink); }
+.ko-core-modes .mini-bar{ height: 6px; margin: 2px 0 0; }
+.ko-core-modes .ko-mode-n{ background: transparent; color: var(--ink-soft); padding: 0; font-size: 10.5px; }
 
 .more-learning{ padding: 0; border-radius: 22px; margin: 0 0 12px; overflow: hidden; box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
 .more-learning > summary{ display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 14px; font-size: 13px; font-weight: 800; color: var(--ink-soft); cursor: pointer; list-style: none; }
@@ -3382,11 +3388,16 @@ button.subject-card:active{
 
 /* ---------- 수학: 내 나이 그룹 맨 위 + 2열 단원 그리드 ---------- */
 .ma-group.is-mine{ box-shadow: 0 0 0 3px var(--subj-ma), 0 4px 0 var(--subj-ma-edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); }
-div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; gap: 4px; width: 100%; padding: 2px 4px 2px; border: none; background: transparent; color: var(--ink); text-align: left; }
+div.ma-group-head{ display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 6px; width: 100%; min-height: 44px; padding: 0 2px; border: none; background: transparent; color: var(--ink); text-align: left; }
 .ma-group.is-mine .ma-group-name{ color: var(--subj-ma-ink); }
-.ma-group-subline{ display: block; }
+.ma-group-head .ma-group-top{ display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+.ma-group-name{ font-size: 18px; white-space: nowrap; }
+.ma-group-name .ma-group-sub{ display: none; }
+.ma-group-tags{ gap: 5px; }
+.ma-group-n{ font-size: 11px; }
+.ma-group-subline{ display: none; }
 .ma-group-foot{ display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-.ma-group-more{ flex: none; min-height: 44px; padding: 6px 12px; border: none; border-radius: 999px; background: var(--card-2); color: var(--ink-soft); font-family: inherit; font-weight: 800; font-size: 11.5px; box-shadow: 0 3px 0 var(--edge), inset 0 1px 0 var(--hi); }
+.ma-group-more{ flex: none; min-height: 44px; padding: 4px 10px; border: none; border-radius: 999px; background: var(--card-2); color: var(--ink-soft); font-family: inherit; font-weight: 800; font-size: 11px; white-space: nowrap; box-shadow: 0 3px 0 var(--edge), inset 0 1px 0 var(--hi); }
 .ma-group-more:active{ transform: scale(.97) translateY(2px); box-shadow: 0 1px 0 var(--edge); }
 #ma-modes .ma-unit-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 339px){ #ma-modes .ma-unit-grid{ grid-template-columns: minmax(0, 1fr); } }
@@ -3406,20 +3417,22 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 
 /* ---------- 영어: 그림 낱말 300 히어로 + 핵심 2카드 + 접힌 보조 ---------- */
 #en-modes{ display: block; margin: 0 0 10px; }
-#en-modes .en-mode-grid{ gap: 9px; margin-bottom: 0; }
-.en-pic-hero{ min-height: 104px; padding: 10px 12px; gap: 12px; border-radius: 26px; box-shadow: 0 5px 0 var(--subj-en-edge), 0 10px 16px var(--shadow), inset 0 2px 0 var(--hi), inset 6px 0 0 var(--subj-en); }
-.en-pic-thumb{ flex: none; width: 82px; height: 82px; border-radius: 20px; padding: 4px; background: var(--frame); box-shadow: 0 4px 0 var(--frame-edge), inset 0 2px 0 var(--hi); }
-.en-pic-thumb img{ width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 16px; background: var(--frame-inner); }
-.en-pic-hero .en-mode-body{ gap: 3px; }
-.en-pic-hero .en-mode-body b{ font-size: 22px; }
-.en-pic-badges{ display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 1px; }
-.en-audio-badge{ display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; background: var(--subj-en-bg); color: var(--subj-en-ink); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+#en-modes .en-mode-grid{ gap: 8px; margin-bottom: 0; }
+.en-pic-hero{ min-height: 88px; padding: 9px 11px; gap: 11px; border-radius: 22px; box-shadow: 0 4px 0 var(--subj-en-edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi), inset 6px 0 0 var(--subj-en); }
+.en-pic-thumb{ flex: none; width: 64px; height: 64px; border-radius: 17px; padding: 3px; background: var(--frame); box-shadow: 0 3px 0 var(--frame-edge), inset 0 2px 0 var(--hi); }
+.en-pic-thumb img{ width: 100%; height: 100%; display: block; object-fit: cover; border-radius: 12px; background: var(--frame-inner); }
+.en-pic-hero .en-mode-body{ gap: 2px; }
+.en-pic-hero .en-mode-body b{ font-size: 20px; }
+.en-pic-badges{ display: flex; align-items: center; gap: 3px 6px; flex-wrap: wrap; }
+.en-audio-badge{ display: inline-flex; align-items: center; gap: 3px; padding: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
 .en-audio-badge svg{ width: 12px; height: 12px; display: block; }
-.en-pic-n-badge{ display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 999px; background: var(--hint-bg); color: var(--hint-ink); font-size: 10.5px; font-weight: 800; }
-.en-pic-hero .mini-bar, .en-mode.core-card .mini-bar{ height: 6px; margin: 1px 0; }
-.en-mode.core-card{ min-height: 78px; padding: 10px 12px; border-radius: 24px; gap: 12px; box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi), inset 6px 0 0 var(--subj-en); }
-.en-mode.core-card .en-mode-glyph{ width: 48px; height: 48px; border-radius: 16px; font-size: 17px; }
-.en-mode.core-card .en-mode-body b{ font-size: 20px; }
+.en-pic-n-badge{ display: inline-flex; align-items: center; padding: 0; border-radius: 0; background: transparent; color: var(--ink-soft); font-size: 10.5px; font-weight: 800; }
+.en-pic-n-badge::before{ content: '· '; margin-right: 3px; }
+.en-pic-hero .mini-bar, .en-mode.core-card .mini-bar{ height: 6px; margin: 2px 0 0; }
+.en-mode.core-card{ min-height: 70px; padding: 9px 12px; border-radius: 22px; gap: 11px; box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi), inset 6px 0 0 var(--subj-en); }
+.en-mode.core-card .en-mode-glyph{ width: 44px; height: 44px; border-radius: 14px; font-size: 16px; }
+.en-mode.core-card .en-mode-body b{ font-size: 19px; }
+.en-mode-desc{ white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .en-aux-grid{ margin: 0 0 10px; }
 .en-aux-card{ min-height: 62px; }
 .en-aux-card .en-mode-glyph{ width: 38px; height: 38px; border-radius: 13px; font-size: 13px; }
@@ -3428,38 +3441,47 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 #en-spike{ margin-bottom: 12px; }
 
 /* ---------- 풀이 화면 상단 난이도 칩 ---------- */
-.play-tiers{ display: flex; flex-direction: column; gap: 5px; margin: -2px 0 10px; }
-.play-tiers-row{ display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+/* v12: 난이도는 한 줄 세그먼트 알약으로 정돈 — 라벨 문구·그림자 최소화 */
+.play-tiers{ display: flex; flex-direction: column; gap: 5px; margin: 0 0 8px; }
+.play-tiers-row{ display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.play-tiers-row:not(.play-stages-row){ display: inline-flex; flex-wrap: nowrap; padding: 2px; border-radius: 999px; background: var(--card-2); box-shadow: inset 0 2px 4px rgba(90,55,20,.12); max-width: 100%; }
 .play-stages-row{ flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
 .play-stages-row::-webkit-scrollbar{ display: none; }
-.play-tiers-label{ flex: none; min-width: 34px; font-size: 10.5px; font-weight: 800; color: var(--ink-soft); }
+.play-tiers-label{ display: none; }
 .play-tier{
-  flex: none; min-height: 44px; padding: 6px 12px; border: none; border-radius: 999px;
+  flex: none; min-height: 42px; padding: 6px 12px; border: none; border-radius: 999px;
   background: var(--card); color: var(--ink-soft); font-family: inherit; font-weight: 800; font-size: 13px;
   box-shadow: 0 3px 0 var(--edge), inset 0 1px 0 var(--hi);
   transition: transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .12s ease;
 }
-.play-tier:active{ transform: scale(.95) translateY(2px); box-shadow: 0 1px 0 var(--edge); }
-.play-tier.t-easy.is-on{ background: var(--easy-bg); color: var(--easy-ink); box-shadow: 0 3px 0 var(--easy-ink); }
-.play-tier.t-mid.is-on{ background: var(--med-bg); color: var(--med-ink); box-shadow: 0 3px 0 var(--med-ink); }
-.play-tier.t-hard.is-on{ background: var(--hard-bg); color: var(--hard-ink); box-shadow: 0 3px 0 var(--hard-ink); }
-.play-tier.is-reco:not(.is-on)::after{ content: ' ★'; font-size: 10px; color: var(--hint-ink); }
+.play-tiers-row:not(.play-stages-row) .play-tier{ flex: 1 1 0; min-height: 44px; min-width: 68px; background: transparent; box-shadow: none; }
+.play-tiers-row:not(.play-stages-row) .play-tier:not(.is-on):not(.play-next-unit){ color: var(--ink-soft); }
 .play-next-unit{ background: var(--pill-blue-bg); color: var(--pill-blue-ink); }
+.play-tiers-row:not(.play-stages-row) .play-next-unit{ flex: none; min-width: 0; margin-left: 4px; padding: 6px 10px; font-size: 11.5px; background: var(--pill-blue-bg); box-shadow: none; }
+.play-tier:active{ transform: scale(.95) translateY(1px); box-shadow: none; }
+.play-tier.t-easy.is-on{ background: var(--easy-bg); color: var(--easy-ink); box-shadow: 0 2px 0 var(--easy-ink); }
+.play-tier.t-mid.is-on{ background: var(--med-bg); color: var(--med-ink); box-shadow: 0 2px 0 var(--med-ink); }
+.play-tier.t-hard.is-on{ background: var(--hard-bg); color: var(--hard-ink); box-shadow: 0 2px 0 var(--hard-ink); }
+.play-tier.is-reco:not(.is-on)::after{ content: ' ★'; font-size: 10px; color: var(--hint-ink); }
 .play-stages-row .en-stage-chip{ flex: none; min-width: 42px; padding: 6px 10px; font-size: 12.5px; }
+/* 상단 라벨은 조용하게 — 난이도 중복 칩은 숨기고 활동 이름만 작은 글씨로 */
+.play-meta .chip{ background: transparent; color: var(--ink-soft); padding: 0 2px; font-size: 12px; box-shadow: none; }
+#play-chip{ display: none; }
 
 /* ==========================================================================
    놀이 학습 5종 (그림자 맞추기 · 도형 퍼즐 · 패턴 이어 붙이기 · 3컷 순서 배열 · 생활 안전 O/X)
    ========================================================================== */
-.pg-home-head{ padding: 12px 14px; border-radius: 24px; margin-bottom: 10px; }
-.pg-home-title{ margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.2; }
-.pg-home-sub{ margin: 3px 0 0; font-size: 12px; font-weight: 800; color: var(--ink-soft); line-height: 1.45; }
-.pg-cards{ display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.pg-home-head{ display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 4px 0; margin-bottom: 8px; }
+.pg-home-title{ margin: 0; font-family: var(--font-display); font-weight: 400; font-size: 19px; line-height: 1.25; }
+.pg-home-count{ font-family: var(--font-body); font-size: 11.5px; font-weight: 800; color: var(--ink-soft); }
+.pg-home-sub{ display: none; }
+.pg-cards{ display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
 .pg-card{
   --pg-accent: var(--subj-play); --pg-soft: var(--subj-play-bg); --pg-edge: var(--subj-play-edge);
-  position: relative; display: flex; align-items: center; gap: 11px; width: 100%; min-height: 88px;
-  padding: 10px 11px 10px 10px; border: none; border-radius: 24px; text-align: left;
+  position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 68px;
+  padding: 8px 10px 8px 9px; border: none; border-radius: 20px; text-align: left;
   background: var(--card); color: var(--ink); font-family: inherit;
-  box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi), inset 6px 0 0 var(--pg-accent);
+  box-shadow: 0 3px 0 var(--edge), 0 6px 10px var(--shadow), inset 0 2px 0 var(--hi), inset 6px 0 0 var(--pg-accent);
   transition: transform .14s cubic-bezier(.34,1.56,.64,1), box-shadow .14s ease;
 }
 .pg-card:active{ transform: scale(.98) translateY(2px); box-shadow: 0 2px 0 var(--edge); }
@@ -3468,16 +3490,17 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 .pg-card-pattern{ --pg-accent:#B0541A; --pg-soft:#FFE6CF; --pg-edge:#E8B48B; }
 .pg-card-story{ --pg-accent:#7A4AA8; --pg-soft:#EBDFF9; --pg-edge:#BFA3E3; }
 .pg-card-safety{ --pg-accent:#2F8F5B; --pg-soft:#D8F2E1; --pg-edge:#9AD3B0; }
-.pg-card-icon{ flex: none; width: 52px; height: 52px; border-radius: 17px; display: grid; place-items: center; background: var(--pg-soft); color: var(--pg-accent); box-shadow: 0 3px 0 var(--pg-edge), inset 0 2px 0 rgba(255,255,255,.55); }
-.pg-card-icon svg{ width: 32px; height: 32px; display: block; }
+.pg-card-icon{ flex: none; width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; background: var(--pg-soft); color: var(--pg-accent); box-shadow: 0 3px 0 var(--pg-edge), inset 0 2px 0 rgba(255,255,255,.55); }
+.pg-card-icon svg{ width: 28px; height: 28px; display: block; }
 .pg-card-body{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.pg-card-top{ display: flex; align-items: center; gap: 6px; }
-.pg-card-name{ font-family: var(--font-display); font-weight: 400; font-size: 18.5px; line-height: 1.2; }
+.pg-card-top{ display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pg-card-name{ font-family: var(--font-display); font-weight: 400; font-size: 17px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pg-card-tag{ flex: none; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--card-2); color: var(--ink-soft); }
-.pg-card-desc{ font-size: 11.5px; font-weight: 800; color: var(--ink-soft); line-height: 1.35; }
+.pg-card-prog{ flex: none; margin-left: auto; font-size: 10.5px; font-weight: 800; color: var(--ink-soft); white-space: nowrap; }
+.pg-card-desc{ font-size: 11.5px; font-weight: 800; color: var(--ink-soft); line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pg-card-meta{ font-size: 10.5px; font-weight: 800; color: var(--ink-soft); line-height: 1.3; }
 .pg-card-tier{ color: var(--pg-accent); }
-.pg-card .mini-bar{ height: 6px; margin: 2px 0 0; }
+.pg-card .mini-bar{ height: 5px; margin: 2px 0 0; }
 .pg-card .mini-bar i{ background: linear-gradient(180deg, var(--pg-accent), var(--pg-accent)); opacity: .8; }
 .pg-card-go{ flex: none; font-size: 11px; font-weight: 900; color: var(--pg-accent); }
 
@@ -3581,10 +3604,10 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 .pg-card-memory{ --pg-accent:#7A4AA8; --pg-soft:#EBDFF9; --pg-edge:#BFA3E3; }
 .pg-card-count{ --pg-accent:#B0541A; --pg-soft:#FFE6CF; --pg-edge:#E8B48B; }
 .pg-card-same{ --pg-accent:#2F6FB5; --pg-soft:#DCEBFA; --pg-edge:#9FC2E8; }
-.tt-card{ min-height: 94px; }
-.tt-card.is-age4{ box-shadow: 0 5px 0 var(--edge), 0 10px 16px var(--shadow), inset 0 2px 0 var(--hi), inset 7px 0 0 var(--pg-accent); }
-.tt-home-head.is-age4{ background: linear-gradient(180deg, #FFF3C9 0%, var(--card) 100%); box-shadow: 0 5px 0 #E8C064, 0 10px 16px var(--shadow), inset 0 2px 0 var(--hi); }
-.tt-home-head.is-age4 .pg-home-title{ font-size: 23px; }
+.tt-card{ min-height: 72px; }
+.tt-card.is-age4{ box-shadow: 0 4px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi), inset 6px 0 0 var(--pg-accent); }
+.tt-home-head.is-age4{ background: transparent; box-shadow: none; }
+.tt-home-head.is-age4 .pg-home-title{ color: var(--ink); }
 #toddler-modes{ margin-bottom: 12px; }
 #play-home{ display: flex; flex-direction: column; }
 #toddler-modes.is-top{ order: -1; }
@@ -3722,7 +3745,6 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       <div id="hub-home" aria-label="학습 홈">
         <div id="hub-greet"></div>
         <div id="hub-today" class="hub-today clay"></div>
-        <div id="hub-install" hidden></div>
         <div class="subject-tabs" id="subject-tabs" role="tablist" aria-label="과목 선택"></div>
       </div>
       <div id="ko-home" class="subj-panel subj-ko" role="tabpanel" aria-label="국어 학습" hidden>
@@ -3788,7 +3810,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
           <div class="choices" id="choices"></div>
           <button type="button" class="listen-btn clay" id="btn-listen" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>
-            <span>문장 듣기</span>
+            <span>다시 듣기</span>
           </button>
           <div class="feedback" id="feedback" aria-live="polite"></div>
         </div>
@@ -7181,6 +7203,10 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     var summaryLine = stats.answered
       ? (stats.answered + '문제 중 ' + stats.correct + '개를 맞혔어요')
       : '첫 퀴즈를 풀면 기록이 쌓여요';
+    var todayRoundsR = 0;
+    for (var ht = 0; ht < hist.length; ht++) if (isToday(hist[ht].t)) todayRoundsR++;
+    var capR = getCapMin();
+    var estMinR = todayRoundsR * MIN_PER_ROUND;
 
     box.innerHTML =
       '<div class="page-head"><h2 class="page-title">기록</h2><span class="count-pill">연속 ' + streak + '일</span></div>' +
@@ -7215,12 +7241,23 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
         '<p class="streak-note">연속 학습 ' + streak + '일째 · 한 판을 마치면 하루가 이어져요</p>' +
       '</div>' +
       '<h3 class="section-title" style="margin-top:18px">최근 기록 <span class="section-sub">최근 ' + HISTORY_SHOW + '판</span></h3>' +
-      '<ul class="hist-list">' + histHTML + '</ul>';
+      '<ul class="hist-list">' + histHTML + '</ul>' +
+      dSettingsHtml(capR, estMinR, estMinR >= capR);
 
     var wbs = box.querySelectorAll('[data-weak]');
     for (var q = 0; q < wbs.length; q++){
       wbs[q].onclick = function(){ startCat(this.getAttribute('data-weak')); };
     }
+    var capBtns = box.querySelectorAll('#d-settings [data-cap]');
+    for (var ci = 0; ci < capBtns.length; ci++){
+      capBtns[ci].onclick = function(){ setCapMin(parseInt(this.getAttribute('data-cap'), 10)); renderRecords(); };
+    }
+    if ($('d-install-btn')) $('d-install-btn').onclick = function(){
+      var p = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      if (p && typeof p.prompt === 'function'){ var ask = p.prompt; ask.call(p); }
+      renderRecords();
+    };
     if (MA) bindMaRecords(box);
     dBindParentTools(box);
   }
@@ -8418,8 +8455,6 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     for (var k in koCards) if (koCards.hasOwnProperty(k) && koCards[k].box === 5) koMastered++;
 
     var hist = listHistory();
-    var todayRounds = 0, todayQs = 0;
-    for (var h = 0; h < hist.length; h++) if (isToday(hist[h].t)){ todayRounds++; todayQs += hist[h].total; }
     var streak = displayStreak();
 
     // 1) 슬림 헤더: (다자녀 프로필 칩) + 콤팩트 나이 선택 알약 (만 5세~초3, 1탭 변경)
@@ -8435,49 +8470,28 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     var sn = $('streak-num');
     if (sn) sn.textContent = String(streak);
 
-    // 2) 맨 위 히어로 CTA 1버튼 — 이어하기 (1탭 즉시 플레이!)
+    // 2) 맨 위 히어로 CTA 1버튼 — 이어하기 (1탭 즉시 플레이!) · 오늘 복습 대기가 있을 때만 작은 칩 1개 (0개면 침묵)
     var c = currentCourse();
     var firstTime = !c;
     var info = courseInfo(c || defaultFirstCourse());
     var totalDue = koDueH + maDue + enDueH;
-    var cap = getCapMin();
-    var estMin = todayRounds * MIN_PER_ROUND;
-    var reached = estMin >= cap;
-    var capHtml = '';
-    var capOpts = [10, 15, 20];
-    for (var c2 = 0; c2 < capOpts.length; c2++) capHtml += '<button type="button" class="cap-chip' + (capOpts[c2] === cap ? ' is-on' : '') + '" data-cap="' + capOpts[c2] + '" aria-pressed="' + (capOpts[c2] === cap ? 'true' : 'false') + '">' + capOpts[c2] + '분</button>';
+    var ctaTitle = firstTime ? '바로 시작하기' : '이어하기';
+    var ctaSub = info.subjectName + ' · ' + info.title + (info.detail ? ' · ' + info.detail : '');
     $('hub-today').innerHTML =
-      '<button type="button" class="hero-cta" id="continue-cta" data-testid="continue-cta" aria-label="' + esc((firstTime ? '바로 시작하기' : '이어하기') + ': ' + info.subjectName + ' ' + info.title + ' ' + info.detail) + '">' +
+      '<button type="button" class="hero-cta" id="continue-cta" data-testid="continue-cta" aria-label="' + esc(ctaTitle + ': ' + info.subjectName + ' ' + info.title + ' ' + info.detail) + '">' +
         '<span class="hero-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6c0 .8.9 1.3 1.6.9l10.4-6.8c.6-.4.6-1.4 0-1.8L9.6 4.3C8.9 3.9 8 4.4 8 5.2z"/></svg></span>' +
         '<span class="hero-body">' +
-          '<b class="hero-title" id="continue-title">' + (firstTime ? '바로 시작하기' : '이어하기') + '</b>' +
-          '<span class="hero-sub" id="continue-sub">' + esc(info.subjectName + ' · ' + info.title + (info.detail ? ' · ' + info.detail : '')) + '</span>' +
+          '<span class="hero-line">' +
+            '<b class="hero-title" id="continue-title">' + ctaTitle + '</b>' +
+            '<span class="streak-badge" id="streak-badge" data-testid="streak-badge" title="연속 학습일"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.6c.5 2.6 2.4 3.7 3.6 5.7 1.6 2.6 1.5 6.4-.9 8.8a6.7 6.7 0 0 1-9.5-9.5c.5-.5 1.1-1 1.4-1.8.9.7 1.2 1.6 1.4 2.7 1.1-.9 1.8-2.2 2-3.9.7.8 1.3 1.7 1.7 2.7.3-1.6.2-3.1.3-4.7z"/></svg><b id="streak-num">' + streak + '</b><span>일</span></span>' +
+          '</span>' +
+          '<span class="hero-sub" id="continue-sub">' + esc(ctaSub) + '</span>' +
         '</span>' +
         '<span class="hero-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
       '</button>' +
-      '<div class="hero-due-row">' +
-        (totalDue > 0
-          ? '<button type="button" class="hero-due is-link" id="hub-review-cta" data-testid="review-cta"><span data-testid="due-line"><b>복습 ' + totalDue + '개</b> 기다리고 있어요</span><span class="hero-due-go" aria-hidden="true">복습 →</span></button>'
-          : '<p class="hero-due" data-testid="due-line">오늘 복습은 다 끝났어요!' + (todayQs ? (' · 오늘 ' + todayQs + '문제 풀었어요') : '') + '</p>') +
-        '<span class="streak-badge" id="streak-badge" data-testid="streak-badge" title="연속 학습일"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.6c.5 2.6 2.4 3.7 3.6 5.7 1.6 2.6 1.5 6.4-.9 8.8a6.7 6.7 0 0 1-9.5-9.5c.5-.5 1.1-1 1.4-1.8.9.7 1.2 1.6 1.4 2.7 1.1-.9 1.8-2.2 2-3.9.7.8 1.3 1.7 1.7 2.7.3-1.6.2-3.1.3-4.7z"/></svg><b id="streak-num">' + streak + '</b><span>일</span></span>' +
-      '</div>' +
-      '<details class="hub-today-more" id="hub-today-more">' +
-        '<summary>오늘 기록 · 하루 상한 · 주간 요약</summary>' +
-        '<div class="summary-strip" id="summary-strip">' +
-          '<div class="sum-tile clay"><strong>' + todayQs + '</strong><span>오늘 푼 문제</span></div>' +
-          '<button type="button" class="sum-tile clay is-link' + (koDue > 0 ? ' is-due' : '') + '" id="sum-due"><strong>' + koDue + '</strong><span>복습 대기</span></button>' +
-          '<div class="sum-tile clay"><strong>' + streak + '</strong><span>연속 학습</span></div>' +
-        '</div>' +
-        (reached
-          ? '<p class="cap-note is-done" data-testid="cap-note">오늘은 여기까지! 내일 또 만나요.</p>'
-          : '<p class="cap-note" data-testid="cap-note">하루 상한 ' + cap + '분 기준이면 오늘 <b>' + Math.max(0, cap - estMin) + '분</b> 더 할 수 있어요 · 타이머로 재촉하지 않아요</p>') +
-        '<div class="cap-row" role="group" aria-label="하루 상한 시간"><span class="cap-label">하루 상한</span>' + capHtml + '</div>' +
-        '<button type="button" class="hub-week-clay" id="hub-week-summary" data-testid="weekly-summary">' +
-          '<span class="hub-week-label">이번 주 요약</span>' +
-          '<strong class="hub-week-line">' + esc(dWeeklyOneLine()) + '</strong>' +
-          '<span class="hub-week-go" aria-hidden="true">자세히 →</span>' +
-        '</button>' +
-      '</details>';
+      (totalDue > 0
+        ? '<button type="button" class="hero-due-chip" id="hub-review-cta" data-testid="review-cta"><span data-testid="due-line"><b>복습 ' + totalDue + '개</b> 기다려요</span><span class="hero-due-go" aria-hidden="true">복습 →</span></button>'
+        : '');
 
     // 3) 세그먼트 과목 탭 (국어 · 수학 · 영어) — 1탭 즉시 전환
     var curSub = activeSubject();
@@ -8492,7 +8506,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
         '" data-subject="' + ts + '" aria-selected="' + (on ? 'true' : 'false') + '" aria-controls="' + ts + '-home"' + (canUse ? '' : ' disabled') + '>' +
         '<span class="subject-tab-glyph" aria-hidden="true">' + tm.glyph + '</span>' +
         '<span class="subject-tab-name">' + tm.name + '</span>' +
-        '<span class="subject-tab-reco" data-testid="hub-reco-' + ts + '" data-reco-tier="' + recoTier + '">' + esc(band.name + ' · ' + recoName) + '</span>' +
+        '<span class="subject-tab-reco vh" data-testid="hub-reco-' + ts + '" data-reco-tier="' + recoTier + '">' + esc(band.name + ' · ' + recoName) + '</span>' +
       '</button>';
     }
     $('subject-tabs').innerHTML = tabHtml;
@@ -8508,34 +8522,6 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     }
     if ($('continue-cta')) $('continue-cta').onclick = function(){ continueCourse(); };
     if ($('hub-review-cta')) $('hub-review-cta').onclick = function(){ showTab('review'); };
-    if ($('sum-due')) $('sum-due').onclick = function(){ showTab('review'); };
-    var capBtns = $('hub-today').querySelectorAll('[data-cap]');
-    for (var ci = 0; ci < capBtns.length; ci++){
-      capBtns[ci].onclick = function(){ setCapMin(parseInt(this.getAttribute('data-cap'), 10)); renderToday(); };
-    }
-    var hubWeek = $('hub-week-summary');
-    if (hubWeek) hubWeek.onclick = function(){ showTab('records'); };
-
-    var insBox = $('hub-install');
-    var standalone = false;
-    try { standalone = !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || !!navigator.standalone; } catch (e) {}
-    if (insBox){
-      if (deferredInstallPrompt && !standalone){
-        insBox.hidden = false;
-        insBox.innerHTML = '<button type="button" class="hub-install-btn clay" id="hub-install-btn" data-testid="install-btn">' +
-          '<span><strong>홈 화면에 추가하기</strong><small>인터넷이 없어도 바로 열 수 있어요</small></span><span aria-hidden="true">추가 →</span></button>';
-        var insBtn = $('hub-install-btn');
-        if (insBtn) insBtn.onclick = function(){
-          var p = deferredInstallPrompt;
-          deferredInstallPrompt = null;
-          insBox.hidden = true;
-          if (p && typeof p.prompt === 'function'){ var ask = p.prompt; ask.call(p); }
-        };
-      } else {
-        insBox.hidden = true;
-        insBox.innerHTML = '';
-      }
-    }
   }
 
   function openSubject(sub){
@@ -8610,13 +8596,11 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
             '<span class="ma-group-tags">' +
               (gtier === rec ? '<span class="path-reco-badge" data-testid="reco-badge">내 나이 추천</span>' : '') +
               '<span class="ma-group-n">' + gunits.length + '단원 · ' + pathTierName(gtier) + '</span>' +
+              '<button type="button" class="ma-group-more" data-ma-learn="units" data-ma-group="' + gid + '" data-ma-group-tier="' + gtier + '" id="ma-learn-units-' + gid + '" aria-label="' + esc(gband.name + ' 단원을 난이도별로 보기') + '">단계별 ›</button>' +
             '</span>' +
           '</span>' +
-          '<span class="ma-group-subline">' + esc(gshorts.join(' · ')) + '</span>' +
-          '<span class="ma-group-foot">' +
-            '<span class="ma-group-meta">단원 ' + gunits[0].no + '~' + gunits[gunits.length - 1].no + ' · 스킬 ' + pathMaSkillCount(gunits) + '개 · 누르면 바로 시작</span>' +
-            '<button type="button" class="ma-group-more" data-ma-learn="units" data-ma-group="' + gid + '" data-ma-group-tier="' + gtier + '" id="ma-learn-units-' + gid + '" aria-label="' + esc(gband.name + ' 단원을 난이도별로 보기') + '">단계별 보기 ›</button>' +
-          '</span>' +
+          '<span class="ma-group-subline vh">' + esc(gshorts.join(' · ')) + '</span>' +
+          '<span class="ma-group-meta vh">단원 ' + gunits[0].no + '~' + gunits[gunits.length - 1].no + ' · 스킬 ' + pathMaSkillCount(gunits) + '개 · 누르면 바로 시작</span>' +
         '</div>' +
         '<div class="ma-unit-grid ma-group-units">' + uhtml + '</div>' +
       '</section>';
@@ -10128,28 +10112,28 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     $('en-modes').innerHTML =
       '<div class="en-mode-grid" role="group" aria-label="영어 핵심 학습">' +
         '<button type="button" class="en-mode clay en-pic-hero" data-en-learn="pic" data-core="1" id="en-learn-pic">' +
-          (picThumb ? '<span class="en-pic-thumb" aria-hidden="true"><img src="' + picThumb + '" alt="" width="76" height="76"></span>' : '') +
+          (picThumb ? '<span class="en-pic-thumb" aria-hidden="true"><img src="' + picThumb + '" alt="" width="64" height="64"></span>' : '') +
           '<span class="en-mode-body">' +
-            '<span class="en-pic-badges"><span class="en-audio-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>Kore 오프라인 음원</span><span class="en-pic-n-badge">' + picTotal + '단어</span></span>' +
             '<b>그림 낱말 300</b>' +
-            '<span>클레이 그림을 보고 맞는 영어 낱말 고르기 · 4지선다</span>' +
+            '<span class="en-mode-desc">클레이 그림 보고 영어 낱말 고르기</span>' +
+            '<span class="en-pic-badges"><span class="en-audio-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>Kore 오프라인 음원</span><span class="en-pic-n-badge">' + picTotal + '단어</span></span>' +
             '<span class="mini-bar" aria-hidden="true"><i style="width:' + picPct + '%"></i></span>' +
-            '<span class="en-learn-reco">' + esc(band.name) + ' 추천: ' + recName + ' · ' + recPicN + '단어' + (picMastered ? (' · 마스터 ' + picMastered) : '') + '</span>' +
+            '<span class="en-learn-reco vh">' + esc(band.name) + ' 추천: ' + recName + ' · ' + recPicN + '단어' + (picMastered ? (' · 마스터 ' + picMastered) : '') + '</span>' +
           '</span>' +
           '<span class="en-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
         '</button>' +
         '<button type="button" class="en-mode clay core-card" data-en-learn="gpc" data-core="1" id="en-learn-gpc">' +
           '<span class="en-mode-glyph g-gpc" aria-hidden="true">Aa</span>' +
-          '<span class="en-mode-body"><b>소리·글자</b><span>파닉스 · E0~E6 7단계 · 소리 ' + counts.phonemes + '개 · 알파벳 ' + counts.letters + '글자</span>' +
+          '<span class="en-mode-body"><b>소리·글자</b><span class="en-mode-desc">파닉스 E0~E6 · 소리 ' + counts.phonemes + '개</span>' +
           '<span class="mini-bar" aria-hidden="true"><i style="width:' + (gpcTotal ? Math.round(gpcMastered / gpcTotal * 100) : 0) + '%"></i></span>' +
-          '<span class="en-learn-reco">' + esc(band.name) + ' 추천: ' + recName + ' · ' + recStages + '</span></span>' +
+          '<span class="en-learn-reco vh">' + esc(band.name) + ' 추천: ' + recName + ' · ' + recStages + '</span></span>' +
           '<span class="en-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
         '</button>' +
         '<button type="button" class="en-mode clay core-card" data-en-learn="hw" data-core="1" id="en-learn-hw">' +
           '<span class="en-mode-glyph g-hw" aria-hidden="true">♥</span>' +
-          '<span class="en-mode-body"><b>하트워드 220</b><span>Dolch 220 사이트워드 · 5단계 · 오디오 ' + counts.hw + '단어</span>' +
+          '<span class="en-mode-body"><b>하트워드 220</b><span class="en-mode-desc">Dolch 220 · 오디오 ' + counts.hw + '단어</span>' +
           '<span class="mini-bar" aria-hidden="true"><i style="width:' + hwPct + '%"></i></span>' +
-          '<span class="en-learn-reco">' + esc(band.name) + ' 추천: ' + recName + ' (' + recHw + ')' + (hwMastered ? (' · 마스터 ' + hwMastered + '/' + hwTotal) : '') + '</span></span>' +
+          '<span class="en-learn-reco vh">' + esc(band.name) + ' 추천: ' + recName + ' (' + recHw + ')' + (hwMastered ? (' · 마스터 ' + hwMastered + '/' + hwTotal) : '') + '</span></span>' +
           '<span class="en-mode-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
         '</button>' +
       '</div>';
@@ -11951,9 +11935,9 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       '<span class="ko-mode-icon" aria-hidden="true">' + ICON_KO_QUIZ + '</span>' +
       '<span class="ko-mode-body">' +
         '<span class="ko-mode-top"><b>맞춤법 퀴즈</b><span class="ko-mode-n">1,000낱말</span></span>' +
-        '<span class="ko-mode-sub">그림·문장을 보고 바른 낱말을 골라요 · 10문제</span>' +
+        '<span class="ko-mode-sub">그림·문장을 보고 바른 낱말을 골라요</span>' +
         '<span class="mini-bar" aria-hidden="true"><i style="width:' + koPct + '%"></i></span>' +
-        '<span class="ko-mode-stat">내 나이 추천: ' + esc(recName) + ' · 마스터 ' + mastered + ' / ' + QUESTIONS.length + '</span>' +
+        '<span class="ko-mode-stat vh">내 나이 추천: ' + esc(recName) + ' · 마스터 ' + mastered + ' / ' + QUESTIONS.length + '</span>' +
       '</span>' + go +
     '</button>';
     // 핵심 2: 받아쓰기 — 누르면 내 나이 추천 난이도로 곧장 시작
@@ -11961,8 +11945,9 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       '<span class="ko-mode-icon" aria-hidden="true">' + ICON_KO_DICT + '</span>' +
       '<span class="ko-mode-body">' +
         '<span class="ko-mode-top"><b>받아쓰기</b><span class="ko-mode-n">1,000낱말</span></span>' +
-        '<span class="ko-mode-sub">소리를 듣고 자모 타일로 낱말을 만들어요 · 8문제</span>' +
-        '<span class="ko-mode-stat">내 나이 추천: ' + esc(recName) + ' · ' + (dictStats.answered ? ('정답률 ' + Math.round((dictStats.correct || 0) / (dictStats.answered || 1) * 100) + '% · ' + (dictStats.answered || 0) + '낱말') : (audioN ? '소리 ' + audioN + '단어 · 아직 시작 전' : '그림과 문장으로 · 아직 시작 전')) + '</span>' +
+        '<span class="ko-mode-sub">소리를 듣고 자모 타일로 낱말을 만들어요</span>' +
+        '<span class="mini-bar" aria-hidden="true"><i style="width:' + (dictStats.answered ? Math.min(100, Math.round((dictStats.correct || 0) / (dictStats.answered || 1) * 100)) : 0) + '%"></i></span>' +
+        '<span class="ko-mode-stat vh">내 나이 추천: ' + esc(recName) + ' · ' + (dictStats.answered ? ('정답률 ' + Math.round((dictStats.correct || 0) / (dictStats.answered || 1) * 100) + '% · ' + (dictStats.answered || 0) + '낱말') : (audioN ? '소리 ' + audioN + '단어 · 아직 시작 전' : '그림과 문장으로 · 아직 시작 전')) + '</span>' +
       '</span>' + go +
     '</button>';
     // 핵심 3: 짧은 글 읽기 — 누르면 내 나이 추천 레벨 글 목록
@@ -11973,8 +11958,9 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       '<span class="ko-mode-icon" aria-hidden="true">' + ICON_KO_READ + '</span>' +
       '<span class="ko-mode-body">' +
         '<span class="ko-mode-top"><b>짧은 글 읽기</b><span class="ko-mode-n">' + readN + '편</span></span>' +
-        '<span class="ko-mode-sub">소리 내어 읽고 확인 문제까지 · 내 나이 추천 ' + esc(readLv + ' ' + (readLvName || '')) + '</span>' +
-        '<span class="ko-mode-stat">' + (rs.reads ? ('읽은 ' + rs.reads + '번' + (rs.answered ? ' · 정답률 ' + Math.round(rs.correct / rs.answered * 100) + '%' : '')) : ('아직 시작 전 · 내 레벨 ' + readCnt + '편')) + '</span>' +
+        '<span class="ko-mode-sub">소리 내어 읽고 확인 문제까지</span>' +
+        '<span class="mini-bar" aria-hidden="true"><i style="width:' + (rs.reads && readN ? Math.min(100, Math.round(rs.reads / readN * 100)) : 0) + '%"></i></span>' +
+        '<span class="ko-mode-stat vh">' + (rs.reads ? ('읽은 ' + rs.reads + '번' + (rs.answered ? ' · 정답률 ' + Math.round(rs.correct / rs.answered * 100) + '%' : '')) : ('아직 시작 전 · 내 레벨 ' + readCnt + '편 · 내 나이 추천 ' + esc(readLv + ' ' + (readLvName || '')))) + '</span>' +
       '</span>' + go +
     '</button>';
     box.innerHTML = html;
@@ -12679,7 +12665,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
         '<div class="ko-read-head"><span class="ko-read-level">' + esc(p.level + ' ' + (lv.name || '')) + '</span><h3 class="ko-read-title">' + esc(p.title) + '</h3></div>' +
         sents +
         (hasAud
-          ? '<div class="ko-audio-row" id="ko-read-audio-row"><button type="button" class="ko-speaker-btn" id="ko-read-play">' + ICON_SPEAKER + '<span>듣기</span></button><button type="button" class="ko-slow-btn" id="ko-read-slow">🐢 느리게 0.75x</button></div>'
+          ? '<div class="ko-audio-row" id="ko-read-audio-row"><button type="button" class="ko-speaker-btn" id="ko-read-play">' + ICON_SPEAKER + '<span>다시 듣기</span></button><button type="button" class="ko-slow-btn" id="ko-read-slow">🐢 느리게 0.75x</button></div>'
           : '') +
       '</article>';
     if ($('ko-read-play')) $('ko-read-play').onclick = function(){ koPlayRead(p, false); };
@@ -13852,6 +13838,34 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   }
 
   /* ---------- 기록 탭: 보호자 확인 + 아이별 대시보드 HTML ---------- */
+  function dSettingsHtml(cap, estMin, reached){
+    var capHtml = '';
+    var capOpts = [10, 15, 20];
+    for (var i = 0; i < capOpts.length; i++) capHtml += '<button type="button" class="cap-chip' + (capOpts[i] === cap ? ' is-on' : '') + '" data-cap="' + capOpts[i] + '" aria-pressed="' + (capOpts[i] === cap ? 'true' : 'false') + '">' + capOpts[i] + '분</button>';
+    var standalone = false;
+    try { standalone = !!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || !!navigator.standalone; } catch (e) {}
+    var install = '';
+    if (deferredInstallPrompt && !standalone){
+      install = '<div class="d-install" id="d-install">' +
+        '<button type="button" class="hub-install-btn clay" id="d-install-btn" data-testid="install-btn">' +
+          '<span><strong>홈 화면에 추가하기</strong><small>인터넷이 없어도 바로 열 수 있어요</small></span><span aria-hidden="true">추가 →</span>' +
+        '</button>' +
+      '</div>';
+    }
+    return '<section class="d-card d-settings clay" id="d-settings" aria-label="설정과 안내">' +
+      '<div class="d-card-head"><h3>설정 · 안내</h3></div>' +
+      '<div class="d-set-row">' +
+        '<div class="d-set-info"><span class="d-set-title">하루 상한</span>' +
+          (reached
+            ? '<p class="cap-note is-done" data-testid="cap-note">오늘은 여기까지! 내일 또 만나요.</p>'
+            : '<p class="cap-note" data-testid="cap-note">하루 상한 ' + cap + '분 기준이면 오늘 <b>' + Math.max(0, cap - estMin) + '분</b> 더 할 수 있어요 · 타이머로 재촉하지 않아요</p>') +
+        '</div>' +
+        '<div class="cap-row" role="group" aria-label="하루 상한 시간">' + capHtml + '</div>' +
+      '</div>' +
+      install +
+    '</section>';
+  }
+
   function dParentToolsHtml(){
     if (!dUi.gateOpen){
       return '<section class="d-gate clay" id="d-gate" aria-label="보호자 확인">' +
@@ -14889,11 +14903,11 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     onWin('beforeinstallprompt', function(ev){
       if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
       deferredInstallPrompt = ev || null;
-      if (state.tab === 'today' && state.screen === 'home' && !state.path) renderHub();
+      if (state.tab === 'records') renderRecords();
     });
     onWin('appinstalled', function(){
       deferredInstallPrompt = null;
-      if (state.tab === 'today' && state.screen === 'home' && !state.path) renderHub();
+      if (state.tab === 'records') renderRecords();
     });
     try {
       if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator

@@ -16,7 +16,7 @@
   - 크기 비교 놀이: 보기 <img class="tt-size-img"> · naturalWidth 360×360 > 0 · SVG 0 · easy 2지선다 · hard 3지선다
   - 폴백: 번들 키를 비우면 같은 게임이 기존 인라인 SVG 로 그려진다 (깨진 이미지·빈칸 0)
   - 화면마다 가로 스크롤 0px · 보이는 버튼 터치 높이 ≥44px · JS 콘솔/페이지 오류 0
-  - (--live) 라이브 sw.js CACHE mallang-word-quiz-v11 · clay-img-*.js 캐시 등록 · 라이브 게임 이미지 로드
+  - (--live) 라이브 sw.js CACHE mallang-word-quiz-v12 · clay-img-*.js 캐시 등록 · 라이브 게임 이미지 로드
 
 스크린샷: /workspace/downloads/clay-upgrade-shots/
   360-home-polish.png · 360-story-clay.png · 360-safety-clay.png · 360-size-clay.png · 360-size-clay-hard.png
@@ -51,7 +51,7 @@ def check(name, cond, detail=''):
 OVERFLOW_JS = r"""() => {
   const de = document.documentElement, b = document.body, sc = document.scrollingElement;
   const bad = [];
-  for (const sel of ['#brand','#screen-home','#play-home','#pg-play','#pg-stage','#pg-choices','#hub-home','#hub-today','#hub-install','#subject-tabs']) {
+  for (const sel of ['#brand','#screen-home','#play-home','#pg-play','#pg-stage','#pg-choices','#hub-home','#hub-today','#subject-tabs']) {
     const el = document.querySelector(sel);
     if (!el || el.hidden) continue;
     const r = el.getBoundingClientRect();
@@ -110,7 +110,7 @@ HEADER_JS = r"""() => {
 }"""
 
 BANNER_JS = r"""() => {
-  const btn = document.getElementById('hub-install-btn');
+  const btn = document.getElementById('d-install-btn');
   if (!btn) return null;
   const st = btn.querySelector('strong'), sm = btn.querySelector('small');
   const last = btn.querySelector('span:last-child');
@@ -296,10 +296,16 @@ def check_home_header(r, tag):
           h['streakVisible'] and h['streakInToday'] and h['bandChips'] == 7
           and (h['bandRowOverflow'] or 0) <= 0,
           {k: h[k] for k in ('streakVisible', 'streakInToday', 'bandChips', 'bandRowOverflow')})
-    # '홈 화면에 추가하기' 배너 (beforeinstallprompt 합성 이벤트로 강제 표시)
+    # v12: '홈 화면에 추가하기'는 학습 홈이 아니라 보호자 탭 맨 아래 '설정 · 안내' 카드에 있다
     p.evaluate("() => { const ev = new Event('beforeinstallprompt'); ev.prompt = function(){}; window.dispatchEvent(ev); }")
     p.wait_for_timeout(180)
+    home_banner = p.evaluate("() => !!document.querySelector('#hub-home #d-install-btn, #hub-home #hub-install, #hub-home #hub-install-btn')")
+    p.click('.dock-btn[data-tab="records"]')
+    p.wait_for_timeout(220)
     b = p.evaluate(BANNER_JS)
+    in_records = p.evaluate("() => { const b = document.getElementById('d-install-btn'); return !!(b && document.getElementById('view-records') && document.getElementById('view-records').contains(b)); }")
+    check("%s %s: 학습 홈에는 '홈 화면에 추가하기' 배너 없음 · 보호자 탭 맨 아래 설정·안내 카드로 이동" % (r.vp, tag),
+          (not home_banner) and in_records, {'homeBanner': home_banner, 'inRecords': in_records})
     check("%s %s: '홈 화면에 추가하기' 배너 제목·부제 2줄 위계 (간격 %s px · 겹침 0 · 버튼 안 넘침)"
           % (r.vp, tag, b['gap'] if b else None),
           bool(b) and b['stacked'] and 1 <= b['gap'] <= 8 and b['strongText'] == '홈 화면에 추가하기'
@@ -308,6 +314,8 @@ def check_home_header(r, tag):
           and b['firstRight'] <= b['lastLeft'] and b['lastRight'] <= b['btnRight'] <= b['vw']
           and b['btnH'] >= 56 and b['docOx'] <= 0 and '\n' in b['innerText'],
           b)
+    p.click('.dock-btn[data-tab="today"]')
+    p.wait_for_timeout(220)
 
 
 def run_vp(browser, vw, vh, base_url, shots_dir):
@@ -492,8 +500,8 @@ def run_live(browser, shots_dir):
     page.wait_for_timeout(900)
 
     sw_txt = page.evaluate("async () => { const r = await fetch('sw.js', {cache:'no-store'}); return await r.text(); }")
-    check('라이브 sw.js: CACHE mallang-word-quiz-v11 · clay-img-story/safety/size.js ASSETS 등록',
-          "var CACHE = 'mallang-word-quiz-v11'" in sw_txt
+    check('라이브 sw.js: CACHE mallang-word-quiz-v12 · clay-img-story/safety/size.js ASSETS 등록',
+          "var CACHE = 'mallang-word-quiz-v12'" in sw_txt
           and all(("'./%s'" % f) in sw_txt for f in ('clay-img-story.js', 'clay-img-safety.js', 'clay-img-size.js')))
 
     page.evaluate("""async () => {
@@ -504,14 +512,14 @@ def run_live(browser, shots_dir):
     sw = page.evaluate("""async () => {
       if (!navigator.serviceWorker) return null;
       const names = await caches.keys();
-      const v = names.find(n => n.indexOf('v11') !== -1) || null;
+      const v = names.find(n => n.indexOf('v12') !== -1) || null;
       let n = 0, clay = [];
       if (v) { const c = await caches.open(v); const ks = await c.keys(); n = ks.length;
         clay = ks.map(k => k.url.split('/').pop()).filter(u => u.indexOf('clay-img-') === 0).sort(); }
       return { names, v11: v, n, clay };
     }""")
-    check('라이브 서비스워커: mallang-word-quiz-v11 캐시 · clay-img-*.js 3개 캐시됨 · 자산 60개+',
-          bool(sw) and sw.get('v11') == 'mallang-word-quiz-v11'
+    check('라이브 서비스워커: mallang-word-quiz-v12 캐시 · clay-img-*.js 3개 캐시됨 · 자산 60개+',
+          bool(sw) and sw.get('v11') == 'mallang-word-quiz-v12'
           and sw.get('clay') == ['clay-img-safety.js', 'clay-img-size.js', 'clay-img-story.js']
           and sw.get('n', 0) >= 60, sw)
 

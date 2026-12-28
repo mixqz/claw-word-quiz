@@ -478,11 +478,11 @@ def run_vp(browser, vw, vh, url, shots_dir, is_live):
             const keys = (typeof caches !== 'undefined') ? await caches.keys() : [];
             let txt = '';
             try { const res = await fetch('sw.js', { cache: 'no-store' }); txt = await res.text(); } catch (e) {}
-            return { keys, hasV9: txt.indexOf("mallang-word-quiz-v11") !== -1, hasToddler: txt.indexOf('toddler-play.js') !== -1 };
+            return { keys, hasV9: txt.indexOf("mallang-word-quiz-v12") !== -1, hasToddler: txt.indexOf('toddler-play.js') !== -1 };
           } catch (e) { return { err: String(e) }; }
         }""")
-        check('%s 라이브 sw.js: CACHE mallang-word-quiz-v11 · toddler-play.js 등록 · 캐시에 v9 존재'
-              % vp, sw.get('hasV9') and sw.get('hasToddler') and any('mallang-word-quiz-v11' in k for k in sw.get('keys', [])), sw)
+        check('%s 라이브 sw.js: CACHE mallang-word-quiz-v12 · toddler-play.js 등록 · 캐시에 v9 존재'
+              % vp, sw.get('hasV9') and sw.get('hasToddler') and any('mallang-word-quiz-v12' in k for k in sw.get('keys', [])), sw)
 
     r.finish()
     return r.shots
