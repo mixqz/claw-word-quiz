@@ -107,7 +107,7 @@
 | 같은 그림 · 다른 하나 | `same` | 6문항 · easy 다른 그림 3개 중 1(같은 그림 2) · mid 다른 그림 4개 중 1 4문항 + 쌍둥이 2문항 · hard 쌍둥이 6문항(회전 ±8~16° · 좌우 뒤집힘 섞기) | 기존 클레이 그림 · 다른 하나 찾기 / 위 기준 그림과 똑같은 그림 찾기 |
 
 - **결과 화면**: 별점(100% 3 · ≥50% 2 · else 1 / memory 완료 3) · 점수 · "다시 해 보면 좋을 것"(부드러운 문구) · 다시 하기 · 놀이 탭으로. 새 기록은 기존 `cwq_history_*` 에만.
-- **검증**: 신규 `tools/test_age4.py` **81/81** · `tools/verify_age4.py` Playwright **로컬 165/165 · 라이브 165/165** (360×640·390×720·412×780 — 나이 알약 7개 잘림 0·놀이터 맨 위·5종 실제 응답·터치 ≥64px·가로 스크롤 0px·콘솔 오류 0; 스크린샷 `/workspace/downloads/age4-shots/`: `360-home-age4.png`·`360-play-age4-top.png`·`360-game-color.png`·`360-game-size.png`·`360-game-memory.png`·`360-game-count.png`·`360-game-same.png`) · 기존 스위트 전부 통과.
+- **검증**: 신규 `tools/test_age4.py` **81/81** · `tools/verify_age4.py` Playwright **로컬 165/165 · 라이브 168/168** (라이브 sw v9 캐시 확인 3건 포함) — (360×640·390×720·412×780 — 나이 알약 7개 잘림 0·놀이터 맨 위·5종 실제 응답·터치 ≥64px·가로 스크롤 0px·콘솔 오류 0; 스크린샷 `/workspace/downloads/age4-shots/`: `360-home-age4.png`·`360-play-age4-top.png`·`360-game-color.png`·`360-game-size.png`·`360-game-memory.png`·`360-game-count.png`·`360-game-same.png`) · 기존 스위트 전부 통과.
 - **새 파일**: `toddler-play-data.js`(8.8KB) · `toddler-play.js` · `tools/build_toddler_data.py` · `tools/test_age4.py` · `tools/verify_age4.py`. **`sw.js` CACHE `mallang-word-quiz-v9`** + ASSETS 등록.
 
 ---
