@@ -118,7 +118,7 @@ def run_vp(browser, vw, vh, url):
       back: (document.getElementById('path-back') || {}).textContent || ''
     })""")
     check('%s 그룹(age5) 탭 → Level 3: 나이 칩 6 · 난이도 4칩 · 추천 배지 · 8유닛' % vp,
-          l3['vis'] and l3['bands'] == 6 and l3['tiers'] == ['easy', 'mid', 'hard', 'all']
+          l3['vis'] and l3['bands'] == 7 and l3['tiers'] == ['easy', 'mid', 'hard', 'all']
           and l3['reco'] is not None and l3['units'] == 8 and '수학 홈' in l3['back'], l3)
     page.click('#path-back')
     page.wait_for_timeout(100)

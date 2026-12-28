@@ -134,7 +134,7 @@ def run_vp(browser, vw, vh):
     page.wait_for_timeout(150)
     check('%s pic Level 3 visible: back ← 영어 홈 · crumb · 6 band chips · 3 tiers · reco badge · topic info' % vp,
           page.is_visible('#path-level') and page.locator('#path-back').inner_text().strip() == '← 영어 홈'
-          and page.locator('#path-level [data-path-band]').count() == 6
+          and page.locator('#path-level [data-path-band]').count() == 7
           and page.locator('#path-level [data-path-tier]').count() == 3
           and page.locator('#path-level .is-reco [data-testid="reco-badge"]').count() == 1
           and page.locator('#path-pic-info').count() == 1,

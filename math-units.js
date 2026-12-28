@@ -8,8 +8,10 @@
 (function(){
   'use strict';
 
-  /* 연령·학년 밴드 6종 — 한 판 문제 수(roundSize)와 하루 상한 기본값(분, capMin) */
+  /* 연령·학년 밴드 7종 — 한 판 문제 수(roundSize)와 하루 상한 기본값(분, capMin)
+     age4(만 4세) 은 수학 단원 추천 그룹이 age5(누리 입문) 이고, 추천 난이도는 easy(쉬움) 다. */
   var BANDS = [
+    { id: 'age4', name: '만 4세', sub: '놀이 입문',  roundSize: 5,  capMin: 10 },
     { id: 'age5', name: '만 5세', sub: '누리과정',  roundSize: 5,  capMin: 10 },
     { id: 'age6', name: '만 6세', sub: '초1 직전',  roundSize: 6,  capMin: 10 },
     { id: 'age7', name: '만 7세', sub: '초1 연령',  roundSize: 8,  capMin: 15 },

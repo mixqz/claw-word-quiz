@@ -141,3 +141,13 @@ c2..c6 (둘째~여섯째): cwq_<id>_* · cwen_<id>_* · cwma_<id>_*   예: cwq_c
 - **기존 스위트**: `test_phase_d` 73 · `test_entry_path` 71 · `test_play_games` 66 · `test_simple_ux` 32 · `test_en_pic300` 34 · `test_en_audio_pic` 24 · `test_optimization` 47 · `test_phase_a` 123 · `test_phase_b0` 111 · `test_phase_b1` 130 · `test_phase_b2` 203 · `test_phase_b3` 245 · `test_phase_b4` 82 · `test_phase_c1` 101 · `test_v40` 211 — 전부 통과.
   - 조정한 기대값(최소): `test_phase_d` — 최대 4→6명, 홈 칩 1탭 순환→시트 전환, pills→아이 카드, 백업 v1→v2, 잘못된 버전 예시 2→3 / `test_optimization` A4 html 상한 0.9→1.0 MiB / `test_phase_a` A3.2 번들 3.3→3.4 MB (다자녀 고도화로 index.html 이 약 40KB 늘어난 만큼).
 - 스크린샷: `/workspace/downloads/multiprofile-shots/360-home-profile-chip.png` · `360-profile-sheet.png` · `360-home-child2.png` · `360-parent-profiles.png` (+ 390/412 동일 세트).
+
+## 8. v9 추가 — 만 4세(`age4`) 연령대 (2026-12-28)
+
+`math-units.js` BANDS 맨 앞에 `age4`(만 4세 · 놀이 입문 · roundSize 5 · capMin 10)를 더해 7단계가 되면서 다자녀 저장 층에도 그대로 반영됐다.
+
+- `D_BAND_IDS = ['age4','age5','age6','age7','g1','g2','g3']` → `#profile-sheet` 아이 추가 폼·보호자 이름/나이 수정 폼의 나이 칩 **7개** · `만 4세` 표시.
+- `knownBand('age4')` 가 `CWM_UNITS.bands` 를 따르므로 `dAddChild(..., 'age4')` → `cwq_cN_band='age4'` 1건 쓰기(기본값 `g1` 이면 키를 만들지 않는 규칙 그대로). `dChildBandId`·`dBandName`·`dChildSummary` 도 `만 4세` 반환.
+- **백업 v2**: 전체/단일 백업에 `cwq_cN_band: 'age4'` 가 그대로 담기고, 다른 기기에 덮어쓰기 복원하면 `age4` 로 복원돼 홈 추천·첫 코스(만 4세 놀이 `count easy`)가 바로 적용된다. 키 형식·검증 규칙은 v8 그대로.
+- **격리**: 둘째(만 4세)의 만 4세 놀이터 기록은 `cwq_c2_history_*` 에만, 첫째(초1) 기록은 접두사 없는 `cwq_history_*` 에만 쌓여 교차 오염 0건 — `tools/test_age4.py` M1~M6 에서 확인.
+- 회귀: `tools/test_multiprofile.py` 68/68 · `tools/test_age4.py` 81/81 · `tools/verify_multiprofile.py` 로컬/라이브 · `tools/verify_age4.py` 로컬/라이브 통과.

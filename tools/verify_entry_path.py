@@ -124,7 +124,7 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
     check('%s 첫 로드 localStorage 쓰기 0' % vp, nkeys == 0, nkeys)
     check('%s 허브 표시' % vp, p.is_visible('#hub-home'))
     check('%s 허브 과목 카드 3 · band 칩 6' % vp,
-          p.locator('.subject-card[data-subject]').count() == 3 and p.locator('#hub-greet .band-chip').count() == 6)
+          p.locator('.subject-card[data-subject]').count() == 3 and p.locator('#hub-greet .band-chip').count() == 7)
     check('%s 허브 추천 배지 3개 (초1 추천 · 보통)' % vp,
           p.locator('[data-testid="hub-reco-ko"]').inner_text().find('초1 추천') >= 0
           and p.locator('[data-testid="hub-reco-ko"]').get_attribute('data-reco-tier') == 'mid'
@@ -149,7 +149,7 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
           and p.locator('#path-level [data-path-tier]').count() == 3
           and p.locator('#path-level .is-reco[data-path-tier]').get_attribute('data-path-tier') == 'mid'
           and p.locator('#path-level [data-testid="reco-badge"]').count() == 1
-          and p.is_visible('#path-band') and p.locator('#path-band [data-path-band]').count() == 6
+          and p.is_visible('#path-band') and p.locator('#path-band [data-path-band]').count() == 7
           and p.locator('#path-level .level-card[data-level]').count() == 3)
     r.screen('국어 Level 3 맞춤법', shot='ko-level3-quiz')
 
@@ -233,7 +233,7 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
     p.wait_for_timeout(80)
     check('%s 수학 단원 학습 Level 3: 나이 칩 6 · 난이도 4칩 · 추천 보통 · 유닛 7개 · 뒤로가기 ← 수학 홈' % vp,
           p.is_visible('#path-level') and p.locator('#path-level [data-path-tier]').count() == 4
-          and p.locator('#path-level [data-path-band]').count() == 6
+          and p.locator('#path-level [data-path-band]').count() == 7
           and p.locator('#path-level .is-reco[data-path-tier]').get_attribute('data-path-tier') == 'mid'
           and p.locator('#ma-unit-list .ma-unit').count() == 7
           and p.inner_text('#path-back').strip() == '← 수학 홈')

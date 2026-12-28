@@ -132,7 +132,7 @@ def run_vp(browser, vw, vh, base_url, shots_dir):
     check('%s 첫 로드 localStorage 쓰기 0' % vp, nkeys == 0, nkeys)
     check('%s 통합 학습 홈: 헤더·스트릭 배지·나이 알약 6개·이어하기 CTA·과목 탭 4개(국어·수학·영어·놀이)',
           p.is_visible('#hub-home') and p.is_visible('#continue-cta') and p.is_visible('#streak-badge')
-          and p.locator('#hub-greet .band-chip').count() == 6
+          and p.locator('#hub-greet .band-chip').count() == 7
           and p.locator('#subject-tabs .subject-tab[role="tab"]').count() == 4
           and p.locator('#subject-tabs .subject-tab[data-subject="play"]').count() == 1
           and p.inner_text('#subject-tabs .subject-tab.is-on').find('국어') != -1)

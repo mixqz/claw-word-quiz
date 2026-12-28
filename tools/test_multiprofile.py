@@ -346,17 +346,17 @@ check('A2 namespace router markers: sGetFor/sSetFor/sRemoveFor/sKeysFor · __chi
       all(x in INLINE for x in ('function sGetFor(', 'function sSetFor(', 'function sRemoveFor(', 'function sKeysFor(',
                                 'function __childOwnerOf(', '__GLOBAL_KEYS', 'var CHILD_MAX = 6;',
                                 'function sGet(', 'function sSet(', 'function sRemove(', 'function sKeys(')))
-check('A3 profile sheet markers: #profile-sheet · ps-kid · data-ps-add · data-ps-emoji(8) · data-ps-band(6) · data-ps-kid',
+check('A3 profile sheet markers: #profile-sheet · ps-kid · data-ps-add · data-ps-emoji(8) · data-ps-band(7) · data-ps-kid',
       'id="profile-sheet"' in BODY and 'data-ps-kid=' in INLINE and 'data-ps-add' in INLINE
       and '__childOwnerOf(rk)' in INLINE and 'function dOpenSheet(' in INLINE and 'function dCloseSheet(' in INLINE
       and "D_EMOJIS = ['🐥', '🐰', '🐻', '🐼', '🦊', '🐱', '🐶', '🐨']" in INLINE
-      and "D_BAND_IDS = ['age5', 'age6', 'age7', 'g1', 'g2', 'g3']" in INLINE)
+      and "D_BAND_IDS = ['age4', 'age5', 'age6', 'age7', 'g1', 'g2', 'g3']" in INLINE)
 check('A4 backup v2 + storage sync markers: D_BACKUP_VERSION = 2 · scope one/all · data-d-backup-dl="all"/"one" · onWin(\'storage\')',
       'var D_BACKUP_VERSION = 2;' in INLINE and 'data-d-backup-dl="all"' in INLINE and 'data-d-backup-dl="one"' in INLINE
       and "onWin('storage', dOnStorageEvent)" in INLINE and 'function dOnStorageEvent(' in INLINE
       and 'function dMergeChildrenRaw(' in INLINE)
-check('A5 sw.js cache version bumped to mallang-word-quiz-v8',
-      re.search(r"var CACHE = 'mallang-word-quiz-v8'", SW) is not None)
+check('A5 sw.js cache version bumped to mallang-word-quiz-v9',
+      re.search(r"var CACHE = 'mallang-word-quiz-v9'", SW) is not None)
 check('A6 zero external URLs · no alert/confirm/prompt in inline · no legal-name/phone/email inputs',
       'http://' not in HTML and 'https://' not in HTML
       and not re.search(r'\b(alert|confirm|prompt)\s*\(', INLINE)
@@ -392,7 +392,7 @@ check('B4 c1 summary reads the legacy 52 keys byte-for-byte (today %d판/%d문�
 check('B5 hub still reads c1 band/man 7세 from unprefixed cwq_band + chip shown with c1 name',
       p.js('__text("#hub-greet .band-chip.is-on")') == '만 7세'
       and '🐥' in (p.js('__text("#d-child-chip")') or '') and '첫째' in (p.js('__text("#d-child-chip")') or '')
-      and p.js('__qa("#hub-greet .band-chip").length') == 6)
+      and p.js('__qa("#hub-greet .band-chip").length') == 7)
 check('B6 loading & opening records tab writes nothing (52 keys untouched)', p.js('__writeLog()') == '[]')
 
 # ============================================================================
@@ -421,10 +421,10 @@ check('C2 chip 1-tap opens #profile-sheet (dialog): kid card with avatar·name·
       and p.js('__writeLog()') == '[]', sheet_txt[:200])
 p.js('__click("#ps-add-btn")')
 ftxt = p.js('__text("#ps-kid-form")')
-check('C3 ＋ 아이 추가 → form: name input(maxlength 10) · 8 avatar choices · 6 band chips · 실명 금지 note · zero writes',
+check('C3 ＋ 아이 추가 → form: name input(maxlength 10) · 8 avatar choices · 7 band chips · 실명 금지 note · zero writes',
       p.js('!!__byId("ps-kid-name")') and p.js('__byId("ps-kid-name").getAttribute("maxlength")') == '10'
       and p.js('__qa("#ps-kid-form [data-ps-emoji]").length') == 8
-      and p.js('__qa("#ps-kid-form [data-ps-band]").length') == 6
+      and p.js('__qa("#ps-kid-form [data-ps-band]").length') == 7
       and '실명 말고 별명만' in ftxt and p.js('__writeLog()') == '[]', ftxt[:160])
 p.js('__setVal("#ps-kid-name", "바다")')
 p.js('__click(\'[data-ps-emoji="🐰"]\')')

@@ -3269,8 +3269,8 @@ button.subject-card:active{
 
 /* ---------- 통합 학습 홈: 나이 알약 · 이어하기 히어로 · 과목 세그먼트 탭 ---------- */
 #hub-greet{ display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
-#hub-greet .band-row{ margin: 0; padding: 2px 0 4px; gap: 4px; overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
-#hub-greet .band-chip{ flex: 1 1 0; min-width: 0; padding: 6px 2px; font-size: 12.5px; white-space: nowrap; text-align: center; }
+#hub-greet .band-row{ margin: 0; padding: 2px 0 4px; gap: 3px; overflow-x: visible; -webkit-mask-image: none; mask-image: none; }
+#hub-greet .band-chip{ flex: 1 1 0; min-width: 0; padding: 6px 1px; font-size: 12px; letter-spacing: -.2px; white-space: nowrap; text-align: center; }
 #hub-today{ padding: 10px 10px 8px; border-radius: 26px; gap: 6px; margin-bottom: 10px; }
 .hero-cta{
   display: flex; align-items: center; gap: 11px; width: 100%; min-height: 66px;
@@ -3556,7 +3556,107 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 .pg-res-miss span{ font-size: 12.5px; font-weight: 700; color: var(--ink-soft); line-height: 1.4; }
 #pg-result .result-actions{ display: flex; flex-direction: column; gap: 10px; }
 
+/* ==========================================================================
+   만 4세 놀이터 5종 (toddler-play.js)
+   색깔 짝꿍 찾기 · 크기 비교 놀이 · 동물·사물 짝짓기 · 1~5 개수 세기 놀이 · 같은 그림 · 다른 하나
+   ========================================================================== */
+.pg-card-color{ --pg-accent:#C2458E; --pg-soft:#FCE1EE; --pg-edge:#F2A3C6; }
+.pg-card-size{ --pg-accent:#16776F; --pg-soft:#D6F0EC; --pg-edge:#8CCBC5; }
+.pg-card-memory{ --pg-accent:#7A4AA8; --pg-soft:#EBDFF9; --pg-edge:#BFA3E3; }
+.pg-card-count{ --pg-accent:#B0541A; --pg-soft:#FFE6CF; --pg-edge:#E8B48B; }
+.pg-card-same{ --pg-accent:#2F6FB5; --pg-soft:#DCEBFA; --pg-edge:#9FC2E8; }
+.tt-card{ min-height: 94px; }
+.tt-card.is-age4{ box-shadow: 0 5px 0 var(--edge), 0 10px 16px var(--shadow), inset 0 2px 0 var(--hi), inset 7px 0 0 var(--pg-accent); }
+.tt-home-head.is-age4{ background: linear-gradient(180deg, #FFF3C9 0%, var(--card) 100%); box-shadow: 0 5px 0 #E8C064, 0 10px 16px var(--shadow), inset 0 2px 0 var(--hi); }
+.tt-home-head.is-age4 .pg-home-title{ font-size: 23px; }
+#toddler-modes{ margin-bottom: 12px; }
+#play-home{ display: flex; flex-direction: column; }
+#toddler-modes.is-top{ order: -1; }
+#pg-choices.tt-choices.is-3{ gap: 8px; }
+
+/* 색깔 짝꿍 찾기 */
+.tt-color-hint{ display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 18px; border-radius: 24px; background: var(--frame-inner); box-shadow: 0 5px 0 var(--frame-edge), inset 0 2px 0 var(--hi); }
+.tt-color-dot{ width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 4px 0 rgba(0,0,0,.16), inset 0 3px 0 rgba(255,255,255,.45); }
+.tt-color-name{ font-family: var(--font-display); font-weight: 400; font-size: 23px; color: var(--ink); }
+.tt-color-choice{ min-height: 116px; flex-direction: column; gap: 2px; }
+.tt-bubble{ width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 3px rgba(255,255,255,.6); }
+.tt-bubble-obj{ display: block; width: 64px; height: 64px; }
+.tt-color-obj{ width: 100%; height: 100%; display: block; }
+.tt-choice-dot{ position: absolute; left: 8px; top: 8px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--card); color: var(--ink-soft); font-size: 12px; font-weight: 900; box-shadow: 0 2px 0 var(--edge); }
+.tt-color-choice.is-found{ background: var(--ok-bg); box-shadow: 0 5px 0 var(--ok-edge), 0 10px 14px var(--shadow), inset 0 0 0 4px #1E7C50; }
+.tt-color-choice.is-pop{ animation: ttPop .48s cubic-bezier(.34,1.56,.64,1); }
+.tt-color-choice.is-tryagain, .tt-size-choice.is-tryagain, .tt-same-choice.is-tryagain, .tt-num-choice.is-tryagain{ animation: ttWobble .45s ease; }
+
+/* 크기 비교 놀이 */
+.tt-size-choice{ min-height: 150px; padding: 8px 6px 10px; }
+.tt-size-art{ display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 124px; }
+.tt-size-svg{ width: 100%; height: 100%; display: block; }
+.tt-size-svg.tt-size-bar{ height: auto; max-height: 60px; }
+.tt-size-clay{ display: block; max-width: 100%; object-fit: contain; }
+#pg-choices.tt-size-choices.is-3 .tt-size-art{ height: 104px; }
+#pg-choices.tt-size-choices.is-3 .tt-size-choice{ min-height: 128px; }
+
+/* 동물·사물 짝짓기 (메모리) */
+.tt-mem-board{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
+.tt-mem-card{ position: relative; width: 100%; min-height: 104px; padding: 0; border: none; border-radius: 22px; background: transparent; font-family: inherit; perspective: 700px; }
+.tt-mem-inner{ position: relative; display: block; width: 100%; height: 104px; transform-style: preserve-3d; transition: transform .42s cubic-bezier(.34,1.56,.64,1); }
+.tt-mem-card.is-flipped .tt-mem-inner{ transform: rotateY(180deg); }
+.tt-mem-face{ position: absolute; inset: 0; display: grid; place-items: center; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 5px 0 var(--edge), 0 8px 12px var(--shadow), inset 0 2px 0 var(--hi); overflow: hidden; }
+.tt-mem-back{ background: linear-gradient(180deg, #FFE9A8 0%, #F5C85C 100%); }
+.tt-mem-q{ font-family: var(--font-display); font-size: 38px; color: #8A5A00; }
+.tt-mem-front{ background: var(--frame-inner); transform: rotateY(180deg); }
+.tt-mem-front img{ width: 86%; height: 86%; object-fit: contain; display: block; }
+.tt-mem-card.is-matched .tt-mem-front{ background: var(--ok-bg); box-shadow: 0 5px 0 var(--ok-edge), 0 8px 12px var(--shadow), inset 0 0 0 4px #1E7C50; }
+.tt-mem-card.is-matched .tt-mem-inner{ animation: ttPop .45s cubic-bezier(.34,1.56,.64,1); }
+
+/* 1~5 개수 세기 놀이 */
+.tt-count-stage{ display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding: 10px 8px 12px; border-radius: 26px; background: var(--frame-inner); box-shadow: 0 5px 0 var(--frame-edge), 0 10px 16px var(--shadow), inset 0 2px 0 var(--hi); }
+.tt-count-live-wrap{ display: flex; align-items: center; gap: 8px; }
+.tt-count-live-label{ font-size: 11.5px; font-weight: 800; color: var(--ink-soft); }
+.tt-count-live{ min-width: 46px; height: 46px; padding: 0 12px; border-radius: 16px; display: grid; place-items: center; background: var(--card); font-family: var(--font-display); font-size: 28px; color: var(--subj-play-ink); box-shadow: 0 3px 0 var(--edge), inset 0 2px 0 var(--hi); }
+.tt-count-items{ display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
+.tt-count-item{ position: relative; flex: 0 0 calc((100% - 24px) / 4); max-width: 84px; aspect-ratio: 1 / 1; min-height: 64px; padding: 4px; border: none; border-radius: 18px; background: var(--card); box-shadow: 0 4px 0 var(--edge), inset 0 2px 0 var(--hi); font-family: inherit; }
+.tt-count-item:active{ transform: translateY(2px) scale(.97); }
+.tt-count-svg{ width: 100%; height: 100%; display: block; }
+.tt-count-no{ position: absolute; right: -2px; top: -4px; min-width: 26px; height: 26px; padding: 0 5px; border-radius: 999px; display: none; place-items: center; background: var(--primary); color: var(--primary-ink); font-family: var(--font-display); font-size: 16px; line-height: 1; box-shadow: 0 2px 0 var(--primary-edge); }
+.tt-count-item.is-counted{ background: var(--ok-bg); box-shadow: 0 4px 0 var(--ok-edge), inset 0 0 0 3px #1E7C50; }
+.tt-count-item.is-counted .tt-count-no{ display: grid; }
+.tt-count-item.is-pulse{ animation: ttPop .4s cubic-bezier(.34,1.56,.64,1); }
+.tt-num-choices .tt-num-choice{ min-height: 86px; }
+.tt-num{ font-family: var(--font-display); font-weight: 400; font-size: 38px; line-height: 1; color: var(--ink); }
+.tt-num-choice.is-correct .tt-num{ color: #FFF9E8; }
+
+/* 같은 그림 · 다른 하나 */
+.tt-same-target{ position: relative; width: min(100%, 170px); aspect-ratio: 1 / 1; border-radius: 28px; background: var(--frame-inner); box-shadow: 0 6px 0 var(--frame-edge), 0 12px 18px var(--shadow), inset 0 2px 0 var(--hi); display: grid; place-items: center; }
+.tt-same-target-img{ width: 86%; height: 86%; object-fit: contain; display: block; }
+.tt-same-target-tag{ position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); padding: 2px 10px; border-radius: 999px; background: var(--primary); color: var(--primary-ink); font-size: 11.5px; font-weight: 900; white-space: nowrap; }
+.tt-same-choice{ min-height: 110px; padding: 6px; }
+.tt-same-img{ width: 100%; height: 96px; object-fit: contain; display: block; }
+#pg-choices.tt-same-choices.is-3 .tt-same-img{ height: 78px; }
+
+/* 부드러운 재시도 안내 (빨간 X 아님) */
+.feedback.soft{ background: var(--hint-bg); color: var(--hint-ink); box-shadow: 0 5px 0 var(--hint-edge); }
+.feedback.soft .fb-title{ font-size: 17px; }
+.pg-chip-color{ background:#FCE1EE; color:#8E2B61; }
+.pg-chip-size{ background:#D6F0EC; color:#0F5150; }
+.pg-chip-memory{ background:#EBDFF9; color:#4E2C73; }
+.pg-chip-count{ background:#FFE6CF; color:#7A3A10; }
+.pg-chip-same{ background:#DCEBFA; color:#1F4E85; }
+@keyframes ttPop{ 0%{ transform: scale(1); } 45%{ transform: scale(1.14) rotate(-3deg); } 100%{ transform: scale(1); } }
+@keyframes ttWobble{ 0%,100%{ transform: translateX(0); } 20%{ transform: translateX(-7px) rotate(-2deg); } 45%{ transform: translateX(6px) rotate(2deg); } 70%{ transform: translateX(-4px); } }
+
 @media (max-width: 380px){
+  #hub-greet .band-row{ gap: 2px; }
+  #hub-greet .band-chip{ padding: 6px 0; font-size: 11px; letter-spacing: -.35px; }
+  .tt-color-choice{ min-height: 104px; }
+  .tt-bubble{ width: 72px; height: 72px; }
+  .tt-bubble-obj{ width: 56px; height: 56px; }
+  .tt-size-choice{ min-height: 132px; }
+  .tt-size-art{ height: 104px; }
+  .tt-mem-card{ min-height: 92px; }
+  .tt-mem-inner{ height: 92px; }
+  .tt-same-img{ height: 82px; }
+  .tt-count-item{ flex-basis: calc((100% - 16px) / 4); }
   .pg-card-desc{ font-size: 11px; }
   .pg-card-name{ font-size: 17.5px; }
   .pg-shape-card{ width: min(100%, 216px); }
@@ -3579,6 +3679,10 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   .pg-card, .pg-choice, .pg-story-card, .pg-ox-btn, .pg-shadow-img, .pg-shadow-color{ transition: none !important; animation: none !important; }
   .pg-card:active, .pg-choice:not(:disabled):active, .pg-story-card:not(:disabled):active, .pg-ox-btn:not(:disabled):active{ transform: none !important; }
   .pg-shadow-wrap.is-revealed .pg-shadow-img{ transform: none !important; }
+  .tt-color-choice.is-pop, .tt-color-choice.is-tryagain, .tt-size-choice.is-tryagain, .tt-same-choice.is-tryagain, .tt-num-choice.is-tryagain,
+  .tt-mem-card.is-matched .tt-mem-inner, .tt-count-item.is-pulse{ animation: none !important; }
+  .tt-mem-inner{ transition: none !important; }
+  .tt-count-item:active{ transform: none !important; }
 }
 </style>
 </head>
@@ -3638,6 +3742,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       </div>
       <div id="play-home" class="subj-panel subj-play" role="tabpanel" aria-label="놀이 학습" hidden>
         <div id="play-modes"></div>
+        <div id="toddler-modes"></div>
       </div>
     </div>
 
@@ -3866,6 +3971,8 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 <script src="ko-dict-audio.js"></script>
 <script src="play-games-data.js"></script>
 <script src="play-games.js"></script>
+<script src="toddler-play-data.js"></script>
+<script src="toddler-play.js"></script>
 <script>
 (function(){
   'use strict';
@@ -5382,6 +5489,9 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
           if (window.CWQ_PLAY && window.CWQ_PLAY.games){
             for (var pgi = 0; pgi < window.CWQ_PLAY.games.length; pgi++) if (window.CWQ_PLAY.games[pgi].id === pgId) pgOk = true;
           }
+          if (!pgOk && window.CWQ_TODDLER && window.CWQ_TODDLER.games){
+            for (var pgj = 0; pgj < window.CWQ_TODDLER.games.length; pgj++) if (window.CWQ_TODDLER.games[pgj].id === pgId) pgOk = true;
+          }
           if (pgOk){
             arr.push({
               key: k, t: +v.t || 0, sub: 'play', mode: 'play-' + pgId, game: pgId,
@@ -5548,7 +5658,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   var toastTimer = null;
 
   // 테스트 하네스가 현재 진행 상태를 읽을 수 있게 열어 둔다 (읽기 전용, 민감정보 없음)
-  try { window.CWQ_TEST = { state: function(){ return state; }, enLastPlay: function(){ return enLastPlay; }, path: { open: function(s, l, o){ return pathOpen(s, l, o); } }, continueCourse: function(){ return continueCourse(); }, lastCourse: function(){ return currentCourse(); }, play: { start: function(g, t){ return pgStart(g, t); }, build: function(g, t, s){ return (window.CWQ_PLAY_ENGINE && window.CWQ_PLAY_ENGINE.buildRound) ? window.CWQ_PLAY_ENGINE.buildRound(g, t, s) : null; }, data: function(){ return window.CWQ_PLAY || null; } } }; } catch (e) {}
+  try { window.CWQ_TEST = { state: function(){ return state; }, enLastPlay: function(){ return enLastPlay; }, path: { open: function(s, l, o){ return pathOpen(s, l, o); } }, continueCourse: function(){ return continueCourse(); }, lastCourse: function(){ return currentCourse(); }, play: { start: function(g, t){ return pgStart(g, t); }, build: function(g, t, s){ var T = window.CWQ_TODDLER_ENGINE; if (T && T.hasGame && T.hasGame(g)) return T.buildRound(g, t, s); return (window.CWQ_PLAY_ENGINE && window.CWQ_PLAY_ENGINE.buildRound) ? window.CWQ_PLAY_ENGINE.buildRound(g, t, s) : null; }, data: function(){ return window.CWQ_PLAY || null; }, toddlerData: function(){ return window.CWQ_TODDLER || null; }, toddler: function(){ return window.CWQ_TODDLER_ENGINE || null; } } }; } catch (e) {}
 
   /* TTS는 지원하는 기기에서만, 그리고 ㅐ/ㅔ 소리 변별에 쓰면 안 되는 모음 문제(vowel)에는 쓰지 않는다. */
   var HAS_TTS = false;
@@ -7331,7 +7441,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 
   /* ======================================================================
      진입경로 통일 IA — 과목(Level 1) → 학습(Level 2) → 난이도·나이(Level 3)
-     - bandToTier: age5·age6 → easy(쉬움) · age7·g1 → mid(보통) · g2·g3 → hard(어려움)
+     - bandToTier: age4·age5·age6 → easy(쉬움) · age7·g1 → mid(보통) · g2·g3 → hard(어려움)
      - Level 3 는 #path-level 하나의 공통 렌더러로 그린다(읽기만 기존 #ko-readlist).
      - 어떤 난이도도 잠그지 않는다. 추천은 배지로만 알려 준다.
      ====================================================================== */
@@ -7365,7 +7475,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   };
 
   function bandToTier(bandId){
-    if (bandId === 'age5' || bandId === 'age6') return 'easy';
+    if (bandId === 'age4' || bandId === 'age5' || bandId === 'age6') return 'easy';
     if (bandId === 'age7' || bandId === 'g1') return 'mid';
     if (bandId === 'g2' || bandId === 'g3') return 'hard';
     return 'mid';
@@ -8117,9 +8227,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     if (!h) return null;
     if (h.sub === 'play'){
       var pgId = h.game || (typeof h.mode === 'string' && h.mode.indexOf('play-') === 0 ? h.mode.slice(5) : '');
-      if (pgId && window.CWQ_PLAY && window.CWQ_PLAY.games){
-        for (var pgi = 0; pgi < window.CWQ_PLAY.games.length; pgi++) if (window.CWQ_PLAY.games[pgi].id === pgId) return { sub: 'play', learn: pgId, tier: h.tier || null };
-      }
+      if (pgId && pgGameMeta(pgId)) return { sub: 'play', learn: pgId, tier: h.tier || null };
       return null;
     }
     if (h.sub === 'ma'){
@@ -8157,10 +8265,11 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     return null;
   }
 
-  // 처음 온 아이: 만 5~6세는 그림 낱말 퀴즈, 그 위는 맞춤법 퀴즈로 바로 시작
+  // 처음 온 아이: 만 4세는 만 4세 놀이(1~5 개수 세기), 만 5~6세는 그림 낱말 퀴즈, 그 위는 맞춤법 퀴즈로 바로 시작
   function defaultFirstCourse(){
     var bandId = getBandId();
     var tb = bandToTier(bandId);
+    if (bandId === 'age4') return { sub: 'play', learn: 'count', tier: 'easy' };
     if ((bandId === 'age5' || bandId === 'age6') && EN) return { sub: 'en', learn: 'pic', tier: 'easy' };
     return { sub: 'ko', learn: 'level', level: PATH_KO_LEVEL[tb] };
   }
@@ -8175,7 +8284,9 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     if (out.sub === 'play'){
       var pgMeta = pgGameMeta(c.learn);
       out.title = pgMeta ? pgMeta.name : '놀이';
-      out.detail = pathTierName(c.tier || recTier) + ' · ' + (pgMeta ? pgMeta.roundSize : 8) + '문제';
+      var ttTier = c.tier || recTier;
+      var oneTxt = (pgMeta && pgMeta.unitLabel && pgMeta.unitLabel[ttTier]) ? pgMeta.unitLabel[ttTier] : '';
+      out.detail = pathTierName(ttTier) + ' · ' + (oneTxt || ((pgMeta ? pgMeta.roundSize : 8) + '문제'));
       return out;
     }
     if (out.sub === 'ko'){
@@ -8420,6 +8531,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 
 
   function myMaGroup(bandId){
+    if (bandId === 'age4') return 'age5';   // 만 4세 수학 추천 그룹 = 누리 입문(age5)
     if (bandId === 'age7') return 'g1';
     var order = maGroupOrder();
     return (bandId && order.indexOf(bandId) !== -1) ? bandId : null;
@@ -8540,7 +8652,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       var cc = cards[MA.cardIdForSkill(u.skills[k].key)];
       if (cc){ if (cc.box === 5) mastered++; if (cc.due <= now) du++; }
     }
-    var inBand = u.bands && u.bands.indexOf(bandId) !== -1;
+    var inBand = u.bands && (u.bands.indexOf(bandId) !== -1 || (bandId === 'age4' && u.bands.indexOf('age5') !== -1));
     var pct = u.skills.length ? Math.round(mastered / u.skills.length * 100) : 0;
     return '<button type="button" class="ma-unit clay' + (inBand ? ' is-band' : '') + '" data-ma-unit="' + u.id + '" data-ma-tier="' + maUnitTier(u) + '" aria-label="' + esc(u.no + '번 ' + u.title + ' · ' + u.short + ' · 스킬 ' + u.skills.length + '개' + (mastered ? ' · 마스터 ' + mastered : '')) + '">' +
       '<span class="ma-unit-no" aria-hidden="true">' + u.no + '</span>' +
@@ -12778,7 +12890,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   var D_MAX_KIDS = CHILD_MAX;
   var D_DEFAULT_EMOJI = { c1: '🐥', c2: '🐰', c3: '🐻', c4: '🐼', c5: '🦊', c6: '🐱' };
   var D_EMOJIS = ['🐥', '🐰', '🐻', '🐼', '🦊', '🐱', '🐶', '🐨'];
-  var D_BAND_IDS = ['age5', 'age6', 'age7', 'g1', 'g2', 'g3'];
+  var D_BAND_IDS = ['age4', 'age5', 'age6', 'age7', 'g1', 'g2', 'g3'];
   var D_REL_LABEL = { antonym: '반의어', synonym: '유의어', category: '포함·분류' };
   var D_READ_LABEL = { L1: '읽기 쉬움', L2: '읽기 보통', L3: '읽기 어려움' };
   var D_BACKUP_APP = 'mallang-word-quiz';
@@ -14350,7 +14462,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       { id: 'ma-play', sel: '#ma-choices .choice', quit: quitMaRound },
       { id: 'en-play', sel: '#en-choices .choice', quit: quitEnRound },
       { id: 'ko-play', sel: '#ko-choices .ko-choice, #ko-choices .ko-read-done', quit: koQuit },
-      { id: 'pg-play', sel: '#pg-choices .pg-choice, #pg-choices .pg-ox-btn', quit: pgQuit }
+      { id: 'pg-play', sel: '#pg-choices .pg-choice, #pg-choices .pg-ox-btn, #pg-stage .tt-mem-card', quit: pgQuit }
     ];
     var active = null;
     for (var i = 0; i < screens.length; i++){
@@ -14378,32 +14490,43 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     try { if (window && typeof window.addEventListener === 'function') window.addEventListener(type, fn); } catch (e) {}
   }
 
-  /* ---------- 놀이 학습 5종 연결 (play-games.js) ---------- */
+  /* ---------- 놀이 학습 5종(play-games.js) + 만 4세 놀이터 5종(toddler-play.js) 연결 ---------- */
   function pgEngine(){ return window.CWQ_PLAY_ENGINE || null; }
+  function ttEngine(){ return window.CWQ_TODDLER_ENGINE || null; }
   function pgGameMeta(id){
+    var T = ttEngine();
+    if (T && T.hasGame && T.hasGame(id)) return T.gameMeta(id);
     var E = pgEngine();
     return (E && E.gameMeta) ? E.gameMeta(id) : null;
   }
   function pgRenderHome(){
+    var T = ttEngine();
+    if (T && T.renderHome) T.renderHome();
     var E = pgEngine();
     if (E && E.renderHome) E.renderHome();
   }
   function pgStart(gameId, tier){
+    var T = ttEngine();
+    if (T && T.hasGame && T.hasGame(gameId)) return T.start(gameId, tier || undefined);
     var E = pgEngine();
     if (!E || !E.start) return false;
     return E.start(gameId, tier || undefined);
   }
   function pgQuit(){
+    var T = ttEngine();
+    if (T && T.isActive && T.isActive()){ T.quit(); return; }
     var E = pgEngine();
     if (E && E.quit) E.quit();
   }
   function pgInit(){
-    var E = pgEngine();
-    if (!E || !E.init) return;
-    E.init({
+    var E = pgEngine(), T = ttEngine();
+    if (!E && !T) return;
+    var hooks = {
       state: state,
       pathRecoTier: pathRecoTier,
       pathTierName: pathTierName,
+      bandId: getBandId,
+      isAge4: function(){ return getBandId() === 'age4'; },
       bandName: function(){ var b = maBandById(getBandId()); return b ? b.name : ''; },
       clayImg: function(word){
         if (!word) return '';
@@ -14427,7 +14550,9 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       showTab: showTab,
       syncScreens: syncScreens,
       scrollTop: scrollTop
-    });
+    };
+    if (E && E.init) E.init(hooks);
+    if (T && T.init) T.init(hooks);
   }
 
   function init(){

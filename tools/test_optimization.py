@@ -72,8 +72,8 @@ total = sum(os.path.getsize(os.path.join(APP, f)) for f in uploaded)
 mib = total / 1048576.0
 print('  uploaded: %d files · %d bytes · %.3f MiB (headroom to 11 MiB: %.3f MiB)' % (
     len(uploaded), total, mib, 11.0 - mib))
-check('A1 runtime file count = 58 (56 + play-games-data.js · play-games.js; deploy files incl docs = %d)' % len(app_files),
-      len(uploaded) == 58, (len(uploaded), len(app_files)))
+check('A1 runtime file count = 60 (58 + toddler-play-data.js · toddler-play.js; deploy files incl docs = %d)' % len(app_files),
+      len(uploaded) == 60, (len(uploaded), len(app_files)))
 check('A2 runtime bundle < 14.0 MiB (v7 adds play games 0.35 MiB; GitHub Pages has no such limit)', total < int(14.0 * 1024 * 1024), total)
 check('A3 no bundled font files (fonts/ removed)', not any(f.startswith('fonts/') for f in uploaded),
       [f for f in uploaded if f.startswith('fonts/')])
@@ -98,7 +98,7 @@ check('B4 no woff2/ttf/otf files in the bundle', not any(f.lower().endswith(('.w
 # ============================================================================
 print('\n=== C. SERVICE WORKER ===')
 cache_ver = re.search(r"var CACHE = '([^']+)'", SW)
-check('C1 sw cache name bumped (v8)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v8', cache_ver and cache_ver.group(1))
+check('C1 sw cache name bumped (v9)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v9', cache_ver and cache_ver.group(1))
 listed = re.findall(r"'\./([^']*)'", SW)
 assets = set(x for x in listed if x and x != '' and x != 'imgdata-')
 for i in range(1, 17):

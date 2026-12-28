@@ -124,7 +124,7 @@ PROTECTED_SHA = {
     'en-sprite-e3.mp3': 'fd70084daf829c4359c8e0a7279b85825cca8ca1c053029956e462814738adb3',
     'en-imgdata-e1.js': '5a58ec815f33dc24b3dd7c9326ad7173f4d69a1c074eefb36234b995bca69d5c',
     'en-imgdata-e23.js': '595b0fa376747d745468078f3493dac41592df951c01f1bd405d75bf1da794fe',
-    'math-units.js': 'e045457e89aa437c0eeb023572e2a3f6a3ca5808473860e6f3a887ae10f62659',
+    'math-units.js': '3ae166b911d8988f3287bccbe3bb4607e51f49657b53ebbf057277f7ee5874fd',
     'math-engine.js': '700940eb68c9ef5e3831d5abb4b847fed6937eca43262829941b187e2ceb6663',
 }
 

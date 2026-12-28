@@ -779,7 +779,7 @@ for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 print('  app files:', len(app_files), sorted(app_files))
-check('T10.7 mini-app folder at most 80 files (v8 adds docs/multiprofile-design.md)', len(app_files) <= 80, len(app_files))
+check('T10.7 mini-app folder at most 82 files (v9 adds toddler-play-data.js · toddler-play.js)', len(app_files) <= 82, len(app_files))
 bundle_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in app_files if f == 'index.html' or f.startswith('imgdata-'))
 print('  bundle bytes: %d (%.2f MB)' % (bundle_bytes, bundle_bytes / (1024 * 1024)))
 check('T10.8 bundle under 3.3 MB', bundle_bytes < int(3.3 * 1024 * 1024), bundle_bytes)

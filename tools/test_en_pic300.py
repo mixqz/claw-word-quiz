@@ -89,6 +89,7 @@ for a, b in PIC.get('near', []):
     NEAR.add((a, b)); NEAR.add((b, a))
 
 BANDS = [
+    ('age4', '만 4세', 'easy', '쉬움'),
     ('age5', '만 5세', 'easy', '쉬움'),
     ('age6', '만 6세', 'easy', '쉬움'),
     ('age7', '만 7세', 'mid', '보통'),
@@ -286,8 +287,8 @@ pos = [HTML.index('<script src="%s"></script>' % f) for f in PIC_FILES]
 check('P0.9 index loads en-pic-data.js + en-imgdata-pic-1..4.js after en-imgdata-e456.js',
       all(p > HTML.index('<script src="en-imgdata-e456.js"></script>') for p in pos) and pos == sorted(pos))
 PIC_AUDIO_FILES = ['en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js']
-check('P0.10 sw.js CACHE v8 and ASSETS list the 5 pic files + 3 pic audio sprite files',
-      "var CACHE = 'mallang-word-quiz-v8'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
+check('P0.10 sw.js CACHE v9 and ASSETS list the 5 pic files + 3 pic audio sprite files',
+      "var CACHE = 'mallang-word-quiz-v9'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
 
 # ============================================================================
 # 1. 영어 홈 재편
@@ -331,7 +332,7 @@ for band, bname, tier, tname in BANDS:
           and pb.js("__text('#path-back')") == '← 영어 홈'
           and '영어' in pb.js("__text('#path-level .path-crumb')") and '그림 낱말 퀴즈' in pb.js("__text('#path-level .path-crumb')")
           and pb.js("__text('#path-title')") == '그림 낱말 퀴즈'
-          and pb.js("__qa('#path-level [data-path-band]').length") == 6
+          and pb.js("__qa('#path-level [data-path-band]').length") == 7
           and pb.js("__qa('#path-level [data-path-tier]').length") == 3
           and pb.jsj("__attrs('#path-level [data-path-tier]', 'data-path-tier')") == ['easy', 'mid', 'hard']
           and reco == tier and '내 나이 추천' in badge

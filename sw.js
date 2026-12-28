@@ -2,7 +2,7 @@
    정적 데이터·오디오는 캐시 우선, 문서(index.html)는 최신 우선 + 캐시 폴백.
    글꼴 파일은 번들하지 않는다(앱이 Jua/Pretendard 를 이름으로 제공).
    자산이 바뀐 배포마다 CACHE 버전을 올려 옛 캐시를 비운다. */
-var CACHE = 'mallang-word-quiz-v8';
+var CACHE = 'mallang-word-quiz-v9';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
@@ -16,7 +16,8 @@ var ASSETS = [
   './en-sprite-e0.mp3', './en-sprite-e1.mp3', './en-sprite-e2.mp3', './en-sprite-e3.mp3',
   './en-sprite-e4.mp3', './en-sprite-e5.mp3', './en-sprite-e6.mp3', './en-sprite-hw.mp3',
   './ko-sprite-dict.mp3', './ko-sprite-read.mp3',
-  './play-games-data.js', './play-games.js'
+  './play-games-data.js', './play-games.js',
+  './toddler-play-data.js', './toddler-play.js'
 ];
 for (var i = 1; i <= 16; i++) ASSETS.push('./imgdata-' + i + '.js');
 

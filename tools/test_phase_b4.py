@@ -111,7 +111,7 @@ PROTECTED_SHA = {
     'en-imgdata-e1.js': '5a58ec815f33dc24b3dd7c9326ad7173f4d69a1c074eefb36234b995bca69d5c',
     'en-imgdata-e23.js': '595b0fa376747d745468078f3493dac41592df951c01f1bd405d75bf1da794fe',
     'en-imgdata-e456.js': '60fdaf52893cc41fad8c416b8ab2b40a000fd80082250ce62abbccab27e00e34',
-    'math-units.js': 'e045457e89aa437c0eeb023572e2a3f6a3ca5808473860e6f3a887ae10f62659',
+    'math-units.js': '3ae166b911d8988f3287bccbe3bb4607e51f49657b53ebbf057277f7ee5874fd',
     'math-engine.js': '700940eb68c9ef5e3831d5abb4b847fed6937eca43262829941b187e2ceb6663',
 }
 
@@ -741,7 +741,7 @@ app_files = []
 for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
-check('F4 folder file count at most 80 (v8 adds docs/multiprofile-design.md)', len(app_files) <= 80, len(app_files))
+check('F4 folder file count at most 82 (v9 adds toddler-play-data.js · toddler-play.js)', len(app_files) <= 82, len(app_files))
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in app_files
                     if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-')
                     or (f.startswith('en-audio-') and f.endswith('.js')) or f in ('math-units.js', 'math-engine.js') or f.endswith('.mp3'))

@@ -527,6 +527,8 @@
     var t = (TIERS.indexOf(tier) !== -1) ? tier : recoTier();
     var round = buildRound(gameId, t, opts && opts.seed);
     if (!round) return false;
+    // 만 4세 놀이터(toddler-play.js)로 갈아탈 때 진행 중인 판을 조용히 비운다
+    if (window.CWQ_TODDLER_ENGINE && typeof window.CWQ_TODDLER_ENGINE.abort === 'function') window.CWQ_TODDLER_ENGINE.abort();
     cur = round;
     pick = {};
     setHostPlayState(gameId, t, round);
@@ -538,6 +540,8 @@
     if (HOOKS.scrollTop) HOOKS.scrollTop();
     return true;
   }
+
+  function abort(){ cur = null; pick = {}; }
 
   function quit(){
     if (cur) cur.done = true;
@@ -1015,7 +1019,13 @@
   function init(hooks){
     HOOKS = hooks || {};
     var quitBtn = $('pg-btn-quit');
-    if (quitBtn) quitBtn.onclick = quit;
+    if (quitBtn) quitBtn.onclick = function(){
+      if (window.CWQ_TODDLER_ENGINE && window.CWQ_TODDLER_ENGINE.isActive && window.CWQ_TODDLER_ENGINE.isActive()){
+        window.CWQ_TODDLER_ENGINE.quit();
+        return;
+      }
+      quit();
+    };
     if (HOOKS && HOOKS.state && !HOOKS.state.pgScreen){
       HOOKS.state.pgScreen = null;
       HOOKS.state.pgRound = null;
@@ -1028,6 +1038,7 @@
     renderHome: renderHome,
     start: start,
     quit: quit,
+    abort: abort,
     buildRound: buildRound,
     genPatternQuestion: genPatternQuestion,
     getRound: function(){ return cur; },

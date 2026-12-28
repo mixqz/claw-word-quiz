@@ -238,7 +238,7 @@ check('A1.9 the 12 master-plan error rows are all present as core tags',
 check('A1.10 every error tag has label/desc/recommended unit',
       all(ERRS[t].get('label') and ERRS[t].get('desc') and ERRS[t].get('unit') in UNIT_BY_ID for t in ERRS))
 check('A1.11 7 English preview stages E0~E6', [e['id'] for e in META['en']] == ['E0', 'E1', 'E2', 'E3', 'E4', 'E5', 'E6'])
-check('A1.12 6 bands with round size & cap default', [b['id'] for b in META['bands']] == ['age5', 'age6', 'age7', 'g1', 'g2', 'g3']
+check('A1.12 7 bands with round size & cap default', [b['id'] for b in META['bands']] == ['age4', 'age5', 'age6', 'age7', 'g1', 'g2', 'g3']
       and all(b['roundSize'] >= 5 and b['capMin'] in (10, 15, 20) for b in META['bands']))
 
 syn_errs = []
@@ -268,7 +268,7 @@ for root, dirs, files in _walk_app(APP):
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
 bundle = sum(os.path.getsize(os.path.join(APP, f)) for f in app_files if f == 'index.html' or f.startswith('imgdata-') or f in ('math-units.js', 'math-engine.js'))
 print('  files in mini-app folder: %d, runtime bundle: %d bytes (%.2f MB)' % (len(app_files), bundle, bundle / 1024 / 1024))
-check('A3.1 folder file count at most 80 (v8 adds docs/multiprofile-design.md)', len(app_files) <= 80, len(app_files))
+check('A3.1 folder file count at most 82 (v9 adds toddler-play-data.js · toddler-play.js)', len(app_files) <= 82, len(app_files))
 check('A3.2 runtime bundle under 3.4 MB (v8 다자녀 저장 고도화 adds ~40KB)', bundle < int(3.4 * 1024 * 1024), bundle)
 check('A3.3 math engine files are compact (units<40KB, engine<130KB)',
       len(UNITS_JS.encode()) < 40000 and len(ENG_JS.encode()) < 130000, (len(UNITS_JS.encode()), len(ENG_JS.encode())))
@@ -535,8 +535,8 @@ check('D1.7 home shows Korean master 0/1000 (quiz card) + math 26 units / 54 ski
       and '26단원' in p.js('__text("#ma-head")') and '스킬 54개' in p.js('__text("#ma-head")')
       and '마스터' in p.js('__text("#ko-modes [data-ko-mode=\\"quiz\\"]")'))
 band_chips = p.jsj('__texts("#hub-greet .band-chip")')
-check('D1.8 band chips: 만 5세 ~ 초3 (6) · default suggested 초1 without writing cwq_band',
-      band_chips == ['만 5세', '만 6세', '만 7세', '초1', '초2', '초3'] and p.js('__q("#hub-greet .band-chip.is-on").textContent') == '초1'
+check('D1.8 band chips: 만 4세 ~ 초3 (7) · default suggested 초1 without writing cwq_band',
+      band_chips == ['만 4세', '만 5세', '만 6세', '만 7세', '초1', '초2', '초3'] and p.js('__q("#hub-greet .band-chip.is-on").textContent') == '초1'
       and 'cwq_band' not in raw0, band_chips)
 check('D1.9 daily cap indicator shown (g1 default 15분), no countdown timer anywhere',
       p.js('!!__q("#hub-today [data-testid=\\"cap-note\\"]")')

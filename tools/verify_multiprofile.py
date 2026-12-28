@@ -192,7 +192,7 @@ def run_vp(browser, vw, vh, url, shots_dir, do_two_tab):
           hd is not None and '🐥' in hd['chipText'] and '첫째' in hd['chipText'] and '▾' in hd['chipText']
           and hd['oneLine'] and hd['chipAboveBand'] and hd['chipH'] >= 44 and hd['chipH'] <= 56
           and hd['chipW'] <= vw - 8 and hd['chipOverflow'] <= 1 and hd['chipR'] <= vw
-          and hd['bandChips'] == 6 and hd['bandOn'] == '만 7세' and hd['sheetHidden'] is True, hd)
+          and hd['bandChips'] == 7 and hd['bandOn'] == '만 7세' and hd['sheetHidden'] is True, hd)
     hub1 = {k: st0[k] for k in ('bandOn', 'reco', 'cta', 'ctaTitle', 'playProg', 'badge', 'badgeHidden')}
     check('%s c1(만 7세) 홈 기준값: 이어하기 CTA 표시 · 놀이 진행률은 아직 도전 전 · 추천 mid' % vp,
           hub1['bandOn'] == '만 7세' and hub1['reco'] == ['mid', 'mid', 'mid', 'mid']

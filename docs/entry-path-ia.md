@@ -28,7 +28,7 @@
 하단 독의 `data-tab` 값은 기존(`today`·`review`·`dex`·`records`) 그대로 두고 라벨/아이콘만 바꿨다 — 2026-12-28 개편 후 `today` 라벨이 「오늘」에서 「학습」으로, `records` 라벨이 「기록」에서 「보호자」로 바뀌었다.
 
 1. **상단 슬림 헤더** `header.brand` — 앱 이름 + 스트릭 배지 `#streak-badge`(`#streak-num`). (기존 태그라인 `<p>` 제거)
-2. **나이 선택 알약** `#hub-greet .band-chip[data-band]` 6개(만 5세·만 6세·만 7세·초1·초2·초3) — 1탭 변경 → `setBand()` → `cwq_band` 1건 쓰기 → 세 과목 탭 추천·패널이 즉시 갱신. 360px에서도 스크롤 없이 6개가 한 줄에 들어간다.
+2. **나이 선택 알약** `#hub-greet .band-chip[data-band]` 7개(만 4세·만 5세·만 6세·만 7세·초1·초2·초3 — v9에서 만 4세 추가, 0-C 참고) — 1탭 변경 → `setBand()` → `cwq_band` 1건 쓰기 → 세 과목 탭 추천·패널이 즉시 갱신. 360px에서도 스크롤 없이 7개가 한 줄에 들어간다.
 3. **히어로 CTA 1버튼 「이어하기 / 바로 시작하기」** `#hub-today > button#continue-cta` (`data-testid="continue-cta"`, `#continue-title`·`#continue-sub`)
    - 최근 풀던 코스 기억: 메모리 `state.lastCourse`(방금 푼 코스) → 없으면 최신 비복습 `cwq_history_*` 항목의 `mode`/`sub`/`tier` 로 복원 → 첫 사용자는 `defaultFirstCourse()`(만 5·6세·영어 국면=「그림 낱말 300 easy」, 그 외=「맞춤법 퀴즈 내 나이 난이도」).
    - **새 저장 키 없음**: 이어하기용 전용 키를 만들지 않는다.
@@ -78,6 +78,37 @@
 | `tools/test_en_pic300.py` | 34 / 34 |
 | `tools/test_en_audio_pic.py` | 24 / 24 |
 | `tools/verify_simple_ux.py` (Playwright) | 120 / 120 |
+
+---
+
+## 0-C. 2026-12-28 — 만 4세 연령대 + 🐣 만 4세 놀이터 5종 (sw.js v9)
+
+**요청**: `"만4세의 학습도 추가해줘. 더 놀이스러운 학습 컨텐츠들로."`
+
+### 7단계 연령대(만 4세~초3)
+- `math-units.js` BANDS 맨 앞에 `{ id:'age4', name:'만 4세', sub:'놀이 입문', roundSize:5, capMin:10 }` → 홈 나이 알약 **7개**(`만 4세·만 5세·만 6세·만 7세·초1·초2·초3`). 360px에서도 한 줄 · 잘림 0 · 가로 넘침 0px (`#hub-greet .band-chip` 폰트 12px → ≤380px 11px · gap 3px/2px).
+- `bandToTier('age4') → 'easy'`, `myMaGroup('age4') → 'age5'`(수학은 누리 입문 그룹이 맨 위 `is-mine` + `내 나이 추천`, age5 단원 카드에 `내 단계`) — 추천 배지·문구는 `band.name` 을 그대로 써서 "만 4세 · 쉬움"으로 표시.
+- `#profile-sheet` 아이 추가/수정 · 보호자 대시보드 · 백업 v2: `D_BAND_IDS` 첫 항목에 `age4` → 나이 칩 7개, `cwq_c2_band='age4'` 저장·복원·표시.
+- **첫 사용자 이어하기 CTA**: `defaultFirstCourse()` 가 age4 면 `{ sub:'play', learn:'count', tier:'easy' }` → "바로 시작하기 · 놀이 · 1~5 개수 세기 놀이 · 쉬움 · 6문제" 1탭 즉시 플레이. age5·age6 의 기존 첫 코스(영어 그림 낱말 300)는 그대로.
+
+### 🐣 만 4세 놀이터 5종 (`toddler-play-data.js` · `toddler-play.js`)
+- 기존 놀이 5종과 **같은 화면 `#pg-play`·`#pg-result`**, 같은 기록 체계(`cwq_history_*` · `sub:'play'` · `mode:'play-<id>'` · 다자녀 네임스페이스)를 쓴다. 호스트는 `pgStart()` 에서 `CWQ_TODDLER_ENGINE.hasGame()` 으로 라우팅, `listHistory()`·`courseFromHistory()`·`pgGameMeta()` 도 만 4세 게임을 인식. **새 저장 키 0**.
+- `#play-home` 에 `#toddler-modes` 추가 — 만 4세면 **맨 위 `🐣 만 4세 놀이터`**(DOM 순서 + `.is-top`)로 5카드 하이라이트, 다른 나이면 기존 놀이 5종 아래 섹션에서 그대로 플레이 가능(내 나이 추천 난이도로 시작).
+- 판당 5~6문항(메모리는 1판 = 1보드) · 상단 난이도 칩 `쉬움/보통/어려움`(age4 기본 `쉬움`).
+- 만 4세 UX: 짧은 한 줄 지시문 + 시각 힌트 · 큰 터치 타겟(선택지·카드·숫자·그림 ≥64px) · 타이머·빨간 X·실패 벌칙 없음. 틀리면 부드러운 흔들림(`.is-tryagain`, `ttWobble`) + "다시 찾아볼까?"(`.feedback.soft`, hint 색)만 보여 주고 **같은 문제에서 계속 재시도**. 첫 시도 정답만 점수에 더한다. 정답은 팝(`ttPop`) + `celebrateCorrect` + 다음 버튼.
+- 리소스: 기존 클레이 그림 재사용(memory·same 38항목 + size clay 변형) + 인라인 SVG · **이미지 생성 0 · 외부 요청 0**.
+
+| 게임 | id | 문항 · 난이도 | 인터랙션 |
+|------|----|---------------|----------|
+| 색깔 짝꿍 찾기 | `color` | 6문항 · 8색(빨강·주황·노랑·초록·파랑·보라·분홍·갈색) · easy 3보기(같은 모양 버블) / mid 4보기(사물) / hard 4보기 중 **같은 색 두 개** 찾기 | 큰 색 스와치 + "빨간색을 찾아 톡!" → 같은 색 버블·사물을 누르면 팡(`.is-found`·`.is-pop`) |
+| 크기 비교 놀이 | `size` | 6문항 · 변형 18개(easy 6 · mid 6 · hard 6) — 크다/작다(공·풍선·별·꽃·아이스크림·클레이 고양이/강아지) · 길다/짧다(연필·리본) · 높다/낮다(블록 탑·나무) | 큰 SVG/클레이 그림 나란히(정규화 비율) · easy/mid 2지선다 · hard 3지선다(가장 큰/작은/긴/짧은/높은/낮은) |
+| 동물·사물 짝짓기 | `memory` | easy 2×2(2쌍) · mid 2×3(3쌍) · hard 2×4(4쌍) | 3D 카드 뒤집기(`rotateY`) · 짝 맞으면 빛나며 고정 + 칭찬 · 틀린 짝은 0.9초 뒤 부드럽게 다시 뒤집힘 · 완료 시 별 3개 |
+| 1~5 개수 세기 놀이 | `count` | 6문항 · easy 1~5 / mid 1~7 / hard 1~10 · 숫자 보기 easy 3 / mid·hard 4 | 그림(사과·별·오리·하트·풍선·꽃·물고기·쿠키)을 하나씩 톡톡 → 1,2,3… 번호 배지 + 큰 `센 개수` 카운터(다시 누르면 빼고 번호 다시 매김) → 큰 숫자 버튼(≥64px) |
+| 같은 그림 · 다른 하나 | `same` | 6문항 · easy 다른 그림 3개 중 1(같은 그림 2) · mid 다른 그림 4개 중 1 4문항 + 쌍둥이 2문항 · hard 쌍둥이 6문항(회전 ±8~16° · 좌우 뒤집힘 섞기) | 기존 클레이 그림 · 다른 하나 찾기 / 위 기준 그림과 똑같은 그림 찾기 |
+
+- **결과 화면**: 별점(100% 3 · ≥50% 2 · else 1 / memory 완료 3) · 점수 · "다시 해 보면 좋을 것"(부드러운 문구) · 다시 하기 · 놀이 탭으로. 새 기록은 기존 `cwq_history_*` 에만.
+- **검증**: 신규 `tools/test_age4.py` **81/81** · `tools/verify_age4.py` Playwright **로컬 165/165 · 라이브 165/165** (360×640·390×720·412×780 — 나이 알약 7개 잘림 0·놀이터 맨 위·5종 실제 응답·터치 ≥64px·가로 스크롤 0px·콘솔 오류 0; 스크린샷 `/workspace/downloads/age4-shots/`: `360-home-age4.png`·`360-play-age4-top.png`·`360-game-color.png`·`360-game-size.png`·`360-game-memory.png`·`360-game-count.png`·`360-game-same.png`) · 기존 스위트 전부 통과.
+- **새 파일**: `toddler-play-data.js`(8.8KB) · `toddler-play.js` · `tools/build_toddler_data.py` · `tools/test_age4.py` · `tools/verify_age4.py`. **`sw.js` CACHE `mallang-word-quiz-v9`** + ASSETS 등록.
 
 ---
 
@@ -158,7 +189,7 @@
 
 - **허브** `#hub-home` (기본 상태: `state.subject = null`)
   - 오늘의 학습/복습 요약 `#hub-today`
-  - 아이 프로필 칩 `#hub-greet #d-hub-top #d-child-chip`(항상 표시 · 1탭 → `#profile-sheet` 바텀시트) + 연령·학년 단계 칩 6개(`#hub-greet [data-band]`: 만 5세·만 6세·만 7세·초1·초2·초3)
+  - 아이 프로필 칩 `#hub-greet #d-hub-top #d-child-chip`(항상 표시 · 1탭 → `#profile-sheet` 바텀시트) + 연령·학년 단계 칩 7개(`#hub-greet [data-band]`: 만 4세·만 5세·만 6세·만 7세·초1·초2·초3)
   - 과목 카드 3개(`.subject-card[data-subject=ko|ma|en]`) — 각 카드에 `나이 추천 · 난이도` 배지(`[data-testid=hub-reco-*]`)
 - **국어 홈** `#ko-home` — Level 2 (학습 고르기)
   - 과목 헤더 `#ko-head` (나이 뱃지 `[data-testid=ko-head-band]` · 추천 난이도 · 맞춤법 마스터/정답률 · 복습 바로가기 `#ko-head-review`)
@@ -180,7 +211,7 @@
   - `#en-back` → 허브
 - **Level 3 · 공통 난이도 화면** `#path-level` (공통 렌더러 `pathRender()` → `pathLevelHtml()`)
   - 상단: `#path-back` (`← <과목> 홈`) · 경로표시 `.path-crumb`(`<과목> › <학습>`) · `#path-title` · `#path-title-sub`
-  - 나이 고려 블록 `#path-band`: `#path-band-current`(지금 <나이> · <학년군>) · `#path-reco`(<나이>에는 <난이도>을 추천해요 · 추천은 잠그지 않아요) · 컴팩트 band 칩 6개 `[data-path-band=age5..g3]`
+  - 나이 고려 블록 `#path-band`: `#path-band-current`(지금 <나이> · <학년군>) · `#path-reco`(<나이>에는 <난이도>을 추천해요 · 추천은 잠그지 않아요) · 컴팩트 band 칩 7개 `[data-path-band=age4..g3]`
   - 난이도 카드 `#path-tiers [data-path-tier]` (3장: `쉬움`·`보통`·`어려움`; `cat`·`units`·`hw` 는 `전체` 포함 4장). 추천 카드에 `.is-reco` + `내 나이 추천` 배지(`[data-testid=reco-badge]`)
   - 학습별 추가 블록:
     - 맞춤법 퀴즈: 기존 난이도 그림 카드 `.level-card[data-level]`(=`data-path-tier`) `#level-grid` 재사용

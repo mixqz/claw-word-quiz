@@ -558,7 +558,7 @@ app_files = []
 for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
-check('C7 folder file count at most 80 (with docs; v8 adds docs/multiprofile-design.md)', len(app_files) <= 80, len(app_files))
+check('C7 folder file count at most 82 (with docs; v9 adds toddler-play-data.js · toddler-play.js)', len(app_files) <= 82, len(app_files))
 rt_files = [f for f in app_files if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-')
             or (f.startswith('en-audio-') and f.endswith('.js')) or f in ('math-units.js', 'math-engine.js')
             or f.endswith('.mp3') or f in ('ko-vocab.js', 'ko-read.js', 'ko-diag.js', 'ko-dict-audio.js')]
@@ -567,7 +567,7 @@ uploaded = [f for f in app_files if not f.startswith('docs/')]
 print('  app files: %d (docs %d, uploaded %d) · runtime bundle: %d bytes (%.2f MiB)' % (
     len(app_files), len([f for f in app_files if f.startswith('docs/')]), len(uploaded), runtime_bytes, runtime_bytes / 1048576))
 check('C8 runtime bundle under 14.0 MiB (Korean sprites 1.7MB + pic300 audio 2.75 MiB added)', runtime_bytes < int(14.0 * 1024 * 1024), runtime_bytes)
-check('C9 uploaded (non-docs) file count compact (≤ 58, GitHub Pages; pic300 5 + audio 3 + play 2)', len(uploaded) <= 58, len(uploaded))
+check('C9 uploaded (non-docs) file count compact (≤ 60, GitHub Pages; pic300 5 + audio 3 + play 2 + toddler 2)', len(uploaded) <= 60, len(uploaded))
 check('C10 no per-word Korean mp3 files (sprites only)',
       sorted(f for f in app_files if f.startswith('ko-sprite-')) == ['ko-sprite-dict.mp3', 'ko-sprite-read.mp3'])
 check('C11 HTML has mode-card host #ko-modes in #ko-home and one ko-play/ko-result/ko-readlist screen',

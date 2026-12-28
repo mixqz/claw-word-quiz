@@ -78,6 +78,7 @@ EN_HW = json.loads(quickjs.Context().eval('var window = globalThis; ' +
 EN_HW_WORDS = EN_HW['words']
 
 BANDS = [
+    ('age4', '만 4세', 'easy', '쉬움'),
     ('age5', '만 5세', 'easy', '쉬움'),
     ('age6', '만 6세', 'easy', '쉬움'),
     ('age7', '만 7세', 'mid', '보통'),
@@ -239,10 +240,10 @@ check('E0.2 통합 학습 홈 DOM 골격: #hub-home(#hub-greet,#hub-today,#conti
       and 'id="ko-levels"' not in BODY and 'id="en-stages"' not in BODY and 'id="en-hw"' not in BODY
       and 'id="ko-back"' not in BODY and 'id="ma-back"' not in BODY and 'id="en-back"' not in BODY
       and BODY.index('id="en-modes"') < BODY.index('id="en-roadmap"') < BODY.index('id="en-head"') < BODY.index('id="en-spike"'))
-check('E0.3 sw.js CACHE bumped to v8', "var CACHE = 'mallang-word-quiz-v8'" in SW)
-check('E0.4 bandToTier mapping function + PATH constants present (age5/6→easy · age7/g1→mid · g2/g3→hard)',
+check('E0.3 sw.js CACHE bumped to v9', "var CACHE = 'mallang-word-quiz-v9'" in SW)
+check('E0.4 bandToTier mapping function + PATH constants present (age4/5/6→easy · age7/g1→mid · g2/g3→hard)',
       "function bandToTier(" in INLINE and "PATH_EN_GROUPS" in INLINE and "PATH_HW_GROUPS" in INLINE
-      and ("bandId === 'age5' || bandId === 'age6'" in INLINE and "bandId === 'age7' || bandId === 'g1'" in INLINE
+      and ("bandId === 'age4' || bandId === 'age5' || bandId === 'age6'" in INLINE and "bandId === 'age7' || bandId === 'g1'" in INLINE
            and "bandId === 'g2' || bandId === 'g3'" in INLINE))
 dock_labels = [p_x for p_x in ('학습', '복습', '도감', '보호자')]
 check('E0.5 하단 내비 4탭 라벨: 학습 · 복습 · 도감 · 보호자',
@@ -312,7 +313,7 @@ check('B1 통합 학습 홈: 과목 탭 4개(국어·수학·영어·놀이) liv
       and '초1 · 보통' in p.js("__text('[data-testid=\"hub-reco-ko\"]')")
       and p.js("__byId('hub-home').hidden") is False and p.js("__byId('ko-home').hidden") is False
       and p.js("__byId('ma-home').hidden") is True and p.js("__byId('en-home').hidden") is True
-      and p.js("!!__byId('continue-cta')") and p.js("__qa('#hub-greet .band-chip').length") == 6
+      and p.js("!!__byId('continue-cta')") and p.js("__qa('#hub-greet .band-chip').length") == 7
       and p.js("!!__byId('streak-badge')") and p.js("__byId('path-level').hidden") is True)
 
 # ---- 국어 패널 ----
@@ -356,7 +357,7 @@ check('B3.국어-read: 짧은 글 읽기 카드 1탭 → 기존 #ko-readlist 로
       and p.js("__qa('#ko-readlist [data-read-filter]').length") == 4
       and p.js("__q('#ko-readlist .is-reco[data-path-tier]').getAttribute('data-read-filter')") == 'L2'
       and p.js("__qa('#ko-readlist .ko-read-card').length") == 15
-      and p.js("__qa('#ko-readlist [data-path-band]').length") == 6
+      and p.js("__qa('#ko-readlist [data-path-band]').length") == 7
       and '지금 초1' in p.js("__text('#ko-readlist #path-band-current')"))
 p.js("__click('#ko-readlist-back')")
 check('B3.국어-read-back: 읽기 뒤로가기 → 국어 패널', p.js("__byId('ko-home').hidden") is False and p.js("__byId('ko-readlist').hidden") is True)
@@ -367,7 +368,7 @@ check('B3.국어-vocab: 보조 카드(더 보기) 어휘 관계 → 기존 난�
       p.js("__byId('path-level').hidden") is False and p.js("__text('#path-title')") == '어휘 관계'
       and '국어' in p.js("__text('#path-level .path-crumb')") and '어휘 관계' in p.js("__text('#path-level .path-crumb')")
       and p.js("__qa('#path-level [data-path-tier]').length") == 3
-      and is_reco_tier(p) == 'mid' and p.js("__qa('#path-level [data-path-band]').length") == 6
+      and is_reco_tier(p) == 'mid' and p.js("__qa('#path-level [data-path-band]').length") == 7
       and p.js("__text('#path-back')") == '← 국어 홈',
       [p.js("__byId('path-level').hidden"), p.js("__text('#path-title')"), p.js("__text('#path-level .path-crumb')"), p.js("__qa('#path-level [data-path-tier]').length"), is_reco_tier(p), p.js("__qa('#path-level [data-path-band]').length"), p.js("__text('#path-back')")])
 p.js("__click('#path-back')")
@@ -412,7 +413,7 @@ check('B6a 수학 그룹 단계별 보기(g1) → 보조 난이도 화면: 나�
       and p.js("__text('#path-title')") == '단원 학습'
       and p.jsj("__attrs('#path-level [data-path-tier]', 'data-path-tier')") == ['easy', 'mid', 'hard', 'all']
       and is_reco_tier(p) == 'mid'
-      and p.js("__qa('#path-level [data-path-band]').length") == 6
+      and p.js("__qa('#path-level [data-path-band]').length") == 7
       and p.js("__qa('#ma-unit-list .ma-unit').length") == 7
       and p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-diff')") == ['2'] * 7)
 p.js("__click('#path-back')")
@@ -465,7 +466,7 @@ check('B8.영어-pic-legacy: 보조 난이도 화면에도 주제/300단어 정�
       p.js("__byId('path-level').hidden") is False and '그림 낱말' in p.js("__text('#path-title')")
       and p.js("__qa('#path-level [data-en-stage-chip]').length") == 0
       and p.js("!!__byId('path-pic-info')") and '300단어' in p.js("__text('#path-pic-info')")
-      and p.js("__qa('#path-level [data-path-band]').length") == 6 and is_reco_tier(p) == 'mid')
+      and p.js("__qa('#path-level [data-path-band]').length") == 7 and is_reco_tier(p) == 'mid')
 p.js("__click('#path-back')")
 p.js("__click('#en-learn-gpc')")
 check('B8.영어-gpc: 소리·글자 카드 1탭 → 바로 풀이 · 툴바에 세부 단계 칩 7개(E0~E6) · 보통 묶음 10문제',
