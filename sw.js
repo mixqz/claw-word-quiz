@@ -1,8 +1,9 @@
 /* 말랑 낱말 퀴즈 — 오프라인 서비스 워커
-   정적 데이터·오디오는 캐시 우선, 문서(index.html)는 최신 우선 + 캐시 폴백.
+   문서·정적 데이터·오디오는 같은 버전의 캐시에서 제공한다.
+   새 버전은 설치를 마치고 기존 열린 퀴즈가 종료된 뒤 활성화된다.
    글꼴 파일은 번들하지 않는다(앱이 Jua/Pretendard 를 이름으로 제공).
    자산이 바뀐 배포마다 CACHE 버전을 올려 옛 캐시를 비운다. */
-var CACHE = 'mallang-word-quiz-v13';
+var CACHE = 'mallang-word-quiz-v14';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
@@ -23,37 +24,105 @@ var ASSETS = [
 ];
 for (var i = 1; i <= 16; i++) ASSETS.push('./imgdata-' + i + '.js');
 
+var SCOPE = new URL(self.registration.scope);
+var INDEX = new URL('./index.html', SCOPE).href;
+var ROOT = SCOPE.href;
+var ASSET_URLS = ASSETS.map(function(asset){ return new URL(asset, SCOPE).href; });
+
+// Precache every revision atomically. Don't reuse older HTTP cache entries.
 self.addEventListener('install', function(e){
-  e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); }).then(function(){ return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function(cache){
+    return cache.addAll(ASSET_URLS.map(function(url){ return new Request(url, { cache: 'reload' }); }));
+  }));
+  // Let any running quiz keep its original worker until it closes.
 });
 
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(keys){
-    return Promise.all(keys.map(function(k){ return k === CACHE ? null : caches.delete(k); }));
-  }).then(function(){ return self.clients.claim(); }));
+    return Promise.all(keys.filter(function(key){
+      return key !== CACHE && /^mallang-word-quiz-v[0-9]+$/.test(key);
+    }).map(function(key){ return caches.delete(key); }));
+  }));
 });
 
+function isHtml(response){
+  return response && response.ok && response.status === 200
+    && /^text\/html(?:;|$)/i.test(response.headers.get('Content-Type') || '');
+}
+
+async function cacheResponse(cache, key, response){
+  // Cache failures (e.g. device quota) must not break a valid network response.
+  try { await cache.put(key, response.clone()); } catch (error) {}
+}
+
+async function appDocument(request, cache){
+  var hit = await cache.match(INDEX);
+  if (isHtml(hit)) return hit;
+  hit = await cache.match(ROOT);
+  if (isHtml(hit)) return hit;
+  try {
+    var response = await fetch(request);
+    if (isHtml(response)) await cacheResponse(cache, INDEX, response);
+    return response;
+  } catch (error) {
+    return new Response('아직 오프라인에서 열 수 없어요. 인터넷에 연결한 뒤 다시 열어 주세요.', {
+      status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+    });
+  }
+}
+
+// Audio seeking uses single HTTP byte ranges. Cache only whole audio files;
+// synthesize valid 206 responses from those files when online or offline.
+async function audioRange(response, range){
+  var match = /^bytes=(\d*)-(\d*)$/i.exec(range);
+  var buffer = await response.arrayBuffer();
+  var size = buffer.byteLength;
+  var start = match && match[1] ? Number(match[1]) : 0;
+  var end = match && match[2] ? Number(match[2]) : size - 1;
+  if (match && !match[1] && match[2]){
+    start = Math.max(0, size - Number(match[2]));
+    end = size - 1;
+  }
+  end = Math.min(end, size - 1);
+  if (!match || (!match[1] && !match[2]) || !size || !Number.isSafeInteger(start)
+      || !Number.isSafeInteger(end) || start < 0 || start >= size || end < start){
+    return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  }
+  var headers = new Headers();
+  headers.set('Content-Type', response.headers.get('Content-Type') || 'audio/mpeg');
+  headers.set('Accept-Ranges', 'bytes');
+  headers.set('Content-Range', 'bytes ' + start + '-' + end + '/' + size);
+  headers.set('Content-Length', String(end - start + 1));
+  return new Response(buffer.slice(start, end + 1), { status: 206, headers: headers });
+}
+
+async function appAsset(request, cache, url){
+  var hit = await cache.match(url.href);
+  var range = request.headers.get('Range');
+  if (hit && hit.ok && hit.status === 200){
+    if (range && /\.mp3$/i.test(url.pathname)) return audioRange(hit, range);
+    return hit;
+  }
+  try {
+    var response = await fetch(request);
+    if (response.ok && response.status === 200 && !range) await cacheResponse(cache, url.href, response);
+    return response;
+  } catch (error) {
+    return new Response(null, { status: 503 });
+  }
+}
+
 self.addEventListener('fetch', function(e){
-  var req = e.request;
-  if (req.method !== 'GET') return;
-  var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  var isDoc = (req.mode === 'navigate' || url.pathname.endsWith('/index.html'));
-  if (isDoc){
-    e.respondWith(fetch(req).then(function(res){
-      var copy = res.clone();
-      caches.open(CACHE).then(function(c){ c.put('./index.html', copy); });
-      return res;
-    }).catch(function(){ return caches.match('./index.html') || caches.match('./'); }));
+  var request = e.request;
+  if (request.method !== 'GET') return;
+  var url = new URL(request.url);
+  if (url.origin !== SCOPE.origin || !url.pathname.startsWith(SCOPE.pathname)) return;
+  var shell = url.pathname === SCOPE.pathname || url.pathname === new URL(INDEX).pathname;
+  if (shell && (request.mode === 'navigate' || url.pathname === new URL(INDEX).pathname)){
+    e.respondWith(caches.open(CACHE).then(function(cache){ return appDocument(request, cache); }));
     return;
   }
-  e.respondWith(caches.match(req).then(function(hit){
-    return hit || fetch(req).then(function(res){
-      if (res && res.ok){
-        var copy = res.clone();
-        caches.open(CACHE).then(function(c){ c.put(req, copy); });
-      }
-      return res;
-    });
-  }));
+  // Never add arbitrary URLs (including sibling apps on GitHub Pages) to this cache.
+  if (ASSET_URLS.indexOf(url.href) < 0) return;
+  e.respondWith(caches.open(CACHE).then(function(cache){ return appAsset(request, cache, url); }));
 });

@@ -50,7 +50,7 @@ MATH_EN_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in (
 PLAY_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('play-games-data.js', 'play-games.js')]
 MOCKDOM = open(os.path.join(TOOLS, 'mockdom.js'), encoding='utf-8').read()
 WORDS = json.load(open(os.path.join(APP, 'docs', 'words-v40.json'), encoding='utf-8'))
-FIX52 = json.load(open(os.path.join(TOOLS, 'state_52keys_values.json'), encoding='utf-8'))
+FIX52 = json.load(open(os.path.join(TOOLS, 'fixtures', 'synthetic_legacy_52.json'), encoding='utf-8'))
 assert len(FIX52) == 52, len(FIX52)
 
 body_start = HTML.index('<body>') + len('<body>')
@@ -355,8 +355,8 @@ check('A4 backup v2 + storage sync markers: D_BACKUP_VERSION = 2 · scope one/al
       'var D_BACKUP_VERSION = 2;' in INLINE and 'data-d-backup-dl="all"' in INLINE and 'data-d-backup-dl="one"' in INLINE
       and "onWin('storage', dOnStorageEvent)" in INLINE and 'function dOnStorageEvent(' in INLINE
       and 'function dMergeChildrenRaw(' in INLINE)
-check('A5 sw.js cache version bumped to mallang-word-quiz-v13',
-      re.search(r"var CACHE = 'mallang-word-quiz-v13'", SW) is not None)
+check('A5 sw.js cache version bumped to mallang-word-quiz-v14',
+      re.search(r"var CACHE = 'mallang-word-quiz-v14'", SW) is not None)
 check('A6 zero external URLs · no alert/confirm/prompt in inline · no legal-name/phone/email inputs',
       'http://' not in HTML and 'https://' not in HTML
       and not re.search(r'\b(alert|confirm|prompt)\s*\(', INLINE)

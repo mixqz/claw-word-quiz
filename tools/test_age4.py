@@ -51,7 +51,7 @@ assert len(inline_scripts) == 1, 'expected one inline <script>'
 INLINE = inline_scripts[0]
 SCRIPT_SRCS = re.findall(r'<script src="([^"]+)"></script>', HTML)
 
-FIX52 = json.load(open(os.path.join(TOOLS, 'state_52keys_values.json'), encoding='utf-8'))
+FIX52 = json.load(open(os.path.join(TOOLS, 'fixtures', 'synthetic_legacy_52.json'), encoding='utf-8'))
 assert len(FIX52) == 52, len(FIX52)
 
 TODDLER_GAMES = ['color', 'size', 'memory', 'count', 'same']
@@ -338,7 +338,7 @@ check('S0.4 index.html DOM 골격: #play-home 안에 #play-modes 다음 #toddler
       'id="toddler-modes"' in BODY and 'id="play-home"' in BODY
       and BODY.index('id="play-modes"') < BODY.index('id="toddler-modes"'))
 check('S0.5 sw.js CACHE v9 + ASSETS 에 toddler-play-data.js · toddler-play.js 등록',
-      "var CACHE = 'mallang-word-quiz-v13'" in SW
+      "var CACHE = 'mallang-word-quiz-v14'" in SW
       and "'./toddler-play-data.js'" in SW and "'./toddler-play.js'" in SW)
 check('S0.6 toddler-play.js: 외부 URL 0 · localStorage 직접 접근 0 (호스트 훅만 사용) · alert/confirm/prompt 0',
       'http://' not in TODDLER_ENGINE_JS and 'https://' not in TODDLER_ENGINE_JS

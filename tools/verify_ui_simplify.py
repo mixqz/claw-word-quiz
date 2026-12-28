@@ -27,7 +27,8 @@ import sys
 
 from playwright.sync_api import sync_playwright
 
-EXE = '/workspace/.browser-tmp/chs/chrome-headless-shell-linux64/chrome-headless-shell'
+_LEGACY_EXE = '/workspace/.browser-tmp/chs/chrome-headless-shell-linux64/chrome-headless-shell'
+EXE = os.environ.get('CWQ_CHROMIUM') or (_LEGACY_EXE if os.path.isfile(_LEGACY_EXE) else None)
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _DEFAULT_HTML = 'file://' + os.path.join(os.path.dirname(_HERE), 'index.html')
 LIVE_URL = 'https://mixqz.github.io/claw-word-quiz/'

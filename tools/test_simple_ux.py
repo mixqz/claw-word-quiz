@@ -60,7 +60,7 @@ MATH_EN_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in (
     'en-imgdata-e1.js', 'en-imgdata-e23.js', 'en-imgdata-e456.js',
     'en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
 
-FIX52 = json.load(open(os.path.join(TOOLS, 'state_52keys_values.json'), encoding='utf-8'))
+FIX52 = json.load(open(os.path.join(TOOLS, 'fixtures', 'synthetic_legacy_52.json'), encoding='utf-8'))
 assert len(FIX52) == 52, len(FIX52)
 
 # 과목별 데이터 메타(기대값 계산용 — 엔진 단독 컨텍스트)
@@ -252,7 +252,7 @@ try:
 except Exception as e:
     parse_ok = str(e)
 check('S0.1 index inline script parses (esprima)', parse_ok is True, parse_ok)
-check('S0.2 sw.js CACHE v9 + ASSETS lists pic files & pic audio', "var CACHE = 'mallang-word-quiz-v13'" in SW
+check('S0.2 sw.js CACHE v9 + ASSETS lists pic files & pic audio', "var CACHE = 'mallang-word-quiz-v14'" in SW
       and all(("'./%s'" % f) in SW for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js',
                                               'en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js')))
 check('S0.3 통합 학습 홈 정적 골격: #hub-today · #subject-tabs · #ko-more/#en-more <details> · 풀이 툴바 4개 · 옛 뒤로가기(#ko-back/#ma-back/#en-back) 없음',
@@ -480,7 +480,10 @@ allowed_prefix = ('cwq_card_', 'cwq_history_', 'cwen_card_', 'cwen_best_', 'cwma
 allowed_exact = {'cwq_stats', 'cwq_streak', 'cwq_best_easy', 'cwq_best_medium', 'cwq_best_hard', 'cwq_ko_vocab', 'cwq_ko_dict',
                  'cwq_read_stats', 'cwq_place_ko', 'cwen_stats', 'cwma_stats'}
 bad_new = [k for k in new_keys if not (k.startswith(allowed_prefix) or k in allowed_exact)]
-ia_new = [k for k in new_keys if any(w in k.lower() for w in ('last', 'course', 'continue', 'path', 'tier', 'ia_', 'entry'))]
+# Vocabulary card IDs can legitimately be English words such as 'path'.
+# Restrict this heuristic to non-card keys; the allowlist still rejects new key families.
+ia_new = [k for k in new_keys if not k.startswith(('cwq_card_', 'cwen_card_', 'cwma_card_'))
+          and any(w in k.lower() for w in ('last', 'course', 'continue', 'path', 'tier', 'ia_', 'entry'))]
 check('S4.3 한 판 풀이 후 새 저장 키 0 (이어하기·난이도용 새 키 없음 — 기존 키 체계만)', not bad_new and not ia_new, (bad_new[:6], ia_new[:6]))
 stable = [k for k in FIX52 if not (k.startswith('cwq_history_') or k.startswith('cwq_stats') or k.startswith('cwen_stats') or k.startswith('cwq_card_') or k.startswith('cwq_ko_') or k in ('cwq_streak', 'cwen_card_', 'cwq_best_easy', 'cwq_best_medium', 'cwq_best_hard'))]
 changed = [k for k in stable if raw1.get(k) != FIX52[k]]

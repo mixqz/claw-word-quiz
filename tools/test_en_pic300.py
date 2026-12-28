@@ -67,7 +67,7 @@ MATH_EN_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in (
     'en-imgdata-e1.js', 'en-imgdata-e23.js', 'en-imgdata-e456.js')] + [PIC_JS_TEXT[f] for f in PIC_FILES] \
     + [open(os.path.join(APP, f), encoding='utf-8').read() for f in ('en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js')]
 
-FIX52 = json.load(open(os.path.join(TOOLS, 'state_52keys_values.json'), encoding='utf-8'))
+FIX52 = json.load(open(os.path.join(TOOLS, 'fixtures', 'synthetic_legacy_52.json'), encoding='utf-8'))
 assert len(FIX52) == 52, len(FIX52)
 
 # ---- 데이터 (quickjs) ----
@@ -288,7 +288,7 @@ check('P0.9 index loads en-pic-data.js + en-imgdata-pic-1..4.js after en-imgdata
       all(p > HTML.index('<script src="en-imgdata-e456.js"></script>') for p in pos) and pos == sorted(pos))
 PIC_AUDIO_FILES = ['en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js']
 check('P0.10 sw.js CACHE v9 and ASSETS list the 5 pic files + 3 pic audio sprite files',
-      "var CACHE = 'mallang-word-quiz-v13'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
+      "var CACHE = 'mallang-word-quiz-v14'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
 
 # ============================================================================
 # 1. 영어 홈 재편
