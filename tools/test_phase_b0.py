@@ -425,7 +425,7 @@ app_files = []
 for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
-check('C1.6 folder file count at most 82 (v9 adds toddler-play-data.js · toddler-play.js)', len(app_files) <= 82, len(app_files))
+check('C1.6 folder file count at most 86 (v10 adds ko-audio-play/dict/extra.js)', len(app_files) <= 86, len(app_files))
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in app_files
                     if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-') or f in
                     ('math-units.js', 'math-engine.js', 'en-audio-e1.js', 'en-sprite-e1.mp3'))

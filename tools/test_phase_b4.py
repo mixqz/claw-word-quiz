@@ -741,13 +741,13 @@ app_files = []
 for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
-check('F4 folder file count at most 82 (v9 adds toddler-play-data.js · toddler-play.js)', len(app_files) <= 82, len(app_files))
+check('F4 folder file count at most 86 (v10 adds ko-audio-play/dict/extra.js)', len(app_files) <= 86, len(app_files))
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in app_files
                     if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-')
                     or (f.startswith('en-audio-') and f.endswith('.js')) or f in ('math-units.js', 'math-engine.js') or f.endswith('.mp3'))
 print('  app files: %d (docs %d) · runtime bundle: %d bytes (%.2f MB)' % (len(app_files), len(os.listdir(os.path.join(APP, 'docs'))),
                                                                      runtime_bytes, runtime_bytes / 1048576))
-check('F5 runtime bundle under 14.0 MiB (600 words + 91 sentences + 8 sprites + pic300 audio 2.75 MiB)', runtime_bytes < int(14.0 * 1024 * 1024), runtime_bytes)
+check('F5 runtime bundle under 30.0 MiB (v10 adds Korean storyteller audio sprites)', runtime_bytes < int(30.0 * 1024 * 1024), runtime_bytes)
 check('F6 script order e0→e1→e2→e3→e4→e5→e6→hw→imgdata',
       0 < HTML.index('<script src="en-audio-e0.js"></script>') < HTML.index('<script src="en-audio-e1.js"></script>')
       < HTML.index('<script src="en-audio-e2.js"></script>') < HTML.index('<script src="en-audio-e3.js"></script>')

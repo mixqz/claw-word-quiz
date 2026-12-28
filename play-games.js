@@ -13,6 +13,27 @@
   var TIERS = ['easy', 'mid', 'hard'];
   var TIER_KO = { easy: '쉬움', mid: '보통', hard: '어려움' };
 
+  function koSay(key, opts){
+    if (!key || !HOOKS || typeof HOOKS.koSay !== 'function') return false;
+    try { return !!HOOKS.koSay(key, opts); } catch (e) { return false; }
+  }
+  function koPrompt(key, opts){
+    if (HOOKS && typeof HOOKS.koSetKey === 'function'){ try { HOOKS.koSetKey(key || null); } catch (e) {} }
+    return koSay(key, opts);
+  }
+  function koStop(){
+    if (HOOKS && typeof HOOKS.koStop === 'function'){ try { HOOKS.koStop(); } catch (e) {} }
+  }
+  function questionAudioKey(r, q){
+    if (!r || !q) return null;
+    if (r.game === 'shadow') return 'game.shadow.prompt';
+    if (r.game === 'shape') return 'shape.' + q.puzzleId;
+    if (r.game === 'pattern') return 'game.pattern.prompt';
+    if (r.game === 'story') return 'game.story.prompt';
+    if (r.game === 'safety') return 'safety.' + (q.safetyId || q.id);
+    return null;
+  }
+
   var SHAPE_KO = {
     circle: '원', triangle: '세모', square: '네모', rectangle: '직사각형', diamond: '마름모',
     pentagon: '오각형', hexagon: '육각형', star: '별', heart: '하트', semicircle: '반원'
@@ -531,6 +552,8 @@
     if (window.CWQ_TODDLER_ENGINE && typeof window.CWQ_TODDLER_ENGINE.abort === 'function') window.CWQ_TODDLER_ENGINE.abort();
     cur = round;
     pick = {};
+    koStop();
+    if (HOOKS && typeof HOOKS.koEnsure === 'function'){ try { HOOKS.koEnsure('play'); } catch (e) {} }
     setHostPlayState(gameId, t, round);
     if (HOOKS.hideNext) HOOKS.hideNext();
     if (HOOKS.showTab) HOOKS.showTab('today');
@@ -541,11 +564,13 @@
     return true;
   }
 
-  function abort(){ cur = null; pick = {}; }
+  function abort(){ cur = null; pick = {}; koStop(); }
 
   function quit(){
     if (cur) cur.done = true;
     cur = null;
+    koStop();
+    koPrompt(null);
     var hs = HOOKS && HOOKS.state;
     if (hs){
       hs.pgScreen = null; hs.pgRound = null; hs.pgResult = null;
@@ -608,6 +633,7 @@
     else if (r.game === 'pattern') renderPatternQ(q);
     else if (r.game === 'story') renderStoryQ(q);
     else if (r.game === 'safety') renderSafetyQ(q);
+    koPrompt(questionAudioKey(r, q));
   }
 
   /* ---- 그림자 맞추기 ---- */
@@ -796,6 +822,7 @@
       if (HOOKS.celebrateWrong) HOOKS.celebrateWrong();
     }
     if (HOOKS.playSound) HOOKS.playSound(ok ? 'correct' : 'wrong');
+    koSay(ok ? 'play.praise.great' : 'play.try.think');
     var total = cur.qs.length;
     if ($('pg-progress-fill')) $('pg-progress-fill').style.width = ((cur.i + 1) / total * 100) + '%';
     if ($('pg-progress')) $('pg-progress').setAttribute('aria-valuenow', String(cur.i + 1));
@@ -846,6 +873,7 @@
       if (HOOKS.celebrateWrong) HOOKS.celebrateWrong();
     }
     if (HOOKS.playSound) HOOKS.playSound(ok ? 'correct' : 'wrong');
+    koSay(ok ? 'play.praise.great' : 'play.try.think');
     var total = cur.qs.length;
     if ($('pg-progress-fill')) $('pg-progress-fill').style.width = ((cur.i + 1) / total * 100) + '%';
     if ($('pg-progress')) $('pg-progress').setAttribute('aria-valuenow', String(cur.i + 1));
@@ -881,6 +909,7 @@
       if (HOOKS.celebrateWrong) HOOKS.celebrateWrong();
     }
     if (HOOKS.playSound) HOOKS.playSound(ok ? 'correct' : 'wrong');
+    koSay(ok ? 'play.praise.good' : 'play.try.think');
     var total = r.qs.length;
     if ($('pg-progress-fill')) $('pg-progress-fill').style.width = ((r.i + 1) / total * 100) + '%';
     if ($('pg-progress')) $('pg-progress').setAttribute('aria-valuenow', String(r.i + 1));
@@ -952,6 +981,8 @@
     cur = null;
     if (HOOKS && HOOKS.hideNext) HOOKS.hideNext();
     if (HOOKS && HOOKS.playSound) HOOKS.playSound('finish');
+    koPrompt(null);
+    koSay('play.praise.done');
     renderResult(res);
     if (HOOKS && HOOKS.syncScreens) HOOKS.syncScreens();
     if (HOOKS && HOOKS.scrollTop) HOOKS.scrollTop();

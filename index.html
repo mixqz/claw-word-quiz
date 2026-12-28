@@ -3482,6 +3482,8 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 #pg-play .play-top{ margin-bottom: 4px; }
 #pg-play .progress{ margin-bottom: 10px; }
 #pg-play .q-prompt{ margin: 0 0 8px; font-size: 18px; text-align: center; line-height: 1.35; }
+#pg-play .pg-listen-btn{ align-self: center; margin: 0 0 8px; padding: 4px 16px 4px 12px; font-size: 14.5px; }
+#pg-play .pg-listen-btn[hidden]{ display: none; }
 
 .pg-shadow-wrap{ position: relative; width: min(100%, 200px); aspect-ratio: 1 / 1; border-radius: 30px; background: var(--frame-inner); box-shadow: 0 7px 0 var(--frame-edge), 0 14px 20px var(--shadow), inset 0 2px 0 var(--hi); display: grid; place-items: center; overflow: hidden; }
 .pg-shadow-img{ width: 90%; height: 90%; object-fit: contain; display: block; transition: transform .55s cubic-bezier(.34,1.56,.64,1), opacity .3s ease; }
@@ -3881,6 +3883,10 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
         <div id="pg-stage"></div>
         <div class="pg-side">
           <p class="q-prompt" id="pg-prompt"></p>
+          <button type="button" class="ko-speaker-btn pg-listen-btn" id="pg-btn-listen" aria-label="안내 다시 듣기" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>
+            <span>다시 듣기</span>
+          </button>
           <div id="pg-choices" class="pg-choices"></div>
           <div class="feedback" id="pg-feedback" aria-live="polite"></div>
         </div>
@@ -5658,7 +5664,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   var toastTimer = null;
 
   // 테스트 하네스가 현재 진행 상태를 읽을 수 있게 열어 둔다 (읽기 전용, 민감정보 없음)
-  try { window.CWQ_TEST = { state: function(){ return state; }, enLastPlay: function(){ return enLastPlay; }, path: { open: function(s, l, o){ return pathOpen(s, l, o); } }, continueCourse: function(){ return continueCourse(); }, lastCourse: function(){ return currentCourse(); }, play: { start: function(g, t){ return pgStart(g, t); }, build: function(g, t, s){ var T = window.CWQ_TODDLER_ENGINE; if (T && T.hasGame && T.hasGame(g)) return T.buildRound(g, t, s); return (window.CWQ_PLAY_ENGINE && window.CWQ_PLAY_ENGINE.buildRound) ? window.CWQ_PLAY_ENGINE.buildRound(g, t, s) : null; }, data: function(){ return window.CWQ_PLAY || null; }, toddlerData: function(){ return window.CWQ_TODDLER || null; }, toddler: function(){ return window.CWQ_TODDLER_ENGINE || null; } } }; } catch (e) {}
+  try { window.CWQ_TEST = { state: function(){ return state; }, enLastPlay: function(){ return enLastPlay; }, path: { open: function(s, l, o){ return pathOpen(s, l, o); } }, continueCourse: function(){ return continueCourse(); }, lastCourse: function(){ return currentCourse(); }, play: { start: function(g, t){ return pgStart(g, t); }, build: function(g, t, s){ var T = window.CWQ_TODDLER_ENGINE; if (T && T.hasGame && T.hasGame(g)) return T.buildRound(g, t, s); return (window.CWQ_PLAY_ENGINE && window.CWQ_PLAY_ENGINE.buildRound) ? window.CWQ_PLAY_ENGINE.buildRound(g, t, s) : null; }, data: function(){ return window.CWQ_PLAY || null; }, toddlerData: function(){ return window.CWQ_TODDLER || null; }, toddler: function(){ return window.CWQ_TODDLER_ENGINE || null; } }, koStory: { play: function(k, o){ return cwqPlayKoAudio(k, o); }, list: function(ks, o){ return cwqPlayKoList(ks, o); }, stop: function(){ return cwqKoStopAudio(); }, ensure: function(n, cb){ return koV10Ensure(n, cb); }, has: function(k){ return koV10Has(k); }, find: function(k){ return koV10Find(k); }, el: function(){ return koV10ElGet(); }, key: function(){ return __pgAudioKey; }, setKey: function(k){ return cwqKoAudioKeySet(k); } } }; } catch (e) {}
 
   /* TTS는 지원하는 기기에서만, 그리고 ㅐ/ㅔ 소리 변별에 쓰면 안 되는 모음 문제(vowel)에는 쓰지 않는다. */
   var HAS_TTS = false;
@@ -5671,6 +5677,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   }
 
   function speakSentence(q){
+    if (!sfxOn) return;
     if (!HAS_TTS || !q || q.cat === 'vowel') return;
     try {
       var text = String(q.sentence).replace('___', '빈칸');
@@ -5767,6 +5774,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     try { localStorage.setItem(KEY_SFX, sfxOn ? '1' : '0'); } catch (e) {}
     syncSfxButtons();
     if (sfxOn) playSound('tap');
+    else { cwqKoStopAudio(); stopSpeech(); }
   }
 
   function syncChrome(){
@@ -5814,7 +5822,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 
   function showQuizScreen(name){
     state.screen = name;
-    if (name !== 'play') stopSpeech();
+    if (name !== 'play'){ stopSpeech(); cwqKoStopAudio(); }
     if (name === 'play'){ state.maScreen = null; state.koScreen = null; state.pgScreen = null; }
     if (name !== 'play'){
       hideNext();
@@ -5842,6 +5850,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 
   function showTab(tab){
     state.tab = tab;
+    if (tab !== 'today') cwqKoStopAudio();
     var tabs = ['today', 'review', 'dex', 'records'];
     for (var i = 0; i < tabs.length; i++){
       var t = tabs[i];
@@ -6422,11 +6431,16 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     fb.innerHTML = '';
     hideNext();
 
+    koV10Ensure('extra');
     var lb = $('btn-listen');
     if (lb){
-      if (HAS_TTS && q.cat !== 'vowel'){
+      var v10s = koV10Has('s.' + q.id);
+      if (v10s || (HAS_TTS && q.cat !== 'vowel')){
         lb.hidden = false;
-        lb.onclick = function(){ speakSentence(q); };
+        lb.onclick = function(){
+          if (cwqPlayKoAudio('s.' + q.id)) return;
+          if (HAS_TTS && q.cat !== 'vowel') speakSentence(q);
+        };
       } else {
         lb.hidden = true;
         lb.onclick = null;
@@ -11531,6 +11545,15 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     return !!(KO_AUDIO && KO_AUDIO.words && KO_AUDIO.files);
   }
 
+  /* 받아쓰기 낱말 소리: v10 동화 구연 팩(w.<id>)이 있으면 그걸 먼저, 없으면 기존 c1 스프라이트.
+     v10 받아쓰기 팩은 1~3음절 받아쓰기 후보 895낱말을 전부 담는다 — 팩 로드 전에도 소리 버튼을 보여 준다. */
+  function koDictHasAudio(q){
+    if (!q) return false;
+    if (koDictAudioOn() && KO_AUDIO.words[q.id]) return true;
+    if (koV10Has('w.' + q.id)) return true;
+    return koSyllableCount(q.answer) <= 3;
+  }
+
   function koAudioEl(){ return $('ko-audio'); }
 
   function koStopAudio(){
@@ -11575,6 +11598,164 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       var pr = a.play();
       if (pr && pr.catch) pr.catch(function(){});
     } catch (e) {}
+  }
+
+  /* ======================================================================
+     v10 한국어 동화 구연 음성 — ko-kr-storyteller-9 · ko-audio-<pack>.js (지연 로딩)
+     - window.CWQ_KO_AUDIO.v10.<pack> = { map:{key:[start,end]}, b64, voice, sr, kbps, ... }
+     - base64 → Blob URL → 런타임에 만든 오디오 요소 하나로 재생 · 초기 로딩 0 · 외부 요청 0
+     - cwqPlayKoAudio(key, opts): 키가 있으면 처리(true) — sfxOn 이 꺼져 있으면 조용히 true.
+       키가 없으면 false → 호출부가 기존 c1 스프라이트 / Web Speech 로 폴백한다.
+     ====================================================================== */
+  var KO_V10_PACKS = ['play', 'dict', 'extra'];
+  var KO_V10_FILES = { play: 'ko-audio-play.js', dict: 'ko-audio-dict.js', extra: 'ko-audio-extra.js' };
+  var __koV10Loading = {};
+  var __koV10Wait = {};
+  var __koV10Urls = {};
+  var __koV10El = null;
+  var __koV10Timer = null;
+  var __koV10Token = 0;
+  var __pgAudioKey = null;
+
+  function koV10(){ var A = (typeof window !== 'undefined') ? window.CWQ_KO_AUDIO : null; return (A && A.v10) ? A.v10 : null; }
+  function koV10Pack(name){ var V = koV10(); return (V && V[name] && V[name].map) ? V[name] : null; }
+  function koV10Find(key){
+    if (!key) return null;
+    for (var i = 0; i < KO_V10_PACKS.length; i++){
+      var p = koV10Pack(KO_V10_PACKS[i]);
+      if (p && p.map && p.map[key]) return { pack: KO_V10_PACKS[i], span: p.map[key], data: p };
+    }
+    return null;
+  }
+  function koV10Has(key){ return !!koV10Find(key); }
+  function koV10Ensure(name, cb){
+    if (koV10Pack(name)){ if (cb) { try { cb(); } catch (e) {} } return true; }
+    if (!name || !KO_V10_FILES[name] || typeof document === 'undefined' || typeof document.createElement !== 'function') return false;
+    if (__koV10Loading[name]){
+      if (cb) (__koV10Wait[name] = __koV10Wait[name] || []).push(cb);
+      return false;
+    }
+    __koV10Loading[name] = true;
+    __koV10Wait[name] = cb ? [cb] : [];
+    var s = document.createElement('script');
+    s.src = KO_V10_FILES[name];
+    s.async = true;
+    function done(){
+      __koV10Loading[name] = false;
+      var w = __koV10Wait[name] || [];
+      __koV10Wait[name] = [];
+      for (var i = 0; i < w.length; i++){ try { w[i](); } catch (e) {} }
+    }
+    s.onload = done;
+    s.onerror = done;
+    var parent = document.head || document.body || document.documentElement;
+    if (!parent || typeof parent.appendChild !== 'function'){ __koV10Loading[name] = false; return false; }
+    parent.appendChild(s);
+    return false;
+  }
+  function koV10Src(name){
+    if (__koV10Urls[name]) return __koV10Urls[name];
+    var p = koV10Pack(name);
+    if (!p || !p.b64) return '';
+    try {
+      if (typeof atob === 'function' && typeof Blob === 'function' && typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function'){
+        var bin = atob(p.b64), len = bin.length, u8 = new Uint8Array(len);
+        for (var i = 0; i < len; i++) u8[i] = bin.charCodeAt(i);
+        var url = URL.createObjectURL(new Blob([u8], { type: 'audio/mpeg' }));
+        if (url){ __koV10Urls[name] = url; return url; }
+      }
+    } catch (e) {}
+    return '';
+  }
+  function koV10ElGet(){
+    if (__koV10El) return __koV10El;
+    try {
+      if (typeof document === 'undefined' || typeof document.createElement !== 'function') return null;
+      var el = document.createElement('audio');
+      if (!el) return null;
+      el.id = 'ko-story-audio';
+      el.preload = 'none';
+      __koV10El = el;
+    } catch (e) { __koV10El = null; }
+    return __koV10El;
+  }
+  function cwqKoStopAudio(){
+    __koV10Token++;
+    if (__koV10Timer){ clearTimeout(__koV10Timer); __koV10Timer = null; }
+    try { if (__koV10El && typeof __koV10El.pause === 'function') __koV10El.pause(); } catch (e) {}
+  }
+  function koV10PlayList(list, idx, slow){
+    if (idx >= list.length) return false;
+    var hit = koV10Find(list[idx]);
+    if (!hit) return koV10PlayList(list, idx + 1, slow);
+    var el = koV10ElGet();
+    var src = koV10Src(hit.pack);
+    if (!el || !src || typeof el.play !== 'function') return false;
+    var start = hit.span[0], end = hit.span[1];
+    var rate = slow ? 0.75 : 1;
+    var switched = false;
+    try {
+      if (el.getAttribute('src') !== src){
+        switched = true;
+        el.setAttribute('src', src);
+        if (typeof el.load === 'function') el.load();
+      }
+    } catch (e) {}
+    var my = __koV10Token;
+    function begin(){
+      if (my !== __koV10Token) return;
+      try {
+        el.preservesPitch = true;
+        if ('mozPreservesPitch' in el) el.mozPreservesPitch = true;
+        if ('webkitPreservesPitch' in el) el.webkitPreservesPitch = true;
+      } catch (e0) {}
+      try { el.currentTime = start; } catch (e1) {}
+      try { el.playbackRate = rate; } catch (e2) {}
+      var dur = Math.max(120, (end - start) * 1000 / rate + 70);
+      __koV10Timer = setTimeout(function(){
+        if (my !== __koV10Token) return;
+        try { el.pause(); } catch (e3) {}
+        if (idx + 1 < list.length) koV10PlayList(list, idx + 1, slow);
+      }, dur);
+      try {
+        var pr = el.play();
+        if (pr && typeof pr.catch === 'function') pr.catch(function(){});
+      } catch (e4) {}
+    }
+    var needWait = false;
+    if (switched){ try { needWait = (el.readyState === 0) && (typeof el.addEventListener === 'function'); } catch (e5) { needWait = false; } }
+    if (needWait){
+      var onmeta = function(){
+        try { el.removeEventListener('loadedmetadata', onmeta); } catch (e6) {}
+        begin();
+      };
+      try { el.addEventListener('loadedmetadata', onmeta); } catch (e7) { begin(); }
+    } else begin();
+    return true;
+  }
+  function cwqPlayKoList(keys, opts){
+    opts = opts || {};
+    var list = [];
+    if (keys) for (var i = 0; i < keys.length; i++) if (koV10Has(keys[i])) list.push(keys[i]);
+    if (!list.length) return false;
+    cwqKoStopAudio();
+    if (!sfxOn) return true;   // 효과음 꺼짐 = 조용히 (요청은 처리)
+    __koV10Token++;
+    return koV10PlayList(list, 0, !!opts.slow);
+  }
+  function cwqPlayKoAudio(key, opts){
+    opts = opts || {};
+    if (!key) return false;
+    var keys = [key];
+    if (opts.then) keys.push(opts.then);
+    if (opts.then2) keys.push(opts.then2);
+    return cwqPlayKoList(keys, opts);
+  }
+  function cwqKoAudioKeySet(key){
+    __pgAudioKey = key || null;
+    var b = $('pg-btn-listen');
+    if (b) b.hidden = !__pgAudioKey;
+    return !!__pgAudioKey;
   }
 
   function koProgress(i, total){
@@ -11837,7 +12018,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       var q = QUESTIONS[i];
       if (lv && q.level !== lv) continue;
       if (koSyllableCount(q.answer) > 3) continue;
-      if (haveAudio && KO_AUDIO.words[q.id]) audio.push(q);
+      if (koDictHasAudio(q)) audio.push(q);
       else if (q.cardType === 'image') extra.push(q);
     }
     var list = [];
@@ -11851,7 +12032,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     } else {
       var all = audio.length ? audio : extra;
       var n = Math.min(KO_DICT_ROUND, all.length);
-      for (i = 0; i < n; i++) list.push({ kind: 'dict', q: all[i], hasAudio: haveAudio && !!(KO_AUDIO.words[all[i].id]) });
+      for (i = 0; i < n; i++) list.push({ kind: 'dict', q: all[i], hasAudio: koDictHasAudio(all[i]) });
     }
     shuffle(list);
     return list;
@@ -12111,7 +12292,9 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   }
 
   function koPlayWord(item, slow){
-    if (!item.hasAudio || !koDictAudioOn()) return;
+    if (!item || !item.hasAudio) return;
+    if (cwqPlayKoAudio('w.' + item.q.id, { slow: !!slow })) return;
+    if (!koDictAudioOn() || !KO_AUDIO.words[item.q.id]) return;
     var clip = KO_AUDIO.words[item.q.id];
     if (!clip) return;
     koPlayClip('dict', clip, slow);
@@ -12121,6 +12304,8 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     var r = state.koRound;
     var item = r.qs[r.i];
     if (!item.dict) koDictNewState(item);
+    koV10Ensure('dict');
+    koV10Ensure('extra');
     $('ko-play-chip').textContent = r.label || '자모 받아쓰기';
     $('ko-play-count').textContent = (r.i + 1) + ' / ' + r.qs.length;
     koProgress(r.i, r.qs.length);
@@ -12219,7 +12404,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     var list = [];
     for (var i = 0; i < Math.min(KO_DICT_ROUND, due.length); i++){
       var q = due[i].q;
-      list.push({ kind: 'dict', q: q, hasAudio: !!(KO_AUDIO && KO_AUDIO.words[q.id]) });
+      list.push({ kind: 'dict', q: q, hasAudio: koDictHasAudio(q) });
     }
     koStartDictItems(list, '받아쓰기 복습');
   }
@@ -12230,7 +12415,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     for (var i = 0; i < r.mistakes.length; i++){
       var q = r.mistakes[i].q;
       if (!q) continue;
-      list.push({ kind: 'dict', q: q, hasAudio: !!(KO_AUDIO && KO_AUDIO.words[q.id]) });
+      list.push({ kind: 'dict', q: q, hasAudio: koDictHasAudio(q) });
     }
     koStartDictItems(list, '틀린 낱말 다시 풀기');
   }
@@ -12448,6 +12633,9 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   }
 
   function koPlayRead(p, slow){
+    var keys = [];
+    if (p && p.sentences){ for (var i = 0; i < p.sentences.length; i++) keys.push('r.' + p.id + '.' + i); }
+    if (cwqPlayKoList(keys, { slow: !!slow })) return;
     if (!KO_AUDIO || !KO_AUDIO.read) return;
     var clip = KO_AUDIO.read[p.id];
     if (!clip) return;
@@ -12457,6 +12645,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   function koRenderRead(){
     var r = state.koRound;
     if (!r || r.mode !== 'ko-read') return;
+    koV10Ensure('extra');
     var p = r.p;
     var lv = (KO_READ && KO_READ.levels && KO_READ.levels[p.level]) || { name: p.level };
     $('ko-play-chip').textContent = '읽기 ' + p.level;
@@ -12511,6 +12700,11 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     koRenderRead();
     syncScreens();
     scrollTop();
+    if (!cwqPlayKoAudio('p.read')){
+      koV10Ensure('extra', function(){
+        if (state.koRound && state.koRound.mode === 'ko-read' && state.koRound.phase === 'read') cwqPlayKoAudio('p.read');
+      });
+    }
   }
 
   function koReadDone(){
@@ -12520,6 +12714,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     koReadRecordRead(r.p);
     koRenderRead();
     scrollTop();
+    cwqPlayKoAudio('rq.' + r.p.id);
   }
 
   function koReadAnswer(idx){
@@ -14506,6 +14701,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     if (E && E.renderHome) E.renderHome();
   }
   function pgStart(gameId, tier){
+    koV10Ensure('play');
     var T = ttEngine();
     if (T && T.hasGame && T.hasGame(gameId)) return T.start(gameId, tier || undefined);
     var E = pgEngine();
@@ -14539,6 +14735,24 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
         return '';
       },
       playSound: playSound,
+      koSay: function(key, opts){
+        if (!key) return false;
+        if (cwqPlayKoAudio(key, opts)) return true;
+        // v10 팩이 아직 로드 중이면 로드가 끝난 뒤 같은 안내 키를 한 번 재생한다
+        var names = KO_V10_PACKS;
+        for (var ki = 0; ki < names.length; ki++){
+          if (!__koV10Loading[names[ki]]) continue;
+          (function(nm){
+            (__koV10Wait[nm] = __koV10Wait[nm] || []).push(function(){
+              if (__pgAudioKey === key && koV10Has(key)) cwqPlayKoAudio(key, opts);
+            });
+          })(names[ki]);
+        }
+        return false;
+      },
+      koSetKey: function(key){ return cwqKoAudioKeySet(key); },
+      koStop: function(){ cwqKoStopAudio(); },
+      koEnsure: function(name){ return koV10Ensure(name); },
       celebrateCorrect: celebrateCorrect,
       celebrateWrong: celebrateWrong,
       fireRain: fireRain,
@@ -14577,6 +14791,8 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       sfxBtns[s].addEventListener('click', toggleSfx);
     }
     syncSfxButtons();
+    var pgListenBtn = $('pg-btn-listen');
+    if (pgListenBtn) pgListenBtn.onclick = function(){ if (__pgAudioKey) cwqPlayKoAudio(__pgAudioKey); };
     onWin('keydown', handleKeyboard);
     // 같은 기기 다른 탭이 활성 아이·기록을 바꾸면 맞춘다 (남의 아이 키는 건드리지 않는다)
     onWin('storage', dOnStorageEvent);

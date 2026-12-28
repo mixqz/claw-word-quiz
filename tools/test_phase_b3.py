@@ -715,7 +715,7 @@ runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in runtime_files
 print('  app files: %d (incl. docs %d) · runtime bundle: %d bytes (%.2f MB) · new sprites %.2f MB' % (
     len(app_files), len([f for f in app_files if f.startswith('docs/')]), runtime_bytes, runtime_bytes / 1024 / 1024, total_sprite / 1024 / 1024))
 check('G1.7 total deploy folder file count (GitHub Pages · 53 runtime + docs/tools)', len(app_files) < 90, len(app_files))
-check('G1.8 runtime bundle under 14.0 MiB (index+data+images+8 sprites + pic300 audio 2.75 MiB)', runtime_bytes < int(14.0 * 1024 * 1024), runtime_bytes)
+check('G1.8 runtime bundle under 30.0 MiB (v10 adds Korean storyteller audio sprites)', runtime_bytes < int(30.0 * 1024 * 1024), runtime_bytes)
 check('G1.9 only the 8 stage sprites are mp3', sorted(f for f in app_files if f.endswith('.mp3')) == mp3s)
 check('G1.10 index has no <video> and no external script src', '<video' not in HTML and 'src="http' not in HTML)
 check('G1.11 script order: e0→e1→e2→e3→e4→e5→e6→hw→imgdata-e1→e23→e456 after math-engine, before inline',

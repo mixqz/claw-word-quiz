@@ -114,6 +114,14 @@ function __storage(){
 function __koState(){ return CWQ_TEST.state(); }
 function __ko(){ return CWQ_TEST.ko; }
 function __kplays(){ return __KAUDIO__.plays.map(function(p){ return [p.t, p.rate, p.src || '']; }); }
+function __k10plays(){ return __KV10__.plays.map(function(p){ return [p.t, p.rate, p.src || '']; }); }
+function __k10stub(){
+  var el = CWQ_TEST.koStory.el();
+  el.readyState = 4;
+  el.load = function(){};
+  el.play = function(){ __KV10__.plays.push({ t: el.currentTime, rate: el.playbackRate || 1, src: el.getAttribute('src') || '' }); return { then: function(){}, 'catch': function(){} }; };
+  el.pause = function(){ __KV10__.pauses++; };
+}
 function __koAudioSrc(){ var e = document.getElementById('ko-audio'); return e ? (e.getAttribute('src') || '') : ''; }
 function __koDictQ(){ var s = CWQ_TEST.state(); return (s.koRound && s.koRound.qs[s.koRound.i]) ? s.koRound.qs[s.koRound.i] : null; }
 function __koDictCorrect(pos){
@@ -184,6 +192,11 @@ var __KAUDIO__ = { plays: [], pauses: 0, loads: 0 };
   el.play = function(){ __KAUDIO__.plays.push({ t: el.currentTime, rate: el.playbackRate || 1, src: el.getAttribute('src') || '' }); return { then: function(){}, 'catch': function(){} }; };
   el.pause = function(){ __KAUDIO__.pauses++; };
 })();
+/* v10 한국어 동화 구연 팩(ko-audio-dict.js) 재생 스템 — atob/Blob/URL 부재 시에도 Blob URL 경로를 검사 */
+var __KV10__ = { plays: [], pauses: 0 };
+window.atob = function(b64){ return '\u0000\u0000'; };
+window.Blob = function(parts, opts){ this.parts = parts; this.type = opts && opts.type; };
+window.URL = { createObjectURL: function(blob){ return 'blob:v10/mock'; } };
 var __SFX__ = { osc: [], created: 0 };
 window.AudioContext = function(){
   var self = this; this.state = 'suspended'; this.currentTime = 0; this.destination = {};
@@ -558,16 +571,17 @@ app_files = []
 for root, dirs, files in _walk_app(APP):
     for f in files:
         app_files.append(os.path.relpath(os.path.join(root, f), APP))
-check('C7 folder file count at most 82 (with docs; v9 adds toddler-play-data.js · toddler-play.js)', len(app_files) <= 82, len(app_files))
+check('C7 folder file count at most 86 (with docs; v10 adds ko-audio-play/dict/extra.js)', len(app_files) <= 86, len(app_files))
 rt_files = [f for f in app_files if f == 'index.html' or f.startswith('imgdata-') or f.startswith('en-imgdata-')
             or (f.startswith('en-audio-') and f.endswith('.js')) or f in ('math-units.js', 'math-engine.js')
-            or f.endswith('.mp3') or f in ('ko-vocab.js', 'ko-read.js', 'ko-diag.js', 'ko-dict-audio.js')]
+            or f.endswith('.mp3') or f in ('ko-vocab.js', 'ko-read.js', 'ko-diag.js', 'ko-dict-audio.js',
+                                           'ko-audio-play.js', 'ko-audio-dict.js', 'ko-audio-extra.js')]
 runtime_bytes = sum(os.path.getsize(os.path.join(APP, f)) for f in rt_files)
 uploaded = [f for f in app_files if not f.startswith('docs/')]
 print('  app files: %d (docs %d, uploaded %d) · runtime bundle: %d bytes (%.2f MiB)' % (
     len(app_files), len([f for f in app_files if f.startswith('docs/')]), len(uploaded), runtime_bytes, runtime_bytes / 1048576))
-check('C8 runtime bundle under 14.0 MiB (Korean sprites 1.7MB + pic300 audio 2.75 MiB added)', runtime_bytes < int(14.0 * 1024 * 1024), runtime_bytes)
-check('C9 uploaded (non-docs) file count compact (≤ 60, GitHub Pages; pic300 5 + audio 3 + play 2 + toddler 2)', len(uploaded) <= 60, len(uploaded))
+check('C8 runtime bundle under 30.0 MiB (v10 adds Korean storyteller audio sprites)', runtime_bytes < int(30.0 * 1024 * 1024), runtime_bytes)
+check('C9 uploaded (non-docs) file count compact (≤ 63, GitHub Pages; + v10 ko-audio play/dict/extra 3)', len(uploaded) <= 63, len(uploaded))
 check('C10 no per-word Korean mp3 files (sprites only)',
       sorted(f for f in app_files if f.startswith('ko-sprite-')) == ['ko-sprite-dict.mp3', 'ko-sprite-read.mp3'])
 check('C11 HTML has mode-card host #ko-modes in #ko-home and one ko-play/ko-result/ko-readlist screen',
@@ -581,6 +595,13 @@ p = Page(dict(FIX45))
 raw0 = p.jsj('__storageRaw()')
 check('D1 load with Maxi 45 keys: zero localStorage writes, byte-identical',
       p.js('__writeLog()') == '[]' and raw0 == FIX45)
+# v10 받아쓰기 팩(동화 구연 음성)을 미리 실어 두고 전용 오디오 요소를 스템한다
+p.ctx.eval(open(os.path.join(APP, 'ko-audio-dict.js'), encoding='utf-8').read())
+p.ctx.eval('__k10stub();')
+V10 = json.loads(p.js('JSON.stringify(window.CWQ_KO_AUDIO.v10.dict)'))
+check('D1b v10 받아쓰기 팩 로드: voice ko-kr-storyteller-9 · 1,000낱말 · 32kbps 24kHz mono · gap 0.30s',
+      V10['voice'] == 'ko-kr-storyteller-9' and V10['count'] == 1000 and V10['sr'] == 24000
+      and V10['kbps'] == 32 and abs(V10['gap'] - 0.30) < 1e-9 and len(V10['map']) == 1000, V10.get('count'))
 hub = p.js('__text("#ko-modes")')
 check('D2 Korean panel core cards mention 맞춤법 퀴즈 · 받아쓰기 · 짧은 글 읽기 (1,000낱말)',
       '맞춤법 퀴즈' in hub and '받아쓰기' in hub and '짧은 글 읽기' in hub and '1,000낱말' in hub, hub[:180])
@@ -605,9 +626,9 @@ check('D4 existing Korean panel intact: 3 tiles, 7 categories, 1000개 note + ta
 p.js('__click("#btn-quit")')
 p.js('__click("[data-ko-mode=\\"dict\\"]")')
 qs = p.jsj('__koState().koRound.qs')
-check('D5 dictation round: 8 questions (6 with Korean audio + 2 picture/context fallback), all 1~3 syllables',
+check('D5 dictation round: 8 questions — v10 받아쓰기 음성으로 8/8 소리 있음, all 1~3 syllables',
       p.js('__koState().koRound.mode') == 'ko-dict' and len(qs) == 8
-      and sum(1 for q in qs if q['hasAudio']) == 6 and sum(1 for q in qs if not q['hasAudio']) == 2
+      and sum(1 for q in qs if q['hasAudio']) == 8 and sum(1 for q in qs if not q['hasAudio']) == 0
       and all(len(q['q']['answer'].replace(' ', '')) <= 3 for q in qs), [(q['q']['answer'], q['hasAudio']) for q in qs])
 check('D6 dictation screen: #ko-play visible, chip 자모 받아쓰기, count 1 / 8, body.ko-playing',
       p.js('__byId("ko-play").hidden') is False and p.js('__text("#ko-play-chip")') == '자모 받아쓰기'
@@ -632,17 +653,16 @@ check('D10 audio row for audio question: 42px-style pills 🔊 다시 듣기 + �
       (p.js('!!__byId("ko-play-word")') and p.js('!!__byId("ko-play-slow")') and '0.75x' in p.js('__text("#ko-play-slow")')) if has_audio_q0
       else (p.js('!__byId("ko-play-word")') and len(p.js('__text("#ko-stage .ko-dict-noaudio")') or '') > 0))
 if has_audio_q0:
-    p.ctx.eval('__KAUDIO__.plays.length = 0')
+    p.ctx.eval('__KV10__.plays.length = 0; __KAUDIO__.plays.length = 0;')
     p.js('__click("#ko-play-word")')
-    pl = p.jsj('__kplays()')
-    clip = AUDIO['words'][q0['q']['id']]
-    check('D11 🔊 다시 듣기 plays the word clip from ko-sprite-dict.mp3 at normal rate (lazy src set now)',
-          p.js('__koAudioSrc()') == 'ko-sprite-dict.mp3' and len(pl) == 1
-          and abs(pl[0][0] - clip['start']) < 1e-9 and pl[0][1] == 1 and pl[0][2] == 'ko-sprite-dict.mp3', pl)
+    pl = p.jsj('__k10plays()')
+    clip = V10['map']['w.' + q0['q']['id']]
+    check('D11 🔊 다시 듣기 plays the word clip from ko-audio-dict.js (v10 Blob URL 스프라이트) at normal rate',
+          len(pl) == 1 and abs(pl[0][0] - clip[0]) < 1e-9 and pl[0][1] == 1 and pl[0][2] == 'blob:v10/mock', pl)
     p.js('__click("#ko-play-slow")')
-    pl2 = p.jsj('__kplays()')
-    check('D12 🐢 느리게 0.75x replays same clip at playbackRate 0.75', len(pl2) == 2 and pl2[1][1] == 0.75
-          and abs(pl2[1][0] - clip['start']) < 1e-9, pl2)
+    pl2 = p.jsj('__k10plays()')
+    check('D12 🐢 느리게 0.75x replays same v10 clip at playbackRate 0.75', len(pl2) == 2 and pl2[1][1] == 0.75
+          and abs(pl2[1][0] - clip[0]) < 1e-9, pl2)
 # 1번 문제 풀이 → 결과·SRS·통계
 ans0 = p.js('__koDictSolveAll()')
 check('D13 solving question 1 with correct tiles completes word + feedback ok + next button appears',

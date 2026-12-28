@@ -17,6 +17,28 @@
   var TIERS = ['easy', 'mid', 'hard'];
   var TIER_KO = { easy: '쉬움', mid: '보통', hard: '어려움' };
 
+  /* v10 한국어 동화 구연 음성 키 (크기 비교 지시문 → 팩 키) */
+  var SIZE_AUDIO_KEY = {
+    '누가 더 클까?': 'size.big', '누가 더 작을까?': 'size.small',
+    '더 긴 건?': 'size.long', '더 짧은 건?': 'size.short',
+    '더 높은 건?': 'size.tall', '더 낮은 건?': 'size.low',
+    '가장 큰 건?': 'size.biggest', '가장 작은 건?': 'size.smallest',
+    '가장 긴 건?': 'size.longest', '가장 짧은 건?': 'size.shortest',
+    '가장 높은 건?': 'size.tallest', '가장 낮은 건?': 'size.lowest'
+  };
+
+  function koSay(key, opts){
+    if (!key || !HOOKS || typeof HOOKS.koSay !== 'function') return false;
+    try { return !!HOOKS.koSay(key, opts); } catch (e) { return false; }
+  }
+  function koPrompt(key, opts){
+    if (HOOKS && typeof HOOKS.koSetKey === 'function'){ try { HOOKS.koSetKey(key || null); } catch (e) {} }
+    return koSay(key, opts);
+  }
+  function koStop(){
+    if (HOOKS && typeof HOOKS.koStop === 'function'){ try { HOOKS.koStop(); } catch (e) {} }
+  }
+
   function $(id){ return document.getElementById(id); }
   function escText(s){
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -296,6 +318,7 @@
       qs.push({
         type: 'color', target: target, need: cfg.find, found: 0,
         prompt: cfg.find === 1 ? (target.word + '을 찾아 톡!') : (target.word + ' 두 개를 찾아 톡!'),
+        audioKey: 'color.' + target.id + (cfg.find > 1 ? '.two' : '.find'),
         choices: specs, answerIndex: idxs[0], answerIndexes: idxs
       });
     }
@@ -324,6 +347,7 @@
       }
       qs.push({
         type: 'size', variantId: v.id, kind: v.kind, prompt: v.prompt, ask: v.ask, label: v.label,
+        audioKey: SIZE_AUDIO_KEY[v.prompt] || null,
         maxV: maxV, choices: items, answerIndex: best
       });
     }
@@ -373,7 +397,8 @@
       var opts = shuffle([c].concat(near), rng);
       qs.push({
         type: 'count', n: c, kind: kind, name: DATA.countNames[kind] || '그림',
-        prompt: '몇 개일까? 하나씩 톡톡 세어 봐!', choices: opts, answerIndex: opts.indexOf(c)
+        prompt: '몇 개일까? 하나씩 톡톡 세어 봐!', audioKey: 'play.prompt.count_how',
+        choices: opts, answerIndex: opts.indexOf(c)
       });
     }
     return qs;
@@ -427,7 +452,7 @@
           }
         }
         qs.push({
-          type: 'same', mode: 'twin', prompt: '똑같은 그림을 찾아 톡!', target: target,
+          type: 'same', mode: 'twin', prompt: '똑같은 그림을 찾아 톡!', target: target, audioKey: 'play.prompt.same_twin',
           choices: choices, answerIndex: ans
         });
       } else {
@@ -441,7 +466,7 @@
         var ai = -1;
         for (var q2 = 0; q2 < list.length; q2++) if (list[q2].item.id === diff.id) ai = q2;
         qs.push({
-          type: 'same', mode: 'odd', prompt: '다른 그림 하나를 찾아 톡!', answerItem: diff,
+          type: 'same', mode: 'odd', prompt: '다른 그림 하나를 찾아 톡!', answerItem: diff, audioKey: 'play.prompt.same_odd',
           choices: list, answerIndex: ai
         });
       }
@@ -565,6 +590,8 @@
     if (window.CWQ_PLAY_ENGINE && typeof window.CWQ_PLAY_ENGINE.abort === 'function') window.CWQ_PLAY_ENGINE.abort();
     cur = round;
     mem = (gameId === 'memory') ? { first: -1, lock: false } : null;
+    koStop();
+    if (HOOKS && typeof HOOKS.koEnsure === 'function'){ try { HOOKS.koEnsure('play'); } catch (e) {} }
     setHostPlayState(gameId, t, round);
     if (HOOKS.hideNext) HOOKS.hideNext();
     if (HOOKS.showTab) HOOKS.showTab('today');
@@ -579,6 +606,8 @@
     if (cur) cur.done = true;
     clearTimers();
     cur = null; mem = null;
+    koStop();
+    koPrompt(null);
     var hs = HOOKS && HOOKS.state;
     if (hs){
       hs.pgScreen = null; hs.pgRound = null; hs.pgResult = null;
@@ -593,6 +622,7 @@
   function abort(){
     clearTimers();
     cur = null; mem = null;
+    koStop();
   }
   function isActive(){ return !!cur; }
 
@@ -659,6 +689,8 @@
     else if (r.game === 'size') renderSizeQ(q);
     else if (r.game === 'count') renderCountQ(q);
     else if (r.game === 'same') renderSameQ(q);
+    if (r.game === 'count') koPrompt(q.audioKey || null, { then: 'play.prompt.count_how2' });
+    else koPrompt(q.audioKey || null);
   }
 
   /* ---- 1. 색깔 짝꿍 찾기 ---- */
@@ -735,6 +767,7 @@
     for (var c = 0; c < cards.length; c++){
       cards[c].onclick = (function(idx){ return function(){ tapMemory(idx); }; })(c);
     }
+    koPrompt('play.prompt.memory');
   }
 
   function tapMemory(idx){
@@ -765,6 +798,7 @@
       if ($('pg-play-count')) $('pg-play-count').textContent = '짝 ' + cur.i + ' / ' + cur.qs.length;
       if (HOOKS && HOOKS.celebrateCorrect) HOOKS.celebrateCorrect();
       if (HOOKS && HOOKS.playSound) HOOKS.playSound('correct');
+      koSay('play.praise.pair');
       var fbOk = $('pg-feedback');
       if (fbOk){ fbOk.className = 'feedback show ok'; fbOk.innerHTML = '<div class="fb-title">짝! 찾았어요! 🎉</div>'; }
       if (cur.i >= cur.qs.length){
@@ -778,6 +812,7 @@
       cur.locked = true;
       var fbNo = $('pg-feedback');
       if (fbNo){ fbNo.className = 'feedback show soft'; fbNo.innerHTML = '<div class="fb-title">다시 뒤집어 볼까?</div>'; }
+      koSay('play.try.flip');
       var rRef2 = cur;
       addTimer(function(){
         if (cur !== rRef2 || !mem) return;
@@ -858,6 +893,7 @@
     var live = $('tt-count-live');
     if (live) live.textContent = String(q._order.length);
     if (HOOKS && HOOKS.playSound) HOOKS.playSound('tap');
+    if (pos === -1 && q._order.length >= 1 && q._order.length <= 10) koSay('count.' + q._order.length);
   }
 
   /* ---- 5. 같은 그림 · 다른 하나 ---- */
@@ -932,6 +968,9 @@
     var fb = $('pg-feedback');
     if (fb){ fb.className = 'feedback show soft'; fb.innerHTML = '<div class="fb-title">' + softPrompt(r.game) + '</div>'; }
     if (HOOKS && HOOKS.playSound) HOOKS.playSound('tap');
+    if (r.game === 'count') koSay('play.try.count', { then: 'play.try.count2' });
+    else if (r.game === 'size') koSay('play.try.size');
+    else koSay('play.try.again');
   }
 
   function feedbackHtml(game, q){
@@ -967,6 +1006,7 @@
     }
     if (HOOKS && HOOKS.celebrateCorrect) HOOKS.celebrateCorrect();
     if (HOOKS && HOOKS.playSound) HOOKS.playSound('correct');
+    koSay('play.praise.great');
     updateProgress(r);
     var total = r.qs.length;
     if (HOOKS && HOOKS.showFeedback){
@@ -990,6 +1030,7 @@
         if (HOOKS && HOOKS.playSound) HOOKS.playSound('correct');
         var fb = $('pg-feedback');
         if (fb){ fb.className = 'feedback show ok'; fb.innerHTML = '<div class="fb-title">하나 찾았어! 하나 더 찾아봐!</div>'; }
+        koSay('play.praise.half');
       }
       return;
     }
@@ -1044,6 +1085,8 @@
     cur = null; mem = null;
     if (HOOKS && HOOKS.hideNext) HOOKS.hideNext();
     if (HOOKS && HOOKS.playSound) HOOKS.playSound('finish');
+    koPrompt(null);
+    koSay('play.praise.done');
     renderResult(res);
     if (HOOKS && HOOKS.syncScreens) HOOKS.syncScreens();
     if (HOOKS && HOOKS.scrollTop) HOOKS.scrollTop();

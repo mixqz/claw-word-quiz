@@ -240,7 +240,7 @@ check('E0.2 통합 학습 홈 DOM 골격: #hub-home(#hub-greet,#hub-today,#conti
       and 'id="ko-levels"' not in BODY and 'id="en-stages"' not in BODY and 'id="en-hw"' not in BODY
       and 'id="ko-back"' not in BODY and 'id="ma-back"' not in BODY and 'id="en-back"' not in BODY
       and BODY.index('id="en-modes"') < BODY.index('id="en-roadmap"') < BODY.index('id="en-head"') < BODY.index('id="en-spike"'))
-check('E0.3 sw.js CACHE bumped to v9', "var CACHE = 'mallang-word-quiz-v9'" in SW)
+check('E0.3 sw.js CACHE bumped to v9', "var CACHE = 'mallang-word-quiz-v10'" in SW)
 check('E0.4 bandToTier mapping function + PATH constants present (age4/5/6→easy · age7/g1→mid · g2/g3→hard)',
       "function bandToTier(" in INLINE and "PATH_EN_GROUPS" in INLINE and "PATH_HW_GROUPS" in INLINE
       and ("bandId === 'age4' || bandId === 'age5' || bandId === 'age6'" in INLINE and "bandId === 'age7' || bandId === 'g1'" in INLINE
@@ -602,9 +602,9 @@ for tier, lv in (('easy', 'easy'), ('mid', 'medium'), ('hard', 'hard')):
     go_tier(p, tier)
     r = p.jsj("(function(){ var r=__koRound(); return { mode:r.mode, tier:r.tier, n:r.qs.length, lv:r.qs.map(function(x){return x.q.level;}), au:r.qs.map(function(x){return x.hasAudio;}) }; })()")
     ok = (r['mode'] == 'ko-dict' and r['tier'] == tier and r['n'] == 8 and set(r['lv']) == {lv}
-          and r['au'].count(True) == 6 and r['au'].count(False) == 2
+          and r['au'].count(True) == 8
           and p.js("__text('#ko-play-chip')") == '자모 받아쓰기' and p.js("__text('#ko-play-count')") == '1 / 8')
-    check('D2 자모 받아쓰기 [%s]: %s 낱말 8문제(소리 6 · 그림 2)만 출제' % (tier, lv), ok, r)
+    check('D2 자모 받아쓰기 [%s]: %s 낱말 8문제(v10 받아쓰기 음성 전원 확보)만 출제' % (tier, lv), ok, r)
     p.js("__click('#ko-btn-quit')")
 
 # D3 어휘 관계 — 보조 난이도 화면
