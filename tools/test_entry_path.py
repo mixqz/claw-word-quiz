@@ -60,7 +60,7 @@ MATH_EN_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in (
     'en-imgdata-e1.js', 'en-imgdata-e23.js', 'en-imgdata-e456.js',
     'en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
 
-FIX52 = json.load(open(os.path.join(TOOLS, 'state_52keys_values.json'), encoding='utf-8'))
+FIX52 = json.load(open(os.path.join(TOOLS, 'fixtures', 'synthetic_legacy_52.json'), encoding='utf-8'))
 assert len(FIX52) == 52, len(FIX52)
 
 # 과목별 데이터 메타(기대값 계산용 — 엔진 단독 컨텍스트)
@@ -240,7 +240,7 @@ check('E0.2 통합 학습 홈 DOM 골격: #hub-home(#hub-greet,#hub-today,#conti
       and 'id="ko-levels"' not in BODY and 'id="en-stages"' not in BODY and 'id="en-hw"' not in BODY
       and 'id="ko-back"' not in BODY and 'id="ma-back"' not in BODY and 'id="en-back"' not in BODY
       and BODY.index('id="en-modes"') < BODY.index('id="en-roadmap"') < BODY.index('id="en-head"') < BODY.index('id="en-spike"'))
-check('E0.3 sw.js CACHE bumped to v9', "var CACHE = 'mallang-word-quiz-v13'" in SW)
+check('E0.3 sw.js CACHE bumped to v9', "var CACHE = 'mallang-word-quiz-v14'" in SW)
 check('E0.4 bandToTier mapping function + PATH constants present (age4/5/6→easy · age7/g1→mid · g2/g3→hard)',
       "function bandToTier(" in INLINE and "PATH_EN_GROUPS" in INLINE and "PATH_HW_GROUPS" in INLINE
       and ("bandId === 'age4' || bandId === 'age5' || bandId === 'age6'" in INLINE and "bandId === 'age7' || bandId === 'g1'" in INLINE

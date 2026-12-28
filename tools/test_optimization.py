@@ -98,7 +98,7 @@ check('B4 no woff2/ttf/otf files in the bundle', not any(f.lower().endswith(('.w
 # ============================================================================
 print('\n=== C. SERVICE WORKER ===')
 cache_ver = re.search(r"var CACHE = '([^']+)'", SW)
-check('C1 sw cache name bumped (v9)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v13', cache_ver and cache_ver.group(1))
+check('C1 sw cache name bumped (v9)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v14', cache_ver and cache_ver.group(1))
 listed = re.findall(r"'\./([^']*)'", SW)
 assets = set(x for x in listed if x and x != '' and x != 'imgdata-')
 for i in range(1, 17):
@@ -143,7 +143,9 @@ for st in ['e0', 'e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'hw']:
     want_br = 48 if st == 'e1' else 32
     check('D-%s.1 gap=0.25 · bitrate=%dk · data duration == index' % (say, want_br),
           abs(idx['gap'] - 0.25) < 1e-9 and idx['bitrateKbps'] == want_br and data['duration'] == idx['duration']
-          and abs(float(fmt['duration']) - idx['duration']) < 0.05
+          # Container duration includes MP3 encoder delay/padding and may vary
+          # across ffprobe releases. D.2 separately verifies decoded PCM within 30 ms.
+          and -0.03 < float(fmt['duration']) - idx['duration'] < 0.12
           and ((40000 < br < 56000) if st == 'e1' else (24000 < br < 40000)),
           (idx['gap'], idx['bitrateKbps'], fmt['duration'], idx['duration'], br))
     clips = []

@@ -1,6 +1,8 @@
 # 말랑 낱말 퀴즈 v4.0
 
-> **최신: v13 — 전 과목 문제 패키지 전수 검수·고도화(단조로움 BEFORE→AFTER 정량 감사 · 공용 스마트 출제 헬퍼 `cwqSmartOrder`/`cwqPickBalanced`/`cwqBalanceSlots`/`cwqRecent` · 연속 중복 0%·정답 슬롯 3연속 0%·재도전 신선도 · 수학 26단원 형식 5종 교차 · 놀이 10종 다변화 · 콤보 배지·⭐ 보너스 도전·다채로운 칭찬 로테이션 · sw.js v13)!** 자세한 BEFORE/AFTER 표는 아래 「전 과목 문제 패키지 검수·고도화 v13」 절과 `docs/question-package-audit-v13.md` 를 참고.
+> **v14 개선 후보 (Little Maxi):** 오프라인 캐시·음원 탐색·업데이트 안정성, 수학 비교 부등호 편향 해결, 개인 데이터 없는 재현 가능한 테스트. [검수 및 실행 방법](docs/little-maxi-v14-review.md).
+
+> **이전: v13 — 전 과목 문제 패키지 전수 검수·고도화(단조로움 BEFORE→AFTER 정량 감사 · 공용 스마트 출제 헬퍼 `cwqSmartOrder`/`cwqPickBalanced`/`cwqBalanceSlots`/`cwqRecent` · 연속 중복 0%·정답 슬롯 3연속 0%·재도전 신선도 · 수학 26단원 형식 5종 교차 · 놀이 10종 다변화 · 콤보 배지·⭐ 보너스 도전·다채로운 칭찬 로테이션 · sw.js v13)!** 자세한 BEFORE/AFTER 표는 아래 「전 과목 문제 패키지 검수·고도화 v13」 절과 `docs/question-package-audit-v13.md` 를 참고.
 
 > **이전: v12 — UI 불필요 요소 단순화(학습 홈 설치 배너 → 보호자 탭 · 과목 탭 추천 배지 숨김 · 히어로 단일 CTA · 1줄 섹션/그룹 헤더 · 코스 카드 압축 · 풀이 화면 난이도 세그먼트 알약 · sw.js v12)!** 자세한 전/후 표는 `docs/ui-simplify-v12.md` 를 참고.
 

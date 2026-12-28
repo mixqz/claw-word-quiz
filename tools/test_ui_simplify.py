@@ -64,7 +64,7 @@ MATH_EN_JS = [open(os.path.join(APP, f), encoding='utf-8').read() for f in (
     'en-imgdata-e1.js', 'en-imgdata-e23.js', 'en-imgdata-e456.js',
     'en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js')]
 
-FIX52 = json.load(open(os.path.join(TOOLS, 'state_52keys_values.json'), encoding='utf-8'))
+FIX52 = json.load(open(os.path.join(TOOLS, 'fixtures', 'synthetic_legacy_52.json'), encoding='utf-8'))
 assert len(FIX52) == 52, len(FIX52)
 
 PLAY_JS = [open(os.path.join(APP, f), encoding='utf-8').read()
@@ -178,8 +178,8 @@ except Exception as e:
     parse_ok = str(e)
 check('S0.1 인라인 스크립트 파싱 정상 (esprima)', parse_ok is True, parse_ok)
 
-check('S0.2 sw.js CACHE mallang-word-quiz-v13 · 3D 클레이 3종·음원 스크립트 ASSETS 등록',
-      "var CACHE = 'mallang-word-quiz-v13'" in SW
+check('S0.2 sw.js CACHE mallang-word-quiz-v14 · 3D 클레이 3종·음원 스크립트 ASSETS 등록',
+      "var CACHE = 'mallang-word-quiz-v14'" in SW
       and all(("'./%s'" % f) in SW for f in (
           'clay-img-story.js', 'clay-img-safety.js', 'clay-img-size.js',
           'ko-audio-play.js', 'ko-audio-dict.js', 'ko-audio-extra.js',

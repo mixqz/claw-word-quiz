@@ -9145,15 +9145,15 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       q2.explain = { rule: q.explain.rule || '거꾸로 생각해 보아요', steps: steps };
     } else if (fmt === 'compare'){
       var d;
-      if (Math.random() < 0.22) d = c;
+      // Each relation is equally likely where a non-negative comparison is possible.
+      // At zero, '>' is impossible; choose '=' or '<' instead.
+      var rel = Math.floor(Math.random() * (c > 0 ? 3 : 2));
+      var deltaPool = [1, 2, 5, 10];
+      if (rel === 0) d = c;
+      else if (rel === 1) d = c + deltaPool[Math.floor(Math.random() * deltaPool.length)];
       else {
-        var deltas = [1, -1, 2, -2, 10, -10, 5, -5];
-        d = -1;
-        for (var di = 0; di < deltas.length; di++){
-          var dv = c + deltas[di];
-          if (dv >= 0){ d = dv; break; }
-        }
-        if (d < 0) d = c;
+        var smaller = deltaPool.filter(function(delta){ return delta <= c; });
+        d = c - smaller[Math.floor(Math.random() * smaller.length)];
       }
       var sym = c > d ? '>' : (c < d ? '<' : '=');
       prompt = a + ' ' + op + ' ' + b + ' ○ ' + d + ' — ○에 들어갈 기호는?';
