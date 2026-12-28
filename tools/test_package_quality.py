@@ -41,8 +41,8 @@ def check(name, cond, detail=''):
 
 # ============================================================================
 print('\n=== S. STATIC ===')
-check('S1 sw.js CACHE = mallang-word-quiz-v14',
-      "var CACHE = 'mallang-word-quiz-v14'" in SW)
+check('S1 sw.js CACHE = mallang-word-quiz-v15',
+      "var CACHE = 'mallang-word-quiz-v15'" in SW)
 check('S2 공용 헬퍼 존재: cwqSmartOrder · cwqPickBalanced · cwqBalanceSlots · cwqRecent · cwqPaceRound · cwqPraise',
       all(n in INLINE for n in ('function cwqSmartOrder', 'function cwqPickBalanced', 'function cwqBalanceSlots',
                                 'function cwqRecentPush', 'function cwqRecentGet', 'function cwqPaceRound',

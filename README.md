@@ -1,6 +1,8 @@
 # 말랑 낱말 퀴즈 v4.0
 
-> **v14 개선 후보 (Little Maxi):** 오프라인 캐시·음원 탐색·업데이트 안정성, 수학 비교 부등호 편향 해결, 개인 데이터 없는 재현 가능한 테스트. [검수 및 실행 방법](docs/little-maxi-v14-review.md).
+> **v15 UI 개선 후보 (Little Maxi):** 과목별 시작 버튼, 풀이 집중 모드, 좁은 화면 읽기·선택지, 학습 지시문 순서, 도감 필터, 보호자 바로가기, 프로필 키보드 접근성. [비판적 UI 리뷰 및 검증](docs/little-maxi-v15-ui-review.md).
+
+> **이전 v14 (배포 완료, Little Maxi):** 오프라인 캐시·음원 탐색·업데이트 안정성, 수학 비교 부등호 편향 해결, 개인 데이터 없는 재현 가능한 테스트. [검수 및 실행 방법](docs/little-maxi-v14-review.md).
 
 > **이전: v13 — 전 과목 문제 패키지 전수 검수·고도화(단조로움 BEFORE→AFTER 정량 감사 · 공용 스마트 출제 헬퍼 `cwqSmartOrder`/`cwqPickBalanced`/`cwqBalanceSlots`/`cwqRecent` · 연속 중복 0%·정답 슬롯 3연속 0%·재도전 신선도 · 수학 26단원 형식 5종 교차 · 놀이 10종 다변화 · 콤보 배지·⭐ 보너스 도전·다채로운 칭찬 로테이션 · sw.js v13)!** 자세한 BEFORE/AFTER 표는 아래 「전 과목 문제 패키지 검수·고도화 v13」 절과 `docs/question-package-audit-v13.md` 를 참고.
 
