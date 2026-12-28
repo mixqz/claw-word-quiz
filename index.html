@@ -3723,6 +3723,33 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
   .tt-mem-inner{ transition: none !important; }
   .tt-count-item:active{ transform: none !important; }
 }
+
+/* v13 — 보너스 도전 미니 알약 · 수학 생각 카드 · 개수 세기 배치 4종 */
+.bonus-row{ margin: 0 0 4px; }
+.bonus-row[hidden]{ display: none; }
+.bonus-pill{
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--card-2); color: var(--ink);
+  font-family: var(--font-display); font-size: 12.5px; line-height: 1.2;
+  box-shadow: 0 2px 0 var(--edge), inset 0 1px 0 var(--hi);
+  white-space: nowrap;
+}
+.ma-think-card{
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 190px; padding: 18px 12px; border-radius: 24px;
+  background: var(--frame-inner); box-shadow: inset 0 2px 0 var(--hi);
+  font-family: var(--font-display); color: var(--ink-soft);
+}
+.ma-think-emoji{ font-size: 46px; line-height: 1; }
+.ma-think-label{ font-size: 18px; }
+.tt-count-items.is-layout-row{ flex-wrap: nowrap; align-items: center; }
+.tt-count-items.is-layout-row .tt-count-item{ flex: 1 1 0; min-width: 0; max-width: 70px; min-height: 52px; }
+.tt-count-items.is-layout-two{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; align-items: center; }
+.tt-count-items.is-layout-two .tt-count-item{ width: 100%; max-width: 84px; flex: none; }
+.tt-count-items.is-layout-scatter .tt-count-item:nth-child(3n+1){ transform: translateY(-3px) rotate(-1.5deg); }
+.tt-count-items.is-layout-scatter .tt-count-item:nth-child(3n+2){ transform: translateY(4px) rotate(1.5deg); }
+.tt-count-items.is-layout-scatter .tt-count-item:nth-child(3n){ transform: translateY(-1px) rotate(2deg); }
 </style>
 </head>
 <body>
@@ -3806,6 +3833,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       <div class="quiz-grid">
         <div id="card-stage"></div>
         <div class="quiz-side">
+          <div class="bonus-row" id="play-bonus" data-testid="bonus-chip-ko" hidden><span class="bonus-pill">⭐ 보너스 도전</span></div>
           <p class="q-prompt" id="q-prompt">그림에 맞는 낱말은?</p>
           <div class="choices" id="choices"></div>
           <button type="button" class="listen-btn clay" id="btn-listen" hidden>
@@ -3837,6 +3865,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       <div class="quiz-grid">
         <div id="ma-stage"></div>
         <div class="quiz-side">
+          <div class="bonus-row" id="ma-play-bonus" data-testid="bonus-chip-ma" hidden><span class="bonus-pill">⭐ 보너스 도전</span></div>
           <p class="q-prompt" id="ma-prompt">?</p>
           <div class="choices ma-choices" id="ma-choices"></div>
           <div class="feedback" id="ma-feedback" aria-live="polite"></div>
@@ -3864,6 +3893,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       <div class="quiz-grid">
         <div id="en-stage"></div>
         <div class="quiz-side">
+          <div class="bonus-row" id="en-play-bonus" data-testid="bonus-chip-en" hidden><span class="bonus-pill">⭐ 보너스 도전</span></div>
           <p class="q-prompt" id="en-prompt">소리를 듣고, 맞는 철자를 골라 봐!</p>
           <div class="choices en-choices" id="en-choices"></div>
           <div class="feedback" id="en-feedback" aria-live="polite"></div>
@@ -3891,6 +3921,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       <div class="quiz-grid">
         <div id="ko-stage"></div>
         <div class="quiz-side">
+          <div class="bonus-row" id="ko-play-bonus" data-testid="bonus-chip-koact" hidden><span class="bonus-pill">⭐ 보너스 도전</span></div>
           <p class="q-prompt" id="ko-prompt">국어 활동</p>
           <div class="choices ko-choices" id="ko-choices"></div>
           <div class="feedback" id="ko-feedback" aria-live="polite"></div>
@@ -3918,6 +3949,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       <div class="pg-grid">
         <div id="pg-stage"></div>
         <div class="pg-side">
+          <div class="bonus-row" id="pg-play-bonus" data-testid="bonus-chip-play" hidden><span class="bonus-pill">⭐ 보너스 도전</span></div>
           <p class="q-prompt" id="pg-prompt"></p>
           <button type="button" class="ko-speaker-btn pg-listen-btn" id="pg-btn-listen" aria-label="안내 다시 듣기" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>
@@ -5245,6 +5277,294 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     return arr;
   }
 
+  /* ======================================================================
+     v13 문제 패키지 스마트 출제·리듬 도우미 (공용)
+     - cwqRecent*: 아이별 '메모리 전용' 최근 출제 버퍼 (localStorage 쓰기 0)
+     - cwqPickBalanced: 키별 라운드로빈 균형 선택 (최근 문항 후순위 · 키 상한)
+     - cwqSmartOrder: 같은 유형/주제/색/사물이 연달아 나오지 않게 재배치
+     - cwqBalanceSlots: 정답 보기 위치 3연속 방지 + 위치 균형
+     - cwqPaceRound / cwqPraise / cwqSetBonusBadge: 리듬 아크 · 칭찬 로테이션
+     ====================================================================== */
+  var CWQ_RECENT = {};
+  var CWQ_RECENT_KEEP_ROUNDS = 2;
+  function cwqRndFn(opts){ return (opts && typeof opts.rng === 'function') ? opts.rng : Math.random; }
+  function cwqActiveChild(){ try { return (typeof __activeChild === 'string' && __activeChild) ? __activeChild : 'c1'; } catch (e) { return 'c1'; } }
+  function cwqRecentScopeKey(scope){ return cwqActiveChild() + '|' + String(scope || ''); }
+  function cwqRecentPush(scope, keys){
+    if (!scope || !keys || !keys.length) return;
+    var sk = cwqRecentScopeKey(scope);
+    var arr = CWQ_RECENT[sk] || [];
+    arr.push(keys.slice());
+    var maxR = CWQ_RECENT_KEEP_ROUNDS + 1;
+    if (arr.length > maxR) arr = arr.slice(arr.length - maxR);
+    CWQ_RECENT[sk] = arr;
+  }
+  function cwqRecentGet(scope, keep){
+    var out = {};
+    var arr = CWQ_RECENT[cwqRecentScopeKey(scope)];
+    if (!arr || !arr.length) return out;
+    var k = keep ? Math.max(1, Math.min(keep, arr.length)) : CWQ_RECENT_KEEP_ROUNDS;
+    for (var r = Math.max(0, arr.length - k); r < arr.length; r++){
+      var ks = arr[r];
+      for (var i = 0; i < ks.length; i++) out[ks[i]] = 1;
+    }
+    return out;
+  }
+  function cwqRecentLast(scope){
+    var arr = CWQ_RECENT[cwqRecentScopeKey(scope)];
+    if (!arr || !arr.length) return null;
+    var ks = arr[arr.length - 1];
+    return (ks && ks.length) ? ks[ks.length - 1] : null;
+  }
+  function cwqRecentReset(){ CWQ_RECENT = {}; }
+
+  function cwqKeyArray(k){
+    if (k === undefined || k === null) return [''];
+    if (Object.prototype.toString.call(k) === '[object Array]') {
+      var out = [];
+      for (var i = 0; i < k.length; i++) out.push(String(k[i]));
+      return out;
+    }
+    return [String(k)];
+  }
+
+  /* 최근에 안 나온 문항이 n개 이상이면 그 안에서만 고른다(다시 하기 신선도 극대화) */
+  function cwqFreshSubset(pool, recent, keyFn, n){
+    if (!recent) return pool;
+    var out = [];
+    for (var i = 0; i < pool.length; i++){
+      if (!recent[String(keyFn(pool[i]))]) out.push(pool[i]);
+    }
+    return out.length >= n ? out : pool;
+  }
+
+  /* 키별 라운드로빈 균형 선택. opts: { rng, capKeyFn, capMax, recent, recentKeyFn } */
+  function cwqPickBalanced(pool, n, keyFn, opts){
+    if (!pool || !pool.length || n <= 0) return [];
+    opts = opts || {};
+    var rnd = cwqRndFn(opts);
+    var original = pool.slice();
+    var buckets = {}, freshB = {}, oldB = {}, keys = [];
+    for (var i = 0; i < original.length; i++){
+      var it = original[i];
+      var key = keyFn ? String(keyFn(it)) : '';
+      if (!buckets[key]) { buckets[key] = []; freshB[key] = []; oldB[key] = []; keys.push(key); }
+      var isOld = !!(opts.recent && opts.recentKeyFn && opts.recent[String(opts.recentKeyFn(it))]);
+      if (isOld) oldB[key].push(it); else freshB[key].push(it);
+    }
+    function shuf(a){
+      for (var s = a.length - 1; s > 0; s--){
+        var j = Math.floor(rnd() * (s + 1));
+        var t = a[s]; a[s] = a[j]; a[j] = t;
+      }
+    }
+    for (var ki = 0; ki < keys.length; ki++){
+      var f = freshB[keys[ki]], o = oldB[keys[ki]];
+      shuf(f); shuf(o);
+      buckets[keys[ki]] = f.concat(o);
+    }
+    for (var kk = keys.length - 1; kk > 0; kk--){
+      var jj = Math.floor(rnd() * (kk + 1));
+      var tk = keys[kk]; keys[kk] = keys[jj]; keys[jj] = tk;
+    }
+    var capCounts = {};
+    var picked = [];
+    var guard = 0;
+    while (picked.length < n && guard++ < 10000){
+      var progressed = false;
+      for (var ki2 = 0; ki2 < keys.length && picked.length < n; ki2++){
+        var bucket = buckets[keys[ki2]];
+        if (!bucket.length) continue;
+        var cand = null;
+        if (opts.capKeyFn){
+          for (var ci = 0; ci < bucket.length; ci++){
+            var ck = String(opts.capKeyFn(bucket[ci]));
+            if ((capCounts[ck] || 0) < (opts.capMax || 2)){
+              cand = bucket.splice(ci, 1)[0];
+              capCounts[ck] = (capCounts[ck] || 0) + 1;
+              break;
+            }
+          }
+          if (!cand) continue;
+        } else {
+          cand = bucket.shift();
+        }
+        picked.push(cand); progressed = true;
+      }
+      if (!progressed) break;
+    }
+    if (picked.length < n){
+      for (var q = 0; q < original.length && picked.length < n; q++){
+        var it = original[q], dup = false;
+        for (var p = 0; p < picked.length; p++) if (picked[p] === it) { dup = true; break; }
+        if (!dup) picked.push(it);
+      }
+    }
+    return picked;
+  }
+
+  /* 연속 중복 방지(제약 순서 섞기). keyFn 은 키 또는 키 배열. opts: { rng, prevKeys } */
+  function cwqSmartOrder(items, keyFn, opts){
+    if (!items || items.length < 2) return (items || []).slice();
+    opts = opts || {};
+    var rnd = cwqRndFn(opts);
+    var n = items.length;
+    var ks = [], i, j;
+    for (i = 0; i < n; i++) ks.push(cwqKeyArray(keyFn ? keyFn(items[i]) : null));
+    var keyDims = ks[0].length;
+    var dimVaries = [];
+    for (j = 0; j < keyDims; j++){
+      var first = ks[0][j], varies = false;
+      for (i = 1; i < n; i++) if (ks[i][j] !== first) { varies = true; break; }
+      dimVaries.push(varies);
+    }
+    function shares(a, b){
+      if (!b) return false;
+      var lim = Math.min(a.length, b.length);
+      for (var d = 0; d < lim; d++){
+        if (!dimVaries[d]) continue;
+        if (a[d] !== '' && a[d] === b[d]) return true;
+      }
+      return false;
+    }
+    var prevKeys = opts.prevKeys ? cwqKeyArray(opts.prevKeys) : null;
+    var used = [], out = [], last = prevKeys;
+    for (var step = 0; step < n; step++){
+      var pool = [];
+      for (i = 0; i < n; i++) if (!used[i] && (!last || !shares(ks[i], last))) pool.push(i);
+      if (!pool.length) for (i = 0; i < n; i++) if (!used[i]) pool.push(i);
+      var best = pool[0], bestScore = -1;
+      for (var pi = 0; pi < pool.length; pi++){
+        var idx = pool[pi];
+        var rem = 0;
+        for (var q = 0; q < n; q++){
+          if (used[q] || q === idx) continue;
+          if (shares(ks[q], ks[idx])) rem++;
+        }
+        var sc = rem + rnd() * 1.999;
+        if (sc > bestScore){ bestScore = sc; best = idx; }
+      }
+      used[best] = 1; out.push(items[best]); last = ks[best];
+    }
+    return out;
+  }
+
+  /* 정답 보기 위치 3연속 방지 + 위치 균형. opts: { rng } */
+  function cwqPickSlot(len, st, opts){
+    var rnd = cwqRndFn(opts);
+    var cands = [];
+    for (var i = 0; i < len; i++){
+      if (st.last.length >= 2 && st.last[st.last.length - 1] === i && st.last[st.last.length - 2] === i) continue;
+      cands.push(i);
+    }
+    if (!cands.length) for (var j = 0; j < len; j++) cands.push(j);
+    var best = cands[0], bestUse = 1e9;
+    for (var k = 0; k < cands.length; k++){
+      var use = st.used[cands[k]] || 0;
+      if (use < bestUse || (use === bestUse && rnd() < 0.5)){ bestUse = use; best = cands[k]; }
+    }
+    st.used[best] = (st.used[best] || 0) + 1;
+    st.last.push(best); if (st.last.length > 2) st.last.shift();
+    return best;
+  }
+  function cwqBalanceSlots(qs, opts){
+    if (!qs || !qs.length) return qs;
+    opts = opts || {};
+    var rnd = cwqRndFn(opts);
+    var st = { last: [], used: [] };
+    for (var i = 0; i < qs.length; i++){
+      var q = qs[i];
+      if (!q) continue;
+      var h = q;
+      if (!h.choices && q.item && q.item.choices) h = q.item;
+      if (!h.choices || h.choices.length < 2) continue;
+      var len = h.choices.length;
+      var ai = -1, ais = null;
+      if (typeof q.answerIndex === 'number' && q.answerIndex >= 0 && q.answerIndex < len) ai = q.answerIndex;
+      if (q.answerIndexes && q.answerIndexes.length){ ais = q.answerIndexes.slice(); if (ai < 0) ai = ais[0]; }
+      if (ai < 0){
+        if (typeof h.answerIndex === 'number' && h.answerIndex >= 0 && h.answerIndex < len) ai = h.answerIndex;
+        else if (h.answer !== undefined && h.answer !== null){
+          for (var k = 0; k < len; k++) if (String(h.choices[k]) === String(h.answer)) { ai = k; break; }
+        } else if (q.q && q.q.answer !== undefined && q.q.answer !== null){
+          for (var k2 = 0; k2 < len; k2++) if (String(h.choices[k2]) === String(q.q.answer)) { ai = k2; break; }
+        }
+      }
+      if (ai < 0 || ai >= len) continue;
+      var slot = cwqPickSlot(len, st, opts);
+      if (slot === ai) continue;
+      var ansEl = h.choices[ai];
+      var rest = [];
+      for (var m = 0; m < len; m++) if (m !== ai) rest.push({ el: h.choices[m], old: m });
+      for (var r = rest.length - 1; r > 0; r--){
+        var j = Math.floor(rnd() * (r + 1));
+        var tmp = rest[r]; rest[r] = rest[j]; rest[j] = tmp;
+      }
+      var order = [], ri = 0;
+      for (var pos = 0; pos < len; pos++){
+        if (pos === slot) order.push({ el: ansEl, old: ai });
+        else order.push(rest[ri++]);
+      }
+      var remap = {}, newChoices = [];
+      for (var oi = 0; oi < order.length; oi++){ remap[order[oi].old] = oi; newChoices.push(order[oi].el); }
+      h.choices = newChoices;
+      if (typeof q.answerIndex === 'number') q.answerIndex = remap[ai];
+      if (ais){
+        var nAis = [];
+        for (var ax = 0; ax < ais.length; ax++) nAis.push(remap[ais[ax]]);
+        nAis.sort(function(a, b){ return a - b; });
+        q.answerIndexes = nAis;
+      }
+    }
+    return qs;
+  }
+
+  /* 한 판 리듬 아크: 마지막 1문항 보너스 도전, 앞 1~2문항 워밍업 표시 */
+  function cwqPaceRound(qs){
+    if (!qs || !qs.length) return qs;
+    for (var i = 0; i < qs.length; i++){
+      if (qs[i]) { qs[i].bonus = false; qs[i].warmup = false; }
+    }
+    if (qs.length >= 4){
+      if (qs[0]) qs[0].warmup = true;
+      if (qs[1]) qs[1].warmup = true;
+    }
+    if (qs[qs.length - 1]) qs[qs.length - 1].bonus = true;
+    return qs;
+  }
+
+  /* 보너스 도전 배지 토글 (render*Question 에서 호출) */
+  function cwqSetBonusBadge(elId, round, i){
+    var el = $(elId);
+    if (!el) return;
+    var on = !!(round && round.qs && round.qs.length > 1 && i === round.qs.length - 1);
+    el.hidden = !on;
+  }
+
+  /* 다채로운 칭찬 로테이션 (같은 문구 연속 방지) */
+  var CWQ_PRAISE_POS = 0;
+  function cwqSoftTone(){
+    try { var b = getBandId(); return b === 'age4' || b === 'age5' || b === 'age6'; } catch (e) { return false; }
+  }
+  function cwqPraise(ok, soft){
+    var softSet = ['우와, 딱 맞았어!', '눈이 반짝!', '최고야!', '척척박사네!', '대단해!', '딩동댕!'];
+    var bigSet = ['우와, 딱 맞췄어!', '눈이 반짝!', '최고야!', '척척박사네!', '대단해!', '정답! 멋져!', '딩동댕!'];
+    var wrongSet = ['아쉬워요!', '조금만 더!', '괜찮아요!', '한 번 더 생각해 봐요!'];
+    var arr = ok ? (soft ? softSet : bigSet) : wrongSet;
+    CWQ_PRAISE_POS = (CWQ_PRAISE_POS + 1) % 997;
+    return arr[CWQ_PRAISE_POS % arr.length];
+  }
+  window.cwqRecentGet = cwqRecentGet;
+  window.cwqRecentPush = cwqRecentPush;
+  window.cwqRecentLast = cwqRecentLast;
+  window.cwqRecentReset = cwqRecentReset;
+  window.cwqSmartOrder = cwqSmartOrder;
+  window.cwqPickBalanced = cwqPickBalanced;
+  window.cwqBalanceSlots = cwqBalanceSlots;
+  window.cwqPaceRound = cwqPaceRound;
+  window.cwqPraise = cwqPraise;
+  window.cwqSoftTone = cwqSoftTone;
+
   function scrollTop(){
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -5999,15 +6319,21 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
   }
 
   /* 정답이 이어질수록 축하를 조금씩 키운다(타이머·재촉 없음).
-     1~2연속은 작은 팝, 3연속부터 색종이, 5연속부터 콤보 배지. */
+     2연속부터 콤보 미니 칩이 살짝 튀어오르고, 오답이면 부드럽게 사라진다. */
   var comboTimer = null;
   function currentRoundObj(){
     return state.round || state.maRound || state.enRound || state.koRound || state.pgRound || null;
   }
+  function hideCombo(){
+    var el = $('combo-pop');
+    if (!el) return;
+    el.hidden = true;
+    el.classList.remove('is-in');
+  }
   function showCombo(n){
     var el = $('combo-pop');
     if (!el) return;
-    el.textContent = n + '연속 정답! ✨';
+    el.textContent = n + '연속!';
     el.hidden = false;
     el.classList.remove('is-in');
     void el.offsetWidth;
@@ -6021,10 +6347,11 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     state.combo = (state.combo || 0) + 1;
     var n = state.combo;
     fireBurst(n >= 5 ? 28 : (n >= 3 ? 16 : 6));
-    if (n === 3 || n === 5 || (n >= 10 && n % 5 === 0)) showCombo(n);
+    if (n >= 2) showCombo(n);
   }
   function celebrateWrong(){
     state.combo = 0;
+    hideCombo();
   }
 
   function popPhoto(ok){
@@ -6308,11 +6635,35 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
 
   function launchRound(cfg, pool){
     if (!pool || !pool.length) return;
-    var copy = pool.slice();
-    shuffle(copy);
-    var picked = copy.slice(0, Math.min(ROUND_SIZE, copy.length));
+    var want = Math.min(ROUND_SIZE, pool.length);
+    var picked = null;
+    var scope = null, keyFn = null;
+    if (cfg.mode === 'level'){
+      scope = 'ko-spell:level:' + cfg.level;
+      keyFn = function(q){ return q.cat; };
+    } else if (cfg.mode === 'cat'){
+      scope = 'ko-spell:cat:' + cfg.cat + ':' + (cfg.tier || 'all');
+      keyFn = function(q){ return q.rule || q.cat; };
+    }
+    if (scope){
+      var recent = cwqRecentGet(scope);
+      var fr = [], old = [];
+      for (var p = 0; p < pool.length; p++){
+        if (recent[pool[p].id]) old.push(pool[p]); else fr.push(pool[p]);
+      }
+      picked = cwqPickBalanced(fr, want, keyFn);
+      if (picked.length < want) picked = picked.concat(cwqPickBalanced(old, want - picked.length, keyFn));
+      picked = cwqSmartOrder(picked, keyFn);
+      cwqRecentPush(scope, picked.map(function(q){ return q.id; }));
+    } else {
+      var copy = pool.slice();
+      shuffle(copy);
+      picked = copy.slice(0, want);
+    }
     var items = [];
     for (var i = 0; i < picked.length; i++) items.push(makeItem(picked[i]));
+    cwqBalanceSlots(items);
+    cwqPaceRound(items);
     state.round = {
       mode: cfg.mode,
       level: cfg.level || null,
@@ -6423,6 +6774,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     var bar = $('progress');
     bar.setAttribute('aria-valuemax', String(total));
     bar.setAttribute('aria-valuenow', String(r.i));
+    cwqSetBonusBadge('play-bonus', r, r.i);
 
     var stage = $('card-stage');
     if (q.cardType === 'image'){
@@ -6503,7 +6855,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     var nextLabel = last ? '결과 보기' : '다음 문제';
     var html;
     if (ok){
-      html = '<div class="fb-title">딩동댕! <strong>' + esc(q.answer) + '</strong></div>';
+      html = '<div class="fb-title">' + cwqPraise(true, cwqSoftTone()) + ' <strong>' + esc(q.answer) + '</strong></div>';
     } else {
       html = '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(q.answer) + '</strong></div>' +
         '<div class="fb-compare">' +
@@ -8681,6 +9033,242 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
   }
 
   /* ---------- 수학 문제 풀이 ---------- */
+  /* ---------- v13 수학 문제 패키지 스마트 빌더 ---------- */
+  function cwqMathNorm(s){ return String(s || '').replace(/\s+/g, ''); }
+  function cwqMathPromptKey(q){ return cwqMathNorm(q.prompt) + '=>' + String(q.answer); }
+  function cwqMathOpOf(q){
+    var p = String(q && q.prompt || '');
+    if (p.indexOf('+') >= 0) return '+';
+    if (p.indexOf('×') >= 0) return '×';
+    if (p.indexOf('÷') >= 0) return '÷';
+    if (p.indexOf('−') >= 0 || p.indexOf('-') >= 0) return '−';
+    return '';
+  }
+  function cwqMathPairKey(q){
+    var m = /(\d+)\s*([+−\-×÷])\s*(\d+)\s*=\s*\?/.exec(String(q.prompt || ''));
+    if (!m) return null;
+    return m[1] + m[2] + m[3];
+  }
+  function cwqMathIsTrivial(q){
+    var p = String(q.prompt || '');
+    if (/^\s*0\s*[+×−\-÷]\s*0\s*=/.test(p)) return true;
+    if (/^\s*0\s*[+×]\s*\d+\s*=/.test(p)) return true;
+    if (/^\s*\d+\s*[+×]\s*0\s*=/.test(p)) return true;
+    if (/^\s*\d+\s*[−\-]\s*0\s*=/.test(p)) return true;
+    if (/^\s*\d+\s*×\s*1\s*=/.test(p)) return true;
+    if (/^\s*\d+\s*÷\s*1\s*=/.test(p)) return true;
+    return false;
+  }
+  function cwqMathClone(q){
+    var o = {};
+    for (var k in q) if (Object.prototype.hasOwnProperty.call(q, k)) o[k] = q[k];
+    return o;
+  }
+  function cwqNumWrongs(ans, need){
+    var offs = [1, -1, 2, -2, 3, -3, 10, -10, 5, -5, 4, -4, 20, -20];
+    var out = [], seen = {};
+    seen[ans] = 1;
+    for (var i = 0; i < offs.length && out.length < need; i++){
+      var v = ans + offs[i];
+      if (v < 0 || seen[v]) continue;
+      seen[v] = 1; out.push(v);
+    }
+    var extra = 1;
+    while (out.length < need){
+      if (!seen[ans + extra]) { seen[ans + extra] = 1; out.push(ans + extra); }
+      extra++;
+    }
+    return out;
+  }
+  function cwqMathFmtPlan(n){
+    if (n <= 1) return ['calc'];
+    if (n === 2) return ['calc', 'reverse'];
+    // 앞 1~2문항 워밍업(calc → blank) 후, 연산자가 보이는 형식(blank·compare)과
+    // 안 보이는 형식(result·reverse)을 번갈아 배치해 같은 연산자가 연달아 보이지 않게 한다.
+    var plan = ['calc', 'blank'];
+    var mid = ['reverse', 'compare', 'result', 'blank', 'reverse', 'compare', 'result', 'blank'];
+    var k = 0;
+    while (plan.length < n - 1) plan.push(mid[k++ % mid.length]);
+    var prev = plan[plan.length - 1];
+    plan.push(prev === 'reverse' ? 'result' : 'reverse');
+    return plan.slice(0, n);
+  }
+  function cwqMathCalc(a, op, b){
+    if (op === '+') return a + b;
+    if (op === '−') return a - b;
+    if (op === '×') return a * b;
+    if (op === '÷') return (b !== 0 && a % b === 0) ? a / b : NaN;
+    return NaN;
+  }
+  function cwqMathVariant(q, fmt){
+    if (!q) return null;
+    if (q.fmt && q.fmt !== 'calc') return null;
+    if (q.manip && q.manip.type === 'tape') return null;
+    if (q.unit === 'm_word2step' || String(q.skill || '').indexOf('word2step') !== -1) return null;
+    var pm = /^\s*(\d+)\s*([+−\-×÷])\s*(\d+)\s*=\s*\?\s*$/.exec(String(q.prompt || ''));
+    if (!pm) return null;
+    var a = parseInt(pm[1], 10), b = parseInt(pm[3], 10);
+    var op = pm[2] === '-' ? '−' : pm[2];
+    if (a <= 0 || b <= 0) return null;
+    if (typeof q.answer !== 'number' || !isFinite(q.answer)) return null;
+    var c = q.answer;
+    if (cwqMathCalc(a, op, b) !== c) return null;
+    var q2 = cwqMathClone(q);
+    q2._op = op;
+    var ans, prompt, choices, wrongs, steps;
+    if (fmt === 'blank'){
+      var left = Math.random() < 0.5;
+      ans = left ? a : b;
+      prompt = left ? ('? ' + op + ' ' + b + ' = ' + c) : (a + ' ' + op + ' ? = ' + c);
+      wrongs = cwqNumWrongs(ans, 3);
+      choices = shuffle([ans].concat(wrongs));
+      steps = (q.explain.steps || []).concat([a + ' ' + op + ' ' + b + ' = ' + c, '빈칸에 들어갈 수는 ' + ans + '이에요']);
+      q2.errMap = {};
+      for (var w = 0; w < wrongs.length; w++) q2.errMap[String(wrongs[w])] = 'weak_fact';
+      q2.patterns = ['weak_fact'];
+      q2.manip = null;
+      q2.explain = { rule: q.explain.rule || '빈칸에 알맞은 수를 찾아요', steps: steps };
+    } else if (fmt === 'reverse'){
+      var word = op === '+' ? ('어떤 수에 ' + b + '를 더했더니 ' + c + '가 됐어요. 어떤 수는?') :
+                 (op === '−' ? ('어떤 수에서 ' + b + '를 뺐더니 ' + c + '가 됐어요. 어떤 수는?') :
+                 (op === '×' ? ('어떤 수에 ' + b + '를 곱했더니 ' + c + '가 됐어요. 어떤 수는?') :
+                 ('어떤 수를 ' + b + '로 나눴더니 ' + c + '가 됐어요. 어떤 수는?')));
+      ans = a;
+      prompt = word;
+      wrongs = cwqNumWrongs(ans, 3);
+      choices = shuffle([ans].concat(wrongs));
+      steps = (q.explain.steps || []).concat([a + ' ' + op + ' ' + b + ' = ' + c, '거꾸로 생각하면 어떤 수는 ' + ans + '이에요']);
+      q2.errMap = {};
+      for (var w2 = 0; w2 < wrongs.length; w2++) q2.errMap[String(wrongs[w2])] = 'weak_fact';
+      q2.patterns = ['weak_fact'];
+      q2.manip = null;
+      q2.explain = { rule: q.explain.rule || '거꾸로 생각해 보아요', steps: steps };
+    } else if (fmt === 'compare'){
+      var d;
+      if (Math.random() < 0.22) d = c;
+      else {
+        var deltas = [1, -1, 2, -2, 10, -10, 5, -5];
+        d = -1;
+        for (var di = 0; di < deltas.length; di++){
+          var dv = c + deltas[di];
+          if (dv >= 0){ d = dv; break; }
+        }
+        if (d < 0) d = c;
+      }
+      var sym = c > d ? '>' : (c < d ? '<' : '=');
+      prompt = a + ' ' + op + ' ' + b + ' ○ ' + d + ' — ○에 들어갈 기호는?';
+      ans = sym;
+      choices = shuffle(['>', '<', '=']);
+      q2.prompt = prompt;
+      q2.answer = ans;
+      q2.choices = choices;
+      q2.errMap = {};
+      q2.patterns = [];
+      q2.explain = { rule: '먼저 계산한 결과와 수를 비교해요', steps: [a + ' ' + op + ' ' + b + ' = ' + c, c + ' ○ ' + d + ' → ' + sym] };
+      q2.fmt = 'compare';
+      return q2;
+    } else if (fmt === 'result'){
+      var expr = a + ' ' + op + ' ' + b;
+      var exps = [], seenE = {};
+      seenE[expr] = 1;
+      var cands = [];
+      var daList = [1, -1, 2, -2, 3, -3, 4, -4];
+      for (var ia = 0; ia < daList.length; ia++){
+        for (var ib = 0; ib < daList.length; ib++){
+          var x = a + daList[ia], y = b + daList[ib];
+          if (x <= 0 || y <= 0) continue;
+          if (op === '−' && x < y) continue;
+          if (op === '÷' && x % y !== 0) continue;
+          var r = cwqMathCalc(x, op, y);
+          if (!isFinite(r) || r === c || r < 0) continue;
+          cands.push(x + ' ' + op + ' ' + y);
+        }
+      }
+      shuffle(cands);
+      for (var ci = 0; ci < cands.length && exps.length < 3; ci++){
+        if (!seenE[cands[ci]]){ seenE[cands[ci]] = 1; exps.push(cands[ci]); }
+      }
+      if (exps.length < 3) return null;
+      ans = expr;
+      choices = shuffle([expr].concat(exps));
+      q2.answer = ans;
+      q2.choices = choices;
+      q2.prompt = '계산 결과가 ' + c + '인 식은 어느 것일까?';
+      q2.manip = null;
+      q2.reveal = null;
+      q2.errMap = {};
+      q2.patterns = [];
+      q2.explain = { rule: '계산 결과가 ' + c + '인 식을 골라요', steps: [expr + ' = ' + c] };
+      q2.fmt = 'result';
+      return q2;
+    } else {
+      return null;
+    }
+    q2.prompt = prompt;
+    q2.answer = ans;
+    q2.choices = choices;
+    q2.fmt = fmt;
+    return q2;
+  }
+  function cwqMathGenFresh(unitId, skillKey, d, usedP, usedPair, usedAns, recent){
+    var best = null, bestScore = -1;
+    for (var t = 0; t < 14; t++){
+      var q = skillKey ? MA.genSkill(skillKey, d, randSeed()) : MA.gen(unitId, d, randSeed());
+      if (!q || cwqMathIsTrivial(q)) continue;
+      var pk = cwqMathPromptKey(q), pair = cwqMathPairKey(q), ak = String(q.answer);
+      var score = 0;
+      if (!usedP[pk] && !recent[pk]) score += 8;
+      if (!pair || !usedPair[pair]) score += 4;
+      if (!usedAns[ak]) score += 2;
+      if (q.unit === unitId) score += 1;
+      if (score > bestScore){ bestScore = score; best = q; }
+      if (score >= 14) break;
+    }
+    return best;
+  }
+  function cwqMathBuildUnitRound(u, n, d, unitId){
+    var scope = 'ma-unit:' + unitId + ':d' + d;
+    var recent = cwqRecentGet(scope);
+    var usedP = {}, usedPair = {}, usedAns = {};
+    var qs = [];
+    for (var i = 0; i < n; i++){
+      var sk = u.skills[i % u.skills.length];
+      var q = cwqMathGenFresh(u.id, sk.key, d, usedP, usedPair, usedAns, recent);
+      if (!q) continue;
+      q.fmt = 'calc';
+      qs.push(q);
+      usedP[cwqMathPromptKey(q)] = 1;
+      var pk = cwqMathPairKey(q); if (pk) usedPair[pk] = 1;
+      usedAns[String(q.answer)] = 1;
+    }
+    // 같은 단원 안에서도 연속 같은 스킬/연산자가 나오지 않게 재배지
+    qs = cwqSmartOrder(qs, function(q){ return [q.skill || '', cwqMathOpOf(q)]; });
+    // 리듬 아크: 앞 2문항 계산(워밍업) → 중반 빈칸·비교·결과 고르기·거꾸로 묻기 교차 → 마지막 보너스
+    var plan = cwqMathFmtPlan(qs.length);
+    for (var fi = 0; fi < qs.length; fi++){
+      var want = plan[fi];
+      qs[fi].fmt = qs[fi].fmt || 'calc';
+      if (!want || want === 'calc') continue;
+      var oldK = cwqMathPromptKey(qs[fi]);
+      var oldPair = cwqMathPairKey(qs[fi]);
+      var oldAns = String(qs[fi].answer);
+      var v = cwqMathVariant(qs[fi], want);
+      if (!v) continue;
+      var vk = cwqMathPromptKey(v), vpair = cwqMathPairKey(v), vans = String(v.answer);
+      if (usedP[vk] || (vpair && usedPair[vpair]) || usedAns[vans]) continue;
+      delete usedP[oldK];
+      if (oldPair) delete usedPair[oldPair];
+      delete usedAns[oldAns];
+      usedP[vk] = 1;
+      if (vpair) usedPair[vpair] = 1;
+      usedAns[vans] = 1;
+      qs[fi] = v;
+    }
+    cwqBalanceSlots(qs);
+    cwqPaceRound(qs);
+    cwqRecentPush(scope, qs.map(cwqMathPromptKey));
+    return qs;
+  }
   function randSeed(){ return Math.floor(Math.random() * 2147483647); }
 
   function maQFromDue(it){
@@ -8720,11 +9308,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     var n = band.roundSize;
     var d = (diff === 1 || diff === 2 || diff === 3) ? diff : maDifficultyFor(unitId);
     var tier = state.path ? state.path.tier : null;
-    var qs = [];
-    for (var i = 0; i < n; i++){
-      var sk = u.skills[i % u.skills.length];
-      qs.push(MA.genSkill(sk.key, d, randSeed()));
-    }
+    var qs = cwqMathBuildUnitRound(u, n, d, unitId);
     launchMathRound({ mode: 'ma-unit', unit: unitId, tier: tier, diff: d }, qs);
   }
 
@@ -8745,20 +9329,54 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       if (inTier[allDue[di].unit]) due.push(allDue[di]);
     }
     var qs = [];
+    var usedP = {}, usedPair = {}, usedAns = {};
     var dueTake = Math.min(due.length, Math.ceil(n / 2));
-    for (var i = 0; i < dueTake; i++) qs.push(maQFromDueDiff(due[i], diff));
-    var pool = [];
+    for (var i = 0; i < dueTake; i++){
+      var dq = maQFromDueDiff(due[i], diff);
+      if (dq){ dq.fmt = 'calc'; qs.push(dq); usedP[cwqMathPromptKey(dq)] = 1; usedAns[String(dq.answer)] = 1; }
+    }
+    var scope = 'ma-mix:' + t;
+    var recent = cwqRecentGet(scope);
+    var buckets = {};
     for (var u = 0; u < units.length; u++){
-      for (var s = 0; s < units[u].skills.length; s++) pool.push({ unit: units[u].id, key: units[u].skills[s].key });
+      buckets[units[u].id] = [];
+      for (var s = 0; s < units[u].skills.length; s++) buckets[units[u].id].push(units[u].skills[s].key);
+      shuffle(buckets[units[u].id]);
     }
-    shuffle(pool);
-    var pi = 0;
-    while (qs.length < n && pool.length){
-      var p = pool[pi % pool.length];
-      pi++;
-      qs.push(MA.genSkill(p.key, diff, randSeed()));
-      if (pi > 200) break;
+    var unitIds = shuffle(Object.keys(buckets));
+    var tried = 0, ui = 0;
+    while (qs.length < n && tried++ < 400){
+      var uid = unitIds[ui % unitIds.length]; ui++;
+      var b = buckets[uid];
+      if (!b || !b.length) continue;
+      var key = b.shift();
+      var q = cwqMathGenFresh(uid, key, diff, usedP, usedPair, usedAns, recent);
+      if (!q) continue;
+      q.fmt = 'calc';
+      qs.push(q);
+      usedP[cwqMathPromptKey(q)] = 1;
+      var pk = cwqMathPairKey(q); if (pk) usedPair[pk] = 1;
+      usedAns[String(q.answer)] = 1;
     }
+    qs = cwqSmartOrder(qs, function(x){ return x.unit; });
+    var plan = cwqMathFmtPlan(qs.length);
+    var seenP = {};
+    for (var si = 0; si < qs.length; si++) seenP[cwqMathPromptKey(qs[si])] = 1;
+    for (var fi = 0; fi < qs.length; fi++){
+      var want = plan[fi];
+      if (want && want !== 'calc'){
+        var oldK = cwqMathPromptKey(qs[fi]);
+        var v = cwqMathVariant(qs[fi], want);
+        if (v){
+          var vk = cwqMathPromptKey(v);
+          if (!seenP[vk] || vk === oldK){ delete seenP[oldK]; seenP[vk] = 1; qs[fi] = v; continue; }
+        }
+      }
+      qs[fi].fmt = qs[fi].fmt || 'calc';
+    }
+    cwqBalanceSlots(qs);
+    cwqPaceRound(qs);
+    cwqRecentPush(scope, qs.map(cwqMathPromptKey));
     launchMathRound({ mode: 'ma-mix', tier: t, diff: diff }, qs);
   }
 
@@ -8797,8 +9415,15 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     var bar = $('ma-progress');
     bar.setAttribute('aria-valuemax', String(total));
     bar.setAttribute('aria-valuenow', String(r.i));
+    cwqSetBonusBadge('ma-play-bonus', r, r.i);
 
-    $('ma-stage').innerHTML = '<div class="ma-stage clay" id="ma-frame">' + MA.svgOf(q.manip) + '</div>';
+    var maSvg = MA.svgOf(q.manip);
+    if (maSvg){
+      $('ma-stage').innerHTML = '<div class="ma-stage clay" id="ma-frame">' + maSvg + '</div>';
+    } else {
+      var thinkLabel = q.fmt === 'result' ? '결과를 보고 식 찾기' : (q.fmt === 'reverse' ? '거꾸로 생각하기' : (q.fmt === 'blank' ? '빈칸 채우기' : '생각해 보기'));
+      $('ma-stage').innerHTML = '<div class="ma-stage clay" id="ma-frame"><div class="ma-think-card" aria-hidden="true"><span class="ma-think-emoji">🧩</span><span class="ma-think-label">' + thinkLabel + '</span></div></div>';
+    }
     $('ma-prompt').textContent = q.prompt;
 
     var box = $('ma-choices');
@@ -8885,7 +9510,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     var nextLabel = last ? '결과 보기' : '다음 문제';
     var html;
     if (ok){
-      html = '<div class="fb-title">딩동댕! <strong>' + esc(String(q.answer)) + '</strong></div>';
+      html = '<div class="fb-title">' + cwqPraise(true, cwqSoftTone()) + ' <strong>' + esc(String(q.answer)) + '</strong></div>';
     } else {
       html = '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(String(q.answer)) + '</strong></div>' +
         '<div class="fb-compare">' +
@@ -10273,20 +10898,29 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
   }
 
   // 단어 듣기 — 최소대립쌍(대조쌍 포함)에서 10쌍을 뽑아 양방향 철자 고르기
-  function enWordQs(stageId, limit){
+  function enWordQs(stageId, limit, opts){
+    opts = opts || {};
     var st = enStageData(stageId);
     if (!st || !st.pairs || !st.pairs.length) return [];
     var pairs = st.pairs.slice();
-    shuffle(pairs);
+    var scope = 'en-word:' + stageId;
+    var recent = cwqRecentGet(scope, 1);
     var n = Math.min(limit || st.roundSize || 10, pairs.length);
+    var skillKey = function(p){ return p.skill || ''; };
+    var src = cwqFreshSubset(pairs, recent, function(p){ return p.id; }, n);
+    var picked = cwqPickBalanced(src, n, skillKey, { recent: recent, recentKeyFn: function(p){ return p.id; } });
+    picked = cwqSmartOrder(picked, skillKey);
     var qs = [];
-    for (var i = 0; i < n; i++){
-      var p = pairs[i];
+    for (var i = 0; i < picked.length; i++){
+      var p = picked[i];
       var target = Math.random() < 0.5 ? p.a : p.b;
       var other = (target === p.a) ? p.b : p.a;
       var choices = Math.random() < 0.5 ? [p.a, p.b] : [p.b, p.a];
       qs.push({ type: 'word', stage: stageId, pairId: p.id, target: target, other: other, answer: target, choices: choices, skill: p.skill, skillLabel: p.skillLabel, diff: p.diff, focus: p.focus, focusLen: p.focusLen, kind: p.kind, rule: p.rule });
     }
+    cwqBalanceSlots(qs);
+    cwqPaceRound(qs);
+    if (!opts.noRecent) cwqRecentPush(scope, picked.map(function(p){ return p.id; }));
     return qs;
   }
   function startEnWordRound(stageId){
@@ -10299,6 +10933,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
 
   // 그림 낱말 퀴즈 — 큰 클레이 그림을 보고 맞는 영어 낱말 고르기 (4지선다)
   function enPicChoices(item, tier){
+    var pmap = enPicMap();
     var pool = enPicByTier(tier), out = [], i, j;
     for (i = 0; i < pool.length; i++){
       var c = pool[i];
@@ -10310,14 +10945,22 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       out.push(c.w);
     }
     shuffle(out);
-    var picks = [];
-    // 가급적 첫 글자가 겹치지 않게 3개를 먼저 골라 혼동을 줄인다
+    var picks = [], pickKos = {};
+    pickKos[item.ko] = 1;
+    function kosOf(w){ var it = pmap[w]; return it ? it.ko : ''; }
+    // 가급적 첫 글자가 겹치지 않게 3개를 먼저 골라 혼동을 줄인다 (+ 한글 뜻 중복 차단)
     for (i = 0; i < out.length && picks.length < 3; i++){
       var cand = out[i], clash = false;
       if (cand.charAt(0) === item.w.charAt(0)) clash = true;
+      if (pickKos[kosOf(cand)]) clash = true;
       for (j = 0; j < picks.length; j++) if (picks[j].charAt(0) === cand.charAt(0)) clash = true;
       if (clash) continue;
-      picks.push(cand);
+      picks.push(cand); pickKos[kosOf(cand)] = 1;
+    }
+    for (i = 0; i < out.length && picks.length < 3; i++){
+      if (picks.indexOf(out[i]) >= 0) continue;
+      if (pickKos[kosOf(out[i])]) continue;
+      picks.push(out[i]); pickKos[kosOf(out[i])] = 1;
     }
     for (i = 0; i < out.length && picks.length < 3; i++) if (picks.indexOf(out[i]) < 0) picks.push(out[i]);
     var choices = [item.w].concat(picks);
@@ -10335,9 +10978,18 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     tier = tier || 'easy';
     var pool = enPicByTier(tier), ready = [], qs = [], i;
     for (i = 0; i < pool.length; i++) if (enPicImgSrc(pool[i])) ready.push(pool[i]);
-    shuffle(ready);
     var n = Math.min(limit || (EN && EN.roundSize) || 10, ready.length);
-    for (i = 0; i < n; i++) qs.push(enMakePicQuestion(ready[i], tier));
+    var scope = 'en-pic:' + tier;
+    var recent = cwqRecentGet(scope);
+    var topicKey = function(it){ return it.topic || '기타'; };
+    var capKey = function(it){ return String(it.w).charAt(0); };
+    var src = cwqFreshSubset(ready, recent, function(it){ return it.w; }, n);
+    var picked = cwqPickBalanced(src, n, topicKey, { capKeyFn: capKey, capMax: 2, recent: recent, recentKeyFn: function(it){ return it.w; } });
+    picked = cwqSmartOrder(picked, function(it){ return [it.topic || '기타', String(it.w).charAt(0)]; });
+    for (i = 0; i < picked.length; i++) qs.push(enMakePicQuestion(picked[i], tier));
+    cwqBalanceSlots(qs);
+    cwqPaceRound(qs);
+    cwqRecentPush(scope, picked.map(function(it){ return it.w; }));
     return qs;
   }
   function startEnPicPath(tier){
@@ -10358,19 +11010,27 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
   function startEnPicRound(tier){ return startEnPicPath(tier); }
 
   // 소리·글자 — 음소(첫소리 cue 단어)를 듣고 맞는 글자 고르기 (4지선다)
-  function enGpcQs(stageId, limit){
+  function enGpcQs(stageId, limit, opts){
     stageId = stageId || enCurStageId();
+    opts = opts || {};
     if (stageId === 'E0'){
       var st0 = EN_E0;
       if (!st0 || !st0.letters) return [];
       var ls0 = st0.letters.slice();
-      shuffle(ls0);
+      var scope0 = 'en-gpc:E0';
+      var recent0 = cwqRecentGet(scope0, 1);
+      var fr0 = [], old0 = [];
+      for (var f0 = 0; f0 < ls0.length; f0++){
+        if (recent0[ls0[f0].letter]) old0.push(ls0[f0]); else fr0.push(ls0[f0]);
+      }
+      shuffle(fr0); shuffle(old0);
+      var ordered0 = fr0.concat(old0);
       var all0 = [];
       for (var i0 = 0; i0 < st0.letters.length; i0++) all0.push(st0.letters[i0].letter);
-      var n0 = Math.min(limit || st0.gpcRoundSize || 10, ls0.length);
+      var n0 = Math.min(limit || st0.gpcRoundSize || 10, ordered0.length);
       var qs0 = [];
       for (var j0 = 0; j0 < n0; j0++){
-        var L0 = ls0[j0];
+        var L0 = ordered0[j0];
         var others0 = [];
         for (var k0 = 0; k0 < all0.length; k0++) if (all0[k0] !== L0.letter) others0.push(all0[k0]);
         shuffle(others0);
@@ -10378,18 +11038,28 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
         shuffle(choices0);
         qs0.push({ type: 'gpc', stage: 'E0', letter: L0.letter, answer: L0.letter, ipa: L0.ipa, hint: L0.hint, desc: L0.desc, cue: L0.cue, cueKo: L0.cueKo, cuePos: L0.cuePos, choices: choices0, skill: L0.skill, skillLabel: L0.label });
       }
+      cwqBalanceSlots(qs0);
+      cwqPaceRound(qs0);
+      if (!opts.noRecent) cwqRecentPush(scope0, qs0.map(function(q){ return q.letter; }));
       return qs0;
     }
     var st = enStageData(stageId);
     if (!st || !st.phonemes || !st.phonemes.length) return [];
     var phs = st.phonemes.slice();
-    shuffle(phs);
+    var scope = 'en-gpc:' + stageId;
+    var recent = cwqRecentGet(scope, 1);
+    var fr = [], old = [];
+    for (var f1 = 0; f1 < phs.length; f1++){
+      if (recent[phs[f1].letter]) old.push(phs[f1]); else fr.push(phs[f1]);
+    }
+    shuffle(fr); shuffle(old);
+    var ordered = fr.concat(old);
     var letters = [];
     for (var i = 0; i < st.phonemes.length; i++) letters.push(st.phonemes[i].letter);
-    var n = Math.min(limit || st.gpcRoundSize || phs.length, phs.length);
+    var n = Math.min(limit || st.gpcRoundSize || ordered.length, ordered.length);
     var qs = [];
     for (var j = 0; j < n; j++){
-      var ph = phs[j];
+      var ph = ordered[j];
       var others = [];
       for (var k = 0; k < letters.length; k++) if (letters[k] !== ph.letter) others.push(letters[k]);
       shuffle(others);
@@ -10397,6 +11067,9 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       shuffle(choices);
       qs.push({ type: 'gpc', stage: stageId, letter: ph.letter, answer: ph.letter, ipa: ph.ipa, hint: ph.hint, desc: ph.desc, cue: ph.cue, cueKo: ph.cueKo, cuePos: ph.cuePos || 'start', cueStart: ph.cueStart, cueLen: ph.cueLen, pkey: ph.pkey, choices: choices, skill: ph.skill, skillLabel: ph.label });
     }
+    cwqBalanceSlots(qs);
+    cwqPaceRound(qs);
+    if (!opts.noRecent) cwqRecentPush(scope, qs.map(function(q){ return q.letter; }));
     return qs;
   }
   function startEnGpcRound(stageId){
@@ -10437,19 +11110,28 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
   }
 
   // 짧은 문장 — 문장을 듣고 빈칸에 들어갈 낱말 고르기
-  function enSentQs(stageId, limit){
+  function enSentQs(stageId, limit, opts){
+    opts = opts || {};
     stageId = stageId || enCurStageId();
     var st = enStageData(stageId);
     if (!st || !st.sentences || !st.sentences.length) return [];
     var ss = st.sentences.slice();
-    shuffle(ss);
+    var scope = 'en-sent:' + stageId;
+    var recent = cwqRecentGet(scope, 1);
     var n = Math.min(limit || st.sentRoundSize || ss.length, ss.length);
+    var skillKey = function(s){ return s.skill || ''; };
+    var src = cwqFreshSubset(ss, recent, function(s){ return s.id; }, n);
+    var picked = cwqPickBalanced(src, n, skillKey, { recent: recent, recentKeyFn: function(s){ return s.id; } });
+    picked = cwqSmartOrder(picked, skillKey);
     var qs = [];
-    for (var i = 0; i < n; i++){
-      var s = ss[i];
+    for (var i = 0; i < picked.length; i++){
+      var s = picked[i];
       var choices = Math.random() < 0.5 ? [s.choices[0], s.choices[1]] : [s.choices[1], s.choices[0]];
       qs.push({ type: 'sent', stage: stageId, sid: s.id, sentence: s.text, display: s.display, answer: s.answer, choices: choices, ko: s.ko, skill: s.skill, skillLabel: (st.skillLabels && st.skillLabels[s.skill]) || '짧은 문장' });
     }
+    cwqBalanceSlots(qs);
+    cwqPaceRound(qs);
+    if (!opts.noRecent) cwqRecentPush(scope, picked.map(function(s){ return s.id; }));
     return qs;
   }
   function startEnSentRound(stageId){
@@ -10482,6 +11164,20 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
              skill: info.skill, skillLabel: info.levelName + ' 하트워드' };
   }
 
+  function enHwPickQs(pool, scope){
+    var recent = cwqRecentGet(scope, 1);
+    var n = Math.min(EN_HW.roundSize || 10, pool.length);
+    var lvKey = function(w){ return EN_HW.words[w].level || ''; };
+    var src = cwqFreshSubset(pool, recent, function(w){ return w; }, n);
+    var picked = cwqPickBalanced(src, n, lvKey, { recent: recent, recentKeyFn: function(w){ return w; } });
+    picked = cwqSmartOrder(picked, function(w){ return [lvKey(w), String(w).length]; });
+    var qs = [];
+    for (var j = 0; j < picked.length; j++) qs.push(enMakeHwQuestion(picked[j], EN_HW.words[picked[j]]));
+    cwqBalanceSlots(qs);
+    cwqPaceRound(qs);
+    cwqRecentPush(scope, picked.slice());
+    return qs;
+  }
   function startEnHwRound(levelId){
     if (!EN_HW || !EN_HW.order) return;
     var pool = [];
@@ -10491,11 +11187,9 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       if (!levelId || inf.level === levelId) pool.push(w);
     }
     if (!pool.length) return;
-    shuffle(pool);
-    var n = Math.min(EN_HW.roundSize || 10, pool.length);
-    var qs = [];
-    for (var j = 0; j < n; j++) qs.push(enMakeHwQuestion(pool[j], EN_HW.words[pool[j]]));
-    var chip = levelId ? (EN_HW.words[pool[0]].levelName + ' 하트워드') : '하트워드 220';
+    var qs = enHwPickQs(pool, 'en-hw:' + (levelId || 'all'));
+    if (!qs.length) return;
+    var chip = levelId ? (EN_HW.words[qs[0].target].levelName + ' 하트워드') : '하트워드 220';
     launchEnRound(qs, { mode: 'hw', stage: 'HW', hwLevel: levelId || null, chip: chip, prompt: '소리를 듣고, 맞는 낱말을 골라 봐!' });
   }
 
@@ -10507,24 +11201,44 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     var i, j;
     if (learn === 'gpc'){
       for (i = 0; i < sts.length; i++){
-        var gq = enGpcQs(sts[i]);
+        var gq = enGpcQs(sts[i], 999, { noRecent: true });
         for (j = 0; j < gq.length; j++) pool.push(gq[j]);
       }
     } else if (learn === 'word'){
       for (i = 0; i < sts.length; i++){
-        var wq = enWordQs(sts[i]);
+        var wq = enWordQs(sts[i], 999, { noRecent: true });
         for (j = 0; j < wq.length; j++) pool.push(wq[j]);
       }
     } else if (learn === 'sent'){
       for (i = 0; i < sts.length; i++){
-        var sq = enSentQs(sts[i]);
+        var sq = enSentQs(sts[i], 999, { noRecent: true });
         for (j = 0; j < sq.length; j++) pool.push(sq[j]);
       }
     } else return;
     if (!pool.length) return;
-    shuffle(pool);
     var n = Math.min((EN && EN.roundSize) || 10, pool.length);
-    var qs = pool.slice(0, n);
+    var scope = 'en-' + learn + '-mix:' + tier;
+    var recent = cwqRecentGet(scope, 1);
+    var keyOf = function(q){
+      if (learn === 'word') return q.pairId;
+      if (learn === 'sent') return q.sid;
+      return q.stage + ':' + q.letter;
+    };
+    var fr = [], old = [];
+    for (i = 0; i < pool.length; i++){
+      if (recent[keyOf(pool[i])]) old.push(pool[i]); else fr.push(pool[i]);
+    }
+    var stageKey = function(q){ return q.stage; };
+    var picked = cwqPickBalanced(pool, n, stageKey, { recent: recent, recentKeyFn: keyOf });
+    picked = cwqSmartOrder(picked, function(q){
+      if (learn === 'word') return [q.stage, q.skill || ''];
+      if (learn === 'sent') return [q.stage, q.skill || ''];
+      return [q.stage, q.letter];
+    });
+    var qs = picked;
+    cwqBalanceSlots(qs);
+    cwqPaceRound(qs);
+    cwqRecentPush(scope, qs.map(keyOf));
     var label = learn === 'gpc' ? '소리·글자' : (learn === 'word' ? '단어' : '문장');
     var prompt = learn === 'gpc' ? '소리를 듣고, 맞는 글자를 골라 봐!' : (learn === 'sent' ? '문장을 듣고, 빈칸에 들어갈 낱말을 골라 봐!' : '소리를 듣고, 맞는 철자를 골라 봐!');
     state.enStage = sts[0];
@@ -10544,10 +11258,8 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       if (inf && lv.indexOf(inf.level) !== -1) pool.push(w);
     }
     if (!pool.length) return;
-    shuffle(pool);
-    var n = Math.min(EN_HW.roundSize || 10, pool.length);
-    var qs = [];
-    for (var j = 0; j < n; j++) qs.push(enMakeHwQuestion(pool[j], EN_HW.words[pool[j]]));
+    var qs = enHwPickQs(pool, 'en-hw-group:' + tier);
+    if (!qs.length) return;
     launchEnRound(qs, { mode: 'hw', stage: 'HW', hwLevel: null, group: tier, chip: pathTierName(tier) + ' 하트워드', prompt: '소리를 듣고, 맞는 낱말을 골라 봐!' });
   }
 
@@ -10711,6 +11423,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     var bar = $('en-progress');
     bar.setAttribute('aria-valuemax', String(total));
     bar.setAttribute('aria-valuenow', String(r.i));
+    cwqSetBonusBadge('en-play-bonus', r, r.i);
     if ($('en-prompt')) $('en-prompt').textContent = enQPrompt(item);
 
     var ttsBtn = (qt !== 'pic' && enHasEnVoice()) ? '<button type="button" class="en-tts-mini" id="en-tts-btn">기기 음성(비교)</button>' : '';
@@ -10912,7 +11625,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     var html = '';
 
     if (qt === 'pic'){
-      if (ok) html += '<div class="fb-title">딩동댕! <strong>' + esc(item.word) + '</strong> — ' + esc(item.ko) + '</div>';
+      if (ok) html += '<div class="fb-title">' + cwqPraise(true, cwqSoftTone()) + ' <strong>' + esc(item.word) + '</strong> — ' + esc(item.ko) + '</div>';
       else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(item.word) + '</strong> — ' + esc(item.ko) + '</div>';
       html += '<div class="en-fb-word en-pic-fb-word"><span class="en-word is-big"><span class="en-plain">' + esc(item.word) + '</span></span>' +
         (item.ipa ? '<span class="en-fb-ipa">' + esc(item.ipa) + '</span>' : '') +
@@ -10924,7 +11637,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       var isE0 = (item.stage === 'E0');
       var letterDisp = isE0 ? (String(item.letter).toUpperCase() + ' ' + item.letter) : item.letter;
       var cls = isE0 ? (isV ? ('v-' + item.letter) : 'c-focus') : (isV ? ('v-' + item.letter) : 'c-focus');
-      if (ok) html += '<div class="fb-title">딩동댕! <strong>' + esc(letterDisp) + '</strong> — ' + esc(item.ipa) + '</div>';
+      if (ok) html += '<div class="fb-title">' + cwqPraise(true, cwqSoftTone()) + ' <strong>' + esc(letterDisp) + '</strong> — ' + esc(item.ipa) + '</div>';
       else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(letterDisp) + '</strong> — ' + esc(item.ipa) + '</div>';
       html += '<div class="en-fb-word"><span class="en-word is-big"><span class="en-focus ' + cls + '">' + esc(letterDisp) + '</span></span>' +
         '<span class="en-fb-ipa">' + esc(item.ipa) + '</span><span class="en-fb-ko">' + esc(item.hint) + ' 소리</span></div>';
@@ -10934,7 +11647,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     } else if (qt === 'first'){
       var L = item.letter;
       var up = String(L).toUpperCase() + ' ' + L;
-      if (ok) html += '<div class="fb-title">딩동댕! <strong>' + esc(item.cue) + '</strong> — ' + esc(item.cueKo) + '</div>';
+      if (ok) html += '<div class="fb-title">' + cwqPraise(true, cwqSoftTone()) + ' <strong>' + esc(item.cue) + '</strong> — ' + esc(item.cueKo) + '</div>';
       else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(item.cue) + '</strong> — ' + esc(item.cueKo) + '</div>';
       html += '<div class="en-fb-word"><span class="en-cue-word">' + enCueHtml(item.cue, item.cuePos, item.letter) + '</span>' +
         '<span class="en-fb-ipa">' + esc(item.ipa) + '</span><span class="en-fb-ko">' + esc(item.hint) + ' 소리</span></div>';
@@ -10942,14 +11655,14 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       html += '<p class="fb-tip">' + esc(item.desc) + (ok ? '' : (' 고른 ' + esc(picked) + '과 소리를 비교해 보세요.')) + '</p>';
     } else if (qt === 'sent'){
       var tw = enWordInfo(item.answer) || { ko: '', ipa: '' };
-      if (ok) html += '<div class="fb-title">딩동댕! <strong>' + esc(item.answer) + '</strong> — ' + esc(tw.ko) + '</div>';
+      if (ok) html += '<div class="fb-title">' + cwqPraise(true, cwqSoftTone()) + ' <strong>' + esc(item.answer) + '</strong> — ' + esc(tw.ko) + '</div>';
       else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(item.answer) + '</strong> — ' + esc(tw.ko) + '</div>';
       html += '<p class="en-sent-fb">' + enSentWithAnswerHtml(item) + '</p>';
       html += '<div class="en-fb-word"><span class="en-fb-ipa">' + esc(tw.ipa) + '</span><span class="en-fb-ko">' + esc(item.ko) + '</span></div>';
       html += '<div><span class="fb-rule">빈칸에는 <strong>' + esc(item.answer) + '</strong> — ' + esc(tw.ko) + ' (' + esc(tw.ipa) + '). 문장을 천천히 다시 들어 봐요!</span></div>';
       html += '<p class="fb-tip">' + (ok ? '문장 속에서 낱말을 잘 찾았어요!' : ('고른 ' + esc(picked) + ' 대신 ' + esc(item.answer) + enJosa(item.answer.slice(-1)) + ' 들어가야 문장이 자연스러워요.')) + '</p>';
     } else if (qt === 'hw') {
-      if (ok) html += '<div class="fb-title">딩동댕! <strong>' + esc(item.target) + '</strong></div>';
+      if (ok) html += '<div class="fb-title">' + cwqPraise(true, cwqSoftTone()) + ' <strong>' + esc(item.target) + '</strong></div>';
       else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(item.target) + '</strong></div>';
       html += '<div class="en-fb-word">' + enHeartHtml(item.target, item.heart, true) +
         '<span class="en-fb-ko">' + esc(item.levelName || '하트워드') + ' 하트워드</span></div>';
@@ -10963,7 +11676,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       var focusKind = item.focus || '';
       var focusLen = item.focusLen || (focusKind === 'digraph' ? 2 : 1);
       var wiPat = !!(tw2.pkey && tw2.pk && (focusKind === 'magic' || focusKind === 'pattern' || focusKind === 'contrast'));
-      if (ok) html += '<div class="fb-title">딩동댕! <strong>' + esc(item.target) + '</strong> — ' + esc(tw2.ko) + '</div>';
+      if (ok) html += '<div class="fb-title">' + cwqPraise(true, cwqSoftTone()) + ' <strong>' + esc(item.target) + '</strong> — ' + esc(tw2.ko) + '</div>';
       else html += '<div class="fb-title">아쉬워요! 정답은 <strong>' + esc(item.target) + '</strong> — ' + esc(tw2.ko) + '</div>';
       html += '<div class="en-fb-word">' + enWordCard(item.target, focusKind, item.diff, focusLen, true) +
         '<span class="en-fb-ipa">' + esc(tw2.ipa) + '</span>' +
@@ -12016,7 +12729,6 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
      ====================================================================== */
   function koDictPickRound(tier){
     var audio = [], extra = [];
-    var haveAudio = koDictAudioOn();
     var lv = (tier && PATH_KO_LEVEL[tier]) ? PATH_KO_LEVEL[tier] : null;
     for (var i = 0; i < QUESTIONS.length; i++){
       var q = QUESTIONS[i];
@@ -12025,21 +12737,39 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       if (koDictHasAudio(q)) audio.push(q);
       else if (q.cardType === 'image') extra.push(q);
     }
-    var list = [];
-    shuffle(audio);
-    shuffle(extra);
+    var scope = 'ko-dict:' + (tier || 'all');
+    var recent = cwqRecentGet(scope);
+    function pickFrom(pool, n){
+      if (!pool.length || n <= 0) return [];
+      var fr = [], old = [];
+      for (var j = 0; j < pool.length; j++){
+        if (recent[pool[j].id]) old.push(pool[j]); else fr.push(pool[j]);
+      }
+      var sylKey = function(q){ return 'syl' + koSyllableCount(q.answer); };
+      var out = cwqPickBalanced(fr, n, sylKey);
+      if (out.length < n) out = out.concat(cwqPickBalanced(old, n - out.length, sylKey));
+      return out;
+    }
+    var qs = [];
     if (audio.length && extra.length){
       var wantA = Math.min(6, audio.length);
       var wantE = Math.min(KO_DICT_ROUND - wantA, extra.length);
-      for (i = 0; i < wantA; i++) list.push({ kind: 'dict', q: audio[i], hasAudio: true });
-      for (i = 0; i < wantE; i++) list.push({ kind: 'dict', q: extra[i], hasAudio: false });
+      var aPick = pickFrom(audio, wantA), ePick = pickFrom(extra, wantE);
+      for (i = 0; i < aPick.length; i++) qs.push({ kind: 'dict', q: aPick[i], hasAudio: true });
+      for (i = 0; i < ePick.length; i++) qs.push({ kind: 'dict', q: ePick[i], hasAudio: false });
     } else {
       var all = audio.length ? audio : extra;
       var n = Math.min(KO_DICT_ROUND, all.length);
-      for (i = 0; i < n; i++) list.push({ kind: 'dict', q: all[i], hasAudio: koDictHasAudio(all[i]) });
+      var picks = pickFrom(all, n);
+      for (i = 0; i < picks.length; i++) qs.push({ kind: 'dict', q: picks[i], hasAudio: koDictHasAudio(picks[i]) });
     }
-    shuffle(list);
-    return list;
+    qs = cwqSmartOrder(qs, function(it){
+      var q = it.q;
+      return ['syl' + koSyllableCount(q.answer), q.cat];
+    });
+    cwqPaceRound(qs);
+    cwqRecentPush(scope, qs.map(function(it){ return it.q.id; }));
+    return qs;
   }
 
   function koDictNewState(item){
@@ -12280,7 +13010,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     var q = item.q;
     var fb = $('ko-feedback');
     fb.className = 'feedback show ok';
-    fb.innerHTML = '<div class="fb-title">' + (ok ? '딩동댕! <strong>' + esc(q.answer) + '</strong>' : '완성! <strong>' + esc(q.answer) + '</strong>') + '</div>' +
+    fb.innerHTML = '<div class="fb-title">' + (ok ? cwqPraise(true, cwqSoftTone()) + ' <strong>' + esc(q.answer) + '</strong>' : '완성! <strong>' + esc(q.answer) + '</strong>') + '</div>' +
       (hints > 0 ? '<p class="fb-hint-note">💡 힌트 ' + hints + '번 사용 · 다음에 더 스스로 만들어 봐요</p>' : '') +
       '<div><span class="fb-rule">' + esc(q.rule) + '</span></div>' +
       '<p class="fb-tip">' + esc(q.tip) + '</p>' +
@@ -12313,6 +13043,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     $('ko-play-chip').textContent = r.label || '자모 받아쓰기';
     $('ko-play-count').textContent = (r.i + 1) + ' / ' + r.qs.length;
     koProgress(r.i, r.qs.length);
+    cwqSetBonusBadge('ko-play-bonus', r, r.i);
     $('ko-prompt').textContent = '문장을 읽고, 빈칸 낱말을 자모 타일로 만들어 봐!';
     $('ko-stage').innerHTML = '<div class="ko-dict-card clay">' + koDictStageHtml(item) + '</div>';
     if ($('ko-play-word')) $('ko-play-word').onclick = function(){ koPlayWord(item, false); };
@@ -12427,6 +13158,11 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
   /* ======================================================================
      2) 어휘 관계 300문항
      ====================================================================== */
+  function koVocabCopyItem(it){
+    var choices = it.choices.slice();
+    shuffle(choices);
+    return { id: it.id, rel: it.rel, level: it.level, stem: it.stem, choices: choices, answer: it.answer, tip: it.tip };
+  }
   function koVocabPickRound(list, tier){
     var items;
     if (list && list.length) items = list;
@@ -12435,28 +13171,36 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
       items = [];
       for (var fi = 0; fi < KO_VOCAB.items.length; fi++) if (KO_VOCAB.items[fi].level === lv) items.push(KO_VOCAB.items[fi]);
     } else items = (KO_VOCAB ? KO_VOCAB.items : []);
-    var byRel = { antonym: [], synonym: [], category: [] };
-    for (var i = 0; i < items.length; i++){
-      if (byRel[items[i].rel]) byRel[items[i].rel].push(items[i]);
-    }
-    shuffle(byRel.antonym);
-    shuffle(byRel.synonym);
-    shuffle(byRel.category);
+    var scope = (!list || !list.length) ? ('ko-vocab:' + (tier || 'all')) : null;
+    var recent = scope ? cwqRecentGet(scope) : {};
     var qs = [];
     if (list && list.length){
       var n = Math.min(KO_VOCAB_ROUND, items.length);
-      for (var m = 0; m < n; m++) qs.push({ kind: 'vocab', item: items[m], answered: false });
-      return qs;
-    }
-    var want = { antonym: 4, synonym: 3, category: 3 };
-    var keys = ['antonym', 'synonym', 'category'];
-    for (var k = 0; k < keys.length; k++){
-      var key = keys[k];
-      for (var j = 0; j < want[key] && j < byRel[key].length; j++){
-        qs.push({ kind: 'vocab', item: byRel[key][j], answered: false });
+      for (var m = 0; m < n; m++) qs.push({ kind: 'vocab', item: koVocabCopyItem(items[m]), answered: false });
+    } else {
+      var byRel = { antonym: [], synonym: [], category: [] };
+      for (var i = 0; i < items.length; i++){
+        if (byRel[items[i].rel]) byRel[items[i].rel].push(items[i]);
+      }
+      var want = { antonym: 4, synonym: 3, category: 3 };
+      var keys = ['antonym', 'synonym', 'category'];
+      for (var k = 0; k < keys.length; k++){
+        var key = keys[k];
+        var fr = [], old = [];
+        for (var p = 0; p < byRel[key].length; p++){
+          if (recent[byRel[key][p].id]) old.push(byRel[key][p]); else fr.push(byRel[key][p]);
+        }
+        shuffle(fr); shuffle(old);
+        var merged = fr.concat(old);
+        for (var j = 0; j < want[key] && j < merged.length; j++){
+          qs.push({ kind: 'vocab', item: koVocabCopyItem(merged[j]), answered: false });
+        }
       }
     }
-    shuffle(qs);
+    qs = cwqSmartOrder(qs, function(it){ return it.item.rel; });
+    cwqBalanceSlots(qs);
+    cwqPaceRound(qs);
+    if (scope) cwqRecentPush(scope, qs.map(function(it){ return it.item.id; }));
     return qs;
   }
 
@@ -12476,6 +13220,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     $('ko-play-chip').textContent = '어휘 관계';
     $('ko-play-count').textContent = (r.i + 1) + ' / ' + r.qs.length;
     koProgress(r.i, r.qs.length);
+    cwqSetBonusBadge('ko-play-bonus', r, r.i);
     var relName = (KO_VOCAB && KO_VOCAB.relNames && KO_VOCAB.relNames[v.rel]) || '어휘';
     var lvName = (KO_VOCAB && KO_VOCAB.levels && KO_VOCAB.levels[v.level]) || v.level;
     $('ko-prompt').textContent = '뜻이 어떤 낱말인지 골라 봐!';
@@ -12517,7 +13262,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     koVocabStatsAdd(v, ok);
     var fb = $('ko-feedback');
     fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
-    fb.innerHTML = '<div class="fb-title">' + (ok ? '딩동댕!' : '아쉬워요! 정답은 <strong>' + esc(v.answer) + '</strong>') + '</div>' +
+    fb.innerHTML = '<div class="fb-title">' + (ok ? cwqPraise(true, cwqSoftTone()) : '아쉬워요! 정답은 <strong>' + esc(v.answer) + '</strong>') + '</div>' +
       '<p class="fb-tip"><strong>왜?</strong> ' + esc(v.tip) + '</p>';
     var last = (r.i === r.qs.length - 1);
     koSetNext(last ? '결과 보기' : '다음 문제', koNextQuestion);
@@ -12655,6 +13400,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     $('ko-play-chip').textContent = '읽기 ' + p.level;
     $('ko-play-count').textContent = (r.phase === 'read' ? '읽는 중' : '확인 문제');
     koProgress(r.phase === 'read' ? 0 : 1, 2);
+    if ($('ko-play-bonus')) $('ko-play-bonus').hidden = true;
     var hasAud = !!(KO_AUDIO && KO_AUDIO.read && KO_AUDIO.read[p.id]);
     var sents = '';
     for (var i = 0; i < p.sentences.length; i++){
@@ -12743,7 +13489,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     touchStreak();
     var fb = $('ko-feedback');
     fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
-    fb.innerHTML = '<div class="fb-title">' + (ok ? '딩동댕!' : '아쉬워요! 정답은 <strong>' + esc(q.answer) + '</strong>') + '</div>' +
+    fb.innerHTML = '<div class="fb-title">' + (ok ? cwqPraise(true, cwqSoftTone()) : '아쉬워요! 정답은 <strong>' + esc(q.answer) + '</strong>') + '</div>' +
       '<p class="fb-tip">' + esc(q.exp) + '</p>' +
       '<div class="ko-read-actions">' +
         '<button type="button" class="btn-primary" id="ko-read-next">다음 글 →</button>' +
@@ -12862,6 +13608,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     $('ko-play-chip').textContent = '배치 진단';
     $('ko-play-count').textContent = (r.i + 1) + ' / ' + r.qs.length;
     koProgress(r.i, r.qs.length);
+    cwqSetBonusBadge('ko-play-bonus', r, r.i);
     var kindName = d.kind === 'spell' ? '맞춤법' : (d.kind === 'vocab' ? '어휘' : (d.kind === 'dict' ? '받아쓰기' : '읽기'));
     $('ko-prompt').textContent = '알고 있는 대로 골라 봐! 틀려도 괜찮아요.';
     $('ko-stage').innerHTML =
@@ -12900,7 +13647,7 @@ div.ma-group-head{ display: flex; flex-direction: row; align-items: center; just
     r.results.push({ id: d.id, kind: d.kind, ok: ok });
     var fb = $('ko-feedback');
     fb.className = 'feedback show ' + (ok ? 'ok' : 'no');
-    fb.innerHTML = '<div class="fb-title">' + (ok ? '맞았어요!' : '아쉬워요! 정답은 <strong>' + esc(d.answer) + '</strong>') + '</div>' +
+    fb.innerHTML = '<div class="fb-title">' + (ok ? cwqPraise(true, cwqSoftTone()) : '아쉬워요! 정답은 <strong>' + esc(d.answer) + '</strong>') + '</div>' +
       '<p class="fb-tip">' + esc(d.tip) + '</p>';
     var last = (r.i === r.qs.length - 1);
     koSetNext(last ? '결과 보기' : '다음 문제', koNextQuestion);

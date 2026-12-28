@@ -90,6 +90,36 @@
   }
   function pickOne(arr, rng){ return arr[Math.floor(rng() * arr.length) % arr.length]; }
 
+  /* ---------- v13 스마트 출제 헬퍼 (호스트 공용 도우미 · 없으면 기본 동작) ---------- */
+  function smartOrder(items, keyFn, rng, prevKeys){
+    if (window.cwqSmartOrder) return window.cwqSmartOrder(items, keyFn, { rng: rng, prevKeys: prevKeys || null });
+    var a = items.slice(); shuffle(a, rng); return a;
+  }
+  function pickBalanced(pool, n, keyFn, rng){
+    if (!pool || !pool.length || n <= 0) return [];
+    if (window.cwqPickBalanced) return window.cwqPickBalanced(pool, n, keyFn, { rng: rng });
+    var a = pool.slice(); shuffle(a, rng); return a.slice(0, Math.min(n, a.length));
+  }
+  function balanceSlots(qs, rng){
+    if (window.cwqBalanceSlots) return window.cwqBalanceSlots(qs, { rng: rng });
+    return qs;
+  }
+  function paceRound(qs){
+    if (window.cwqPaceRound) return window.cwqPaceRound(qs);
+    for (var i = 0; i < qs.length; i++){ if (qs[i]) qs[i].bonus = (i === qs.length - 1); }
+    return qs;
+  }
+  function prevFromMarker(marker){
+    if (!marker) return null;
+    var s = String(marker);
+    if (s.indexOf('__ord:') !== 0) return null;
+    return s.slice(6).split('|');
+  }
+  function praiseText(ok, soft){
+    if (window.cwqPraise) return window.cwqPraise(ok, soft);
+    return ok ? '딩동댕!' : '아쉬워요!';
+  }
+
   function addTimer(fn, ms){
     var id = setTimeout(function(){
       try { fn(); } catch (e) {}
@@ -308,21 +338,29 @@
      ====================================================================== */
 
   /* 1. color — 색깔 짝꿍 찾기 */
-  function buildColorQs(tier, rng){
+  function buildColorQs(tier, rng, opts){
+    opts = opts || {};
+    var recent = opts.recent || {};
     var meta = metaOf('color');
     var cfg = DATA.tiers.color[tier];
     var n = meta.roundSize;
     var colors = DATA.colors;
     var objs = DATA.colorObjects;
-    var order = pickN(colors, colors.length, rng);
+    var fr = [], old = [];
+    for (var c0 = 0; c0 < colors.length; c0++){
+      if (recent['col:' + colors[c0].id]) old.push(colors[c0]); else fr.push(colors[c0]);
+    }
+    shuffle(fr, rng); shuffle(old, rng);
+    var order = fr.concat(old);
+    var easyKinds = pickN(objs, Math.min(objs.length, n), rng);
     var qs = [];
     for (var i = 0; i < n; i++){
       var target = order[i % order.length];
       var otherCols = shuffle(colors.filter(function(c){ return c.id !== target.id; }), rng);
       var specs = [];
       if (tier === 'easy'){
-        // 같은 모양(버블) 3개 — 색깔만 다르게 해 색에 집중
-        var k0 = pickOne(objs, rng);
+        // 같은 모양 3개 — 색에 집중 (문항마다 사물을 바꿔 지겹지 않게)
+        var k0 = easyKinds[i % easyKinds.length];
         for (var e = 0; e < cfg.choices; e++) specs.push({ kind: k0, color: e === 0 ? target : otherCols[e - 1] });
       } else {
         var kinds = pickN(objs, cfg.choices, rng);
@@ -339,14 +377,25 @@
         choices: specs, answerIndex: idxs[0], answerIndexes: idxs
       });
     }
+    balanceSlots(qs, rng);
+    paceRound(qs);
     return qs;
   }
 
   /* 2. size — 크기 비교 놀이 */
-  function buildSizeQs(tier, rng){
+  function buildSizeQs(tier, rng, opts){
+    opts = opts || {};
+    var prevAsk = null;
+    var pm = opts.prevLast ? String(opts.prevLast) : '';
+    if (pm.indexOf('__ord:') === 0){
+      var parts = pm.slice(6).split('|');
+      prevAsk = (parts.length > 1) ? parts[1] : parts[0];
+    }
     var meta = metaOf('size');
     var pool = DATA.size.filter(function(v){ return v.tier === tier; });
     var picked = pickN(pool, Math.min(meta.roundSize, pool.length), rng);
+    // 크다↔작다·길다↔짧다·높다↔낮다 속성과 사물을 함께 번갈아
+    picked = smartOrder(picked, function(v){ return [v.ask || '', v.kind || '']; }, rng);
     var qs = [];
     for (var k = 0; k < picked.length; k++){
       var v = picked[k];
@@ -368,38 +417,96 @@
         maxV: maxV, choices: items, answerIndex: best
       });
     }
+    balanceSlots(qs, rng);
+    paceRound(qs);
     return qs;
   }
 
   /* 3. memory — 동물·사물 짝짓기 */
-  function buildMemory(tier, rng){
+  function buildMemory(tier, rng, opts){
+    opts = opts || {};
+    var recent = opts.recent || {};
     var pairs = DATA.memory.pairs[tier];
-    var picked = pickN(DATA.clayItems, pairs, rng);
+    var topicKey = function(it){ return it.topic || ''; };
+    var freshItems = [];
+    for (var f0 = 0; f0 < DATA.clayItems.length; f0++){
+      if (!recent['mem:' + DATA.clayItems[f0].id]) freshItems.push(DATA.clayItems[f0]);
+    }
+    var srcItems = (freshItems.length >= pairs) ? freshItems : DATA.clayItems;
+    var picked;
+    if (window.cwqPickBalanced){
+      picked = window.cwqPickBalanced(srcItems, pairs, topicKey, { rng: rng });
+    } else {
+      picked = pickBalanced(srcItems, pairs, topicKey, rng);
+    }
+    picked = smartOrder(picked, topicKey, rng);
     var deck = [];
-    for (var i = 0; i < picked.length; i++){
-      deck.push({ pairId: picked[i].id, item: picked[i] });
-      deck.push({ pairId: picked[i].id, item: picked[i] });
+    for (var p0 = 0; p0 < picked.length; p0++){
+      deck.push({ pairId: picked[p0].id, item: picked[p0] });
+      deck.push({ pairId: picked[p0].id, item: picked[p0] });
     }
     shuffle(deck, rng);
     var qs = [];
-    for (var p = 0; p < picked.length; p++) qs.push({ type: 'memory', pairId: picked[p].id, item: picked[p] });
+    for (var q0 = 0; q0 < picked.length; q0++) qs.push({ type: 'memory', pairId: picked[q0].id, item: picked[q0] });
+    paceRound(qs);
     return { qs: qs, deck: deck };
   }
 
   /* 4. count — 1~5 개수 세기 놀이 */
-  function buildCountQs(tier, rng){
+  function buildCountQs(tier, rng, opts){
+    opts = opts || {};
+    var recent = opts.recent || {};
     var meta = metaOf('count');
     var cfg = DATA.tiers.count[tier];
     var n = meta.roundSize;
     var range = [];
     for (var x = cfg.min; x <= cfg.max; x++) range.push(x);
-    var counts = pickN(range, Math.min(n, range.length), rng);
-    while (counts.length < n) counts.push(pickOne(range, rng));
-    shuffle(counts, rng);
+    var freshN = [], oldN = [];
+    for (var r0 = 0; r0 < range.length; r0++){
+      if (recent['cn:' + range[r0]]) oldN.push(range[r0]); else freshN.push(range[r0]);
+    }
+    shuffle(freshN, rng); shuffle(oldN, rng);
+    var orderedRange = freshN.concat(oldN);
+    var countSeq = [];
+    while (countSeq.length < n && orderedRange.length){
+      for (var ci = 0; ci < orderedRange.length && countSeq.length < n; ci++) countSeq.push(orderedRange[ci]);
+      if (countSeq.length < n) shuffle(orderedRange, rng);
+    }
+    countSeq = smartOrder(countSeq, function(v){ return String(v); }, rng);
+    // 아이콘은 8종 중 서로 다른 종류 n개를 고르고, 최근 아이콘은 뒤로
+    var allKinds = DATA.countKinds.slice();
+    var fk = [], ok = [];
+    for (var k0 = 0; k0 < allKinds.length; k0++){
+      if (recent['ck:' + allKinds[k0]]) ok.push(allKinds[k0]); else fk.push(allKinds[k0]);
+    }
+    shuffle(fk, rng); shuffle(ok, rng);
+    var kindOrder = fk.concat(ok);
+    // 배치 4종(일렬·2줄·흩어짐·4칸)을 가능한 범위에서 골고루 교치
+    var layouts = shuffle(['row', 'two', 'scatter', 'grid'], rng);
+    var layoutCount = {}, lastLayout = null;
+    function nextLayout(c){
+      var av = [];
+      for (var q = 0; q < layouts.length; q++){
+        var l = layouts[q];
+        if (l === 'row' && c > 5) continue;
+        if (l === 'two' && c < 4) continue;
+        av.push(l);
+      }
+      if (!av.length) av.push('grid');
+      var best = av[0], bestScore = 1e9;
+      for (var z = 0; z < av.length; z++){
+        var ly = av[z];
+        var sc = (layoutCount[ly] || 0) * 2 + (ly === lastLayout ? 100 : 0);
+        if (sc < bestScore){ bestScore = sc; best = ly; }
+      }
+      layoutCount[best] = (layoutCount[best] || 0) + 1;
+      lastLayout = best;
+      return best;
+    }
     var qs = [];
     for (var i = 0; i < n; i++){
-      var c = counts[i];
-      var kind = pickOne(DATA.countKinds, rng);
+      var c = countSeq[i];
+      var kind = kindOrder[i % kindOrder.length];
       var cands = shuffle(range.filter(function(v){ return v !== c; }), rng);
       var near = [];
       for (var k = 0; k < cfg.choices - 1 && cands.length; k++){
@@ -411,31 +518,39 @@
         near.push(cands[bi]);
         cands.splice(bi, 1);
       }
-      var opts = shuffle([c].concat(near), rng);
+      var optsN = shuffle([c].concat(near), rng);
       qs.push({
         type: 'count', n: c, kind: kind, name: DATA.countNames[kind] || '그림',
+        layout: nextLayout(c),
         prompt: '몇 개일까? 하나씩 톡톡 세어 봐!', audioKey: 'play.prompt.count_how',
-        choices: opts, answerIndex: opts.indexOf(c)
+        choices: optsN, answerIndex: optsN.indexOf(c)
       });
     }
+    balanceSlots(qs, rng);
+    paceRound(qs);
     return qs;
   }
 
   /* 5. same — 같은 그림 · 다른 하나 찾기 */
-  function pickFreshSame(pool, used, rng){
+  function pickFreshSame(pool, used, rng, recent){
     var cand = null;
-    for (var t = 0; t < 24; t++){
+    for (var t = 0; t < 32; t++){
       var p = pickOne(pool, rng);
-      if (!used[p.id]){ cand = p; break; }
+      if (!used[p.id] && !(recent && recent['sm:' + p.id])){ cand = p; break; }
     }
     if (!cand){
-      used = {};
-      cand = pickOne(pool, rng);
+      for (var t2 = 0; t2 < 32; t2++){
+        var p2 = pickOne(pool, rng);
+        if (!used[p2.id]){ cand = p2; break; }
+      }
     }
+    if (!cand){ used = {}; cand = pickOne(pool, rng); }
     used[cand.id] = 1;
     return cand;
   }
-  function buildSameQs(tier, rng){
+  function buildSameQs(tier, rng, opts){
+    opts = opts || {};
+    var recent = opts.recent || {};
     var meta = metaOf('same');
     var cfg = DATA.tiers.same[tier];
     var n = meta.roundSize;
@@ -443,12 +558,12 @@
     var types = [];
     for (var t = 0; t < (cfg.twins || 0); t++) types.push('twin');
     while (types.length < n) types.push('odd');
-    shuffle(types, rng);
+    types = smartOrder(types, function(x){ return x; }, rng);
     var used = {};
     var qs = [];
     for (var i = 0; i < n; i++){
       if (types[i] === 'twin'){
-        var target = pickFreshSame(pool, used, rng);
+        var target = pickFreshSame(pool, used, rng, recent);
         var sameTopic = pool.filter(function(p){ return p.id !== target.id && p.topic === target.topic; });
         var distract = pickN(sameTopic, 3, rng);
         if (distract.length < 3){
@@ -461,7 +576,6 @@
         var ans = -1;
         for (var c = 0; c < choices.length; c++) if (choices[c].item.id === target.id) ans = c;
         if (tier === 'hard'){
-          // 비슷하거나 회전·뒤집힌 방향을 섞는다 — 같은 그림인지만 알아보면 된다
           var rots = [-16, -8, 8, 16];
           for (var r = 0; r < choices.length; r++){
             choices[r].rot = rots[(Math.floor(rng() * rots.length) + r) % rots.length];
@@ -473,9 +587,12 @@
           choices: choices, answerIndex: ans
         });
       } else {
-        var base = pickFreshSame(pool, used, rng);
-        var diffPool = pool.filter(function(p){ return p.id !== base.id && p.topic !== base.topic; });
-        var diff = pickOne(diffPool.length ? diffPool : pool.filter(function(p){ return p.id !== base.id; }), rng);
+        var base = pickFreshSame(pool, used, rng, recent);
+        var diffPool = pool.filter(function(p){ return p.id !== base.id && p.topic !== base.topic && !used[p.id]; });
+        if (!diffPool.length) diffPool = pool.filter(function(p){ return p.id !== base.id && p.topic !== base.topic; });
+        var freshDiff = diffPool.filter(function(p){ return !recent['sm:' + p.id]; });
+        var diff = pickOne(freshDiff.length ? freshDiff : diffPool, rng);
+        used[diff.id] = 1;
         var list = [];
         for (var o = 0; o < cfg.oddCount - 1; o++) list.push({ item: base, rot: 0, flip: false });
         list.push({ item: diff, rot: 0, flip: false });
@@ -488,10 +605,12 @@
         });
       }
     }
+    balanceSlots(qs, rng);
+    paceRound(qs);
     return qs;
   }
 
-  function buildRound(gameId, tier, seed){
+  function buildRound(gameId, tier, seed, opts){
     if (!DATA) return null;
     var meta = metaOf(gameId);
     if (!meta) return null;
@@ -502,15 +621,34 @@
     else seedNum = hashSeed(seed);
     var rng = mulberry32(seedNum);
     var qs = null, deck = null;
-    if (gameId === 'color') qs = buildColorQs(tier, rng);
-    else if (gameId === 'size') qs = buildSizeQs(tier, rng);
-    else if (gameId === 'memory'){ var m = buildMemory(tier, rng); qs = m.qs; deck = m.deck; }
-    else if (gameId === 'count') qs = buildCountQs(tier, rng);
-    else if (gameId === 'same') qs = buildSameQs(tier, rng);
+    if (gameId === 'color') qs = buildColorQs(tier, rng, opts);
+    else if (gameId === 'size') qs = buildSizeQs(tier, rng, opts);
+    else if (gameId === 'memory'){ var m = buildMemory(tier, rng, opts); qs = m.qs; deck = m.deck; }
+    else if (gameId === 'count') qs = buildCountQs(tier, rng, opts);
+    else if (gameId === 'same') qs = buildSameQs(tier, rng, opts);
     if (!qs || !qs.length) return null;
     var round = { game: gameId, tier: tier, seed: seedNum, qs: qs, i: 0, score: 0, mistakes: [], locked: false, done: false };
     if (gameId === 'memory'){ round.deck = deck; round.pairs = qs.length; }
     return round;
+  }
+
+  function recentKeys(gameId, round){
+    if (!round || !round.qs) return [];
+    var qs = round.qs, out = [], i;
+    if (gameId === 'color') for (i = 0; i < qs.length; i++) out.push('col:' + qs[i].target.id);
+    else if (gameId === 'size'){
+      for (i = 0; i < qs.length; i++) out.push('sz:' + qs[i].variantId);
+      if (qs.length){ var lq = qs[qs.length - 1]; out.push('__ord:' + lq.kind + '|' + lq.ask); }
+    }
+    else if (gameId === 'memory') for (i = 0; i < qs.length; i++) out.push('mem:' + qs[i].pairId);
+    else if (gameId === 'count') for (i = 0; i < qs.length; i++){ out.push('cn:' + qs[i].n); out.push('ck:' + qs[i].kind); }
+    else if (gameId === 'same'){
+      for (i = 0; i < qs.length; i++){
+        if (qs[i].mode === 'twin') out.push('sm:' + qs[i].target.id);
+        else out.push('sm:' + qs[i].answerItem.id);
+      }
+    }
+    return out;
   }
 
   /* ======================================================================
@@ -599,8 +737,21 @@
     var meta = metaOf(gameId);
     if (!meta) return false;
     var t = (TIERS.indexOf(tier) !== -1) ? tier : recoTier();
-    var round = buildRound(gameId, t, opts && opts.seed);
+    var scope = 'play-' + gameId + '-' + t;
+    var keep = (gameId === 'memory' || gameId === 'same') ? 2 : 1;
+    var bopts = {};
+    try {
+      if (window.cwqRecentGet) bopts.recent = window.cwqRecentGet(scope, keep);
+      if (window.cwqRecentLast) bopts.prevLast = window.cwqRecentLast(scope);
+    } catch (e0) {}
+    var round = buildRound(gameId, t, opts && opts.seed, bopts);
     if (!round) return false;
+    try {
+      if (window.cwqRecentPush){
+        var rk = recentKeys(gameId, round);
+        if (rk && rk.length) window.cwqRecentPush(scope, rk);
+      }
+    } catch (e1) {}
     clearTimers();
     if (window.CWQ_PLAY_ENGINE && typeof window.CWQ_PLAY_ENGINE.abort === 'function') window.CWQ_PLAY_ENGINE.abort();
     cur = round;
@@ -697,6 +848,7 @@
   function renderQuestion(){
     if (!cur) return;
     var r = cur;
+    if ($('pg-play-bonus')) $('pg-play-bonus').hidden = !(r.qs.length > 1 && r.i === r.qs.length - 1);
     if (r.game === 'memory'){ renderMemory(); return; }
     var q = r.qs[r.i];
     if (!q) return;
@@ -762,6 +914,7 @@
     r.locked = false;
     if ($('pg-prompt')) $('pg-prompt').textContent = '같은 그림 두 장을 찾아 톡!';
     if ($('pg-play-count')) $('pg-play-count').textContent = '짝 ' + r.i + ' / ' + r.qs.length;
+    if ($('pg-play-bonus')) $('pg-play-bonus').hidden = !(r.qs.length > 1 && r.i === r.qs.length - 1);
     updateProgress(r);
     var html = '<div class="tt-mem-board" id="tt-mem-board" data-pairs="' + r.qs.length + '">';
     for (var i = 0; i < r.deck.length; i++){
@@ -854,10 +1007,12 @@
         countItemSvg(q.kind) + '<span class="tt-count-no" aria-hidden="true"></span>' +
       '</button>';
     }
+    var layout = q.layout || 'grid';
+    var wrapStyle = (layout === 'two') ? (' style="grid-template-columns:repeat(' + Math.ceil(q.n / 2) + ',minmax(0,1fr))"') : '';
     $('pg-stage').innerHTML =
       '<div class="tt-count-stage">' +
         '<div class="tt-count-live-wrap"><span class="tt-count-live-label">센 개수</span><span class="tt-count-live" id="tt-count-live" aria-live="polite">0</span></div>' +
-        '<div class="tt-count-items" id="tt-count-items">' + items + '</div>' +
+        '<div class="tt-count-items is-layout-' + layout + '" id="tt-count-items" data-layout="' + layout + '"' + wrapStyle + '>' + items + '</div>' +
       '</div>';
     var ib = $('tt-count-items').querySelectorAll('[data-tt-item]');
     for (var k = 0; k < ib.length; k++){
@@ -983,6 +1138,7 @@
     }
     var fb = $('pg-feedback');
     if (fb){ fb.className = 'feedback show soft'; fb.innerHTML = '<div class="fb-title">' + softPrompt(r.game) + '</div>'; }
+    if (HOOKS && HOOKS.celebrateWrong) HOOKS.celebrateWrong();
     if (HOOKS && HOOKS.playSound) HOOKS.playSound('tap');
     if (r.game === 'count') koSay('play.try.count', { then: 'play.try.count2' });
     else if (r.game === 'size') koSay('play.try.size');
@@ -990,14 +1146,15 @@
   }
 
   function feedbackHtml(game, q){
-    if (game === 'color') return '<div class="fb-title">딩동댕! <strong>' + escText(q.target.word) + '</strong>을 찾았어요!</div>';
-    if (game === 'size') return '<div class="fb-title">딩동댕! ' + (q.answerIndex + 1) + '번 <strong>' + escText(q.label) + '</strong>!</div>';
-    if (game === 'count') return '<div class="fb-title">딩동댕! <strong>' + q.n + '개</strong>예요!</div>';
+    var pr = praiseText(true, true);
+    if (game === 'color') return '<div class="fb-title">' + pr + ' <strong>' + escText(q.target.word) + '</strong>을 찾았어요!</div>';
+    if (game === 'size') return '<div class="fb-title">' + pr + ' ' + (q.answerIndex + 1) + '번 <strong>' + escText(q.label) + '</strong>!</div>';
+    if (game === 'count') return '<div class="fb-title">' + pr + ' <strong>' + q.n + '개</strong>예요!</div>';
     if (game === 'same'){
-      if (q.mode === 'odd') return '<div class="fb-title">딩동댕! 다른 그림은 <strong>' + escText(q.answerItem.ko) + '</strong>!</div>';
-      return '<div class="fb-title">딩동댕! 똑같은 <strong>' + escText(q.target.ko) + '</strong>!</div>';
+      if (q.mode === 'odd') return '<div class="fb-title">' + pr + ' 다른 그림은 <strong>' + escText(q.answerItem.ko) + '</strong>!</div>';
+      return '<div class="fb-title">' + pr + ' 똑같은 <strong>' + escText(q.target.ko) + '</strong>!</div>';
     }
-    return '<div class="fb-title">딩동댕!</div>';
+    return '<div class="fb-title">' + pr + '</div>';
   }
 
   function completeQuestion(answeredIdx){
@@ -1194,6 +1351,7 @@
     isActive: isActive,
     hasGame: hasGame,
     buildRound: buildRound,
+    recentKeys: recentKeys,
     refreshClay: refreshClay,
     gameMeta: metaOf,
     getRound: function(){ return cur; },

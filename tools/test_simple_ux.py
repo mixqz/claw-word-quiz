@@ -252,7 +252,7 @@ try:
 except Exception as e:
     parse_ok = str(e)
 check('S0.1 index inline script parses (esprima)', parse_ok is True, parse_ok)
-check('S0.2 sw.js CACHE v9 + ASSETS lists pic files & pic audio', "var CACHE = 'mallang-word-quiz-v12'" in SW
+check('S0.2 sw.js CACHE v9 + ASSETS lists pic files & pic audio', "var CACHE = 'mallang-word-quiz-v13'" in SW
       and all(("'./%s'" % f) in SW for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js',
                                               'en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js')))
 check('S0.3 통합 학습 홈 정적 골격: #hub-today · #subject-tabs · #ko-more/#en-more <details> · 풀이 툴바 4개 · 옛 뒤로가기(#ko-back/#ma-back/#en-back) 없음',

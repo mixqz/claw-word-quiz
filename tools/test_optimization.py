@@ -98,7 +98,7 @@ check('B4 no woff2/ttf/otf files in the bundle', not any(f.lower().endswith(('.w
 # ============================================================================
 print('\n=== C. SERVICE WORKER ===')
 cache_ver = re.search(r"var CACHE = '([^']+)'", SW)
-check('C1 sw cache name bumped (v9)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v12', cache_ver and cache_ver.group(1))
+check('C1 sw cache name bumped (v9)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v13', cache_ver and cache_ver.group(1))
 listed = re.findall(r"'\./([^']*)'", SW)
 assets = set(x for x in listed if x and x != '' and x != 'imgdata-')
 for i in range(1, 17):

@@ -288,7 +288,7 @@ check('P0.9 index loads en-pic-data.js + en-imgdata-pic-1..4.js after en-imgdata
       all(p > HTML.index('<script src="en-imgdata-e456.js"></script>') for p in pos) and pos == sorted(pos))
 PIC_AUDIO_FILES = ['en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js']
 check('P0.10 sw.js CACHE v9 and ASSETS list the 5 pic files + 3 pic audio sprite files',
-      "var CACHE = 'mallang-word-quiz-v12'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
+      "var CACHE = 'mallang-word-quiz-v13'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
 
 # ============================================================================
 # 1. 영어 홈 재편
@@ -447,7 +447,7 @@ fb2 = p.js("__text('#en-feedback')")
 st2 = p.jsj('__storage()')
 ck2 = 'cwen_card_en:p:' + q1['word']
 check('P4.3 correct answer → feedback shows answer + meaning; card saved (box 1, okCount 1)',
-      '딩동댕' in fb2 and q1['word'] in fb2 and q1['ko'] in fb2
+      any(x in fb2 for x in ('딩동댕', '우와', '눈이 반짝', '최고야', '척척박사네', '대단해', '정답')) and q1['word'] in fb2 and q1['ko'] in fb2
       and ck2 in st2 and st2[ck2]['box'] == 1 and st2[ck2]['okCount'] == 1, (fb2[:80], st2.get(ck2)))
 p.js("__enNext()")
 for i in range(8):

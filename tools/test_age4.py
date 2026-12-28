@@ -338,7 +338,7 @@ check('S0.4 index.html DOM 골격: #play-home 안에 #play-modes 다음 #toddler
       'id="toddler-modes"' in BODY and 'id="play-home"' in BODY
       and BODY.index('id="play-modes"') < BODY.index('id="toddler-modes"'))
 check('S0.5 sw.js CACHE v9 + ASSETS 에 toddler-play-data.js · toddler-play.js 등록',
-      "var CACHE = 'mallang-word-quiz-v12'" in SW
+      "var CACHE = 'mallang-word-quiz-v13'" in SW
       and "'./toddler-play-data.js'" in SW and "'./toddler-play.js'" in SW)
 check('S0.6 toddler-play.js: 외부 URL 0 · localStorage 직접 접근 0 (호스트 훅만 사용) · alert/confirm/prompt 0',
       'http://' not in TODDLER_ENGINE_JS and 'https://' not in TODDLER_ENGINE_JS

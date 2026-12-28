@@ -113,6 +113,36 @@
   }
   function pickOne(arr, rng){ return arr[Math.floor(rng() * arr.length) % arr.length]; }
 
+  /* ---------- v13 스마트 출제 헬퍼 (호스트 공용 도우미 · 없으면 기본 동작) ---------- */
+  function smartOrder(items, keyFn, rng, prevKeys){
+    if (window.cwqSmartOrder) return window.cwqSmartOrder(items, keyFn, { rng: rng, prevKeys: prevKeys || null });
+    var a = items.slice(); shuffle(a, rng); return a;
+  }
+  function pickBalanced(pool, n, keyFn, rng){
+    if (!pool || !pool.length || n <= 0) return [];
+    if (window.cwqPickBalanced) return window.cwqPickBalanced(pool, n, keyFn, { rng: rng });
+    var a = pool.slice(); shuffle(a, rng); return a.slice(0, Math.min(n, a.length));
+  }
+  function balanceSlots(qs, rng){
+    if (window.cwqBalanceSlots) return window.cwqBalanceSlots(qs, { rng: rng });
+    return qs;
+  }
+  function paceRound(qs){
+    if (window.cwqPaceRound) return window.cwqPaceRound(qs);
+    for (var i = 0; i < qs.length; i++){ if (qs[i]) qs[i].bonus = (i === qs.length - 1); }
+    return qs;
+  }
+  function prevFromMarker(marker){
+    if (!marker) return null;
+    var s = String(marker);
+    if (s.indexOf('__ord:') !== 0) return null;
+    return s.slice(6).split('|');
+  }
+  function praiseText(ok, soft){
+    if (window.cwqPraise) return window.cwqPraise(ok, soft);
+    return ok ? '딩동댕!' : '아쉬워요!';
+  }
+
   /* ---------- 도형 SVG (인라인 · 100×100 좌표계) ---------- */
   function shapeInner(name){
     switch (name){
@@ -241,40 +271,60 @@
     }
     return out.slice(0, need);
   }
-  function buildShadowQs(tier, rng){
+  function buildShadowQs(tier, rng, opts){
+    opts = opts || {};
+    var recent = opts.recent || {};
     var meta = metaOf('shadow');
     var words = DATA.shadow.words;
     var n = Math.min(meta.roundSize, words.length);
-    var targets = pickN(words, n, rng);
+    var topicKey = function(w){ return w.topic || ''; };
+    var freshWords = [];
+    for (var f0 = 0; f0 < words.length; f0++){ if (!recent['sh:' + words[f0].id]) freshWords.push(words[f0]); }
+    var srcWords = (freshWords.length >= n) ? freshWords : words;
+    var picked;
+    if (window.cwqPickBalanced){
+      picked = window.cwqPickBalanced(srcWords, n, topicKey, { rng: rng });
+    } else {
+      picked = pickBalanced(srcWords, n, topicKey, rng);
+    }
+    picked = smartOrder(picked, topicKey, rng);
     var near = nearSet();
     var out = [];
-    for (var i = 0; i < targets.length; i++){
-      var t = targets[i];
+    for (var i = 0; i < picked.length; i++){
+      var t = picked[i];
       var cc = (tier === 'easy') ? 3 : 4;
       var distract = shadowDistractors(t, cc - 1, tier, rng, near);
       var choices = shuffle([t].concat(distract), rng);
       var ai = choices.indexOf(t);
       var tr = { flip: false, rot: 0 };
       if (tier === 'hard'){
-        var mode = rng();
-        if (mode < 0.45) tr.flip = true;
-        else {
-          var sign = rng() < 0.5 ? -1 : 1;
-          tr.rot = sign * (15 + Math.floor(rng() * 11));   // ±15~25°
-        }
+        // hard: 반전과 회전을 번갈아(첫 문항의 시작 종류만 무작위) → 연속으로 같은 변형이 나오지 않음
+        var kind = (i % 2 === 0) ? 'rot' : 'flip';
+        if (i === 0 && rng() < 0.5) kind = (kind === 'flip') ? 'rot' : 'flip';
+        if (kind === 'flip') tr.flip = true;
+        else { var sign = rng() < 0.5 ? -1 : 1; tr.rot = sign * (15 + Math.floor(rng() * 11)); }
       }
       out.push({ type: 'shadow', target: t, choices: choices, answerIndex: ai, transform: tr });
     }
+    balanceSlots(out, rng);
+    paceRound(out);
     return out;
   }
 
   /* ---------- 라운드 빌드: 도형 퍼즐 ---------- */
-  function buildShapeQs(tier, rng){
+  function buildShapeQs(tier, rng, opts){
+    opts = opts || {};
+    var recent = opts.recent || {};
     var pool = [];
     for (var i = 0; i < DATA.shape.length; i++) if (DATA.shape[i].tier === tier) pool.push(DATA.shape[i]);
     var meta = metaOf('shape');
     var n = Math.min(meta.roundSize, pool.length);
-    var picked = pickN(pool, n, rng);
+    var typeKey = function(p){ return p.type || ''; };
+    var picked = pickBalanced(pool, n, typeKey, rng);
+    if (window.cwqPickBalanced){
+      picked = window.cwqPickBalanced(pool, n, typeKey, { rng: rng, recent: recent, recentKeyFn: function(p){ return 'sp:' + p.id; } });
+    }
+    picked = smartOrder(picked, typeKey, rng);
     var out = [];
     for (var k = 0; k < picked.length; k++){
       var p = picked[k];
@@ -284,6 +334,8 @@
         choices: choices, answerIndex: choices.indexOf(p.answer), answer: p.answer, why: p.why
       });
     }
+    balanceSlots(out, rng);
+    paceRound(out);
     return out;
   }
 
@@ -411,24 +463,52 @@
       ruleText: ruleText, answerLabel: patternTokenLabel(correct, variant)
     };
   }
-  function buildPatternQs(tier, rng){
+  function patternFamily(v){
+    if (!v) return '';
+    if (v.kind === 'cycle') return 'cycle:' + (v.attr || '') + ':' + ((v.pat || []).join(''));
+    if (v.kind === 'dual') return 'dual:' + ((v.shape_pat || []).join('')) + '/' + ((v.color_pat || []).join(''));
+    if (v.kind === 'size') return 'size:' + (v.size_dir || '');
+    if (v.kind === 'rot') return 'rot:' + (v.step || '');
+    return String(v.kind || '');
+  }
+  function buildPatternQs(tier, rng, opts){
+    opts = opts || {};
+    var recent = opts.recent || {};
     var vars = [];
     for (var i = 0; i < DATA.pattern.variants.length; i++) if (DATA.pattern.variants[i].tier === tier) vars.push(DATA.pattern.variants[i]);
     var meta = metaOf('pattern');
     var n = Math.min(meta.roundSize, vars.length);
-    var picked = pickN(vars, n, rng);
+    var blankKey = function(v){ return v.blank || 'end'; };
+    var picked;
+    if (window.cwqPickBalanced){
+      picked = window.cwqPickBalanced(vars, n, blankKey, { rng: rng, recent: recent, recentKeyFn: function(v){ return 'pt:' + v.id; } });
+    } else {
+      picked = pickBalanced(vars, n, blankKey, rng);
+    }
+    picked = smartOrder(picked, function(v){ return [v.kind || '', patternFamily(v)]; }, rng);
     var out = [];
     for (var k = 0; k < picked.length; k++) out.push(genPatternQuestion(picked[k], rng));
+    balanceSlots(out, rng);
+    paceRound(out);
     return out;
   }
 
   /* ---------- 라운드 빌드: 3컷 순서 배열 ---------- */
-  function buildStoryQs(tier, rng){
+  var STORY_THEME = { st_seed_flower: '성장', st_morning: '생활', st_rainbow: '날씨', st_chick: '성장', st_wash: '생활', st_apple: '음식', st_cake: '음식', st_snowman: '날씨', st_umbrella: '날씨', st_bus: '탈것', st_laundry: '집안일', st_letter: '마음', st_tomato: '성장', st_paper_plane: '놀이', st_sunflower: '성장', st_school_prep: '생활', st_brush_teeth: '생활', st_birthday: '축하' };
+  function buildStoryQs(tier, rng, opts){
+    opts = opts || {};
+    var prevLast = null;
+    var pm = opts.prevLast ? String(opts.prevLast) : '';
+    if (pm.indexOf('__ord:') === 0) prevLast = pm.slice(6);
     var pool = [];
     for (var i = 0; i < DATA.story.length; i++) if (DATA.story[i].tier === tier) pool.push(DATA.story[i]);
     var meta = metaOf('story');
     var n = Math.min(meta.roundSize, pool.length);
     var picked = pickN(pool, n, rng);
+    picked = smartOrder(picked, function(st){ return STORY_THEME[st.id] || ''; }, rng);
+    if (picked.length > 1 && prevLast && picked[0].id === prevLast){
+      var sw = picked[0]; picked[0] = picked[1]; picked[1] = sw;
+    }
     var out = [];
     for (var k = 0; k < picked.length; k++){
       var st = picked[k];
@@ -443,16 +523,34 @@
         caps: [st.cuts[0].cap, st.cuts[1].cap, st.cuts[2].cap]
       });
     }
+    paceRound(out);
     return out;
   }
 
   /* ---------- 라운드 빌드: 생활 안전 O/X ---------- */
-  function buildSafetyQs(tier, rng){
+  function buildSafetyQs(tier, rng, opts){
+    opts = opts || {};
+    var recent = opts.recent || {};
     var pool = [];
     for (var i = 0; i < DATA.safety.length; i++) if (DATA.safety[i].tier === tier) pool.push(DATA.safety[i]);
     var meta = metaOf('safety');
     var n = Math.min(meta.roundSize, pool.length);
-    var picked = pickN(pool, n, rng);
+    var wantO = Math.round(n / 2), wantX = n - wantO;
+    function pickSide(side, k){
+      var sidePool = pool.filter(function(x){ return x.answer === side; });
+      var catKey = function(x){ return x.cat || ''; };
+      if (window.cwqPickBalanced){
+        return window.cwqPickBalanced(sidePool, k, catKey, { rng: rng, recent: recent, recentKeyFn: function(x){ return 'sf:' + x.id; } });
+      }
+      return pickBalanced(sidePool, k, catKey, rng);
+    }
+    var picked = pickSide('O', wantO).concat(pickSide('X', wantX));
+    if (picked.length < n){
+      var rest = pool.filter(function(x){ return picked.indexOf(x) < 0; });
+      shuffle(rest, rng);
+      while (picked.length < n && rest.length) picked.push(rest.shift());
+    }
+    picked = smartOrder(picked, function(x){ return [x.cat || '', x.answer || '']; }, rng);
     var out = [];
     for (var k = 0; k < picked.length; k++){
       var s = picked[k];
@@ -461,11 +559,26 @@
         answer: s.answer, why: s.why, rule: s.rule, svg: s.svg
       });
     }
+    paceRound(out);
     return out;
   }
 
-  /* ---------- buildRound (순수 함수 · 테스트에서 시드 지정 가능) ---------- */
-  function buildRound(gameId, tier, seed){
+  /* 최근 출제 키 (다음 판 신선도용 · start() 가 window.cwqRecentPush 로 저장) */
+  function recentKeys(gameId, round){
+    if (!round || !round.qs) return [];
+    var qs = round.qs, out = [], i;
+    if (gameId === 'shadow') for (i = 0; i < qs.length; i++) out.push('sh:' + qs[i].target.id);
+    else if (gameId === 'shape') for (i = 0; i < qs.length; i++) out.push('sp:' + qs[i].puzzleId);
+    else if (gameId === 'pattern') for (i = 0; i < qs.length; i++) out.push('pt:' + qs[i].variantId);
+    else if (gameId === 'story'){
+      for (i = 0; i < qs.length; i++) out.push('st:' + qs[i].storyId);
+      if (qs.length) out.push('__ord:' + qs[qs.length - 1].storyId);
+    } else if (gameId === 'safety') for (i = 0; i < qs.length; i++) out.push('sf:' + qs[i].safetyId);
+    return out;
+  }
+
+  /* ---------- buildRound (순수 함수 · 테스트에서 시드 지정 가능 · opts.recent 는 start() 만 전달) ---------- */
+  function buildRound(gameId, tier, seed, opts){
     if (!DATA) return null;
     var meta = metaOf(gameId);
     if (!meta) return null;
@@ -476,11 +589,11 @@
     else seedNum = hashSeed(seed);
     var rng = mulberry32(seedNum);
     var qs = null;
-    if (gameId === 'shadow') qs = buildShadowQs(tier, rng);
-    else if (gameId === 'shape') qs = buildShapeQs(tier, rng);
-    else if (gameId === 'pattern') qs = buildPatternQs(tier, rng);
-    else if (gameId === 'story') qs = buildStoryQs(tier, rng);
-    else if (gameId === 'safety') qs = buildSafetyQs(tier, rng);
+    if (gameId === 'shadow') qs = buildShadowQs(tier, rng, opts);
+    else if (gameId === 'shape') qs = buildShapeQs(tier, rng, opts);
+    else if (gameId === 'pattern') qs = buildPatternQs(tier, rng, opts);
+    else if (gameId === 'story') qs = buildStoryQs(tier, rng, opts);
+    else if (gameId === 'safety') qs = buildSafetyQs(tier, rng, opts);
     if (!qs || !qs.length) return null;
     return {
       game: gameId, tier: tier, seed: seedNum, qs: qs, i: 0, score: 0,
@@ -559,8 +672,21 @@
     var meta = metaOf(gameId);
     if (!meta) return false;
     var t = (TIERS.indexOf(tier) !== -1) ? tier : recoTier();
-    var round = buildRound(gameId, t, opts && opts.seed);
+    var scope = 'play-' + gameId + '-' + t;
+    var keep = (gameId === 'shadow') ? 2 : 1;
+    var bopts = {};
+    try {
+      if (window.cwqRecentGet) bopts.recent = window.cwqRecentGet(scope, keep);
+      if (window.cwqRecentLast) bopts.prevLast = window.cwqRecentLast(scope);
+    } catch (e0) {}
+    var round = buildRound(gameId, t, opts && opts.seed, bopts);
     if (!round) return false;
+    try {
+      if (window.cwqRecentPush){
+        var rk = recentKeys(gameId, round);
+        if (rk && rk.length) window.cwqRecentPush(scope, rk);
+      }
+    } catch (e1) {}
     // 만 4세 놀이터(toddler-play.js)로 갈아탈 때 진행 중인 판을 조용히 비운다
     if (window.CWQ_TODDLER_ENGINE && typeof window.CWQ_TODDLER_ENGINE.abort === 'function') window.CWQ_TODDLER_ENGINE.abort();
     cur = round;
@@ -642,6 +768,7 @@
     var q = r.qs[r.i];
     if (!q) return;
     beginQuestionDom(q);
+    if ($('pg-play-bonus')) $('pg-play-bonus').hidden = !(r.qs.length > 1 && r.i === r.qs.length - 1);
     if (r.game === 'shadow') renderShadowQ(q);
     else if (r.game === 'shape') renderShapeQ(q);
     else if (r.game === 'pattern') renderPatternQ(q);
@@ -841,7 +968,7 @@
     if ($('pg-progress-fill')) $('pg-progress-fill').style.width = ((cur.i + 1) / total * 100) + '%';
     if ($('pg-progress')) $('pg-progress').setAttribute('aria-valuenow', String(cur.i + 1));
 
-    var title = ok ? '딱 맞아요! 이야기 순서 완성!' : '아쉬워요! 맞는 순서를 함께 볼까요?';
+    var title = ok ? (praiseText(true, false) + ' 이야기 순서 완성!') : '아쉬워요! 맞는 순서를 함께 볼까요?';
     var tip = '올바른 순서는 〈' + escText(q.caps.join(' → ')) + '〉예요.';
     var html = '<div class="fb-title">' + title + '</div>' +
       '<p class="fb-tip">' + tip + '</p>';
@@ -892,7 +1019,7 @@
     if ($('pg-progress-fill')) $('pg-progress-fill').style.width = ((cur.i + 1) / total * 100) + '%';
     if ($('pg-progress')) $('pg-progress').setAttribute('aria-valuenow', String(cur.i + 1));
 
-    var html = '<div class="fb-title">' + (ok ? '딩동댕! ' : '아쉬워요! ') + '<strong>' + q.answer + '</strong>가 정답! ' + escText(q.why) + '</div>' +
+    var html = '<div class="fb-title">' + (ok ? (praiseText(true, false) + ' ') : '아쉬워요! ') + '<strong>' + q.answer + '</strong>가 정답! ' + escText(q.why) + '</div>' +
       '<p class="fb-tip"><b>실천 규칙</b> · ' + escText(q.rule) + '</p>';
     if (HOOKS.showFeedback){
       HOOKS.showFeedback($('pg-feedback'), ok, html, (cur.i === total - 1) ? '결과 보기' : '다음 문제', nextQuestion);
@@ -930,13 +1057,13 @@
 
     var html = '';
     if (r.game === 'shadow'){
-      html = '<div class="fb-title">' + (ok ? '딩동댕! <strong>' + escText(q.target.ko) + '</strong>' : '아쉬워요! 정답은 <strong>' + escText(q.target.ko) + '</strong>') + '</div>' +
+      html = '<div class="fb-title">' + (ok ? praiseText(true, false) + ' <strong>' + escText(q.target.ko) + '</strong>' : '아쉬워요! 정답은 <strong>' + escText(q.target.ko) + '</strong>') + '</div>' +
         '<p class="fb-tip">까만 그림자를 보고 ' + escText(q.target.ko) + '을 찾았어요! 그림자 모양을 기억해 두면 더 빨리 찾을 수 있어요.</p>';
     } else if (r.game === 'shape'){
-      html = '<div class="fb-title">' + (ok ? '딩동댕! <strong>' + SHAPE_KO[q.answer] + '</strong>!' : '아쉬워요! 정답은 <strong>' + SHAPE_KO[q.answer] + '</strong>') + '</div>' +
+      html = '<div class="fb-title">' + (ok ? praiseText(true, false) + ' <strong>' + SHAPE_KO[q.answer] + '</strong>!' : '아쉬워요! 정답은 <strong>' + SHAPE_KO[q.answer] + '</strong>') + '</div>' +
         '<p class="fb-tip">' + escText(q.why) + '</p>';
     } else if (r.game === 'pattern'){
-      html = '<div class="fb-title">' + (ok ? '딩동댕! 규칙에 딱 맞아요!' : '아쉬워요! 정답은 <strong>' + escText(q.answerLabel) + '</strong>') + '</div>' +
+      html = '<div class="fb-title">' + (ok ? praiseText(true, false) + ' 규칙에 딱 맞아요!' : '아쉬워요! 정답은 <strong>' + escText(q.answerLabel) + '</strong>') + '</div>' +
         '<p class="fb-tip">규칙: ' + escText(q.ruleText) + '</p>';
     }
     if (HOOKS.showFeedback){
@@ -1120,6 +1247,7 @@
     quit: quit,
     abort: abort,
     buildRound: buildRound,
+    recentKeys: recentKeys,
     genPatternQuestion: genPatternQuestion,
     refreshClay: refreshClay,
     getRound: function(){ return cur; },
