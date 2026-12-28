@@ -49,7 +49,7 @@
 ## 4. 검증
 
 - 신규 `tools/test_ui_simplify.py` (quickjs + mockdom) **31/31**
-- 신규 `tools/verify_ui_simplify.py` (Playwright) — 로컬 **102/102** (360×640 · 390×720 · 412×780) + 라이브 (푸시 후)
+- 신규 `tools/verify_ui_simplify.py` (Playwright) **114/114** = 로컬 **102/102** (360×640 · 390×720 · 412×780) + 라이브 **12/12** (`https://mixqz.github.io/claw-word-quiz/`, sw.js v12 캐시 확인 · 라이브 홈 단순화 · 3컷 이야기 이미지 · 보호자 탭 설치 버튼)
   - 화면마다 가로 스크롤 0px · 콘솔 오류 0 · 터치 타겟 ≥44px
   - 홈 설치 배너 없음 · 히어로 단일 CTA · `#hub-today-more` 없음 · 탭 아이콘+이름만 · 첫 화면 카드 3장(360)
   - 3컷 이야기 클레이 `<img>` 3장 · 난이도 세그먼트 44px · 라벨 숨김 · `다시 듣기` 라벨

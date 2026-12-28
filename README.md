@@ -25,7 +25,7 @@
 - **섹션·코스 카드**: 놀이 홈 거대 노란 박스 → **1줄 섹션 헤더**(`🐣 만 4세 놀이터 5개` / `놀이 학습 5개`), 수학 그룹 헤더 3단 → **1줄**(`초1 · 내 나이 추천 · 7단원 · 보통 · 단계별 ›`). 국어 3코스(114~118 → 74px)·영어 3코스(142/112/96 → 88/70/70px)·놀이 5+5코스(88/94 → 68/72px)는 아이콘+이름+한 줄+미니 진행바로 압축하고 중복 배지·긴 문구는 `.vh` 로만 보존.
 - **풀이 화면**: 난이도 `쉬움/보통/어려움` 은 **1줄 세그먼트 알약**(44px · 트랙 배경 · `난이도` 라벨 숨김 · 국어 상단 중복 칩 `#play-chip` 숨김), 진행바 16 → 10px, 지시문 20→18px(폰), 선택지 간격 여유, 듣기 버튼은 `다시 듣기` 로 통일. 하단 내비 활성 탭 아이콘 주황 · 복습 0일 때 배지 숨김 유지.
 - **세로 절약(360×640 실측)**: 히어로 174 → 86px(−88) · 탭 70 → 48px(−22) · 국어 첫 카드 시작 y 464 → 282px(−182) · 3장 끝 816 → 520px → 첫 화면에 코스 3장이 온전히 들어옴 · 수학 그룹 헤더 111 → 44px · 영어 카드 합 368 → 244px · 놀이 카드 합 −20~22px.
-- **검증**: 신규 `tools/test_ui_simplify.py` **31/31** · 신규 `tools/verify_ui_simplify.py` Playwright 로컬 **102/102**(360×640 · 390×720 · 412×780) + 라이브 · 기존 스위트 10종 **552/552**(캐시 버전 기대값 v11→v12 만 갱신) · `verify_clay_upgrade.py` 62/62. 스크린샷 `/workspace/downloads/ui-simplify-shots/`: `360-home-ko.png` · `360-home-ma.png` · `360-home-en.png` · `360-home-play.png` · `360-play-story.png` · `360-parent.png`(+ `360-home-play-age4.png` · 390/412 · live-*).
+- **검증**: 신규 `tools/test_ui_simplify.py` **31/31** · 신규 `tools/verify_ui_simplify.py` Playwright **114/114**(로컬 102 = 360×640·390×720·412×780 + 라이브 12) · 기존 스위트 10종 **552/552**(캐시 버전 기대값 v11→v12 만 갱신) · `verify_clay_upgrade.py` 62/62. 스크린샷 `/workspace/downloads/ui-simplify-shots/`: `360-home-ko.png` · `360-home-ma.png` · `360-home-en.png` · `360-home-play.png` · `360-play-story.png` · `360-parent.png`(+ `360-home-play-age4.png` · 390/412 · live-*). 커밋 `030c8da` → Pages `built` · 라이브 `https://mixqz.github.io/claw-word-quiz/`.
 
 ## 3D 클레이 그림 업그레이드 v11 — 놀이 카드 3D 클레이 114장 전량 (2026-12-28, sw.js v11)
 

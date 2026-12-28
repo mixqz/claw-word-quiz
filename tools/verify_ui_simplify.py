@@ -458,6 +458,7 @@ def main():
     ap.add_argument('--shots-dir', default=DEFAULT_SHOTS)
     ap.add_argument('--no-shots', action='store_true')
     ap.add_argument('--live', action='store_true')
+    ap.add_argument('--live-only', action='store_true')
     args = ap.parse_args()
     shots_dir = None if args.no_shots else args.shots_dir
     env_lib = '/workspace/.browser-tmp/sysroot/usr/lib/x86_64-linux-gnu:/workspace/.browser-tmp/sysroot/lib/x86_64-linux-gnu'
@@ -468,9 +469,11 @@ def main():
         browser = pw.chromium.launch(executable_path=EXE, headless=True,
                                      args=['--no-sandbox', '--autoplay-policy=no-user-gesture-required'])
         for vw, vh in VIEWPORTS:
+            if args.live_only:
+                break
             print('\n=== %dx%d (local) ===' % (vw, vh))
             all_shots += run_vp(browser, vw, vh, args.html, shots_dir)
-        if args.live:
+        if args.live or args.live_only:
             run_live(browser, shots_dir)
         browser.close()
     print('\n============================================================')
