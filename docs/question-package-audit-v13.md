@@ -177,10 +177,11 @@
 |---|---|
 | 신규 `tools/test_package_quality.py` | **43 / 43 PASS** (패키지 지표 Q + DOM 연출 F + 정적 S) |
 | 신규 `tools/verify_package_v13.py` Playwright 로컬 360×640 · 390×720 | **44 / 44 PASS** (가로 스크롤 0 · 콘솔 오류 0 · 터치 ≥44px · 콤보/보너스/생각카드/개수 배치) |
-| 라이브 Playwright `--live` | **__LIVE_PASS__** (아래 최종 보고 참고) |
+| 라이브 Playwright `--live` | **14 / 14 PASS** (360×640 · 라이브 sw.js v13 · 홈 유지 · 콤보 · ⭐ 보너스 도전 · 수학 생각 카드 · 가로 스크롤 0 · 터치 ≥44 · 콘솔 오류 0) |
 | 기존 스위트 재실행 | `test_ui_simplify` 31/31 · `test_age4` 81/81 · `test_play_games` 66/66 · `test_ko_audio` 93/93 · `test_clay_upgrade` 34/34 · `test_multiprofile` 68/68 · `test_simple_ux` 32/32 · `test_entry_path` 72/72 · `test_optimization` 47/47 · `test_en_pic300` 35/35 · `test_en_audio_pic` 24/24 |
 | 최소 조정 | sw.js CACHE 기대값 v12→v13 (`test_*.py` 문자열) · `'딩동댕!'` 단언 2곳(`test_en_pic300` P4.3, `test_phase_b0` E1.18)을 칭찬 로테이션 허용으로 · `test_package_quality.py` 신규 |
 
 - `sw.js`: `CACHE = 'mallang-word-quiz-v13'`.
+- 배포: 커밋 `cc2780a` (`main`) → GitHub Pages 최신 빌드 `status: built` (v13) · 라이브 `https://mixqz.github.io/claw-word-quiz/`.
 - 52키 무손실: `CWQ_RECENT` 메모리 전용(헬퍼 블록 `localStorage` 0회, 사용 후 `localStorage.length` 불변) · `test_ui_simplify` S4·`test_optimization` 52키 시드 점검 통과.
 - 스크린샷: `/workspace/downloads/package-v13-shots/` — `360-home-ko.png`, `360-combo-ko.png`, `360-bonus-ko.png`, `360-math-blank.png`, `360-count-layout.png`, 390 변형 5장, 라이브 `live-360-*.png`.
