@@ -64,7 +64,7 @@
 | 검증 | 결과 |
 |------|------|
 | **`tools/test_clay_upgrade.py`** (신규 · quickjs+PIL) | **34 / 34 PASS** — 번들 3종 esprima · 지연 로딩(정적 `<script>` 0) · sw v11 ASSETS · 114키 WebP 전량 PIL 디코드/해상도(360×270·400×300·360×360)/손상 0 · alt/누설 0 · 클레이 있으면 `<img>`/없으면 `<svg>` 폴백 · refreshClay 상태 보존 · 52키 무손실 |
-| **`tools/verify_clay_upgrade.py`** (신규 · Playwright 360×640 · 390×720) | **로컬 60 / 60 PASS** · 라이브 (배포 후 아래 「배포」 갱신) |
+| **`tools/verify_clay_upgrade.py`** (신규 · Playwright 360×640 · 390×720) | **로컬 60 / 60 + 라이브 8 / 8 = 68 / 68 PASS** (라이브: sw.js v11 · 캐시에 clay-img-*.js 3개 · 홈 한 줄 헤더 · 이야기/안전/크기 이미지 로드 · 가로 스크롤 0 · 콘솔 오류 0) |
 | `tools/test_ko_audio.py` | 93 / 93 |
 | `tools/test_age4.py` | 81 / 81 |
 | `tools/test_play_games.py` | 66 / 66 |
@@ -77,6 +77,8 @@
 - 구 `mallang-word-quiz-v10` 캐시 버전 기대값은 `test_*.py` · `verify_age4.py` · `verify_ko_audio.py` 에서 **v11 로만** 치환.
 
 ## 6. 스크린샷 (`/workspace/downloads/clay-upgrade-shots/`)
+
+- **배포**: 커밋 `927686a` → `origin main` 푸시 → GitHub Pages `status: built` (commit `927686a`, 2026-12-28 07:28Z) · 라이브 `https://mixqz.github.io/claw-word-quiz/` 에서 `mallang-word-quiz-v11` 캐시 + `clay-img-story/safety/size.js` 3개 캐시 확인.
 
 - `360-home-polish.png` · `390-home-polish.png` — 헤더 한 줄 + 배너 2줄 정돈 확인
 - `360-story-clay.png` · `390-story-clay.png` — 3컷 이야기 클레이 카드
