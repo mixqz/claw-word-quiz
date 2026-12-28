@@ -3,7 +3,7 @@
    새 버전은 설치를 마치고 기존 열린 퀴즈가 종료된 뒤 활성화된다.
    글꼴 파일은 번들하지 않는다(앱이 Jua/Pretendard 를 이름으로 제공).
    자산이 바뀐 배포마다 CACHE 버전을 올려 옛 캐시를 비운다. */
-var CACHE = 'mallang-word-quiz-v14';
+var CACHE = 'mallang-word-quiz-v15';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',

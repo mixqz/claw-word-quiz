@@ -35,6 +35,9 @@ def main():
         if args.chromium:
             pwa += ['--chromium', args.chromium]
         commands.append(pwa)
+        ui = [sys.executable, 'tools/verify_ui_v15.py']
+        if args.chromium: ui += ['--chromium', args.chromium]
+        commands.append(ui)
     failed = []
     for command in commands:
         print('\n>>> ' + ' '.join(command), flush=True)

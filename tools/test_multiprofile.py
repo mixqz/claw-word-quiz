@@ -355,8 +355,8 @@ check('A4 backup v2 + storage sync markers: D_BACKUP_VERSION = 2 · scope one/al
       'var D_BACKUP_VERSION = 2;' in INLINE and 'data-d-backup-dl="all"' in INLINE and 'data-d-backup-dl="one"' in INLINE
       and "onWin('storage', dOnStorageEvent)" in INLINE and 'function dOnStorageEvent(' in INLINE
       and 'function dMergeChildrenRaw(' in INLINE)
-check('A5 sw.js cache version bumped to mallang-word-quiz-v14',
-      re.search(r"var CACHE = 'mallang-word-quiz-v14'", SW) is not None)
+check('A5 sw.js cache version bumped to mallang-word-quiz-v15',
+      re.search(r"var CACHE = 'mallang-word-quiz-v15'", SW) is not None)
 check('A6 zero external URLs · no alert/confirm/prompt in inline · no legal-name/phone/email inputs',
       'http://' not in HTML and 'https://' not in HTML
       and not re.search(r'\b(alert|confirm|prompt)\s*\(', INLINE)
