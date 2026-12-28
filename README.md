@@ -29,7 +29,7 @@
 - **읽기**: 지문 듣기 = 문장 클립 시퀀스(`r.<pid>.0,1,…`), 열 때 안내(`p.read`) · "읽었어요!" → 확인 질문(`rq.<pid>`) 자동 재생.
 - **맞춤법**: `#btn-listen`(문장 듣기)이 `s.<id>` 클립 120문항에서 `speechSynthesis` 없이도 보이고 재생. 나머지는 기존 Web Speech 폴백.
 - **sw.js**: `CACHE = 'mallang-word-quiz-v10'` + `ko-audio-play/dict/extra.js` ASSETS 등록 · 지연 로딩(첫 로드 `<script src=ko-audio-…>` 0 · `<audio>` 태그는 기존 2개 그대로) · 기존 c1 스프라이트·52 저장 키 보존.
-- **검증**: `tools/test_ko_audio.py` **93/93** · `tools/verify_ko_audio.py` Playwright **로컬 57/57**(+ `--live` 스모크) · 기존 스위트 전부 통과 · 상세 `docs/ko-audio-plan.md`.
+- **검증**: `tools/test_ko_audio.py` **93/93** · `tools/verify_ko_audio.py` Playwright **64/64**(로컬 57 + 라이브 7) · 기존 스위트 전부 통과 · 상세 `docs/ko-audio-plan.md` · 커밋 `e0d139d` → Pages `built` · 라이브 `https://mixqz.github.io/claw-word-quiz/`.
 
 ## 만 4세 놀이터 — 만 4세 연령대 + 놀이형 학습 5종 (2026-12-28, sw.js v9)
 

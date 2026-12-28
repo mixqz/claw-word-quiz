@@ -87,8 +87,9 @@
 ## 6. 검증
 
 - **신규 `tools/test_ko_audio.py` — 93/93**: 팩 구조/메타 · base64 MP3 디코드·ffprobe 실길이 ≥ 마지막 end · 겹침 0 · 갭 0.30s · 무음 0 · 패딩 · 정규화 · 커버리지(count 1~10 · color 8×2 · size · 공통 24 · 소개 10 · shape 30 · safety 36 · dict 1,000 · 읽기 113/40/7 · 맞춤법 120 분포) · 지연 로딩 정적 검사 · mock-DOM 런타임(놀이 10종 재생 스팬·칭찬·재시도·count 탭 숫자·`#pg-btn-listen` · 받아쓰기 w.<id> 1.0x/0.75x · 맞춤법 s.<id> · 읽기 시퀀스 · sfxOn=false 무음 · 기존 localStorage 52키 무손실).
-- **신규 `tools/verify_ko_audio.py` (Playwright) — 로컬 57/57** (360×640 · 390×720 · 412×780): 첫 로드 v10 없음(지연) · count 지시→탭마다 `count.1`/`count.2` blob 재생 · `#pg-btn-listen` ≥44px 다시 듣기 · color·safety 지시 blob 재생 · 받아쓰기 `w.<id>` 1.0x/0.75x · 읽기 `r.<pid>.0` · 가로 스크롤 0px · 콘솔 오류 0. 스크린샷 `/workspace/downloads/ko-audio-shots/`.
-  라이브 스모크(`--live`): ko-audio-*.js 200 OK · sw.js v10 · 서비스워커 v10 캐시(ko-audio 3개 포함) · 실제 재생 · 콘솔 오류 0.
+- **신규 `tools/verify_ko_audio.py` (Playwright) — 로컬 57/57 + `--live` 7/7 = 64/64** (360×640 · 390×720 · 412×780): 첫 로드 v10 없음(지연) · count 지시→탭마다 `count.1`/`count.2` blob 재생 · `#pg-btn-listen` ≥44px 다시 듣기 · color·safety 지시 blob 재생 · 받아쓰기 `w.<id>` 1.0x/0.75x · 읽기 `r.<pid>.0` · 가로 스크롤 0px · 콘솔 오류 0. 스크린샷 `/workspace/downloads/ko-audio-shots/`: `360/390/412-01-count .. 05-read.png` · `live-01-count.png` · `live-02-dict.png`.
+  라이브 스모크(`--live`, 2026-12-28): ko-audio-play/dict.js 200 OK · sw.js `mallang-word-quiz-v10` · 서비스워커 v10 캐시(ko-audio 3개 포함) · count 지시·`count.1`·받아쓰기 `w.<id>` 실제 blob 재생 · 콘솔 오류 0.
 - **기존 스위트 전부 통과**: `test_age4` 81/81 · `test_multiprofile` 68/68 · `test_play_games` 66/66 · `test_simple_ux` 32/32 · `test_entry_path` 72/72 · `test_en_pic300` 35/35 · `test_en_audio_pic` 24/24 · `test_optimization` 47/47 · `test_phase_a` 123/123 · `b0` 111/111 · `b1` 130/130 · `b2` 203/203 · `b3` 245/245 · `b4` 82/82 · `c1` 102/102 · `d` 73/73 · `v40` 215/215.
   최소 조정: sw v9→v10 기대값(8개 파일) · 받아쓰기 8문항 hasAudio 8/8(`test_entry_path` D2 · `test_phase_c1` D5/D11/D12) · 파일 수 82→85 · 업로드 60→63 · 번들 상한 14→30 MiB.
 - **Playwright 기존 검증**: `verify_age4` 165/165 · `verify_play_games` 144/144.
+- **GitHub Pages 배포**: 커밋 `e0d139d` → `origin main` 푸시 → Pages `built` (`e0d139d`, 2026-12-28T06:32:21Z) 확인 → 라이브 `https://mixqz.github.io/claw-word-quiz/` 에서 v10 스모크 64/64 통과.
