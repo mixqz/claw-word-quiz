@@ -1,6 +1,8 @@
 # 말랑 낱말 퀴즈 v4.0
 
-> **최신: v10 — 한국어 동화 구연 음성(`ko-kr-storyteller-9`) 전면 보강(놀이 10종 지시·개수 세기 숫자·받아쓰기 1,000낱말·맞춤법 문장 듣기 120·읽기 문장 113 + 안내·질문 · `ko-audio-play/dict/extra.js` · sw.js v10)!** 아래 v9(만 4세 놀이터)·v8(다자녀 진도율)·v7(놀이 학습 5종)·v6.1 Phase D·v4.0 설명은 이전 단계 기록이며, 최신 음성 보강은 아래 「한국어 동화 구연 음성 v10」 절과 `docs/ko-audio-plan.md` 를 참고.
+> **최신: v11 — 놀이 카드 3D 클레이 그림 업그레이드(3컷 이야기 54컷 · 생활 안전 O/X 36장 · 크기 비교 24종 전량 114장 · `clay-img-story/safety/size.js` 지연 로딩 · sw.js v11) + 홈 상단 정돈(헤더 프로필 칩 1줄 · 설치 배너 2줄 위계)!** 아래 v10(한국어 동화 구연 음성)·v9(만 4세 놀이터)·v8(다자녀 진도율)·v7(놀이 학습 5종)·v6.1 Phase D·v4.0 설명은 이전 단계 기록이며, 최신 클레이 그림 업그레이드는 아래 「3D 클레이 그림 업그레이드 v11」 절과 `docs/clay-upgrade-plan.md` 를 참고.
+
+> **이전: v10 — 한국어 동화 구연 음성(`ko-kr-storyteller-9`) 전면 보강(놀이 10종 지시·개수 세기 숫자·받아쓰기 1,000낱말·맞춤법 문장 듣기 120·읽기 문장 113 · `ko-audio-play/dict/extra.js` · sw.js v10)!**
 
 > **이전: v9 — 만 4세 연령대(나이 알약 7개) + 🐣 만 4세 놀이터 5종(색깔 짝꿍 찾기 · 크기 비교 놀이 · 동물·사물 짝짓기 · 1~5 개수 세기 놀이 · 같은 그림 · 다른 하나 · sw.js v9)!** 만 4세 놀이터는 아래 「만 4세 놀이터」 절과 `docs/entry-path-ia.md` 「0-C」 를 참고.
 
@@ -12,6 +14,18 @@
 - **번들**: `index.html` 434,733B + `imgdata-1..16.js` 2,416,611B = **2,851,344B (2.72MB)**
 - **그림**: 360×360 WebP q50, base64로 30장씩 16개 JS 파일에 인라인
 - **호환**: 기존 낱말 600개의 id·필드는 한 글자도 바꾸지 않아 저장된 학습 기록(`cwq_card_*`)이 그대로 이어진다
+
+## 3D 클레이 그림 업그레이드 v11 — 놀이 카드 3D 클레이 114장 전량 (2026-12-28, sw.js v11)
+
+놀이 탭에서 인라인 SVG 로만 그려지던 **3컷 순서 배열 18편(54컷) · 생활 안전 O/X 36장 · 크기 비교 사물 24종**을 전부 **3D 폴리머 클레이 디오라마** 그림으로 바꿨다. 사용자 확정 선택 「전량 업그레이드 목표로 단계별 진행(크레딧 닿는 만큼 먼저 반영)」에 따라 **easy → mid → hard** 우선순위 순서로 생성했고, **구독 한도 안에서 114장 100% 완료**(`energy_exhausted` 0회 · `images` 115회 = 최초 114 + 콜라주 재생성 1).
+
+- **항목별 결과**: 3컷 이야기 **54/54컷** · 생활 안전 O/X **36/36장** · 크기 비교 **24/24종** · SVG 폴백 대기 **0**. (전량 목록·미생성 체크리스트: `docs/clay-upgrade-plan.md`)
+- **생성 방식**: 3컷 이야기는 컷0을 새로 만들고 컷1·컷2는 컷0을 `--edit` 기준으로 수정해 캐릭터·배경·톤을 일관되게 유지. 모든 프롬프트에 `no text, no letters, no numbers, no speech bubbles` · 안전은 `no red X or green O marks`. 글자·숫자·말풍선·O/X 누설 0 · 공포/잔인 묘사 0 (컨택트 시트 육안 검수, `st_brush_teeth_2` 3패널 콜라주 1건 재생성).
+- **새 번들(지연 로딩 · 초기 로딩 무게 0)**: `clay-img-story.js`(`window.CWQ_CLAY_STORY` 54컷 · 360×270 WebP q60 · 569.6KB) · `clay-img-safety.js`(`window.CWQ_CLAY_SAFETY` 36장 · 400×300 WebP q62 · 485.1KB) · `clay-img-size.js`(`window.CWQ_CLAY_SIZE` 24종 · 360×360 WebP q60 · 69.2KB) — 합계 약 1.07MiB. `index.html` 정적 `<script>` 0, 게임 시작 시(`play-games.js`/`toddler-play.js` `start()` → `HOOKS.clayEnsure`) 그 게임 번들만 동적 로딩. 원본 PNG 125MB 는 저장소 밖 `/workspace/mini-apps/clay-word-quiz-images/clay-upgrade/` 보관.
+- **SVG 무손실 폴백**: 키가 맵에 있으면 `<img class="pg-story-img" alt="이야기 장면">` · `<img class="pg-safety-img" alt="안전 상황 그림">` · `<img class="tt-size-clay tt-size-img" alt="">` (보기 버튼은 `aria-label="N번 그림"`), 없으면 **기존 인라인 SVG 그대로**. 번들이 늦게 도착하면 `refreshClay(kind)` 가 지금 화면만 교체(3컷 배정 상태 보존). 깨진 이미지·빈칸 0.
+- **함께 고친 홈 상단 CSS 2곳**(사용자 폰 스크린샷): ① '홈 화면에 추가하기' 배너 제목·부제가 붙던 셀렉터 버그(`span:nth-child(2)`) 수정 → 2줄 위계(간격 2px). ② 프로필 칩 `🐰 민소 2 ▾` 를 헤더 한 줄(`<header class="brand">` 안)로 올리고 `#streak-badge`(🔥 0일)는 히어로 카드 '오늘 복습' 줄로 이동 → 상단 세로 54px 절약(16→172px → 16→118px). 360px에서도 잘림 0 · 터치 ≥44px · 가로 스크롤 0px.
+- **`sw.js`**: `CACHE = 'mallang-word-quiz-v11'` + ASSETS 에 clay-img-*.js 3개 등록.
+- **검증**: 신규 `tools/test_clay_upgrade.py` **34/34**(114키 PIL WebP 디코드·해상도·손상 0 · alt/누설 0 · `<img>`/SVG 폴백 · refreshClay · 52키 보존) · 신규 `tools/verify_clay_upgrade.py` Playwright **로컬 60/60**(360×640·390×720 — 홈 상단 `360-home-polish.png` · 가로 스크롤 0 · 콘솔 오류 0 · naturalWidth>0 · 폴백) · 기존 스위트 전부 통과(`test_ko_audio` 93 · `test_age4` 81 · `test_play_games` 66 · `test_multiprofile` 68 · `test_simple_ux` 32 · `test_entry_path` 72 · `test_optimization` 47 · `test_en_pic300` 35 · `test_en_audio_pic` 24). 스크린샷 `/workspace/downloads/clay-upgrade-shots/`: `360-home-polish.png` · `360-story-clay.png` · `360-safety-clay.png` · `360-size-clay.png` · `360-size-clay-hard.png` (+390 변형 · live-*).
 
 ## 한국어 동화 구연 음성 v10 — 놀이 10종 · 국어 받아쓰기/맞춤법/읽기 (2026-12-28, sw.js v10)
 

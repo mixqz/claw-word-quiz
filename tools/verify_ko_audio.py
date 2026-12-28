@@ -10,7 +10,7 @@
       · safety: 상황 질문(safety.<id>) blob 재생
       · 받아쓰기: 🔊 다시 듣기 → w.<id> blob 재생 · 🐢 느리게 0.75x
       · 읽기: 듣기 → r.<pid>.0 문장 시퀀스 blob 재생
-      · sw.js CACHE mallang-word-quiz-v10
+      · sw.js CACHE mallang-word-quiz-v11
   - 라이브(https://mixqz.github.io/claw-word-quiz/) 스모크(--live):
       ko-audio-play/dict/extra.js 200 OK · sw.js v10 · 서비스워커 v10 캐시 · 실제 재생 · 콘솔 오류 0
 
@@ -99,8 +99,8 @@ def run_local_vp(browser, vw, vh):
     st0 = audio_state(page)
     check('%s 첫 로드: v10 팩 없음(지연 로딩 · 초기 로딩 0)' % vp, st0['packs'] == [], st0['packs'])
     sw_src = open(os.path.join(APP, 'sw.js'), encoding='utf-8').read()
-    check('%s sw.js CACHE mallang-word-quiz-v10 · ko-audio-*.js ASSETS 등록' % vp,
-          "var CACHE = 'mallang-word-quiz-v10'" in sw_src and all(("'./%s'" % f) in sw_src for f in ('ko-audio-play.js', 'ko-audio-dict.js', 'ko-audio-extra.js')))
+    check('%s sw.js CACHE mallang-word-quiz-v11 · ko-audio-*.js ASSETS 등록' % vp,
+          "var CACHE = 'mallang-word-quiz-v11'" in sw_src and all(("'./%s'" % f) in sw_src for f in ('ko-audio-play.js', 'ko-audio-dict.js', 'ko-audio-extra.js')))
 
     # ---- 1) count — 지시 + 탭마다 "하나!" ----
     page.click('.subject-tab[data-subject="play"]')
@@ -231,7 +231,7 @@ def run_live(browser):
     page.wait_for_timeout(600)
 
     sw_txt = page.evaluate("async () => { const r = await fetch('sw.js', {cache:'no-store'}); return await r.text(); }")
-    check('라이브 sw.js: CACHE mallang-word-quiz-v10', "var CACHE = 'mallang-word-quiz-v10'" in sw_txt)
+    check('라이브 sw.js: CACHE mallang-word-quiz-v11', "var CACHE = 'mallang-word-quiz-v11'" in sw_txt)
 
     page.click('.subject-tab[data-subject="play"]')
     page.wait_for_timeout(200)
@@ -270,7 +270,7 @@ def run_live(browser):
           if (!navigator.serviceWorker) return null;
           const reg = await navigator.serviceWorker.ready;
           const names = await caches.keys();
-          const v10 = names.find(n => n.indexOf('v10') !== -1);
+          const v10 = names.find(n => n.indexOf('v11') !== -1);
           let n = 0, hasAudio = 0;
           if (v10){ const c = await caches.open(v10); const ks = await c.keys(); n = ks.length;
             hasAudio = ks.filter(k => k.url.indexOf('ko-audio-') !== -1).length; }
@@ -278,7 +278,7 @@ def run_live(browser):
         }""")
     except Exception as e:
         sw = {'err': str(e)}
-    check('라이브 서비스워커: v10 캐시 · ko-audio-*.js 3개 캐시됨', bool(sw) and sw.get('v10') == 'mallang-word-quiz-v10' and sw.get('hasAudio') == 3 and sw.get('n', 0) >= 60, sw)
+    check('라이브 서비스워커: v10 캐시 · ko-audio-*.js 3개 캐시됨', bool(sw) and sw.get('v10') == 'mallang-word-quiz-v11' and sw.get('hasAudio') == 3 and sw.get('n', 0) >= 60, sw)
     st_ok = all(resp.get(f) == 200 for f in ('ko-audio-play.js', 'ko-audio-dict.js'))
     check('라이브 ko-audio-play.js · ko-audio-dict.js 200 OK', st_ok, resp)
     check('라이브 콘솔 오류 0 (%d)' % len(errs), not errs, errs[:4])

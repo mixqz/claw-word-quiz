@@ -56,6 +56,21 @@
   function escText(s){
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+  /* v11 3D 클레이 그림 (clay-img-story.js · clay-img-safety.js 지연 로딩) — 없으면 기존 인라인 SVG 그대로 */
+  function clayPlaySrc(kind, key){
+    if (!key || !HOOKS || typeof HOOKS.clayPlayImg !== 'function') return '';
+    try { return HOOKS.clayPlayImg(kind, key) || ''; } catch (e) { return ''; }
+  }
+  function storyArtHtml(storyId, cut){
+    var src = clayPlaySrc('story', storyId + '_' + cut.trueOrder);
+    if (src) return '<span class="pg-story-art"><img class="pg-story-img" src="' + src + '" alt="이야기 장면" draggable="false"></span>';
+    return '<span class="pg-story-art" aria-hidden="true">' + cut.svg + '</span>';
+  }
+  function safetyArtHtml(q){
+    var src = clayPlaySrc('safety', q.safetyId || q.id);
+    if (src) return '<div class="pg-safety-art"><img class="pg-safety-img" src="' + src + '" alt="안전 상황 그림" draggable="false"></div>';
+    return '<div class="pg-safety-art" aria-hidden="true">' + q.svg + '</div>';
+  }
   function metaOf(id){
     if (!DATA || !DATA.games) return null;
     for (var i = 0; i < DATA.games.length; i++) if (DATA.games[i].id === id) return DATA.games[i];
@@ -554,6 +569,7 @@
     pick = {};
     koStop();
     if (HOOKS && typeof HOOKS.koEnsure === 'function'){ try { HOOKS.koEnsure('play'); } catch (e) {} }
+    if ((gameId === 'story' || gameId === 'safety') && HOOKS && typeof HOOKS.clayEnsure === 'function'){ try { HOOKS.clayEnsure(gameId); } catch (e) {} }
     setHostPlayState(gameId, t, round);
     if (HOOKS.hideNext) HOOKS.hideNext();
     if (HOOKS.showTab) HOOKS.showTab('today');
@@ -734,7 +750,7 @@
       var c = q.cuts[p];
       html += '<button type="button" class="pg-story-card clay" data-pg-cut="' + p + '" aria-pressed="false">' +
         '<span class="pg-story-no" data-pg-no="' + p + '" aria-hidden="true">·</span>' +
-        '<span class="pg-story-art" aria-hidden="true">' + c.svg + '</span>' +
+        storyArtHtml(q.storyId, c) +
         '<span class="pg-story-cap">' + escText(c.cap) + '</span>' +
         '<span class="pg-story-ans" data-pg-ans="' + p + '" hidden></span>' +
       '</button>';
@@ -841,7 +857,7 @@
     if ($('pg-prompt')) $('pg-prompt').textContent = '이 행동이 안전할까요?';
     $('pg-stage').innerHTML =
       '<div class="pg-visual"><div class="pg-safety-card clay" id="pg-safety-card">' +
-        '<div class="pg-safety-art" aria-hidden="true">' + q.svg + '</div>' +
+        safetyArtHtml(q) +
         '<p class="pg-safety-text">' + escText(q.situation) + '</p>' +
       '</div></div>';
     var box = $('pg-choices');
@@ -1046,6 +1062,41 @@
     };
   }
 
+  /* v11 클레이 번들(clay-img-*.js)이 지연 로딩으로 막 도착했을 때, 지금 화면의 SVG 를 <img> 로 바로 바꿔 끼운다.
+     (이미 답했거나 다른 화면이면 아무 것도 하지 않는다 — pick 등 상태 보존) */
+  function refreshClay(kind){
+    if (!cur) return 0;
+    var n = 0;
+    if (kind === 'story' && cur.game === 'story' && !cur.locked){
+      var q = cur.qs[cur.i];
+      var cards = document.querySelectorAll('#pg-story-cards [data-pg-cut]');
+      for (var i = 0; i < cards.length && q; i++){
+        var p = parseInt(cards[i].getAttribute('data-pg-cut'), 10);
+        if (isNaN(p)) p = i;
+        var c = q.cuts[p];
+        if (!c) continue;
+        var src = clayPlaySrc('story', q.storyId + '_' + c.trueOrder);
+        if (!src) continue;
+        var art = cards[i].querySelector('.pg-story-art');
+        if (art && !art.querySelector('img.pg-story-img')){
+          art.removeAttribute('aria-hidden');
+          art.innerHTML = '<img class="pg-story-img" src="' + src + '" alt="이야기 장면" draggable="false">';
+          n++;
+        }
+      }
+    } else if (kind === 'safety' && cur.game === 'safety' && !cur.locked){
+      var qs = cur.qs[cur.i];
+      var srcF = qs ? clayPlaySrc('safety', qs.safetyId || qs.id) : '';
+      var artF = document.querySelector('#pg-safety-card .pg-safety-art');
+      if (artF && srcF && !artF.querySelector('img.pg-safety-img')){
+        artF.removeAttribute('aria-hidden');
+        artF.innerHTML = '<img class="pg-safety-img" src="' + srcF + '" alt="안전 상황 그림" draggable="false">';
+        n++;
+      }
+    }
+    return n;
+  }
+
   /* ---------- 초기화 & 공개 ---------- */
   function init(hooks){
     HOOKS = hooks || {};
@@ -1072,6 +1123,7 @@
     abort: abort,
     buildRound: buildRound,
     genPatternQuestion: genPatternQuestion,
+    refreshClay: refreshClay,
     getRound: function(){ return cur; },
     gameMeta: metaOf,
     shapeSvg: shapeSvg,

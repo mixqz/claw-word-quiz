@@ -2657,7 +2657,7 @@ button.subject-card:active{
    (기록 탭 안의 보호자 확인 뒤에 열린다. 가벼운 CSS만 — 외부 라이브러리 0)
    ========================================================================== */
 .d-hub-top{
-  margin: 0 2px 6px; display: flex; align-items: center; gap: 8px;
+  margin: 0; display: flex; align-items: center; gap: 8px; flex: none;
   flex-wrap: nowrap; min-width: 0; max-width: 100%;
 }
 .d-hub-top:empty{ display: none; }
@@ -3036,10 +3036,10 @@ button.subject-card:active{
   background: var(--done-bg); color: var(--done-ink); text-align: left; cursor: pointer;
   box-shadow: 0 3px 0 var(--done-edge);
 }
-.hub-install-btn span:nth-child(2){ display: flex; flex-direction: column; gap: 1px; }
-.hub-install-btn strong{ font-size: 14.5px; font-weight: 800; }
-.hub-install-btn small{ font-size: 11.5px; font-weight: 700; opacity: .85; }
-.hub-install-btn span:last-child{ margin-left: auto; font-size: 12.5px; font-weight: 800; }
+.hub-install-btn > span:first-child{ display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; text-align: left; }
+.hub-install-btn strong{ display: block; font-size: 14.5px; font-weight: 800; line-height: 1.25; }
+.hub-install-btn small{ display: block; font-size: 11.5px; font-weight: 700; line-height: 1.3; opacity: .85; }
+.hub-install-btn > span:last-child{ margin-left: auto; flex: none; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
 .d-week-head-right{ display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .d-share-btn{
   min-height: 44px; padding: 6px 12px; border: none; border-radius: 14px;
@@ -3252,11 +3252,20 @@ button.subject-card:active{
   }
 }
 
-/* ---------- 슬림 헤더 (앱 이름 + 스트릭 배지 + 효과음) ---------- */
+/* ---------- 슬림 헤더 (앱 이름 + 프로필 칩 + 효과음) — 한 줄 컴팩트 ---------- */
 .brand{ gap: 10px; margin: 0 2px 8px; }
-.brand-mark{ width: 38px; height: 38px; border-radius: 13px; font-size: 20px; box-shadow: 0 4px 0 var(--primary-edge), 0 8px 12px var(--shadow), inset 0 2px 0 rgba(255,255,255,.32); }
-.brand h1{ font-size: 21px; letter-spacing: -.3px; }
+.brand-mark{ flex: none; width: 38px; height: 38px; border-radius: 13px; font-size: 20px; box-shadow: 0 4px 0 var(--primary-edge), 0 8px 12px var(--shadow), inset 0 2px 0 rgba(255,255,255,.32); }
+.brand h1{ font-size: 21px; letter-spacing: -.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .brand .tagline{ display: none; }
+.brand .d-hub-top{ flex: 0 1 auto; min-width: 0; }
+.brand .d-child-chip{ max-width: 128px; }
+@media (max-width: 379px){
+  .brand{ gap: 8px; }
+  .brand-mark{ width: 34px; height: 34px; border-radius: 12px; font-size: 18px; }
+  .brand h1{ font-size: 19px; }
+  .brand .d-child-chip{ max-width: 112px; padding: 5px 10px 5px 8px; gap: 5px; font-size: 13px; }
+  .brand .d-child-chip-emoji{ font-size: 16px; }
+}
 .streak-badge{
   flex: none; display: inline-flex; align-items: center; gap: 3px; margin-left: auto;
   min-height: 34px; padding: 4px 11px 4px 8px; border-radius: 999px;
@@ -3266,6 +3275,9 @@ button.subject-card:active{
 }
 .streak-badge svg{ width: 15px; height: 15px; display: block; color: #E2643A; }
 .streak-badge b{ font-size: 17px; font-weight: 400; }
+.hero-due-row{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.hero-due-row .hero-due{ flex: 1 1 150px; width: auto; min-width: 0; }
+.hero-due-row .streak-badge{ margin-left: auto; }
 
 /* ---------- 통합 학습 홈: 나이 알약 · 이어하기 히어로 · 과목 세그먼트 탭 ---------- */
 #hub-greet{ display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
@@ -3527,6 +3539,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 .pg-story-card.is-picked .pg-story-no{ background: var(--subj-play); color: #FFF9E8; }
 .pg-story-art{ flex: none; width: 92px; height: 64px; border-radius: 14px; overflow: hidden; background: var(--card); }
 .pg-story-art svg{ width: 100%; height: 100%; display: block; }
+.pg-story-art img.pg-story-img{ width: 100%; height: 100%; display: block; object-fit: cover; }
 .pg-story-cap{ flex: 1; min-width: 0; font-size: 14px; font-weight: 800; line-height: 1.4; }
 .pg-story-ans{ position: absolute; right: 8px; top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--green); color: #fff; font-size: 10.5px; font-weight: 900; }
 .pg-story-card.is-wrong{ box-shadow: 0 4px 0 var(--red-edge), 0 8px 12px var(--shadow), inset 0 0 0 3px var(--red); }
@@ -3538,6 +3551,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
 .pg-safety-card{ width: 100%; border-radius: 26px; background: var(--frame-inner); box-shadow: 0 5px 0 var(--frame-edge), 0 10px 16px var(--shadow), inset 0 2px 0 var(--hi); overflow: hidden; }
 .pg-safety-art{ width: 100%; }
 .pg-safety-art svg{ width: 100%; height: auto; display: block; }
+.pg-safety-art img.pg-safety-img{ width: 100%; height: auto; display: block; }
 .pg-safety-text{ margin: 0; padding: 8px 12px 10px; font-family: var(--font-display); font-weight: 400; font-size: 17px; line-height: 1.35; text-align: center; }
 .pg-ox-btn{ min-height: 86px; border: none; border-radius: 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-family: var(--font-display); font-weight: 400; transition: transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .12s ease; }
 .pg-ox-btn b{ font-size: 36px; line-height: 1; }
@@ -3696,7 +3710,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     <div class="brand-text">
       <h1>말랑 낱말 퀴즈</h1>
     </div>
-    <span class="streak-badge" id="streak-badge" data-testid="streak-badge" title="연속 학습일"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.6c.5 2.6 2.4 3.7 3.6 5.7 1.6 2.6 1.5 6.4-.9 8.8a6.7 6.7 0 0 1-9.5-9.5c.5-.5 1.1-1 1.4-1.8.9.7 1.2 1.6 1.4 2.7 1.1-.9 1.8-2.2 2-3.9.7.8 1.3 1.7 1.7 2.7.3-1.6.2-3.1.3-4.7z"/></svg><b id="streak-num">0</b><span>일</span></span>
+    <div class="d-hub-top" id="d-hub-top"></div>
     <button type="button" class="sfx-btn" id="sfx-btn" data-sfx-toggle aria-pressed="true" aria-label="효과음 끄기" title="효과음 켜짐">
       <svg class="sfx-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6"/><path d="M17.8 6.9a7.4 7.4 0 0 1 0 10.2"/></svg>
       <svg class="sfx-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10v4h3l4 3V7L8 10H5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
@@ -8414,8 +8428,9 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
       var bb = MA_META.bands[b];
       bandsHtml += '<button type="button" class="band-chip' + (bb.id === bandId ? ' is-on' : '') + '" data-band="' + bb.id + '" aria-pressed="' + (bb.id === bandId ? 'true' : 'false') + '">' + esc(bb.name) + '</button>';
     }
+    var dTopBox = $('d-hub-top');
+    if (dTopBox) dTopBox.innerHTML = dHubChipHtml();
     $('hub-greet').innerHTML =
-      '<div class="d-hub-top" id="d-hub-top">' + dHubChipHtml() + '</div>' +
       '<div class="band-row" id="hub-band-row" role="group" aria-label="연령·학년 단계">' + bandsHtml + '</div>';
     var sn = $('streak-num');
     if (sn) sn.textContent = String(streak);
@@ -8440,9 +8455,12 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
         '</span>' +
         '<span class="hero-go" aria-hidden="true">' + ICON_ARROW + '</span>' +
       '</button>' +
-      (totalDue > 0
-        ? '<button type="button" class="hero-due is-link" id="hub-review-cta" data-testid="review-cta"><span data-testid="due-line"><b>복습 ' + totalDue + '개</b> 기다리고 있어요</span><span class="hero-due-go" aria-hidden="true">복습 →</span></button>'
-        : '<p class="hero-due" data-testid="due-line">오늘 복습은 다 끝났어요!' + (todayQs ? (' · 오늘 ' + todayQs + '문제 풀었어요') : '') + '</p>') +
+      '<div class="hero-due-row">' +
+        (totalDue > 0
+          ? '<button type="button" class="hero-due is-link" id="hub-review-cta" data-testid="review-cta"><span data-testid="due-line"><b>복습 ' + totalDue + '개</b> 기다리고 있어요</span><span class="hero-due-go" aria-hidden="true">복습 →</span></button>'
+          : '<p class="hero-due" data-testid="due-line">오늘 복습은 다 끝났어요!' + (todayQs ? (' · 오늘 ' + todayQs + '문제 풀었어요') : '') + '</p>') +
+        '<span class="streak-badge" id="streak-badge" data-testid="streak-badge" title="연속 학습일"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.6 2.6c.5 2.6 2.4 3.7 3.6 5.7 1.6 2.6 1.5 6.4-.9 8.8a6.7 6.7 0 0 1-9.5-9.5c.5-.5 1.1-1 1.4-1.8.9.7 1.2 1.6 1.4 2.7 1.1-.9 1.8-2.2 2-3.9.7.8 1.3 1.7 1.7 2.7.3-1.6.2-3.1.3-4.7z"/></svg><b id="streak-num">' + streak + '</b><span>일</span></span>' +
+      '</div>' +
       '<details class="hub-today-more" id="hub-today-more">' +
         '<summary>오늘 기록 · 하루 상한 · 주간 요약</summary>' +
         '<div class="summary-strip" id="summary-strip">' +
@@ -14685,6 +14703,55 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
     try { if (window && typeof window.addEventListener === 'function') window.addEventListener(type, fn); } catch (e) {}
   }
 
+  /* ---------- v11 3D 클레이 놀이 그림 (clay-img-story/safety/size.js · 지연 로딩 · SVG 무손실 폴백) ---------- */
+  var CLAY_IMG_FILES = { story: 'clay-img-story.js', safety: 'clay-img-safety.js', size: 'clay-img-size.js' };
+  var CLAY_IMG_VARS = { story: 'CWQ_CLAY_STORY', safety: 'CWQ_CLAY_SAFETY', size: 'CWQ_CLAY_SIZE' };
+  var __clayLoading = {};
+  function clayPlayMap(kind){
+    var v = CLAY_IMG_VARS[kind];
+    var M = (v && typeof window !== 'undefined') ? window[v] : null;
+    return M || null;
+  }
+  function clayPlayImgSrc(kind, key){
+    var M = clayPlayMap(kind);
+    return (M && key && typeof M[key] === 'string') ? M[key] : '';
+  }
+  function clayPlayEnsure(kind, cb){
+    if (!kind || !CLAY_IMG_FILES[kind]){ if (cb) { try { cb(); } catch (e) {} } return true; }
+    if (clayPlayMap(kind)){ if (cb) { try { cb(); } catch (e) {} } return true; }
+    if (typeof document === 'undefined' || typeof document.createElement !== 'function') return false;
+    if (__clayLoading[kind]){
+      if (cb) (__clayLoading[kind].wait = __clayLoading[kind].wait || []).push(cb);
+      return false;
+    }
+    __clayLoading[kind] = { wait: cb ? [cb] : [] };
+    var s = document.createElement('script');
+    s.src = CLAY_IMG_FILES[kind];
+    s.async = true;
+    function done(){
+      var w = (__clayLoading[kind] && __clayLoading[kind].wait) || [];
+      delete __clayLoading[kind];
+      for (var i = 0; i < w.length; i++){ try { w[i](); } catch (e) {} }
+    }
+    s.onload = done;
+    s.onerror = done;  // 실패해도 기존 인라인 SVG 폴백으로 진행
+    var parent = document.head || document.body || document.documentElement;
+    if (!parent || typeof parent.appendChild !== 'function'){ delete __clayLoading[kind]; return false; }
+    parent.appendChild(s);
+    return false;
+  }
+  function clayPlayAfterLoad(kind){
+    try {
+      var E = pgEngine();
+      if (E && E.refreshClay && E.refreshClay(kind)) return;
+      var T = ttEngine();
+      if (T && T.refreshClay && T.refreshClay(kind)) return;
+    } catch (e) {}
+  }
+  function clayPlayEnsureThenRefresh(kind){
+    clayPlayEnsure(kind, function(){ clayPlayAfterLoad(kind); });
+  }
+
   /* ---------- 놀이 학습 5종(play-games.js) + 만 4세 놀이터 5종(toddler-play.js) 연결 ---------- */
   function pgEngine(){ return window.CWQ_PLAY_ENGINE || null; }
   function ttEngine(){ return window.CWQ_TODDLER_ENGINE || null; }
@@ -14702,6 +14769,7 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
   }
   function pgStart(gameId, tier){
     koV10Ensure('play');
+    if (gameId === 'story' || gameId === 'safety' || gameId === 'size') clayPlayEnsureThenRefresh(gameId);
     var T = ttEngine();
     if (T && T.hasGame && T.hasGame(gameId)) return T.start(gameId, tier || undefined);
     var E = pgEngine();
@@ -14733,6 +14801,13 @@ div.ma-group-head{ display: flex; flex-direction: column; align-items: stretch; 
         }
         if (word.img) return EN_PIC_IMG[word.img] || EN_IMG[word.img] || CWQ_IMG[word.img] || '';
         return '';
+      },
+      clayPlayImg: function(kind, key){ return clayPlayImgSrc(kind, key); },
+      clayEnsure: function(kind, cb){
+        return clayPlayEnsure(kind, function(){
+          if (cb) { try { cb(); } catch (e) {} }
+          clayPlayAfterLoad(kind);
+        });
       },
       playSound: playSound,
       koSay: function(key, opts){

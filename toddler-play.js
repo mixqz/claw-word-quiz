@@ -183,16 +183,33 @@
   }
 
   /* 크기 비교 — item.v 를 가장 큰 항목(maxV) 기준 비율(s)로 그린다 */
+  function sizeClayKey(kind, item){
+    if (!kind || !item || !item.c) return '';
+    return 'size_' + kind + '_' + String(item.c).replace('#', '').toLowerCase();
+  }
+  function sizeClaySrc(kind, item){
+    if (!HOOKS || typeof HOOKS.clayPlayImg !== 'function') return '';
+    var key = sizeClayKey(kind, item);
+    if (!key) return '';
+    try { return HOOKS.clayPlayImg('size', key) || ''; } catch (e) { return ''; }
+  }
   function sizeSvgWrap(inner){
     return '<svg class="tt-size-svg" viewBox="0 0 120 150" aria-hidden="true" focusable="false">' + inner + '</svg>';
   }
-  function sizeShapeHtml(item, kind, maxV){
+  function sizeShapeHtml(item, kind, maxV, artH){
     var s = (maxV > 0) ? Math.max(0.28, item.v / maxV) : 1;
     var col = item.c || '#8ECAE6';
     if (kind === 'clay'){
       var src = (HOOKS && HOOKS.clayImg) ? HOOKS.clayImg(item) : '';
       var hpx = Math.max(46, Math.round(132 * s));
       return '<img class="tt-size-clay" src="' + src + '" alt="" style="height:' + hpx + 'px" draggable="false">';
+    }
+    /* v11 3D 클레이 사물 그림(clay-img-size.js 지연 로딩) — 없으면 기존 인라인 SVG 그대로 */
+    var csrc = sizeClaySrc(kind, item);
+    if (csrc){
+      var baseH = artH || 124;
+      var chpx = Math.max(44, Math.round(baseH * s));
+      return '<img class="tt-size-clay tt-size-img" src="' + csrc + '" alt="" style="height:' + chpx + 'px" draggable="false">';
     }
     if (kind === 'pencil' || kind === 'ribbon'){
       var bar = '';
@@ -592,6 +609,7 @@
     mem = (gameId === 'memory') ? { first: -1, lock: false } : null;
     koStop();
     if (HOOKS && typeof HOOKS.koEnsure === 'function'){ try { HOOKS.koEnsure('play'); } catch (e) {} }
+    if (gameId === 'size' && HOOKS && typeof HOOKS.clayEnsure === 'function'){ try { HOOKS.clayEnsure('size'); } catch (e) {} }
     setHostPlayState(gameId, t, round);
     if (HOOKS.hideNext) HOOKS.hideNext();
     if (HOOKS.showTab) HOOKS.showTab('today');
@@ -726,7 +744,7 @@
     var html = '';
     for (var i = 0; i < q.choices.length; i++){
       html += '<button type="button" class="pg-choice tt-size-choice" data-tt-choice="' + i + '" aria-label="' + (i + 1) + '번 그림">' +
-        '<span class="tt-size-art">' + sizeShapeHtml(q.choices[i], q.kind, q.maxV) + '</span>' +
+        '<span class="tt-size-art">' + sizeShapeHtml(q.choices[i], q.kind, q.maxV, q.choices.length === 3 ? 104 : 124) + '</span>' +
         '<span class="tt-choice-dot" aria-hidden="true">' + (i + 1) + '</span>' +
       '</button>';
     }
@@ -1148,6 +1166,22 @@
     };
   }
 
+  /* v11 클레이 번들(clay-img-size.js)이 지연 로딩으로 막 도착했을 때, 지금 크기 비교 화면의 SVG 를 <img> 로 바로 바꿔 끼운다. */
+  function refreshClay(kind){
+    if (kind !== 'size' || !cur || cur.game !== 'size' || cur.locked) return 0;
+    var q = cur.qs[cur.i];
+    if (!q) return 0;
+    var btns = document.querySelectorAll('#pg-choices [data-tt-choice]');
+    var n = 0;
+    for (var i = 0; i < btns.length && i < q.choices.length; i++){
+      var art = btns[i].querySelector('.tt-size-art');
+      if (!art || art.querySelector('img.tt-size-img')) continue;
+      var html = sizeShapeHtml(q.choices[i], q.kind, q.maxV, q.choices.length === 3 ? 104 : 124);
+      if (html.indexOf('tt-size-img') !== -1){ art.innerHTML = html; n++; }
+    }
+    return n;
+  }
+
   /* ---------- 초기화 & 공개 ---------- */
   function init(hooks){
     HOOKS = hooks || {};
@@ -1162,6 +1196,7 @@
     isActive: isActive,
     hasGame: hasGame,
     buildRound: buildRound,
+    refreshClay: refreshClay,
     gameMeta: metaOf,
     getRound: function(){ return cur; },
     getData: function(){ return DATA; },
