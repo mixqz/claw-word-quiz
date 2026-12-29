@@ -26,7 +26,7 @@ def main():
     env = dict(os.environ, TZ='Asia/Seoul', PYTHONDONTWRITEBYTECODE='1')
     if args.chromium:
         env['CWQ_CHROMIUM'] = args.chromium
-    commands = [['node', '--test', 'tools/test_service_worker.cjs', 'tools/test_math_compare.cjs', 'tools/test_content_v16.cjs', 'tools/test_curriculum.cjs']]
+    commands = [['node', '--test', 'tools/test_service_worker.cjs', 'tools/test_math_compare.cjs', 'tools/test_directional_choices.cjs', 'tools/test_content_v16.cjs', 'tools/test_curriculum.cjs']]
     commands += [[sys.executable, 'tools/' + name] for name in CURRENT]
     if args.browser:
         commands += [[sys.executable, 'tools/verify_package_v13.py', '--no-shots'],
@@ -40,6 +40,7 @@ def main():
         commands.append(ui)
         commands.append([sys.executable, 'tools/verify_content_v18.py'])
         commands.append([sys.executable, 'tools/verify_curriculum_v19.py'])
+        commands.append([sys.executable, 'tools/verify_directional_choices.py'])
     failed = []
     for command in commands:
         print('\n>>> ' + ' '.join(command), flush=True)
