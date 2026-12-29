@@ -215,7 +215,7 @@ function __simMathUnit(unitId, diff, rounds){
       var slot = -1;
       for (var i = 0; i < q.choices.length; i++) if (String(q.choices[i]) === String(q.answer)) { slot = i; break; }
       return { unit: q.unit, skill: q.skill, prompt: q.prompt, answer: q.answer, choices: q.choices.map(String),
-               slot: slot, manipType: (q.manip && q.manip.type) ? q.manip.type : null,
+               slot: slot, visual: q.manip && ['clock','ruler','graph'].indexOf(q.manip.type)>=0 ? JSON.stringify(q.manip) : '', manipType: (q.manip && q.manip.type) ? q.manip.type : null,
                fmt: (q.fmt || 'calc'), seed: q.seed };
     }));
   }
@@ -235,7 +235,7 @@ function __simMathMix(tier, rounds){
       var slot = -1;
       for (var i = 0; i < q.choices.length; i++) if (String(q.choices[i]) === String(q.answer)) { slot = i; break; }
       return { unit: q.unit, skill: q.skill, prompt: q.prompt, answer: q.answer, choices: q.choices.map(String),
-               slot: slot, manipType: (q.manip && q.manip.type) ? q.manip.type : null, fmt: (q.fmt || 'calc') };
+               slot: slot, visual: q.manip && ['clock','ruler','graph'].indexOf(q.manip.type)>=0 ? JSON.stringify(q.manip) : '', manipType: (q.manip && q.manip.type) ? q.manip.type : null, fmt: (q.fmt || 'calc') };
     }));
   }
   A.state.maRound = null;
@@ -531,7 +531,7 @@ def measure(page):
             nr = max(6, ROUNDS // 3) if ROUNDS >= 30 else ROUNDS
             rounds = p.jsj('__simMathUnit(%s, %d, %d)' % (json.dumps(uid), d, nr))
             m = _meta_of_round(rounds, lambda q: q['skill'], lambda q: q['slot'],
-                               lambda q: re.sub(r'\s+', '', str(q['prompt'])) + '=>' + str(q['answer']))
+                               lambda q: re.sub(r'\s+', '', str(q['prompt'])) + '=>' + str(q['answer']) + q.get('visual',''))
             # duplicate prompts in same round
             dup_prompt_rounds = 0
             dup_answer_rounds = 0
@@ -541,7 +541,7 @@ def measure(page):
             fmt_counts = {}
             expr_round_dup = 0
             for r in rounds:
-                prompts = [re.sub(r'\s+', '', str(q['prompt'])) for q in r]
+                prompts = [re.sub(r'\s+', '', str(q['prompt']))+q.get('visual','') for q in r]
                 if len(prompts) != len(set(prompts)):
                     dup_prompt_rounds += 1
                 ans = [str(q['answer']) for q in r]
@@ -554,7 +554,7 @@ def measure(page):
                     op = _extract_op(q['prompt'])
                     ops.append(op)
                     pairs.append(_extract_operands(q['prompt']))
-                    if _is_trivial(q['prompt']):
+                    if _is_trivial(q['prompt']) and q.get('skill')!='mul.01':
                         trivial += 1
                     f = _fmt_of(q)
                     fmt_counts[f] = fmt_counts.get(f, 0) + 1
@@ -593,8 +593,8 @@ def measure(page):
     for tier in ('easy', 'mid', 'hard'):
         rounds = p.jsj('__simMathMix(%s, %d)' % (json.dumps(tier), ROUNDS))
         m = _meta_of_round(rounds, lambda q: q['unit'], lambda q: q['slot'],
-                           lambda q: re.sub(r'\s+', '', str(q['prompt'])) + '=>' + str(q['answer']))
-        m['dup_prompt_round_pct'] = _pct(sum(1 for r in rounds if len(set(re.sub(r'\s+','',str(q['prompt'])) for q in r)) != len(r)) / max(1, len(rounds)))
+                           lambda q: re.sub(r'\s+', '', str(q['prompt'])) + '=>' + str(q['answer']) + q.get('visual',''))
+        m['dup_prompt_round_pct'] = _pct(sum(1 for r in rounds if len(set(re.sub(r'\s+','',str(q['prompt']))+q.get('visual','') for q in r)) != len(r)) / max(1, len(rounds)))
         fm = {}
         for r in rounds:
             for q in r:

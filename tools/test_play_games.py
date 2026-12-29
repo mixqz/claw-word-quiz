@@ -205,7 +205,7 @@ check('S0.4 index.html DOM 골격: #play-home/#play-modes · #pg-play(#pg-play-t
                               'id="pg-progress"', 'id="pg-stage"', 'id="pg-prompt"', 'id="pg-choices"',
                               'id="pg-feedback"', 'id="pg-btn-quit"', 'id="pg-result"')))
 check('S0.5 sw.js CACHE v9 + ASSETS 에 play-games-data.js · play-games.js · toddler-play-data.js · toddler-play.js 등록',
-      "var CACHE = 'mallang-word-quiz-v15'" in SW
+      "var CACHE = 'mallang-word-quiz-v18'" in SW
       and "'./play-games-data.js'" in SW and "'./play-games.js'" in SW
       and "'./toddler-play-data.js'" in SW and "'./toddler-play.js'" in SW)
 check('S0.6 하단 독 4탭 유지 (학습·복습·도감·보호자)',
@@ -551,7 +551,7 @@ for gid in GAME_IDS:
     if gid == 'story':
         pg.js("__storyPick(__storyCorrect); __click('#pg-story-check')")
         fb_ok = pg.js("__byId('pg-feedback').className") == 'feedback show ok'
-        fb_has = '올바른 순서' in pg.js("__text('#pg-feedback')")
+        fb_has = ('올바른 순서' in pg.js("__text('#pg-feedback')") or '가능한 순서' in pg.js("__text('#pg-feedback')"))
         extra_ok = (pg.js("__qa('#pg-stage .pg-story-card.is-right-order').length") == 3
                     and pg.js("__qa('#pg-stage .pg-story-card.is-wrong').length") == 0
                     and pg.js("(function(){var n=0;var els=__qa('#pg-stage .pg-story-ans');for(var i=0;i<els.length;i++){if(!els[i].hidden)n++;}return n;})()") == 3)

@@ -115,7 +115,7 @@
     { id: 'm_add2_carry', no: 11, title: '받아올림 있는 두 자리 덧셈', short: '받아올림 +',
       bands: ['g1', 'g2'], group: 'g1', baseDiff: 2, manip: 'column',
       standard: '[2수01-06] 두 자리 수 범위의 덧셈과 뺄셈을 한다 (합이 세 자리 수인 경우 포함)',
-      desc: '일의 자리 합이 10이 넘으면 십의 자리로 1을 올려요.',
+      desc: '일의 자리 합이 10 이상이면 십의 자리로 1을 올려요.',
       skills: [
         { key: 'add2_carry.ones',       label: '일의 자리 받아올림' },
         { key: 'add2_carry.to_hundred', label: '백의 자리까지 받아올림' }
@@ -255,7 +255,15 @@
       skills: [
         { key: 'frac_intro.parts',   label: '분수로 나타내기' },
         { key: 'frac_intro.compare', label: '단위분수 크기 비교' }
-      ] }
+      ] },
+    { id:'m_clock_hour',no:27,title:'시계 정각 읽기',short:'정각',bands:['g1'],group:'g1',baseDiff:1,manip:'clock',standard:'[2수03] 시각 읽기',desc:'긴 바늘이 12이면 정각이에요.',skills:[{key:'clock_hour.read',label:'정각 읽기'}]},
+    { id:'m_clock_half',no:28,title:'시계 30분 읽기',short:'30분',bands:['g1'],group:'g1',baseDiff:1,manip:'clock',standard:'[2수03] 시각 읽기',desc:'긴 바늘이 6이면 30분이에요.',skills:[{key:'clock_half.read',label:'30분 읽기'}]},
+    { id:'m_clock_elapsed',no:29,title:'시간의 길이 (분)',short:'지나간 시간',bands:['g2','g3'],group:'g2',baseDiff:2,manip:'clock',standard:'[2수03][4수03] 시간의 단위와 계산',desc:'시작부터 끝까지 지나간 시간을 구해요.',skills:[{key:'clock_elapsed.minutes',label:'경과 시간 구하기'}]},
+    { id:'m_length_ruler',no:30,title:'자로 길이 재기 (cm)',short:'길이 재기',bands:['g2'],group:'g2',baseDiff:1,manip:'ruler',standard:'[2수03] 길이 측정',desc:'끝 눈금에서 시작 눈금을 빼요.',skills:[{key:'length_ruler.cm',label:'길이의 눈금 읽기'}]},
+    { id:'m_length_add',no:31,title:'길이 더하기 (cm)',short:'길이 합',bands:['g2','g3'],group:'g2',baseDiff:2,manip:null,standard:'[2수03] 길이의 계산',desc:'같은 단위의 길이를 합쳐요.',skills:[{key:'length_add.sum',label:'같은 단위 길이 더하기'}]},
+    { id:'m_money',no:32,title:'동전의 값 세기',short:'동전 세기',bands:['g1','g2'],group:'g2',baseDiff:1,manip:'coins',standard:'실생활 수 감각·덧셈 보조',desc:'동전의 값과 개수를 함께 세어요.',skills:[{key:'money.coins',label:'동전 합계'}]},
+    { id:'m_pattern_number',no:33,title:'수의 규칙 찾기',short:'수 규칙',bands:['g1','g2'],group:'g1',baseDiff:1,manip:null,standard:'[2수02] 규칙 찾기',desc:'앞뒤 수 사이의 일정한 차이를 찾아요.',skills:[{key:'pattern_number.next',label:'일정하게 늘어나는 수'}]},
+    { id:'m_data_bar',no:34,title:'그림그래프 읽기',short:'자료 읽기',bands:['g2','g3'],group:'g2',baseDiff:1,manip:'graph',standard:'[2수04][4수04] 자료 해석',desc:'그림의 칸 수로 자료를 읽어요.',skills:[{key:'data_bar.read',label:'그림그래프의 값 읽기'}]}
   ];
 
   /* 오류 패턴 태그 — 마스터플랜 §5.4의 12갈래(핵심 15태그) + 유닛별 세부 태그.

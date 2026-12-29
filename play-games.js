@@ -504,8 +504,10 @@
     for (var i = 0; i < DATA.story.length; i++) if (DATA.story[i].tier === tier) pool.push(DATA.story[i]);
     var meta = metaOf('story');
     var n = Math.min(meta.roundSize, pool.length);
-    var picked = pickN(pool, n, rng);
-    picked = smartOrder(picked, function(st){ return STORY_THEME[st.id] || ''; }, rng);
+    var recent = opts.recent || {};
+    var fresh = pool.filter(function(st){ return !recent['st:' + st.id]; });
+    var picked = pickN(fresh.length >= n ? fresh : pool, n, rng);
+    picked = smartOrder(picked, function(st){ return STORY_THEME[st.id] || st.theme || ''; }, rng);
     if (picked.length > 1 && prevLast && picked[0].id === prevLast){
       var sw = picked[0]; picked[0] = picked[1]; picked[1] = sw;
     }
@@ -520,7 +522,7 @@
       }
       out.push({
         type: 'story', storyId: st.id, title: st.title, cuts: cuts,
-        caps: [st.cuts[0].cap, st.cuts[1].cap, st.cuts[2].cap]
+        caps: [st.cuts[0].cap, st.cuts[1].cap, st.cuts[2].cap], allowOrders: st.allowOrders || [[0, 1, 2]], afterRule: st.afterRule || ''
       });
     }
     paceRound(out);
@@ -556,7 +558,7 @@
       var s = picked[k];
       out.push({
         type: 'safety', safetyId: s.id, cat: s.cat, situation: s.situation,
-        answer: s.answer, why: s.why, rule: s.rule, svg: s.svg
+        answer: s.answer, why: s.why, rule: s.rule, svg: s.svg, feedbackImg: s.feedbackImg || ''
       });
     }
     paceRound(out);
@@ -936,16 +938,18 @@
     var q = cur.qs[cur.i];
     if (storyUsedCount() !== 3) return;
     cur.locked = true;
-    var ok = true;
-    for (var p = 0; p < 3; p++){
-      if (pick[String(p)] !== q.cuts[p].trueOrder + 1) ok = false;
-    }
+    var assignedOrder = [0, 0, 0];
+    for (var p = 0; p < 3; p++) assignedOrder[pick[String(p)] - 1] = q.cuts[p].trueOrder;
+    var allowed = q.allowOrders || [[0, 1, 2]];
+    var accepted = allowed.filter(function(order){ return order.join(',') === assignedOrder.join(','); });
+    var ok = accepted.length > 0;
+    var correctOrder = ok ? accepted[0] : allowed[0];
     var cardsBox = $('pg-story-cards');
     for (var i = 0; i < 3; i++){
       var el = cardsBox.querySelector('[data-pg-cut="' + i + '"]');
       if (!el) continue;
       el.disabled = true;
-      var truth = q.cuts[i].trueOrder + 1;
+      var truth = correctOrder.indexOf(q.cuts[i].trueOrder) + 1;
       var assigned = pick[String(i)] || 0;
       if (assigned === truth) el.classList.add('is-ok'); else el.classList.add('is-wrong');
       el.classList.add('is-right-order');
@@ -969,7 +973,8 @@
     if ($('pg-progress')) $('pg-progress').setAttribute('aria-valuenow', String(cur.i + 1));
 
     var title = ok ? (praiseText(true, false) + ' 이야기 순서 완성!') : '아쉬워요! 맞는 순서를 함께 볼까요?';
-    var tip = '올바른 순서는 〈' + escText(q.caps.join(' → ')) + '〉예요.';
+    var seq = correctOrder.map(function(idx){ return q.caps[idx]; }).join(' → ');
+    var tip = (allowed.length>1?'가능한 순서는 〈':'올바른 순서는 〈') + escText(seq) + '〉예요.' + (allowed.length > 1 ? ' 준비는 순서가 바뀌어도 괜찮아요.' : '') + (q.afterRule ? ' ' + escText(q.afterRule) : '');
     var html = '<div class="fb-title">' + title + '</div>' +
       '<p class="fb-tip">' + tip + '</p>';
     if (HOOKS.showFeedback){
@@ -1021,6 +1026,8 @@
 
     var html = '<div class="fb-title">' + (ok ? (praiseText(true, false) + ' ') : '아쉬워요! ') + '<strong>' + q.answer + '</strong>가 정답! ' + escText(q.why) + '</div>' +
       '<p class="fb-tip"><b>실천 규칙</b> · ' + escText(q.rule) + '</p>';
+    var safeSrc = q.feedbackImg && clayPlaySrc('safety', q.feedbackImg);
+    if (safeSrc) html += '<img class="pg-safety-img" src="' + safeSrc + '" alt="안전하게 행동하는 방법" style="max-width:160px;margin:8px auto">';
     if (HOOKS.showFeedback){
       HOOKS.showFeedback($('pg-feedback'), ok, html, (cur.i === total - 1) ? '결과 보기' : '다음 문제', nextQuestion);
     }

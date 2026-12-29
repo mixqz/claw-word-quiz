@@ -338,7 +338,7 @@ check('S0.4 index.html DOM 골격: #play-home 안에 #play-modes 다음 #toddler
       'id="toddler-modes"' in BODY and 'id="play-home"' in BODY
       and BODY.index('id="play-modes"') < BODY.index('id="toddler-modes"'))
 check('S0.5 sw.js CACHE v9 + ASSETS 에 toddler-play-data.js · toddler-play.js 등록',
-      "var CACHE = 'mallang-word-quiz-v15'" in SW
+      "var CACHE = 'mallang-word-quiz-v18'" in SW
       and "'./toddler-play-data.js'" in SW and "'./toddler-play.js'" in SW)
 check('S0.6 toddler-play.js: 외부 URL 0 · localStorage 직접 접근 0 (호스트 훅만 사용) · alert/confirm/prompt 0',
       'http://' not in TODDLER_ENGINE_JS and 'https://' not in TODDLER_ENGINE_JS
@@ -430,7 +430,7 @@ check('D2.3 color 시드 결정론 · 시드마다 새 판 (같은 시드 같은
 sz_all = TD['size']
 sz_tiers = {t: [v for v in sz_all if v['tier'] == t] for t in ('easy', 'mid', 'hard')}
 check('D3.1 size 데이터: 변형 18개 이상 (easy 6 · mid 6 · hard 6) · 유형 5가지(크다/작다/길다/짧다/높다/낮다) · 서로 다른 값',
-      len(sz_all) >= 18 and [len(sz_tiers[t]) for t in ('easy', 'mid', 'hard')] == [6, 6, 6]
+      len(sz_all) >= 18 and [len(sz_tiers[t]) for t in ('easy', 'mid', 'hard')] == [18, 18, 18]
       and all(len(set(it['v'] for it in v['items'])) == len(v['items']) and len(v['items']) == (3 if v['tier'] == 'hard' else 2)
               for v in sz_all)
       and all(v['prompt'] and v['label'] and v['ask'] in ('max', 'min') for v in sz_all)

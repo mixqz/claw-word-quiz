@@ -900,7 +900,7 @@ window.CWEN_E5 = {
    "ko": "젓다",
    "ipa": "/stɜr/",
    "pattern": "ir",
-   "img": "wet_stir_v3",
+   "img": "v16_stir",
    "vowelIdx": 2,
    "patternLen": 2,
    "pkey": "ir",
@@ -2444,14 +2444,14 @@ window.CWEN_E5 = {
   {
    "id": "e5p72",
    "a": "fir",
-   "b": "fur",
-   "kind": "minimal",
-   "diff": 1,
-   "focus": "pattern",
-   "focusLen": 1,
-   "skill": "E5:ir-ur",
-   "skillLabel": "ir ↔ ur",
-   "rule": "fir의 ir는 /ɜr/(어르), fur의 ur는 /ɜr/(어르) — 모음 소리가 달라요."
+   "b": "far",
+   "kind": "contrast",
+   "diff": -1,
+   "focus": "contrast",
+   "focusLen": 0,
+   "skill": "E5:ir-ar",
+   "skillLabel": "ir ↔ ar",
+   "rule": "fir의 ir는 /fɜr/의 모음, far의 ar은 /fɑr/의 모음으로 소리가 달라요."
   },
   {
    "id": "e5p73",
@@ -4153,23 +4153,23 @@ window.CWEN_E5 = {
    "id": "e5p72:fir",
    "pairId": "e5p72",
    "target": "fir",
-   "other": "fur",
-   "skill": "E5:ir-ur",
-   "diff": 1,
-   "focus": "pattern",
-   "focusLen": 1,
-   "kind": "minimal"
+   "other": "far",
+   "skill": "E5:ir-ar",
+   "diff": -1,
+   "focus": "contrast",
+   "focusLen": 0,
+   "kind": "contrast"
   },
   {
-   "id": "e5p72:fur",
+   "id": "e5p72:far",
    "pairId": "e5p72",
-   "target": "fur",
+   "target": "far",
    "other": "fir",
-   "skill": "E5:ir-ur",
-   "diff": 1,
-   "focus": "pattern",
-   "focusLen": 1,
-   "kind": "minimal"
+   "skill": "E5:ir-ar",
+   "diff": -1,
+   "focus": "contrast",
+   "focusLen": 0,
+   "kind": "contrast"
   },
   {
    "id": "e5p73:fir",
@@ -4877,6 +4877,7 @@ window.CWEN_E5 = {
   "E5:f-n": "f ↔ n",
   "E5:l-t": "l ↔ t",
   "E5:b-l": "b ↔ l",
-  "E5:cx:church-torch": "church ↔ torch"
+  "E5:cx:church-torch": "church ↔ torch",
+  "E5:ir-ar": "ir ↔ ar"
  }
 };

@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 APP = Path(__file__).resolve().parent.parent
 PREFIX = '/claw-word-quiz/'
-CACHE = 'mallang-word-quiz-v15'
+CACHE = 'mallang-word-quiz-v18'
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -100,7 +100,7 @@ def main():
             page.close()
             page = ctx.new_page()
             page.goto(url, wait_until='load')
-            page.wait_for_function("async () => { const names = await caches.keys(); return names.includes('mallang-word-quiz-v999') && !names.includes('mallang-word-quiz-v15'); }", timeout=30000)
+            page.wait_for_function("async () => { const names = await caches.keys(); return names.includes('mallang-word-quiz-v999') && !names.includes('mallang-word-quiz-v18'); }", timeout=30000)
             assert 'unrelated-test-app' in page.evaluate('async () => caches.keys()')
             print('PASS next client activates update and preserves unrelated cache')
             ctx.close()

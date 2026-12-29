@@ -377,7 +377,7 @@ window.CWEN_E2 = {
    "ko": "안아주기",
    "ipa": "/hʌg/",
    "vowel": "u",
-   "img": "sit_hug",
+   "img": "v16_hug",
    "vowelIdx": 1,
    "start": 13.029,
    "end": 13.639

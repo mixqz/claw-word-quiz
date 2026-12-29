@@ -393,9 +393,21 @@
     }
     var meta = metaOf('size');
     var pool = DATA.size.filter(function(v){ return v.tier === tier; });
-    var picked = pickN(pool, Math.min(meta.roundSize, pool.length), rng);
-    // 크다↔작다·길다↔짧다·높다↔낮다 속성과 사물을 함께 번갈아
-    picked = smartOrder(picked, function(v){ return [v.ask || '', v.kind || '']; }, rng);
+    var desired = Math.min(meta.roundSize, pool.length);
+    var recent = (opts && opts.recent) || {};
+    var fresh = pool.filter(function(v){ return !recent['sz:'+v.id]; });
+    // Pick balanced max/min and prefer fresh variants and different objects.
+    var picked = [], used = {}, kinds = {}, lastKind = null, lastAsk = prevAsk;
+    for (var k0=0;k0<desired;k0++){
+      var candidates = pool.filter(function(v){return !used[v.id];});
+      var best = null, bestScore=-1;
+      candidates.forEach(function(v){
+        var score=(v.ask!==lastAsk?100:0)+(v.kind!==lastKind?80:0)+(!recent['sz:'+v.id]?20:0)+(!kinds[v.kind]?10:0)+rng();
+        if(score>bestScore){best=v;bestScore=score;}
+      });
+      if(!best)break;
+      picked.push(best);used[best.id]=true;kinds[best.kind]=true;lastKind=best.kind;lastAsk=best.ask;
+    }
     var qs = [];
     for (var k = 0; k < picked.length; k++){
       var v = picked[k];

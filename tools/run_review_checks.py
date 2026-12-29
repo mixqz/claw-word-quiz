@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 CURRENT = [
-    'test_age4.py', 'test_clay_upgrade.py', 'test_en_audio_pic.py', 'test_en_pic300.py',
+    'test_legacy_math_oracle.py', 'test_content_v16.py', 'test_content_v18.py', 'test_age4.py', 'test_clay_upgrade.py', 'test_en_audio_pic.py', 'test_en_pic300.py',
     'test_entry_path.py', 'test_ko_audio.py', 'test_multiprofile.py',
     'test_optimization.py', 'test_package_quality.py', 'test_play_games.py',
     'test_simple_ux.py', 'test_ui_simplify.py',
@@ -26,7 +26,7 @@ def main():
     env = dict(os.environ, TZ='Asia/Seoul', PYTHONDONTWRITEBYTECODE='1')
     if args.chromium:
         env['CWQ_CHROMIUM'] = args.chromium
-    commands = [['node', '--test', 'tools/test_service_worker.cjs', 'tools/test_math_compare.cjs']]
+    commands = [['node', '--test', 'tools/test_service_worker.cjs', 'tools/test_math_compare.cjs', 'tools/test_content_v16.cjs']]
     commands += [[sys.executable, 'tools/' + name] for name in CURRENT]
     if args.browser:
         commands += [[sys.executable, 'tools/verify_package_v13.py', '--no-shots'],
@@ -38,6 +38,7 @@ def main():
         ui = [sys.executable, 'tools/verify_ui_v15.py']
         if args.chromium: ui += ['--chromium', args.chromium]
         commands.append(ui)
+        commands.append([sys.executable, 'tools/verify_content_v18.py'])
     failed = []
     for command in commands:
         print('\n>>> ' + ' '.join(command), flush=True)

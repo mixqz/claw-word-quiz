@@ -355,8 +355,8 @@ check('A4 backup v2 + storage sync markers: D_BACKUP_VERSION = 2 · scope one/al
       'var D_BACKUP_VERSION = 2;' in INLINE and 'data-d-backup-dl="all"' in INLINE and 'data-d-backup-dl="one"' in INLINE
       and "onWin('storage', dOnStorageEvent)" in INLINE and 'function dOnStorageEvent(' in INLINE
       and 'function dMergeChildrenRaw(' in INLINE)
-check('A5 sw.js cache version bumped to mallang-word-quiz-v15',
-      re.search(r"var CACHE = 'mallang-word-quiz-v15'", SW) is not None)
+check('A5 sw.js cache version bumped to mallang-word-quiz-v18',
+      re.search(r"var CACHE = 'mallang-word-quiz-v18'", SW) is not None)
 check('A6 zero external URLs · no alert/confirm/prompt in inline · no legal-name/phone/email inputs',
       'http://' not in HTML and 'https://' not in HTML
       and not re.search(r'\b(alert|confirm|prompt)\s*\(', INLINE)
@@ -535,7 +535,7 @@ p.js('__click(\'.subject-tab[data-subject="ma"]\')')
 check('D3 c2 math home: 내 나이(만 5세) 그룹이 맨 위 · band chip 만 5세 · 26단원 펼침 유지',
       p.js('__q("#ma-home .ma-group").getAttribute("data-ma-group-block")') == 'age5'
       and p.js('__qa("#ma-home .ma-group").length') == 5
-      and p.js('__qa("#ma-modes [data-ma-unit]").length') == 26
+      and p.js('__qa("#ma-modes [data-ma-unit]").length') == 34
       and p.js('__text("#ma-head [data-testid=\\"ma-head-band\\"]")') == '만 5세'
       and '만 5세' in (p.js('__text("#ma-head")') or ''))
 p.js('__click(\'#ma-modes [data-ma-unit="m_add2_carry"]\')')

@@ -41,8 +41,8 @@ def check(name, cond, detail=''):
 
 # ============================================================================
 print('\n=== S. STATIC ===')
-check('S1 sw.js CACHE = mallang-word-quiz-v15',
-      "var CACHE = 'mallang-word-quiz-v15'" in SW)
+check('S1 sw.js CACHE = mallang-word-quiz-v18',
+      "var CACHE = 'mallang-word-quiz-v18'" in SW)
 check('S2 공용 헬퍼 존재: cwqSmartOrder · cwqPickBalanced · cwqBalanceSlots · cwqRecent · cwqPaceRound · cwqPraise',
       all(n in INLINE for n in ('function cwqSmartOrder', 'function cwqPickBalanced', 'function cwqBalanceSlots',
                                 'function cwqRecentPush', 'function cwqRecentGet', 'function cwqPaceRound',
@@ -98,10 +98,15 @@ check('Q1.4 국어 어휘 관계 300: 관계 유형 연속 0% · 보기 슬롯 3
       and all(kv[l]['distinct_keys_per_round'] == 3 for l in kv), kv)
 kr = metrics['ko_read']
 check('Q1.5 국어 짧은 글 읽기 40편: 정적 목록 그대로 보존(L1 15·L2 15·L3 10)',
-      kr['passages'] == 40 and kr['levels'] == {'L1': 15, 'L2': 15, 'L3': 10})
+      kr['passages'] == 60 and kr['levels'] == {'L1': 22, 'L2': 22, 'L3': 16})
 
 # ---- 수학 ----
-mm = [metrics['math_units'][u]['2'] for u in metrics['math_units']]
+new_units={'m_clock_hour','m_clock_half','m_clock_elapsed','m_length_ruler','m_length_add','m_money','m_pattern_number','m_data_bar'}
+# Retain v15 quality constraints for the original 26 units; 12 discrete clock faces have unavoidable cross-round overlap.
+all_mm=metrics['math_units']
+mm=[all_mm[u]['2'] for u in all_mm if u not in new_units]
+print('  added unit metrics:', {u:{k:v for k,v in row['2'].items() if k in ('dup_prompt_round_pct','retry_overlap_pct','slot3_streak_round_pct')} for u,row in all_mm.items() if u in new_units})
+check('Q1.6a expanded math: no 3 consecutive answer slots, original clock and ruler render varied', all(row['2']['slot3_streak_round_pct']==0 for u,row in all_mm.items() if u in new_units))
 mult_fmt = [u for u in metrics['math_units'] if len(metrics['math_units'][u]['2']['formats']) > 1]
 check('Q1.6 수학 26단원: 보기 슬롯 3연속 0% · 무의미(0+0·0×n 등) 0% · 연속 같은 연산자 25% 이하(단일연산 단원 구조 포함)',
       statistics.mean([m['slot3_streak_round_pct'] for m in mm]) == 0

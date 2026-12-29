@@ -178,8 +178,8 @@ except Exception as e:
     parse_ok = str(e)
 check('S0.1 인라인 스크립트 파싱 정상 (esprima)', parse_ok is True, parse_ok)
 
-check('S0.2 sw.js CACHE mallang-word-quiz-v15 · 3D 클레이 3종·음원 스크립트 ASSETS 등록',
-      "var CACHE = 'mallang-word-quiz-v15'" in SW
+check('S0.2 sw.js CACHE mallang-word-quiz-v18 · 3D 클레이 3종·음원 스크립트 ASSETS 등록',
+      "var CACHE = 'mallang-word-quiz-v18'" in SW
       and all(("'./%s'" % f) in SW for f in (
           'clay-img-story.js', 'clay-img-safety.js', 'clay-img-size.js',
           'ko-audio-play.js', 'ko-audio-dict.js', 'ko-audio-extra.js',
@@ -276,7 +276,7 @@ check('S3.1 7단계 연령대(만 4세~초3) 칩 7개 · 초3 선택 시 추천 
 
 p3.js("__click('#hub-greet [data-band=\"g1\"]')")
 check('S3.2 국어: 핵심 3코스(맞춤법·받아쓰기·짧은 글 읽기) 각각 아이콘+이름+한 줄+미니 진행바 · 추천/마스터 문구는 .vh',
-      p3.jsj("__attrs('#ko-modes [data-ko-mode]', 'data-ko-mode')") == ['quiz', 'dict', 'read']
+      p3.jsj("__attrs('#ko-modes [data-ko-mode]', 'data-ko-mode')") == ['sound', 'quiz', 'dict', 'read']
       and p3.js("__qa('#ko-modes .ko-mode-card .mini-bar').length") == 3
       and p3.js("__qa('#ko-modes .ko-mode-stat.vh').length") == 3
       and all(x in p3.js("__text('[data-ko-mode=\"quiz\"]')") for x in ('맞춤법 퀴즈', '1,000'))
@@ -297,7 +297,7 @@ p3.js("__click('#btn-quit')")
 open_subject(p3, 'ma')
 check('S3.5 수학: 5그룹 26단원 펼침 · 내 나이(초1) 그룹 맨 위 is-mine · 그룹 헤더 1줄(내 나이 추천 + 단원수 + 단계별 버튼) · 긴 설명 .vh',
       p3.jsj("__attrs('#ma-modes [data-ma-group]', 'data-ma-group')") == ['g1', 'age5', 'age6', 'g2', 'g3']
-      and p3.js("__qa('#ma-home .ma-unit-grid .ma-unit').length") == 26
+      and p3.js("__qa('#ma-home .ma-unit-grid .ma-unit').length") == 34
       and p3.js("__q('#ma-modes .ma-group.is-mine').getAttribute('data-ma-group-block')") == 'g1'
       and p3.js("__qa('#ma-group-g1 .ma-group-head .ma-group-tags .ma-group-more').length") == 1
       and p3.js("!!__q('#ma-group-g1 .ma-group-head .ma-group-subline.vh')")

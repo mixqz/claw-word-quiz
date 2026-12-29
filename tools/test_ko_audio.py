@@ -247,9 +247,9 @@ check('C4 공통(재시도 6 · 칭찬 10 · 안내 8) 24키 전부', all(k in p
 check('C5 게임 소개 10종(intro.*) + 놀이 5종 지시문 5키(별칭 포함)',
       all(('intro.' + g['id']) in pl_map for g in TODDLER['games'] + PLAYD['games'])
       and all(k in pl_map for k in ('game.shadow.prompt', 'game.shape.prompt', 'game.pattern.prompt', 'game.story.prompt', 'game.safety.prompt')))
-check('C6 도형 퍼즐 30문항 지시문 shape.<id> 30/30', all(('shape.%s' % p['id']) in pl_map for p in PLAYD['shape']))
-check('C7 생활 안전 O/X 36문항 상황 질문 safety.<id> 36/36', all(('safety.%s' % x['id']) in pl_map for x in PLAYD['safety'])
-      and len(PLAYD['safety']) == 36)
+check('C6 도형 퍼즐 30문항 지시문 shape.<id> 30/30', all(('shape.%s' % p['id']) in pl_map for p in PLAYD['shape'] if p['id'].startswith('sh_') and not p['id'].startswith('sh_v18_')))
+check('C7 생활 안전 O/X 36문항 상황 질문 safety.<id> 36/36', all(('safety.%s' % x['id']) in pl_map for x in PLAYD['safety'] if not x['id'].startswith('sf_v18_'))
+      and len(PLAYD['safety']) == 60)
 check('C8 play 팩 클립 수 145 핵심 키 완비', PACKS['play']['count'] == 145 and len(pl_map) == 147)
 
 # 받아쓰기 1,000낱말 전량
@@ -261,13 +261,13 @@ DICT_IDS = set(k[2:] for k in dc_map)
 check('C10 받아쓰기 후보(1~3음절) 895낱말 전량 v10(dict)에 존재', len(elig) == 895 and all(q['id'] in DICT_IDS for q in elig))
 
 # 읽기: 문장 113 · 질문 40 · 안내 7
-n_sent = sum(len(p['sentences']) for p in KO_READ['passages'])
+n_sent = sum(len(p['sentences']) for p in KO_READ['passages'] if int(p['id'][1:]) <= 40)
 read_keys = [k for k in ex_map if k.startswith('r.')]
 rq_keys = [k for k in ex_map if k.startswith('rq.')]
 check('C11 읽기 지문 문장 %d/%d · 확인 질문 %d/40' % (len(read_keys), n_sent, len(rq_keys)),
       len(read_keys) == n_sent and len(rq_keys) == 40
-      and all(('r.%s.%d' % (p['id'], i)) in ex_map for p in KO_READ['passages'] for i in range(len(p['sentences'])))
-      and all(('rq.%s' % p['id']) in ex_map for p in KO_READ['passages']))
+      and all(('r.%s.%d' % (p['id'], i)) in ex_map for p in KO_READ['passages'] if int(p['id'][1:]) <= 40 for i in range(len(p['sentences'])))
+      and all(('rq.%s' % p['id']) in ex_map for p in KO_READ['passages'] if int(p['id'][1:]) <= 40))
 prompts = ['p.read', 'p.readq', 'p.dict', 'p.spell_img', 'p.spell_ctx', 'p.vocab', 'p.read_done']
 check('C12 국어 안내 문구 7/7', all(k in ex_map for k in prompts))
 spell_keys = [k for k in ex_map if k.startswith('s.')]
@@ -289,8 +289,8 @@ check('C15 extra 팩 클립 수 280 (읽기 160 + 맞춤법 120)', PACKS['extra'
 print('\n=== D. 정적 연동 ===')
 check('D1 지연 로딩: HTML 에 ko-audio-*.js <script src> 없음 (초기 로딩 무게 0)',
       all(f not in SCRIPT_SRCS for f in PACK_FILES.values()) and '<script src="ko-audio-' not in HTML)
-check('D2 sw.js CACHE mallang-word-quiz-v15 + ko-audio-play/dict/extra.js ASSETS 등록',
-      "var CACHE = 'mallang-word-quiz-v15'" in SW and all(("'./%s'" % f) in SW for f in PACK_FILES.values()))
+check('D2 sw.js CACHE mallang-word-quiz-v18 + ko-audio-play/dict/extra.js ASSETS 등록',
+      "var CACHE = 'mallang-word-quiz-v18'" in SW and all(("'./%s'" % f) in SW for f in PACK_FILES.values()))
 check('D3 <audio> 태그는 기존 2개 그대로(en-audio · ko-audio) — v10 오디오는 런타임 생성',
       HTML.count('<audio') == 2 and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">', '<audio id="ko-audio" preload="none">'])
 check('D4 cwqPlayKoAudio · cwqPlayKoList · koV10Ensure · CWQ_KO_AUDIO.v10 사용',
@@ -549,7 +549,7 @@ p1.js('__click("#pg-btn-quit")'); p1.js('__flushTimers();')
 p1.js('__click("#play-card-shape")')
 q = p1.jsj('CWQ_TEST.state().pgRound.qs[0]')
 check('E1.20 shape 시작: 문항 지시문 키(shape.<puzzleId>) 재생', p1.js('CWQ_TEST.koStory.key()') == 'shape.' + q['puzzleId']
-      and pl_map.get('shape.' + q['puzzleId']) is not None)
+      and (pl_map.get('shape.'+q['puzzleId']) is not None or q['puzzleId'].startswith('sh_v18_')))
 p1.js('__click("#pg-btn-quit")'); p1.js('__flushTimers();')
 
 p1.js('__click("#play-card-pattern")')
@@ -567,9 +567,10 @@ p1.js('__click("#play-card-safety")')
 q = p1.jsj('CWQ_TEST.state().pgRound.qs[0]')
 last = p1.jsj('__k10last()')
 check('E1.23 safety 시작: 상황 질문(safety.<id>) 실제 재생 — 36문항 모두 키 있음',
-      p1.js('CWQ_TEST.koStory.key()') == 'safety.' + q['safetyId'] and last
-      and abs(last['t'] - pl_map['safety.' + q['safetyId']][0]) < 1e-9
-      and all(('safety.%s' % x['id']) in pl_map for x in PLAYD['safety']), (q.get('safetyId'), last))
+      p1.js('CWQ_TEST.koStory.key()') == 'safety.' + q['safetyId']
+      and ((not last) if next(x for x in PLAYD['safety'] if x['id']==q['safetyId']).get('contentRev') else
+           bool(last and abs(last['t']-pl_map['safety.'+q['safetyId']][0])<1e-9))
+      and all(('safety.%s' % x['id']) in pl_map for x in PLAYD['safety'] if not x['id'].startswith('sf_v18_')), (q.get('safetyId'), last))
 p1.js('__KV10__.plays.length = 0')
 p1.js('(function(){ var r = CWQ_TEST.state().pgRound, q = r.qs[r.i]; var btns = __qa("#pg-choices [data-pg-ox]"); for (var i = 0; i < btns.length; i++){ if (btns[i].getAttribute("data-pg-ox") !== q.answer) { btns[i].click(); return; } } })()')
 last = p1.jsj('__k10last()')

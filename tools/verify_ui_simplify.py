@@ -143,6 +143,8 @@ PLAY_JS = r"""() => {
     pgListen: label('#pg-btn-listen'),
     enPrompt: label('#en-prompt'),
     progressH: R('.progress') ? R('.progress').h : null,
+    storySvgs: document.querySelectorAll('#pg-stage .pg-story-art svg').length,
+    storyVectorExpected: (()=>{const r=window.CWQ_PLAY_ENGINE&&CWQ_PLAY_ENGINE.getRound(); const q=r&&r.qs[r.i]; return !!(q&&q.storyId&&q.storyId.startsWith('st_v18_'));})(),
     storyImgs: document.querySelectorAll('#pg-stage .pg-story-img').length,
     storyImgsLoaded: Array.from(document.querySelectorAll('#pg-stage .pg-story-img')).filter(i => i.complete && i.naturalWidth > 0).length,
   };
@@ -213,7 +215,9 @@ class Run:
 def wait_story_images(p, timeout=8000):
     p.wait_for_function("""() => {
       const imgs = document.querySelectorAll('#pg-stage .pg-story-img');
-      return imgs.length === 3 && Array.from(imgs).every(im => im.complete && im.naturalWidth > 0);
+      const r=window.CWQ_PLAY_ENGINE&&CWQ_PLAY_ENGINE.getRound(); const q=r&&r.qs[r.i];
+      const svg=document.querySelectorAll('#pg-stage .pg-story-art svg');
+      return (q&&q.storyId&&q.storyId.startsWith('st_v18_')) ? svg.length===3 : imgs.length === 3 && Array.from(imgs).every(im => im.complete && im.naturalWidth > 0);
     }""", timeout=timeout)
 
 
@@ -286,8 +290,8 @@ def run_vp(browser, vw, vh, base_url, shots_dir, prefix=''):
     wait_story_images(p, timeout=10000)
     p.wait_for_timeout(150)
     pl = p.evaluate(PLAY_JS)
-    check('%s 3컷 이야기: 클레이 <img> 3장 로드 · 난이도 세그먼트 알약 3개(≥44px) · "난이도" 라벨 숨김 · 다시 듣기 라벨' % vp,
-          pl['storyImgs'] == 3 and pl['storyImgsLoaded'] == 3
+    check('%s 3컷 이야기: 클레이 또는 신규 SVG 3장 로드 · 난이도 세그먼트 알약 3개(≥44px) · "난이도" 라벨 숨김 · 다시 듣기 라벨' % vp,
+          (pl['storySvgs']==3 if pl['storyVectorExpected'] else pl['storyImgs']==3 and pl['storyImgsLoaded']==3)
           and len(pl['pgTiers']) == 3 and all(b['h'] >= 44 for b in pl['pgTiers'])
           and (pl['pgListen'] == '다시 듣기' or pl['pgListen'] is None)
           and (not pl['playTierLabelVisible']),

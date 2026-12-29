@@ -252,7 +252,7 @@ try:
 except Exception as e:
     parse_ok = str(e)
 check('S0.1 index inline script parses (esprima)', parse_ok is True, parse_ok)
-check('S0.2 sw.js CACHE v9 + ASSETS lists pic files & pic audio', "var CACHE = 'mallang-word-quiz-v15'" in SW
+check('S0.2 sw.js CACHE v9 + ASSETS lists pic files & pic audio', "var CACHE = 'mallang-word-quiz-v18'" in SW
       and all(("'./%s'" % f) in SW for f in ('en-pic-data.js', 'en-imgdata-pic-1.js', 'en-imgdata-pic-2.js', 'en-imgdata-pic-3.js', 'en-imgdata-pic-4.js',
                                               'en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js')))
 check('S0.3 통합 학습 홈 정적 골격: #hub-today · #subject-tabs · #ko-more/#en-more <details> · 풀이 툴바 4개 · 옛 뒤로가기(#ko-back/#ma-back/#en-back) 없음',
@@ -285,10 +285,10 @@ p.js("__click('#btn-quit')")
 
 check('S1.3 국어 탭: 핵심 3코스(맞춤법 퀴즈 · 받아쓰기 · 짧은 글 읽기)만 노출 · 보조(어휘 관계 300 · 배치 진단 12 · 오류 유형 7장)는 접힌 "더 보기 (보조 학습)" 안',
       p.js("__byId('ko-home').hidden") is False
-      and p.jsj("__attrs('#ko-modes [data-ko-mode]', 'data-ko-mode')") == ['quiz', 'dict', 'read']
+      and p.jsj("__attrs('#ko-modes [data-ko-mode]', 'data-ko-mode')") == ['sound', 'quiz', 'dict', 'read']
       and all(x in p.js("__text('[data-ko-mode=\"quiz\"]')") for x in ('맞춤법 퀴즈', '1,000'))
       and all(x in p.js("__text('[data-ko-mode=\"dict\"]')") for x in ('받아쓰기', '1,000'))
-      and all(x in p.js("__text('[data-ko-mode=\"read\"]')") for x in ('짧은 글 읽기', '40편'))
+      and all(x in p.js("__text('[data-ko-mode=\"read\"]')") for x in ('짧은 글 읽기', '60편'))
       and p.jsj("__attrs('#ko-aux-modes [data-ko-mode]', 'data-ko-mode')") == ['vocab', 'diag']
       and p.js("__qa('#ko-cat-section #cat-grid .cat-card').length") == 7
       and p.js("__byId('ko-more').getAttribute('open') === null")
@@ -302,9 +302,9 @@ check('S1.4 수학 탭: "오늘의 수학" 0회 · 5그룹·26단원 카드 펼�
       and p.js("__byId('ma-learn-daily') === null") and p.js("__byId('ma-learn-units') === null")
       and p.jsj("__attrs('#ma-modes [data-ma-group]', 'data-ma-group')") == ['g1', 'age5', 'age6', 'g2', 'g3']
       and p.js("__q('#ma-modes .ma-group.is-mine').getAttribute('data-ma-group-block')") == 'g1'
-      and p.js("__qa('#ma-home .ma-unit-grid .ma-unit').length") == 26
+      and p.js("__qa('#ma-home .ma-unit-grid .ma-unit').length") == 34
       and p.js("__qa('#ma-home details').length") == 0
-      and p.js("__qa('#ma-home .ma-unit .mini-bar').length") == 26,
+      and p.js("__qa('#ma-home .ma-unit .mini-bar').length") == 34,
       [p.jsj("__attrs('#ma-modes [data-ma-group]', 'data-ma-group')"), p.js("__qa('#ma-home .ma-unit-grid .ma-unit').length")])
 p.js("__click('.subject-tab[data-subject=\"en\"]')")
 check('S1.5 영어 탭: 핵심 3코스(그림 낱말 300 히어로 · 소리·글자 · 하트워드 220) · 그림 낱말 카드에 대표 그림 + "300단어" + "Kore 오프라인 음원" 배지 · 보조(짧은 문장·단어 듣기·하트워드 단계·목록)는 더 보기 안',
@@ -354,7 +354,7 @@ p.js("__click('#ko-btn-quit')")
 # --- 읽기
 p.js("__click('[data-ko-mode=\"read\"]')")
 check('S2.4 짧은 글 읽기 카드 1탭 → 읽기 목록 바로 열림 (난이도 화면 없음 · 추천 L2 15편)', p.js("__byId('ko-readlist').hidden") is False
-      and p.js("__byId('path-level').hidden") is True and p.js("__qa('#ko-readlist .ko-read-card').length") == 15)
+      and p.js("__byId('path-level').hidden") is True and p.js("__qa('#ko-readlist .ko-read-card').length") == 22)
 p.js("__click('#ko-readlist-back')")
 # --- 수학 단원 카드
 p.js("__click('.subject-tab[data-subject=\"ma\"]')")
