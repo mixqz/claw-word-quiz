@@ -675,6 +675,10 @@
       case 'tape': return svgTape(manip);
       case 'roundline': return svgRoundLine(manip);
       case 'fraction': return svgFraction(manip);
+      case 'clock': return clockFace(manip);
+      case 'ruler': return rulerFace(manip);
+      case 'coins': return moneyFace(manip);
+      case 'graph': return graphFace(manip);
       default: return '';
     }
   }
@@ -1020,14 +1024,16 @@
   /* 11. 받아올림 있는 두 자리 덧셈 */
   G.m_add2_carry = function(R, d, opts){
     var wp = wantPart(opts);
-    var x, y, u, v, guard = 0;
-    do {
-      x = R.int(1, d === 1 ? 4 : 8);
-      y = R.int(1, d === 1 ? 4 : 8);
-      u = R.int(1, 9); v = R.int(10 - u, 9);
-      guard++;
-    } while (guard < 80 && ((d === 1 && x + y > 8) || (d === 3 && wp === 'to_hundred' && x + y < 9) || (d === 3 && !wp && x + y < 9 && R.chance(0.5))));
-    if (d === 1 || wp === 'ones'){ while (x + y > 8){ if (y > 1) y--; else if (x > 1) x--; else break; } }
+    var x, y, u, v;
+    if (wp === 'to_hundred'){
+      // The two-digit sum must actually reach the hundreds place.
+      x = R.int(1, 8); y = R.int(Math.max(1, 9 - x), 9);
+    } else if (wp === 'ones' || d === 1){
+      x = R.int(1, d === 1 ? 4 : 7); y = R.int(1, Math.min(d === 1 ? 4 : 8, 8 - x));
+    } else {
+      x = R.int(1, 8); y = R.int(1, 8);
+    }
+    u = R.int(1, 9); v = R.int(10 - u, 9);
     var a = x * 10 + u, b = y * 10 + v;
     var onesSum = u + v;
     var carry = onesSum >= 10 ? 1 : 0;
@@ -1044,7 +1050,7 @@
     addW(q, ans - 1, 'off_by_1');
     addW(q, ans + 10, 'ten_bond_weak');
     q.explain = {
-      rule: '일의 자리 합이 10을 넘으면 십의 자리로 1을 올려요',
+      rule: '일의 자리 합이 10 이상이면 십의 자리로 1을 올려요',
       steps: [
         '일의 자리: ' + u + ' + ' + v + ' = ' + onesSum + ' → ' + (onesSum % 10) + '을 쓰고 ' + carry + '을 올려요',
         '십의 자리: ' + x + ' + ' + y + ' + ' + carry + ' = ' + (x + y + carry),
@@ -1284,7 +1290,7 @@
       rule: '모르는 곱은 이웃한 단에서 떠올려요',
       steps: b > 1 && a > 1
         ? [a + ' × ' + (b - 1) + ' = ' + (a * (b - 1)) + '에 ' + a + '를 더하면 ' + ans, a + ' × ' + b + ' = ' + ans]
-        : ['0은 아무리 묶어도 0개예요', a + ' × ' + b + ' = ' + ans]
+        : [a === 0 || b === 0 ? '0개씩 묶거나 묶음이 0개이면 모두 0개예요' : '1을 곱하면 처음 수와 같아요', a + ' × ' + b + ' = ' + ans]
     };
     return finish(q, R, 4);
   };
@@ -1414,9 +1420,15 @@
   G.m_mul_2d1d = function(R, d, opts){
     var wp = wantPart(opts);
     var x, u, b;
-    if (d === 1){ x = R.int(1, 3); u = R.int(1, 3); b = R.int(2, 3); if (x * b > 9 || u * b > 9){ x = R.int(1, 2); b = R.int(2, 3); u = R.int(1, Math.floor(9 / b)); } }
-    else if (d === 2){ x = R.int(1, 6); u = R.int(1, 9); b = R.int(2, 7); }
-    else { x = R.int(2, 9); u = R.int(1, 9); b = R.int(3, 9); }
+    b = R.int(d === 1 ? 2 : 3, d === 1 ? 3 : (d === 2 ? 7 : 9));
+    x = R.int(1, d === 1 ? Math.floor(9 / b) : (d === 2 ? 6 : 9));
+    if (wp === 'carry'){
+      u = R.int(Math.ceil(10 / b), 9);
+    } else if (wp === 'partial' || d === 1){
+      u = R.int(1, Math.floor(9 / b));
+    } else {
+      u = R.int(1, 9);
+    }
     var a = x * 10 + u;
     var ans = a * b;
     var q = base('m_mul_2d1d', 'mul_2d1d.' + (wp || (u * b >= 10 ? 'carry' : 'partial')));
@@ -1546,7 +1558,12 @@
     var b, q0, r = 0, a;
     if (d === 1){ b = R.int(11, 19); q0 = R.int(2, 5); r = 0; a = b * q0; if (a > 99){ b = R.int(11, 16); q0 = R.int(2, 5); a = b * q0; if (a > 99){ b = 11; q0 = R.int(2, 9); a = b * q0; } } }
     else if (d === 2){ b = R.int(11, 29); q0 = R.int(2, 4); a = b * q0; if (a > 99){ b = R.int(11, 24); q0 = 2; a = b * 2; } }
-    else { b = R.int(11, 29); q0 = R.int(2, 4); r = R.chance(0.6) ? R.int(1, Math.min(b - 1, 99 - b * q0)) : 0; a = b * q0 + r; if (a > 99){ r = 0; a = b * q0; if (a > 99){ b = 11; q0 = 4; a = 44; } } }
+    else {
+      b = R.int(11, 29); q0 = R.int(2, Math.min(4, Math.floor(99 / b)));
+      var maxR = Math.min(b - 1, 99 - b * q0);
+      r = maxR >= 1 && R.chance(0.6) ? R.int(1, maxR) : 0;
+      a = b * q0 + r;
+    }
     var q;
     if (r === 0){
       var ans = q0;
@@ -1588,7 +1605,7 @@
     var ans = op === '+' ? A + B : A - B;
     if (ans < 0){ op = '+'; ans = A + B; }
     var q = base('m_estimate', 'estimate.' + (unit === 100 ? 'round100' : 'round10'));
-    q.prompt = a + (op === '+' ? ' + ' : ' − ') + b + eun(b) + ' 약 얼마일까?';
+    q.prompt = '각 수를 가까운 ' + (unit === 100 ? '백' : '십') + '으로 어림한 뒤 계산하면? ' + a + (op === '+' ? ' + ' : ' − ') + b;
     q.answer = ans;
     q.manip = { type: 'roundline', a: a, b: b, unit: unit };
     q.verify = { kind: 'estimate', args: [a, b, op, unit] };
@@ -1687,7 +1704,7 @@
   /* 26. 분수 맛보기 */
   G.m_frac_intro = function(R, d, opts){
     var wp = wantPart(opts);
-    var variant = wp || R.pick(d === 1 ? ['name', 'part'] : ['name', 'part', 'compare', 'compare']);
+    var variant = wp === 'parts' ? R.pick(['name','part']) : (wp || R.pick(d === 1 ? ['name', 'part'] : ['name', 'part', 'compare', 'compare']));
     var q, n, k, a, b;
     if (variant === 'name'){
       n = R.int(2, d === 1 ? 4 : (d === 2 ? 6 : 8));
@@ -1730,6 +1747,90 @@
       return finish(q, R, 3);
     }
     return finish(q, R, 4);
+  };
+
+  /* v18 daily-life math, independently checked. Stable new unit IDs. */
+  function clockFace(m){
+    var w=180,h=150,cx=90,cy=75,r=60;
+    var z=svgOpen(w,h,'아날로그 시계')+paper(w,h)+'<circle cx="90" cy="75" r="60" fill="#fffdf7" stroke="#6c5543" stroke-width="3"/>';
+    for(var i=1;i<=12;i++){var ang=i*Math.PI/6;z+=txt(cx+48*Math.sin(ang),cy-48*Math.cos(ang)+4,i,12,C.ink,'middle',700);}
+    var ha=(m.hour+m.minute/60)*Math.PI/6,ma=m.minute*Math.PI/30;
+    z+='<line x1="90" y1="75" x2="'+(cx+30*Math.sin(ha)).toFixed(2)+'" y2="'+(cy-30*Math.cos(ha)).toFixed(2)+'" stroke="#694e3c" stroke-width="6" stroke-linecap="round"/>';
+    z+='<line x1="90" y1="75" x2="'+(cx+43*Math.sin(ma)).toFixed(2)+'" y2="'+(cy-43*Math.cos(ma)).toFixed(2)+'" stroke="#288b95" stroke-width="4" stroke-linecap="round"/><circle cx="90" cy="75" r="4" fill="#694e3c"/>';
+    return z+'</svg>';
+  }
+  function rulerFace(m){
+    var w=320,h=110,z=svgOpen(w,h,'눈금 자와 막대')+paper(w,h),start=35,step=22;
+    z+='<rect x="30" y="55" width="270" height="32" rx="4" fill="#ffe2a0" stroke="#795744"/>';
+    for(var i=0;i<=12;i++){var x=start+step*i;z+='<line x1="'+x+'" y1="55" x2="'+x+'" y2="70" stroke="#795744" stroke-width="1.5"/>'+txt(x,82,i,10,C.ink);}
+    z+='<rect x="'+(start+m.start*step)+'" y="30" width="'+((m.end-m.start)*step)+'" height="12" rx="3" fill="#4fa69c"/>';
+    return z+'</svg>';
+  }
+  function moneyFace(m){
+    var w=310,h=125,z=svgOpen(w,h,'동전의 종류와 개수')+paper(w,h),cx=18;
+    for(var i=0;i<m.coins.length;i++){
+      var v=m.coins[i][0],n=m.coins[i][1];
+      for(var k=0;k<n;k++){var x=cx+((k%4)*36),y=35+Math.floor(k/4)*40;
+        z+='<circle cx="'+(x+19)+'" cy="'+y+'" r="16" fill="'+(v===500?'#d9d9dc':v===100?'#ded9c8':'#e4b57b')+'" stroke="#795744"/>'+txt(x+19,y+4,v,10,C.ink);}
+      cx+=n*36+8;
+    }return z+'</svg>';
+  }
+  function graphFace(m){
+    var w=310,h=155,z=svgOpen(w,h,'그림그래프 한 칸은 하나')+paper(w,h),names=['사과','배','귤'];
+    for(var i=0;i<3;i++){var y=29+i*43;z+=txt(40,y+4,names[i],13,C.ink);for(var k=0;k<m.nums[i];k++)z+='<rect x="'+(75+k*23)+'" y="'+(y-11)+'" width="19" height="20" rx="4" fill="'+['#e77b69','#edc46b','#6fae99'][i]+'" stroke="#795744" stroke-width="1"/>';}
+    return z+'</svg>';
+  }
+  function fmtClock(h,m){return h+'시'+(m?' '+m+'분':'');}
+  function readClock(R,d,half){
+    var h=R.int(1,12),m=half?30:0,id=half?'m_clock_half':'m_clock_hour',q=base(id,(half?'clock_half':'clock_hour')+'.read');
+    q.prompt='시계가 가리키는 시각은?';q.answer=fmtClock(h,m);q.manip={type:'clock',hour:h,minute:m};q.verify={kind:'clockread',args:[h,m]};
+    addW(q,fmtClock(h===12?1:h+1,m),'off_by_1');addW(q,fmtClock(h===1?12:h-1,m),'off_by_1');addW(q,fmtClock(h,half?0:30),'weak_fact');
+    q.explain={rule:'짧은 바늘은 시, 긴 바늘은 분을 나타내요.',steps:[m===30?'긴 바늘이 6에 있으면 30분이에요.':'긴 바늘이 12에 있으면 정각이에요.',fmtClock(h,m)+'이에요.']};return finish(q,R,4);
+  }
+  G.m_clock_hour=function(R,d){return readClock(R,d,false);};
+  G.m_clock_half=function(R,d){return readClock(R,d,true);};
+  G.m_clock_elapsed=function(R,d){
+    var h=R.int(1,10),min=R.pick([0,30]),delta=R.pick(d===1?[30,60]:d===2?[15,30,45,60]:[15,30,45,60,75,90]);
+    var a=h*60+min,b=a+delta,q=base('m_clock_elapsed','clock_elapsed.minutes');
+    function f(t){return fmtClock(Math.floor(t/60)%12||12,t%60);}
+    q.prompt='같은 오전 또는 같은 오후에 '+f(a)+'에 시작하고 '+f(b)+'에 끝났어요. 몇 분 걸렸을까?';
+    // Avoid confusing AM/PM crossing: generator starts before 11 and duration <=90.
+    if (b>=720) q.prompt=f(a)+'에 시작하고 '+f(b)+'에 끝났어요. 몇 분 걸렸을까?';
+    q.answer=delta;q.verify={kind:'elapsed',args:[a%720,b%720]};
+    addW(q,Math.max(0,delta-15),'off_by_1');addW(q,delta+15,'off_by_1');addW(q,delta+30,'weak_fact');
+    q.explain={rule:'시작 시각부터 끝 시각까지 지나간 시간을 세어요.',steps:[f(a)+' → '+f(b),delta+'분 걸렸어요.']};return finish(q,R,4);
+  };
+  G.m_length_ruler=function(R,d){
+    var a=d===1?0:R.int(0,4),len=R.int(2,d===1?7:8),b=a+len,q=base('m_length_ruler','length_ruler.cm');
+    q.prompt='막대의 길이는 몇 cm일까?';q.answer=len;q.manip={type:'ruler',start:a,end:b};q.verify={kind:'length',args:[a,b]};
+    addW(q,b,'place_value_confusion');addW(q,len+1,'off_by_1');addW(q,len-1,'off_by_1');addW(q,len+2,'off_by_1');
+    q.explain={rule:'끝 눈금에서 시작 눈금을 빼면 길이를 알 수 있어요.',steps:[b+' − '+a+' = '+len,len+'cm예요.']};return finish(q,R,4);
+  };
+  G.m_length_add=function(R,d){
+    var a=R.int(2,d===1?15:35),b=R.int(2,d===1?12:25),q=base('m_length_add','length_add.sum');
+    q.prompt=a+'cm 리본과 '+b+'cm 리본을 겹치지 않고 이어 붙였어요. 모두 몇 cm일까?';q.answer=a+b;q.verify={kind:'add',args:[a,b]};
+    addW(q,Math.abs(a-b),'op_confusion');addW(q,a+b+1,'off_by_1');addW(q,a+b-1,'off_by_1');
+    q.explain={rule:'같은 단위의 길이는 더할 수 있어요.',steps:[a+' + '+b+' = '+(a+b),(a+b)+'cm예요.']};return finish(q,R,4);
+  };
+  G.m_money=function(R,d){
+    var v=R.pick([10,50,100,500]),n=R.int(1,d===1?3:4),coins=[[v,n]],q=base('m_money','money.coins');
+    if(d>=2){var v2=R.pick([10,50,100,500].filter(function(x){return x!==v;}));coins.push([v2,R.int(1,2)]);}
+    var total=0;for(var i=0;i<coins.length;i++)total+=coins[i][0]*coins[i][1];
+    q.prompt=coins.map(function(x){return x[0]+'원짜리 '+x[1]+'개';}).join('와 ')+'는 모두 몇 원일까?';q.answer=total;q.manip={type:'coins',coins:coins};q.verify={kind:'money',args:coins};
+    addW(q,total+10,'place_value_confusion');addW(q,Math.max(0,total-10),'place_value_confusion');addW(q,total+50,'weak_fact');
+    q.explain={rule:'같은 종류의 동전 값을 먼저 세고 모두 더해요.',steps:[coins.map(function(x){return x[0]+'원 × '+x[1];}).join(' + '),total+'원이에요.']};return finish(q,R,4);
+  };
+  G.m_pattern_number=function(R,d){
+    var step=R.pick(d===1?[1,2,5]:[2,3,4,5,10]),start=R.int(1,15),a=[start,start+step,start+2*step,start+3*step],q=base('m_pattern_number','pattern_number.next');
+    q.prompt='같은 수씩 늘어나는 규칙이에요. 다음 수는? '+a.join(' · ')+' · ?';q.answer=a[3]+step;q.verify={kind:'patternnext',args:a};
+    addW(q,a[3]+1,'off_by_1');addW(q,q.answer+1,'off_by_1');addW(q,q.answer+step,'weak_fact');
+    q.explain={rule:'앞 수와 뒤 수의 차이가 언제나 '+step+'이에요.',steps:[a[3]+' + '+step+' = '+q.answer]};return finish(q,R,4);
+  };
+  G.m_data_bar=function(R,d){
+    var nums=[R.int(1,7),R.int(1,7),R.int(1,7)],idx=R.int(0,2),names=['사과','배','귤'],q=base('m_data_bar','data_bar.read');
+    q.prompt='그림그래프 한 칸은 과일 한 개예요. '+names[idx]+'는 몇 개일까?';q.answer=nums[idx];q.verify={kind:'chart',args:[nums,idx]};q.manip={type:'graph',nums:nums};
+    addW(q,nums[(idx+1)%3],'op_confusion');addW(q,nums[(idx+2)%3],'op_confusion');addW(q,q.answer+1,'off_by_1');addW(q,Math.max(0,q.answer-1),'off_by_1');
+    q.explain={rule:'과일 이름이 있는 줄의 칸을 하나씩 세어요.',steps:[names[idx]+' 줄은 '+q.answer+'칸',q.answer+'개예요.']};return finish(q,R,4);
   };
 
   /* ---------- 공개 API ---------- */

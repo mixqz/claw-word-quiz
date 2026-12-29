@@ -143,6 +143,7 @@ class Page:
             if not os.path.exists(p):
                 raise SystemExit('missing script: ' + f)
             self.ctx.eval(open(p, encoding='utf-8').read())
+            if f=='play-games-data.js': self.ctx.eval("window.CWQ_PLAY.story=window.CWQ_PLAY.story.filter(function(x){return x.art!=='vector';}); window.CWQ_PLAY.safety=window.CWQ_PLAY.safety.filter(function(x){return x.art!=='vector';});")
         self.ctx.eval(HELPERS)
         self.ctx.eval(INLINE)
         self.ctx.eval("if (!window.CWQ_EN_AUDIO_PIC) window.CWQ_EN_AUDIO_PIC = { easy: { map: {} }, mid: { map: {} }, hard: { map: {} } };")
@@ -215,8 +216,8 @@ check('S0.4 index.html 인라인: CLAY_IMG_FILES · clayPlayEnsure(지연 로딩
 check('S0.4b 엔진 start(): story·safety 는 play-games.js · size 는 toddler-play.js 가 HOOKS.clayEnsure 로 지연 로딩을 건다',
       "if ((gameId === 'story' || gameId === 'safety') && HOOKS && typeof HOOKS.clayEnsure === 'function')" in PLAY_ENGINE_JS
       and "if (gameId === 'size' && HOOKS && typeof HOOKS.clayEnsure === 'function')" in TODDLER_ENGINE_JS)
-check('S0.5 sw.js CACHE mallang-word-quiz-v15 + ASSETS 에 clay-img-story/safety/size.js 등록',
-      "var CACHE = 'mallang-word-quiz-v15'" in SW
+check('S0.5 sw.js CACHE mallang-word-quiz-v18 + ASSETS 에 clay-img-story/safety/size.js 등록',
+      "var CACHE = 'mallang-word-quiz-v18'" in SW
       and all(("'./%s'" % f) in SW for f in CLAY_FILES))
 check('S0.6 CSS: .pg-story-art img.pg-story-img(object-fit:cover) · .pg-safety-art img.pg-safety-img',
       '.pg-story-art img.pg-story-img{' in HTML and 'object-fit: cover' in HTML
@@ -272,11 +273,11 @@ bad_s, sz_s = verify_bundle('story', STORY_B, EXPECT_DIM['story'])
 bad_f, sz_f = verify_bundle('safety', SAFETY_B, EXPECT_DIM['safety'])
 bad_z, sz_z = verify_bundle('size', SIZE_B, EXPECT_DIM['size'])
 
-story_jobs = [(st['id'], ci) for st in P['story'] for ci in range(3)]
+story_jobs = [(st['id'], ci) for st in P['story'] if st.get('art') != 'vector' for ci in range(3)]
 want_s = set('%s_%d' % k for k in story_jobs)
 check('D1 story 번들: %d컷 전량(18편×3) · 키 = <storyId>_<0|1|2> · WebP 정상 디코드·360×270 · 손상 0' % len(want_s),
       set(STORY_B.keys()) == want_s and not bad_s, {'missing': sorted(want_s - set(STORY_B)), 'extra': sorted(set(STORY_B) - want_s), 'bad': bad_s[:5]})
-want_f = set(s['id'] for s in P['safety'])
+want_f = set(s['id'] for s in P['safety'] if s.get('art') != 'vector') | set(s['feedbackImg'] for s in P['safety'] if s.get('feedbackImg'))
 check('D2 safety 번들: %d장 전량 · 키 = <safetyId> · WebP 정상 디코드·400×300 · 손상 0' % len(want_f),
       set(SAFETY_B.keys()) == want_f and not bad_f, {'missing': sorted(want_f - set(SAFETY_B)), 'extra': sorted(set(SAFETY_B) - want_f), 'bad': bad_f[:5]})
 

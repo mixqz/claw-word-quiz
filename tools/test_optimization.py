@@ -77,10 +77,10 @@ check('A1 runtime file count = 66 (63 + v11 clay-img-story/safety/size.js; deplo
 check('A2 runtime bundle < 30.0 MiB (v10 adds Korean storyteller audio sprites play 2.0 + dict 5.9 + extra 5.2 MiB; GitHub Pages has no such limit)', total < int(30.0 * 1024 * 1024), total)
 check('A3 no bundled font files (fonts/ removed)', not any(f.startswith('fonts/') for f in uploaded),
       [f for f in uploaded if f.startswith('fonts/')])
-check('A4 per-category caps: mp3 < 5.8 MiB · imgdata < 3.3 MiB · html < 1.0 MiB (v8 다자녀 저장 고도화 adds ~40KB)',
+check('A4 per-category caps: mp3 < 5.8 MiB · imgdata < 3.3 MiB · html < 1.05 MiB (v18 learning modes; total cap unchanged)',
       sum(os.path.getsize(os.path.join(APP, f)) for f in uploaded if f.endswith('.mp3')) < int(5.8 * 1048576)
       and sum(os.path.getsize(os.path.join(APP, f)) for f in uploaded if f.startswith(('imgdata-', 'en-imgdata-'))) < int(3.3 * 1048576)
-      and os.path.getsize(os.path.join(APP, 'index.html')) < int(1.0 * 1048576))
+      and os.path.getsize(os.path.join(APP, 'index.html')) < int(1.05 * 1048576))
 
 # ============================================================================
 # B. 글꼴
@@ -98,7 +98,7 @@ check('B4 no woff2/ttf/otf files in the bundle', not any(f.lower().endswith(('.w
 # ============================================================================
 print('\n=== C. SERVICE WORKER ===')
 cache_ver = re.search(r"var CACHE = '([^']+)'", SW)
-check('C1 sw cache name bumped (v9)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v15', cache_ver and cache_ver.group(1))
+check('C1 sw cache name bumped (v9)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v18', cache_ver and cache_ver.group(1))
 listed = re.findall(r"'\./([^']*)'", SW)
 assets = set(x for x in listed if x and x != '' and x != 'imgdata-')
 for i in range(1, 17):

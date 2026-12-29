@@ -506,7 +506,7 @@ window.CWEN_E6 = {
    "ipa": "/teɪl/",
    "pattern": "ai",
    "pkey": "ai",
-   "img": "tail_v3",
+   "img": "v16_tail",
    "vowelIdx": 1,
    "patternLen": 2,
    "pk": "team",
@@ -990,7 +990,7 @@ window.CWEN_E6 = {
    "ipa": "/pɔː/",
    "pattern": "aw",
    "pkey": "aw",
-   "img": "front_paw_v4",
+   "img": "v16_paw",
    "vowelIdx": 1,
    "patternLen": 2,
    "pk": "team",
@@ -1015,7 +1015,7 @@ window.CWEN_E6 = {
    "ipa": "/strɔː/",
    "pattern": "aw",
    "pkey": "aw",
-   "img": "straw_v4",
+   "img": "v16_straw",
    "vowelIdx": 3,
    "patternLen": 2,
    "pk": "team",
@@ -1149,7 +1149,7 @@ window.CWEN_E6 = {
    "ipa": "/niː/",
    "pattern": "kn",
    "pkey": "kn",
-   "img": "knee",
+   "img": "v16_knee",
    "vowelIdx": 0,
    "patternLen": 2,
    "pk": "silent",
@@ -2422,14 +2422,14 @@ window.CWEN_E6 = {
   {
    "id": "e6p43",
    "a": "knot",
-   "b": "not",
+   "b": "knock",
    "kind": "contrast",
    "diff": -1,
    "focus": "contrast",
    "focusLen": 0,
-   "skill": "E6:cx:knot-not",
-   "skillLabel": "knot ↔ not",
-   "rule": "knot은 k가 소리 없이 /nɑt/(낫), not도 /nɑt/(낫) — knot은 k를 묵음으로 읽어요."
+   "skill": "E6:cx:knot-knock",
+   "skillLabel": "knot ↔ knock",
+   "rule": "knot과 knock은 첫 k를 소리 내지 않아요. 끝소리는 각각 /t/와 /k/예요."
   },
   {
    "id": "e6p44",
@@ -3925,19 +3925,19 @@ window.CWEN_E6 = {
    "id": "e6p43:knot",
    "pairId": "e6p43",
    "target": "knot",
-   "other": "not",
-   "skill": "E6:cx:knot-not",
+   "other": "knock",
+   "skill": "E6:cx:knot-knock",
    "diff": -1,
    "focus": "contrast",
    "focusLen": 0,
    "kind": "contrast"
   },
   {
-   "id": "e6p43:not",
+   "id": "e6p43:knock",
    "pairId": "e6p43",
-   "target": "not",
+   "target": "knock",
    "other": "knot",
-   "skill": "E6:cx:knot-not",
+   "skill": "E6:cx:knot-knock",
    "diff": -1,
    "focus": "contrast",
    "focusLen": 0,
@@ -5608,6 +5608,7 @@ window.CWEN_E6 = {
   "E6:cx:know-knee": "know ↔ knee",
   "E6:cx:knock-knee": "knock ↔ knee",
   "E6:cx:wrist-write": "wrist ↔ write",
-  "E6:cx:climb-thumb": "climb ↔ thumb"
+  "E6:cx:climb-thumb": "climb ↔ thumb",
+  "E6:cx:knot-knock": "knot ↔ knock"
  }
 };

@@ -240,7 +240,7 @@ check('E0.2 통합 학습 홈 DOM 골격: #hub-home(#hub-greet,#hub-today,#conti
       and 'id="ko-levels"' not in BODY and 'id="en-stages"' not in BODY and 'id="en-hw"' not in BODY
       and 'id="ko-back"' not in BODY and 'id="ma-back"' not in BODY and 'id="en-back"' not in BODY
       and BODY.index('id="en-modes"') < BODY.index('id="en-roadmap"') < BODY.index('id="en-head"') < BODY.index('id="en-spike"'))
-check('E0.3 sw.js CACHE bumped to v9', "var CACHE = 'mallang-word-quiz-v15'" in SW)
+check('E0.3 sw.js CACHE bumped to v9', "var CACHE = 'mallang-word-quiz-v18'" in SW)
 check('E0.4 bandToTier mapping function + PATH constants present (age4/5/6→easy · age7/g1→mid · g2/g3→hard)',
       "function bandToTier(" in INLINE and "PATH_EN_GROUPS" in INLINE and "PATH_HW_GROUPS" in INLINE
       and ("bandId === 'age4' || bandId === 'age5' || bandId === 'age6'" in INLINE and "bandId === 'age7' || bandId === 'g1'" in INLINE
@@ -322,7 +322,7 @@ check('B2 국어 패널: 슬림 현황 #ko-head(초1 · 초1 뱃지·추천 난�
       p.js("__byId('ko-home').hidden") is False and p.js("__byId('ko-back') === null")
       and '초1' in p.js("__text('[data-testid=\"ko-head-band\"]')") and '추천 난이도: 보통' in p.js("__text('#ko-head')")
       and p.js("!!__byId('ko-head-review')")
-      and p.jsj("__attrs('#ko-modes [data-ko-mode]', 'data-ko-mode')") == ['quiz', 'dict', 'read']
+      and p.jsj("__attrs('#ko-modes [data-ko-mode]', 'data-ko-mode')") == ['sound', 'quiz', 'dict', 'read']
       and p.jsj("__attrs('#ko-aux-modes [data-ko-mode]', 'data-ko-mode')") == ['vocab', 'diag']
       and p.js("__qa('.ko-cat-section #cat-grid .cat-card').length") == 7
       and p.js("!!__byId('ko-more')") and p.js("__byId('ko-more').getAttribute('open') === null")
@@ -356,7 +356,7 @@ check('B3.국어-read: 짧은 글 읽기 카드 1탭 → 기존 #ko-readlist 로
       and '국어' in p.js("__text('#ko-readlist .path-crumb')") and '읽기' in p.js("__text('#ko-readlist .path-crumb')")
       and p.js("__qa('#ko-readlist [data-read-filter]').length") == 4
       and p.js("__q('#ko-readlist .is-reco[data-path-tier]').getAttribute('data-read-filter')") == 'L2'
-      and p.js("__qa('#ko-readlist .ko-read-card').length") == 15
+      and p.js("__qa('#ko-readlist .ko-read-card').length") == 22
       and p.js("__qa('#ko-readlist [data-path-band]').length") == 7
       and '지금 초1' in p.js("__text('#ko-readlist #path-band-current')"))
 p.js("__click('#ko-readlist-back')")
@@ -405,7 +405,7 @@ check('B6 수학 패널: #ma-head(초1 추천 보통) · 오늘의 수학 없음
       and p.jsj("__attrs('#ma-modes [data-ma-group]', 'data-ma-group')") == ['g1', 'age5', 'age6', 'g2', 'g3']
       and p.js("__q('#ma-modes .ma-group.is-mine').getAttribute('data-ma-group-block')") == 'g1'
       and p.js("__qa('#ma-modes [data-ma-learn]').length") == 5
-      and p.js("__qa('#ma-home .ma-unit-grid .ma-unit').length") == 26
+      and p.js("__qa('#ma-home .ma-unit-grid .ma-unit').length") == 34
       and p.js("__qa('#ma-home details').length") == 0)
 p.js("__click('#ma-learn-units-g1')")
 check('B6a 수학 그룹 단계별 보기(g1) → 보조 난이도 화면: 나이 추천 보통 · 난이도 3+전체 4칩 · 7유닛 카드 · 유닛마다 diff 2 · 뒤로가기 ← 수학 홈',
@@ -414,8 +414,8 @@ check('B6a 수학 그룹 단계별 보기(g1) → 보조 난이도 화면: 나�
       and p.jsj("__attrs('#path-level [data-path-tier]', 'data-path-tier')") == ['easy', 'mid', 'hard', 'all']
       and is_reco_tier(p) == 'mid'
       and p.js("__qa('#path-level [data-path-band]').length") == 7
-      and p.js("__qa('#ma-unit-list .ma-unit').length") == 7
-      and p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-diff')") == ['2'] * 7)
+      and p.js("__qa('#ma-unit-list .ma-unit').length") == 10
+      and p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-diff')") == ['2'] * 10)
 p.js("__click('#path-back')")
 check('B6b 수학 단원 카드 1탭 → #path-level 없이 그 단원 즉시 풀이 (내 나이 추천 diff 2 · 툴바 단계 칩 3개 + 다음 단원 버튼)',
       p.js("__qa('#ma-modes .ma-unit').filter(function(e){ return e.getAttribute('data-ma-unit') === 'm_add2_carry'; }).length") == 1
@@ -444,7 +444,7 @@ open_subject(p, 'en')
 check('B7 영어 패널: 핵심 3카드(그림 낱말 300 히어로 · 소리·글자 · 하트워드 220) · 보조 3카드(짧은 문장·단어 듣기·하트워드 단계·목록)는 더 보기 안 · 로드맵·오디오 점검 그 아래',
       p.js("__byId('en-home').hidden") is False
       and p.jsj("__attrs('#en-modes [data-en-learn]', 'data-en-learn')") == ['pic', 'gpc', 'hw']
-      and p.jsj("__attrs('#en-modes .en-mode', 'id')") == ['en-learn-pic', 'en-learn-gpc', 'en-learn-hw']
+      and p.jsj("__attrs('#en-modes .en-mode', 'id')") == ['en-learn-piclisten', 'en-learn-pic', 'en-learn-gpc', 'en-learn-hw']
       and p.jsj("__attrs('#en-aux-modes [data-en-learn]', 'data-en-learn')") == ['sent', 'word', 'hwlist']
       and p.js("__qa('#en-home .en-stage-card').length") == 0
       and p.js("__byId('en-roadmap') !== null") and p.js("__byId('en-spike-toggle') !== null")
@@ -551,11 +551,11 @@ check('C6 허브 동기화: band 알약 is-on=만 7세 · 세 과목 탭 추천(
 p.js("__click('[data-ko-mode=\"read\"]')")
 p.js("__click('#ko-readlist [data-path-band=\"age5\"]')")
 c7 = (p.js("__q('#ko-readlist .is-on[data-read-filter]').getAttribute('data-read-filter')") == 'L1'
-      and p.js("__qa('#ko-readlist .ko-read-card').length") == 15
+      and p.js("__qa('#ko-readlist .ko-read-card').length") == 22
       and p.js("__q('#ko-readlist .is-reco[data-path-tier]').getAttribute('data-read-filter')") == 'L1')
 p.js("__click('#ko-readlist [data-path-band=\"g2\"]')")
 c8 = (p.js("__q('#ko-readlist .is-on[data-read-filter]').getAttribute('data-read-filter')") == 'L3'
-      and p.js("__qa('#ko-readlist .ko-read-card').length") == 10
+      and p.js("__qa('#ko-readlist .ko-read-card').length") == 16
       and p.js("__q('#ko-readlist .is-reco[data-path-tier]').getAttribute('data-read-filter')") == 'L3')
 check('C7 읽기 목록에서 나이 변경 → 목록 필터가 추천 레벨로 즉시 이동 (만 5세 L1 15편 · 초2 L3 10편)', c7 and c8,
       [p.js("__q('#ko-readlist .is-on[data-read-filter]').getAttribute('data-read-filter')")])
@@ -620,7 +620,7 @@ for tier, lv in (('easy', 'easy'), ('mid', 'medium'), ('hard', 'hard')):
 
 # D4 읽기
 p.js("__click('[data-ko-mode=\"read\"]')")
-d4_0 = p.js("__qa('#ko-readlist .ko-read-card').length") == 15 and 'L2' in p.js("__text('#ko-readlist .ko-read-card .ko-read-badge')")
+d4_0 = p.js("__qa('#ko-readlist .ko-read-card').length") == 22 and 'L2' in p.js("__text('#ko-readlist .ko-read-card .ko-read-badge')")
 p.js("__click('#ko-readlist .path-tier[data-read-filter=\"L3\"]')")
 n_l3 = p.js("__qa('#ko-readlist .ko-read-card').length")
 lv_l3 = set(p.jsj("__texts('#ko-readlist .ko-read-card .ko-read-badge')"))
@@ -629,7 +629,7 @@ n_l1 = p.js("__qa('#ko-readlist .ko-read-card').length")
 p.js("__click('#ko-readlist .path-tier[data-read-filter=\"all\"]')")
 n_all = p.js("__qa('#ko-readlist .ko-read-card').length")
 check('D4 읽기: 기본 추천 L2 15편(L2 배지) · L3 10편(L3 배지) · L1 15편 · 전체 40편',
-      d4_0 and n_l3 == 10 and lv_l3 == {'L3 어려움'} and n_l1 == 15 and n_all == 40, (n_l3, lv_l3, n_l1, n_all))
+      d4_0 and n_l3 == 16 and lv_l3 == {'L3 어려움'} and n_l1 == 22 and n_all == 60, (n_l3, lv_l3, n_l1, n_all))
 p.js("__click('#ko-readlist-back')")
 
 # D5 오류 유형 집중
@@ -672,10 +672,10 @@ u_hard = p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-unit')")
 d_hard = p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-diff')")
 p.js("__click('#path-level .path-tier[data-path-tier=\"all\"]')")
 u_all = p.jsj("__attrs('#ma-unit-list .ma-unit', 'data-ma-unit')")
-d7 = (set(u_mid) == MID_MA_UNITS and len(u_mid) == 7 and set(d_mid) == {'2'}
+d7 = (set(u_mid) == MID_MA_UNITS and len(u_mid) == 10 and set(d_mid) == {'2'}
       and set(u_easy) == EASY_MA_UNITS and len(u_easy) == 8 and set(d_easy) == {'1'}
-      and set(u_hard) == HARD_MA_UNITS and len(u_hard) == 11 and set(d_hard) == {'3'}
-      and len(u_all) == 26 and len(set(u_all)) == 26)
+      and set(u_hard) == HARD_MA_UNITS and len(u_hard) == 16 and set(d_hard) == {'3'}
+      and len(u_all) == 34 and len(set(u_all)) == 34)
 check('D7 수학 단원 학습: 난이도 칩이 유닛 목록을 실제로 걸러 낸다 (쉬움 8유닛·diff1 / 보통 7유닛·diff2 / 어려움 11유닛·diff3 / 전체 26유닛)', d7,
       (len(u_mid), len(u_easy), len(u_hard), len(u_all)))
 # 전체 상태에서 유닛 클릭 → 추천(보통) diff 2

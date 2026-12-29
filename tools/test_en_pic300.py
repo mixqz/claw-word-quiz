@@ -231,7 +231,7 @@ used_en = [it['img'] for it in ITEMS if it['src'] == 'en']
 check('P0.3 all 81 existing English clay images reused exactly once (en)%s',
       sorted(used_en) == sorted(EN_IMG_ALL) and len(used_en) == 81, (len(used_en), set(EN_IMG_ALL) - set(used_en)))
 check('P0.4 breakdown: en 81 · ko(bundled 451) %d · kx(extra archive) %d · new %d = 300' % (scnt['ko'], scnt['kx'], scnt['new']),
-      scnt['en'] == 81 and scnt['ko'] == 139 and scnt['kx'] == 7 and scnt['new'] == 73, scnt)
+      scnt['en'] == 81 and scnt['ko'] == 131 and scnt['kx'] == 7 and scnt['new'] == 81, scnt)
 
 # ---- 모든 활성 문제 이미지 데이터 실제 존재·디코드 ----
 new_b64 = {}
@@ -264,9 +264,9 @@ for it in ITEMS:
     else:
         bad_img.append(it['w'] + ':bad-src')
 check('P0.5 every active item has real image data (new/kx: base64 WebP 360×360 decode OK · en/ko: key exists)',
-      not bad_img and len(decoded) == 73 + 7, bad_img[:8])
+      not bad_img and len(decoded) == 81 + 7, bad_img[:8])
 extra_bundle = sorted(set(new_b64) - set(it['img'] for it in ITEMS if it['src'] in ('new', 'kx')))
-check('P0.6 en-imgdata-pic bundle has exactly the 80 new+extra images (no orphans)', not extra_bundle, extra_bundle)
+check('P0.6 en-imgdata-pic bundle has exactly the 88 new+extra images (no orphans)', not extra_bundle, extra_bundle)
 
 # 같은 tier 안 중복 그림·뜻·혼동쌍
 dup_img = []; dup_ko = []
@@ -288,7 +288,7 @@ check('P0.9 index loads en-pic-data.js + en-imgdata-pic-1..4.js after en-imgdata
       all(p > HTML.index('<script src="en-imgdata-e456.js"></script>') for p in pos) and pos == sorted(pos))
 PIC_AUDIO_FILES = ['en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js']
 check('P0.10 sw.js CACHE v9 and ASSETS list the 5 pic files + 3 pic audio sprite files',
-      "var CACHE = 'mallang-word-quiz-v15'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
+      "var CACHE = 'mallang-word-quiz-v18'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
 
 # ============================================================================
 # 1. 영어 홈 재편
@@ -299,9 +299,9 @@ open_subject(p, 'en')
 modes = p.jsj('__texts("#en-modes .en-mode")')
 check('P1.1 English panel 3 core learning cards: 그림 낱말 300 · 소리·글자 · 하트워드 220 (fig pic first hero) + 3 aux cards in 더 보기',
       p.jsj('__attrs("#en-modes [data-en-learn]", "data-en-learn")') == ['pic', 'gpc', 'hw']
-      and p.jsj('__attrs("#en-modes .en-mode", "id")') == ['en-learn-pic', 'en-learn-gpc', 'en-learn-hw']
-      and '그림 낱말 300' in modes[0] and '300단어' in modes[0] and 'Kore 오프라인 음원' in modes[0]
-      and '소리·글자' in modes[1] and '하트워드 220' in modes[2]
+      and p.jsj('__attrs("#en-modes .en-mode", "id")') == ['en-learn-piclisten', 'en-learn-pic', 'en-learn-gpc', 'en-learn-hw']
+      and '듣고 그림 찾기' in modes[0] and '그림 낱말 300' in modes[1] and '300단어' in modes[1] and 'Kore 오프라인 음원' in modes[1]
+      and '소리·글자' in modes[2] and '하트워드 220' in modes[3]
       and p.jsj('__attrs("#en-aux-modes [data-en-learn]", "data-en-learn")') == ['sent', 'word', 'hwlist'], modes)
 check('P1.2 단어 듣기(최소대립쌍) is no longer a core card (moved into 더 보기 as aux); general vocab unified into 그림 낱말 300',
       '단어 듣기' not in p.js('__text("#en-modes")') and '최소대립쌍 528쌍' not in p.js('__text("#en-modes")')

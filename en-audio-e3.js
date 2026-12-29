@@ -287,7 +287,7 @@ window.CWEN_E3 = {
    "ko": "접시",
    "ipa": "/dɪʃ/",
    "pattern": "sh",
-   "img": "plate_v3",
+   "img": "v16_dish",
    "vowel": "i",
    "vowelIdx": 1,
    "start": 2.995,
