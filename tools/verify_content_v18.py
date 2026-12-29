@@ -11,7 +11,7 @@ url=f'http://127.0.0.1:{srv.server_port}/'
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CWQ_CHROMIUM','/tmp/chromium'),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--no-proxy-server','--autoplay-policy=no-user-gesture-required'])
  c=b.new_context(viewport={'width':360,'height':640},has_touch=True,is_mobile=True,service_workers='block')
- p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto(url,wait_until='load',timeout=60000)
+ p=c.new_page();errors=[];p.on('pageerror',lambda e:errors.append(str(e)));p.goto(url,wait_until='load',timeout=60000);p.locator('#edu-free-open').click()
  p.locator('.subject-tab[data-subject="en"]').click();p.locator('#en-learn-piclisten').click()
  p.locator('#en-play:not([hidden])').wait_for()
  assert p.locator('.en-listen-img').count()>=3

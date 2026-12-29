@@ -188,6 +188,7 @@ class Run:
         self.shots_dir = shots_dir
         self.shots = []
         self.page.goto(base_url, wait_until='load')
+        self.page.locator('#edu-free-open').click()
         self.page.wait_for_timeout(500)
 
     def screen(self, tag):
@@ -398,11 +399,12 @@ def run_live(browser, shots_dir):
     page.on('pageerror', lambda e: errs.append('pageerror: ' + str(e)))
     page.on('console', lambda m: errs.append('console: ' + m.text) if m.type == 'error' else None)
     page.goto(LIVE_URL, wait_until='load')
+    if page.locator('#edu-free-open').is_visible(): page.locator('#edu-free-open').click()
     page.wait_for_timeout(900)
 
     sw_txt = page.evaluate("async () => { const r = await fetch('sw.js', {cache:'no-store'}); return await r.text(); }")
-    check('라이브 sw.js: CACHE mallang-word-quiz-v12 · 3D 클레이 3종 ASSETS 등록',
-          "var CACHE = 'mallang-word-quiz-v12'" in sw_txt
+    check('라이브 sw.js: CACHE mallang-word-quiz-v19 · 3D 클레이 3종 ASSETS 등록',
+          "var CACHE = 'mallang-word-quiz-v19'" in sw_txt
           and all(("'./%s'" % f) in sw_txt for f in ('clay-img-story.js', 'clay-img-safety.js', 'clay-img-size.js')))
 
     page.evaluate("""async () => {
@@ -410,6 +412,7 @@ def run_live(browser, shots_dir):
       try { const reg = await navigator.serviceWorker.ready; if (reg && reg.active && !navigator.serviceWorker.controller) location.reload(); } catch (e) {}
     }""")
     page.wait_for_timeout(700)
+    if page.locator('#edu-free-open').is_visible(): page.locator('#edu-free-open').click()
 
     h = page.evaluate(HOME_JS)
     home_simplified_checks(type('R', (), {'vp': 'live 360x640'})(), '홈(국어)', h)

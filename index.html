@@ -3900,12 +3900,14 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
 
 .en-listen-pics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}.en-listen-pics .en-choice{min-height:72px!important;padding:6px!important}.en-listen-pics .en-choice-word{width:100%;display:flex;justify-content:center}.en-listen-img{object-fit:contain;width:min(100%,112px);height:clamp(62px,15vh,112px);border-radius:12px}.en-listen-pics .choice-icon{position:absolute;right:5px;top:5px}
 </style>
+<link rel="stylesheet" href="curriculum.css">
 </head>
 <body>
 
 <main class="shell">
   <header class="brand" id="brand">
     <span class="brand-mark" aria-hidden="true">가</span>
+    <button type="button" id="edu-home-return" class="edu-return" aria-label="오늘의 수업으로 돌아가기" hidden>수업</button>
     <div class="brand-text">
       <h1>말랑 낱말 퀴즈</h1>
     </div>
@@ -3920,6 +3922,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
     <div id="screen-home">
       <div id="hub-home" aria-label="학습 홈">
         <div id="hub-greet"></div>
+        <div id="edu-home"></div>
         <div class="subject-tabs" id="subject-tabs" role="tablist" aria-label="과목 선택"></div>
         <div id="hub-today" class="hub-today clay"></div>
       </div>
@@ -3960,6 +3963,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
       </div>
     </div>
 
+    <section id="edu-screen" aria-label="말랑 배움길" hidden></section>
     <div id="screen-play" hidden>
       <div class="play-top">
         <button type="button" class="ghost-btn" id="btn-quit">
@@ -4198,6 +4202,9 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
 <script src="play-games.js"></script>
 <script src="toddler-play-data.js"></script>
 <script src="toddler-play.js"></script>
+<script src="curriculum-data.js"></script>
+<script src="curriculum-engine.js"></script>
+<script src="curriculum-ui.js"></script>
 <script>
 (function(){
   'use strict';
@@ -6292,8 +6299,9 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
     else { cwqKoStopAudio(); stopSpeech(); }
   }
 
+  var eduUI = null;
   function syncChrome(){
-    document.body.classList.toggle('is-playing', state.tab === 'today' && (state.screen === 'play' || state.maScreen === 'play' || state.enScreen === 'play' || state.koScreen === 'play' || state.pgScreen === 'play'));
+    document.body.classList.toggle('is-playing', state.tab === 'today' && (state.screen === 'play' || state.maScreen === 'play' || state.enScreen === 'play' || state.koScreen === 'play' || state.pgScreen === 'play' || (eduUI && eduUI.isLesson())));
     document.body.classList.toggle('en-playing', state.tab === 'today' && state.enScreen === 'play');
     document.body.classList.toggle('ko-playing', state.tab === 'today' && state.koScreen === 'play');
   }
@@ -6309,25 +6317,31 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
     var pathOn = !!state.path;
     var readingOn = pathOn && state.path.learn === 'read';
     var homeShown = (state.screen === 'home' && !state.maScreen && !state.enScreen && !state.koScreen && !state.pgScreen && !pathOn);
-    $('screen-home').hidden = !homeShown;
-    $('screen-play').hidden = (state.screen !== 'play');
-    $('screen-result').hidden = (state.screen !== 'result');
-    $('ma-play').hidden = (state.maScreen !== 'play');
-    $('ma-result').hidden = (state.maScreen !== 'result');
-    if ($('en-play')) $('en-play').hidden = (state.enScreen !== 'play');
-    if ($('en-result')) $('en-result').hidden = (state.enScreen !== 'result');
-    if ($('ko-play')) $('ko-play').hidden = (state.koScreen !== 'play');
-    if ($('ko-result')) $('ko-result').hidden = (state.koScreen !== 'result');
-    if ($('ko-readlist')) $('ko-readlist').hidden = !readingOn;
-    if ($('path-level')) $('path-level').hidden = !(pathOn && !readingOn);
-    if ($('pg-play')) $('pg-play').hidden = (state.pgScreen !== 'play');
-    if ($('pg-result')) $('pg-result').hidden = (state.pgScreen !== 'result');
+    var eduOn = !!(eduUI && eduUI.active() && state.tab === 'today');
+    var eduLearnHome = !!(eduUI && !eduUI.free());
+    document.body.classList.toggle('edu-free',!!(eduUI&&eduUI.free()));
+    if ($('subject-tabs')) $('subject-tabs').hidden = eduLearnHome;
+    if ($('hub-today')) $('hub-today').hidden = eduLearnHome;
+    $('screen-home').hidden = !homeShown || eduOn;
+    if ($('edu-screen')) $('edu-screen').hidden = !eduOn;
+    $('screen-play').hidden = eduOn || (state.screen !== 'play');
+    $('screen-result').hidden = eduOn || (state.screen !== 'result');
+    $('ma-play').hidden = eduOn || (state.maScreen !== 'play');
+    $('ma-result').hidden = eduOn || (state.maScreen !== 'result');
+    if ($('en-play')) $('en-play').hidden = eduOn || (state.enScreen !== 'play');
+    if ($('en-result')) $('en-result').hidden = eduOn || (state.enScreen !== 'result');
+    if ($('ko-play')) $('ko-play').hidden = eduOn || (state.koScreen !== 'play');
+    if ($('ko-result')) $('ko-result').hidden = eduOn || (state.koScreen !== 'result');
+    if ($('ko-readlist')) $('ko-readlist').hidden = eduOn || !readingOn;
+    if ($('path-level')) $('path-level').hidden = eduOn || !(pathOn && !readingOn);
+    if ($('pg-play')) $('pg-play').hidden = eduOn || (state.pgScreen !== 'play');
+    if ($('pg-result')) $('pg-result').hidden = eduOn || (state.pgScreen !== 'result');
     var sub = activeSubject();
     if ($('hub-home')) $('hub-home').hidden = pathOn;
-    if ($('ko-home')) $('ko-home').hidden = (sub !== 'ko' || pathOn);
-    if ($('ma-home')) $('ma-home').hidden = (sub !== 'ma' || pathOn);
-    if ($('en-home')) $('en-home').hidden = (sub !== 'en' || pathOn);
-    if ($('play-home')) $('play-home').hidden = (sub !== 'play' || pathOn);
+    if ($('ko-home')) $('ko-home').hidden = eduLearnHome || (sub !== 'ko' || pathOn);
+    if ($('ma-home')) $('ma-home').hidden = eduLearnHome || (sub !== 'ma' || pathOn);
+    if ($('en-home')) $('en-home').hidden = eduLearnHome || (sub !== 'en' || pathOn);
+    if ($('play-home')) $('play-home').hidden = eduLearnHome || (sub !== 'play' || pathOn);
     renderQuizTiers();
     renderKoPlayTiers();
     renderMaPlayTiers();
@@ -6364,6 +6378,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
   }
 
   function showTab(tab){
+    if (eduUI && eduUI.active()) eduUI.clear();
     state.tab = tab;
     if (tab !== 'today') cwqKoStopAudio();
     var tabs = ['today', 'review', 'dex', 'records'];
@@ -6396,7 +6411,8 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
   function updateReviewBadge(){
     var now = Date.now();
     var n = dueItems().length + (MA ? maDueItems().length : 0) + (EN ? enDueItems().length : 0)
-      + koDictReviewItems(now).length + (KO_VOCAB ? koVocabReviewItems(now).length : 0);
+      + koDictReviewItems(now).length + (KO_VOCAB ? koVocabReviewItems(now).length : 0)
+      + (eduUI ? eduUI.dueCount() : 0);
     var b = $('review-badge');
     if (!b) return n;
     if (n > 0){
@@ -6581,6 +6597,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
     koRenderHead();
     renderKoCats(cards);
     koRenderModes();
+    if (eduUI) eduUI.renderHome();
     syncScreens();
   }
 
@@ -7261,6 +7278,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
           '<p>퀴즈를 풀면 낱말마다 복습 상자가 생겨요.<br>틀린 낱말은 오늘 다시, 맞힌 낱말은 1일 → 3일 → 7일 → 14일 → 30일 간격으로 다시 만나요.</p>' +
           '<button type="button" class="btn-primary" id="btn-go-today" style="margin-top:14px">퀴즈 풀러 가기</button>' +
         '</div>';
+      if (eduUI) { box.insertAdjacentHTML('afterbegin', eduUI.reviewHtml()); eduUI.bindReview(); }
       $('btn-go-today').onclick = function(){ showTab('today'); };
       return;
     }
@@ -7319,6 +7337,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
     if (EN) bindEnReview(box);
     bindKoReview(box);
     bindKoReadReview(box);
+    if (eduUI) { box.insertAdjacentHTML('afterbegin', eduUI.reviewHtml()); eduUI.bindReview(); }
   }
 
   function masterWord(id){
@@ -7726,7 +7745,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
     var todayRoundsR = 0;
     for (var ht = 0; ht < hist.length; ht++) if (isToday(hist[ht].t)) todayRoundsR++;
     var capR = getCapMin();
-    var estMinR = todayRoundsR * MIN_PER_ROUND;
+    var estMinR = todayRoundsR * MIN_PER_ROUND + (eduUI ? eduUI.estimate() : 0);
 
     box.innerHTML =
       '<div class="page-head"><h2 class="page-title">보호자</h2><span class="count-pill">연속 ' + streak + '일</span></div>' +
@@ -7780,6 +7799,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
     };
     if (MA) bindMaRecords(box);
     dBindParentTools(box);
+    if (eduUI) eduUI.bindParent();
   }
 
   /* ======================================================================
@@ -14329,6 +14349,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
     try { if (typeof syncSfxButtons === 'function') syncSfxButtons(); } catch (e2) {}
   }
   function dRefreshAll(){
+    if (eduUI) eduUI.reset();
     state.subject = null;
     state.hubScoped = false;
     state.screen = 'home';
@@ -14631,7 +14652,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
   /* ---------- 같은 기기 다른 탭과의 동기화 (storage 이벤트) ---------- */
   function dIsMidRound(){
     if (state.tab !== 'today') return false;
-    return state.screen === 'play' || state.maScreen === 'play' || state.enScreen === 'play' || state.koScreen === 'play' || state.pgScreen === 'play';
+    return state.screen === 'play' || state.maScreen === 'play' || state.enScreen === 'play' || state.koScreen === 'play' || state.pgScreen === 'play' || !!(eduUI && eduUI.isLesson());
   }
   function dRerenderCurrentView(){
     try { updateReviewBadge(); } catch (e) {}
@@ -14983,6 +15004,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
         '<button type="button" data-parent-jump="d-settings">설정</button>' +
       '</nav>' +
       (dUi.msg ? '<p class="d-msg" id="d-msg" role="status" aria-live="polite">' + esc(dUi.msg) + '</p>' : '') +
+      (eduUI ? eduUI.parentHtml() : '') +
       dKidsHtml() +
       dWeeklyHtml() +
       dBackupHtml() +
@@ -15984,6 +16006,35 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
 
   function init(){
     pgInit();
+    // Existing mock/runtime environments may not load the optional UI module.
+    // The legacy quiz remains fully usable independently.
+    if (window.CWQCurriculumUI && $('edu-home') && $('edu-screen') && typeof document.querySelector === 'function' && typeof $('edu-home').insertAdjacentHTML === 'function'){
+      eduUI = window.CWQCurriculumUI.create({
+        child: function(){ return __activeChild; },
+        read: function(pid){ return sGetFor(pid, window.CWQCurriculum.KEY); },
+        write: function(pid, raw){ return sSetFor(pid, window.CWQCurriculum.KEY, raw); },
+        band: getBandId, subject: activeSubject,
+        freeSubject: function(sub){ if (SUBJ_META[sub]){ state.subject=sub; state.hubScoped=true; } },
+        cap: getCapMin,
+        oldMinutes: function(){ return listHistory().filter(function(h){return isToday(h.t);}).length * MIN_PER_ROUND; },
+        sync: function(){ syncScreens(); updateReviewBadge(); },
+        home: function(){ state.screen='home'; state.maScreen=null; state.enScreen=null; state.koScreen=null; state.pgScreen=null; state.path=null; hideNext(); showTab('today'); },
+        today: function(){ state.screen='home'; state.maScreen=null; state.enScreen=null; state.koScreen=null; state.pgScreen=null; state.path=null; hideNext(); showTab('today'); },
+        parent: renderRecords,
+        scroll: scrollTop,
+        stopAudio: function(){ cwqKoStopAudio(); stopSpeech(); enStopAll(); },
+        readAloud: function(text){
+          var voice = cwqLocalKoVoice();
+          if (!voice || !HAS_TTS){ showToast('기기에서 한국어 음성을 사용할 수 없어요. 글을 읽거나 어른에게 도움을 청해요.'); return; }
+          try {
+            cwqKoStopAudio(); stopSpeech();
+            var utter = new window.SpeechSynthesisUtterance(String(text));
+            utter.lang='ko-KR'; utter.voice=voice; utter.rate=0.9;
+            window.speechSynthesis.speak(utter);
+          } catch(e){ showToast('음성을 사용할 수 없어요. 글을 읽거나 어른에게 도움을 청해요.'); }
+        }
+      });
+    }
     var dockBtns = document.querySelectorAll('.dock-btn');
     for (var i = 0; i < dockBtns.length; i++){
       dockBtns[i].addEventListener('click', function(){

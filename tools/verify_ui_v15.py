@@ -35,7 +35,7 @@ def main():
             for w,h in [(360,640),(320,568),(390,844)]:
                 c=b.new_context(viewport={'width':w,'height':h},has_touch=True,is_mobile=True,service_workers='block')
                 pg=c.new_page(); errors=[]; pg.on('pageerror',lambda e:errors.append(str(e)))
-                pg.goto(url,wait_until='load')
+                pg.goto(url,wait_until='load');pg.locator('#edu-free-open').click()
                 prefix=f'{w}x{h} '
                 def shot(name):
                     if shots: pg.screenshot(path=str(shots/f'{w}-{name}.png'))
@@ -119,7 +119,7 @@ def main():
                 c.close()
             # Real dark-mode rendering and primary-action contrast.
             c=b.new_context(viewport={'width':360,'height':640},color_scheme='dark',service_workers='block')
-            pg=c.new_page();pg.goto(url,wait_until='load')
+            pg=c.new_page();pg.goto(url,wait_until='load');pg.locator('#edu-free-open').click()
             for code in ('ko','ma','en','play'):
                 pg.locator(f'.subject-tab[data-subject="{code}"]').click()
                 pg.wait_for_timeout(220)
