@@ -288,7 +288,7 @@ check('P0.9 index loads en-pic-data.js + en-imgdata-pic-1..4.js after en-imgdata
       all(p > HTML.index('<script src="en-imgdata-e456.js"></script>') for p in pos) and pos == sorted(pos))
 PIC_AUDIO_FILES = ['en-audio-pic-easy.js', 'en-audio-pic-mid.js', 'en-audio-pic-hard.js']
 check('P0.10 sw.js CACHE v9 and ASSETS list the 5 pic files + 3 pic audio sprite files',
-      "var CACHE = 'mallang-word-quiz-v19'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
+      "var CACHE = 'mallang-word-quiz-v20'" in SW and all(("'./%s'" % f) in SW for f in PIC_FILES + PIC_AUDIO_FILES))
 
 # ============================================================================
 # 1. 영어 홈 재편

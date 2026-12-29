@@ -289,8 +289,8 @@ check('C15 extra 팩 클립 수 280 (읽기 160 + 맞춤법 120)', PACKS['extra'
 print('\n=== D. 정적 연동 ===')
 check('D1 지연 로딩: HTML 에 ko-audio-*.js <script src> 없음 (초기 로딩 무게 0)',
       all(f not in SCRIPT_SRCS for f in PACK_FILES.values()) and '<script src="ko-audio-' not in HTML)
-check('D2 sw.js CACHE mallang-word-quiz-v19 + ko-audio-play/dict/extra.js ASSETS 등록',
-      "var CACHE = 'mallang-word-quiz-v19'" in SW and all(("'./%s'" % f) in SW for f in PACK_FILES.values()))
+check('D2 sw.js CACHE mallang-word-quiz-v20 + ko-audio-play/dict/extra.js ASSETS 등록',
+      "var CACHE = 'mallang-word-quiz-v20'" in SW and all(("'./%s'" % f) in SW for f in PACK_FILES.values()))
 check('D3 <audio> 태그는 기존 2개 그대로(en-audio · ko-audio) — v10 오디오는 런타임 생성',
       HTML.count('<audio') == 2 and re.findall(r'<audio[^>]*>', HTML) == ['<audio id="en-audio" src="en-sprite-e1.mp3" preload="auto">', '<audio id="ko-audio" preload="none">'])
 check('D4 cwqPlayKoAudio · cwqPlayKoList · koV10Ensure · CWQ_KO_AUDIO.v10 사용',
