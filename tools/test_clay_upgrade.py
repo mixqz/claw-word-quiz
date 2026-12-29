@@ -216,8 +216,8 @@ check('S0.4 index.html 인라인: CLAY_IMG_FILES · clayPlayEnsure(지연 로딩
 check('S0.4b 엔진 start(): story·safety 는 play-games.js · size 는 toddler-play.js 가 HOOKS.clayEnsure 로 지연 로딩을 건다',
       "if ((gameId === 'story' || gameId === 'safety') && HOOKS && typeof HOOKS.clayEnsure === 'function')" in PLAY_ENGINE_JS
       and "if (gameId === 'size' && HOOKS && typeof HOOKS.clayEnsure === 'function')" in TODDLER_ENGINE_JS)
-check('S0.5 sw.js CACHE mallang-word-quiz-v19 + ASSETS 에 clay-img-story/safety/size.js 등록',
-      "var CACHE = 'mallang-word-quiz-v19'" in SW
+check('S0.5 sw.js CACHE mallang-word-quiz-v20 + ASSETS 에 clay-img-story/safety/size.js 등록',
+      "var CACHE = 'mallang-word-quiz-v20'" in SW
       and all(("'./%s'" % f) in SW for f in CLAY_FILES))
 check('S0.6 CSS: .pg-story-art img.pg-story-img(object-fit:cover) · .pg-safety-art img.pg-safety-img',
       '.pg-story-art img.pg-story-img{' in HTML and 'object-fit: cover' in HTML

@@ -111,7 +111,9 @@ with sync_playwright() as pw:
     no_overflow(p);shot(p,'v19-home-320.png')
     # Partial manipulation survives refresh and is marked assisted if requested.
     begin(p,'ma-bond')
-    act(p,'next');act(p,'counter',0);act(p,'tray','left')
+    act(p,'next');act(p,'counter',0)
+    assert p.locator('.edu-tray-controls [data-edu-action="tray"]').evaluate_all("els=>els.map(el=>el.dataset.val)")==['left','pool','right']
+    act(p,'tray','left')
     p.reload(wait_until='load')
     assert '이어' in p.locator('#edu-start').inner_text()
     p.locator('#edu-start').click()
@@ -124,7 +126,7 @@ with sync_playwright() as pw:
     ids=p.evaluate('CWQCurriculumData.skills.map(x=>x.id)')
     p.evaluate('navigator.serviceWorker.ready')
     p.reload(wait_until='load');p.wait_for_function('!!navigator.serviceWorker.controller')
-    cache_count=p.evaluate("async()=> (await (await caches.open('mallang-word-quiz-v19')).keys()).length")
+    cache_count=p.evaluate("async()=> (await (await caches.open('mallang-word-quiz-v20')).keys()).length")
     assert cache_count==70,cache_count
     ctx.set_offline(True)
     p.reload(wait_until='load')

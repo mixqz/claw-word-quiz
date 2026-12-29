@@ -11,7 +11,7 @@
     마지막 문항 ⭐ 보너스 도전 배지 실제 표시 · 터치 ≥44px · 가로 스크롤 0
   - 수학: 출제 형식 교차(빈칸 ? + 3 = 7 등) → 🧩 생각 카드 · 가로 스크롤 0 · 터치 ≥44px
   - 만 4세 개수 세기: 배치 패턴(일렬/2줄/흩어짐/4칸) DOM 클래스 교차 · 가로 스크롤 0
-  - (--live) 라이브 GitHub Pages sw.js CACHE mallang-word-quiz-v19 · 라이브 콤보/보너스/생각카드
+  - (--live) 라이브 GitHub Pages sw.js CACHE mallang-word-quiz-v20 · 라이브 콤보/보너스/생각카드
 
 스크린샷: /workspace/downloads/package-v13-shots/
   360-home-ko.png · 360-combo-ko.png · 360-bonus-ko.png · 360-math-blank.png · 360-count-layout.png
@@ -323,7 +323,7 @@ def run_live(browser, shots_dir):
     r = Run(browser, 360, 640, LIVE_URL, shots_dir, 'live-', block_sw=True)
     p = r.page
     sw_txt = p.evaluate("async () => { const res = await fetch('sw.js', {cache:'no-store'}); return await res.text(); }")
-    check('라이브 sw.js: CACHE mallang-word-quiz-v19', "var CACHE = 'mallang-word-quiz-v19'" in sw_txt)
+    check('라이브 sw.js: CACHE mallang-word-quiz-v20', "var CACHE = 'mallang-word-quiz-v20'" in sw_txt)
     h = p.evaluate(HOME_JS)
     check('라이브 홈: v12 레이아웃 유지(CTA·과목 탭 4·국어 핵심 3코스·설치 배너 없음)',
           h['todayKids'] == 1 and h['tabNames'] == ['국어', '수학', '영어', '놀이'] and h['koCore'] == 4 and (not h['installInHome']), h)

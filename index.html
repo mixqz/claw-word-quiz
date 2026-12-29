@@ -5636,6 +5636,8 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
       var h = q;
       if (!h.choices && q.item && q.item.choices) h = q.item;
       if (!h.choices || h.choices.length < 2) continue;
+      // Directional/spatial answer buttons must correspond to the displayed positions.
+      if (q.fixedChoiceOrder || h.fixedChoiceOrder) continue;
       var len = h.choices.length;
       var ai = -1, ais = null;
       if (typeof q.answerIndex === 'number' && q.answerIndex >= 0 && q.answerIndex < len) ai = q.answerIndex;

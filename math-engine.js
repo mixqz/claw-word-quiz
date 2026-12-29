@@ -221,7 +221,7 @@
       return out;
     }
     s += block(m.left, 8, C.a, C.aEdge);
-    s += block(m.right, 182, C.b, C.bEdge);
+    s += block(m.right, 182, C.a, C.aEdge);
     s += '</svg>';
     return s;
   }
@@ -741,7 +741,9 @@
     q.errMap = {};
     q.errMap[wrong] = 'compare_swap';
     q.patterns = ['compare_swap'];
-    q.choices = shuffle([ans, wrong], R);
+    // Spatial choices correspond to the pictured sides, never to a shuffled slot.
+    q.fixedChoiceOrder = true;
+    q.choices = ['왼쪽', '오른쪽'];
     q.explain = {
       rule: '하나씩 짝지어 보고, 남는 점이 있는 쪽이 더 많아요',
       steps: ['왼쪽 ' + a + '개, 오른쪽 ' + b + '개를 하나씩 이어 봐요', a + iga(a) + (leftBig ? ' 더 많아요' : ' 더 적어요') + (askLess ? ' 그래서 더 적은 쪽은 ' + ans + '이에요' : ' 그래서 더 많은 쪽은 ' + ans + '이에요')]

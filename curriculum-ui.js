@@ -156,7 +156,7 @@
           const indices=pos.map((p,i)=>p===name?i:-1).filter(i=>i>=0);
           return '<div class="edu-tray"><div class="edu-tray-name"><b>'+label+'</b><small>'+indices.length+'개</small></div><div class="edu-tray-items">'+indices.map(i=>button('counter',q.emoji,String(i),'edu-object'+(selectedCounter===i?' selected':''),'data-tray="'+name+'" aria-label="'+esc(q.objectLabel+' '+(i+1)+', '+label)+'" aria-pressed="'+(selectedCounter===i)+'"'+(model?' disabled':''))).join('')+'</div></div>';
         }
-        return '<div class="edu-split">'+(!model?'<p class="edu-note edu-split-instruction">블록을 고르고 놓을 통을 눌러요. 이미 놓은 블록도 다시 옮길 수 있어요.</p><div class="edu-tray-controls">'+button('tray','왼쪽에 놓기','left','edu-move',selectedCounter<0?'disabled':'')+button('tray','오른쪽에 놓기','right','edu-move',selectedCounter<0?'disabled':'')+button('tray','바구니로','pool','edu-move',selectedCounter<0?'disabled':'')+'</div>':'')+tray('pool','바구니')+'<div class="edu-trays">'+tray('left','왼쪽')+tray('right','오른쪽')+'</div></div>';
+        return '<div class="edu-split">'+(!model?'<p class="edu-note edu-split-instruction">블록을 고르고 놓을 통을 눌러요. 이미 놓은 블록도 다시 옮길 수 있어요.</p><div class="edu-tray-controls">'+button('tray','왼쪽에 놓기','left','edu-move',selectedCounter<0?'disabled':'')+button('tray','바구니로','pool','edu-move',selectedCounter<0?'disabled':'')+button('tray','오른쪽에 놓기','right','edu-move',selectedCounter<0?'disabled':'')+'</div>':'')+tray('pool','바구니')+'<div class="edu-trays">'+tray('left','왼쪽')+tray('right','오른쪽')+'</div></div>';
       }
       return '';
     }
