@@ -3,11 +3,12 @@
    새 버전은 설치를 마치고 기존 열린 퀴즈가 종료된 뒤 활성화된다.
    글꼴 파일은 번들하지 않는다(앱이 Jua/Pretendard 를 이름으로 제공).
    자산이 바뀐 배포마다 CACHE 버전을 올려 옛 캐시를 비운다. */
-var CACHE = 'mallang-word-quiz-v18';
+var CACHE = 'mallang-word-quiz-v19';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './math-units.js', './math-engine.js',
+  './curriculum-data.js', './curriculum-engine.js', './curriculum-ui.js', './curriculum.css',
   './ko-vocab.js', './ko-read.js', './ko-diag.js', './ko-dict-audio.js',
   './ko-audio-play.js', './ko-audio-dict.js', './ko-audio-extra.js',
   './en-audio-e0.js', './en-audio-e1.js', './en-audio-e2.js', './en-audio-e3.js',

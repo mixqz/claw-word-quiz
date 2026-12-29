@@ -205,7 +205,7 @@ check('S0.4 index.html DOM 골격: #play-home/#play-modes · #pg-play(#pg-play-t
                               'id="pg-progress"', 'id="pg-stage"', 'id="pg-prompt"', 'id="pg-choices"',
                               'id="pg-feedback"', 'id="pg-btn-quit"', 'id="pg-result"')))
 check('S0.5 sw.js CACHE v9 + ASSETS 에 play-games-data.js · play-games.js · toddler-play-data.js · toddler-play.js 등록',
-      "var CACHE = 'mallang-word-quiz-v18'" in SW
+      "var CACHE = 'mallang-word-quiz-v19'" in SW
       and "'./play-games-data.js'" in SW and "'./play-games.js'" in SW
       and "'./toddler-play-data.js'" in SW and "'./toddler-play.js'" in SW)
 check('S0.6 하단 독 4탭 유지 (학습·복습·도감·보호자)',

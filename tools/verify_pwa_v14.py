@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 APP = Path(__file__).resolve().parent.parent
 PREFIX = '/claw-word-quiz/'
-CACHE = 'mallang-word-quiz-v18'
+CACHE = 'mallang-word-quiz-v19'
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self, *args):
@@ -64,12 +64,14 @@ def main():
                 count: (await (await caches.open('%s')).keys()).length
             })""" % CACHE)
             assert CACHE in info['names'] and 'unrelated-test-app' in info['names'], info
-            assert info['count'] >= 58, info
+            assert info['count'] == 70, info
             print('PASS real-browser install, scope, precache:', info['count'], 'assets')
             # Explicitly turn off all network in an isolated context (no production data).
             ctx.set_offline(True)
             page.reload(wait_until='load')
             assert page.title() == '말랑 낱말 퀴즈'
+            assert page.locator('#edu-start').is_visible()
+            page.locator('#edu-free-open').click()
             page.locator('#continue-cta').wait_for(state='visible')
             assert page.locator('#continue-cta').is_visible()
             print('PASS offline reload and child learning home')
@@ -100,7 +102,7 @@ def main():
             page.close()
             page = ctx.new_page()
             page.goto(url, wait_until='load')
-            page.wait_for_function("async () => { const names = await caches.keys(); return names.includes('mallang-word-quiz-v999') && !names.includes('mallang-word-quiz-v18'); }", timeout=30000)
+            page.wait_for_function("async () => { const names = await caches.keys(); return names.includes('mallang-word-quiz-v999') && !names.includes('mallang-word-quiz-v19'); }", timeout=30000)
             assert 'unrelated-test-app' in page.evaluate('async () => caches.keys()')
             print('PASS next client activates update and preserves unrelated cache')
             ctx.close()
