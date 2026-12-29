@@ -108,7 +108,7 @@ mm=[all_mm[u]['2'] for u in all_mm if u not in new_units]
 print('  added unit metrics:', {u:{k:v for k,v in row['2'].items() if k in ('dup_prompt_round_pct','retry_overlap_pct','slot3_streak_round_pct')} for u,row in all_mm.items() if u in new_units})
 check('Q1.6a expanded math: no 3 consecutive answer slots, original clock and ruler render varied', all(row['2']['slot3_streak_round_pct']==0 for u,row in all_mm.items() if u in new_units))
 mult_fmt = [u for u in metrics['math_units'] if len(metrics['math_units'][u]['2']['formats']) > 1]
-check('Q1.6 수학 26단원: 보기 슬롯 3연속 0% · 무의미(0+0·0×n 등) 0% · 연속 같은 연산자 25% 이하(단일연산 단원 구조 포함)',
+check('Q1.6 수학 26단원: 방향형 제외 보기 슬롯 3연속 0% · 무의미(0+0·0×n 등) 0% · 연속 같은 연산자 25% 이하(단일연산 단원 구조 포함)',
       statistics.mean([m['slot3_streak_round_pct'] for m in mm]) == 0
       and statistics.mean([m['trivial_pct'] for m in mm]) == 0
       and statistics.mean([m['consec_same_op_pct'] for m in mm]) <= 25,
@@ -124,7 +124,7 @@ check('Q1.8 수학 출제 형식 다양화: 계산식 단원 10곳 이상에서 
       and all(any(f in metrics['math_units'][u]['2']['formats'] for u in mult_fmt) for f in ('blank', 'compare', 'result', 'reverse')),
       mult_fmt)
 mx = metrics['math_mix']
-check('Q1.9 수학 종합(오늘의 수학): 단원 연속 0% · 슬롯 3연속 0% · 중복 prompt 0% · 겹침 1% 이하',
+check('Q1.9 수학 종합(오늘의 수학): 단원 연속 0% · 방향형 제외 슬롯 3연속 0% · 중복 prompt 0% · 겹침 1% 이하',
       all(mx[t]['consec_same_key_pct'] == 0 for t in mx)
       and all(mx[t]['slot3_streak_round_pct'] == 0 for t in mx)
       and all(mx[t]['dup_prompt_round_pct'] == 0 for t in mx)

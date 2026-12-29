@@ -409,7 +409,7 @@ def _pct(x):
     return round(x * 100.0, 1)
 
 
-def _meta_of_round(rounds, key_fn, slot_fn=None, retry_id_fn=None):
+def _meta_of_round(rounds, key_fn, slot_fn=None, retry_id_fn=None, slot_filter=None):
     """rounds: list of list of dicts. Returns generic metrics."""
     total_q = 0
     adj_total = 0
@@ -429,7 +429,7 @@ def _meta_of_round(rounds, key_fn, slot_fn=None, retry_id_fn=None):
     slot_adj_same = 0
     if slot_fn:
         for r in rounds:
-            slots = [slot_fn(q) for q in r]
+            slots = [slot_fn(q) for q in r if slot_filter is None or slot_filter(q)]
             run = 1
             bad = False
             for i in range(1, len(slots)):
@@ -531,7 +531,12 @@ def measure(page):
             nr = max(6, ROUNDS // 3) if ROUNDS >= 30 else ROUNDS
             rounds = p.jsj('__simMathUnit(%s, %d, %d)' % (json.dumps(uid), d, nr))
             m = _meta_of_round(rounds, lambda q: q['skill'], lambda q: q['slot'],
-                               lambda q: re.sub(r'\s+', '', str(q['prompt'])) + '=>' + str(q['answer']) + q.get('visual',''))
+                               lambda q: re.sub(r'\s+', '', str(q['prompt'])) + '=>' + str(q['answer']) + q.get('visual',''),
+                               slot_filter=lambda q: q['unit'] != 'm_compare10')
+            for r in rounds:
+                for q in r:
+                    if q['unit'] == 'm_compare10':
+                        assert q['choices'] == ['왼쪽','오른쪽'], q
             # duplicate prompts in same round
             dup_prompt_rounds = 0
             dup_answer_rounds = 0
@@ -593,7 +598,12 @@ def measure(page):
     for tier in ('easy', 'mid', 'hard'):
         rounds = p.jsj('__simMathMix(%s, %d)' % (json.dumps(tier), ROUNDS))
         m = _meta_of_round(rounds, lambda q: q['unit'], lambda q: q['slot'],
-                           lambda q: re.sub(r'\s+', '', str(q['prompt'])) + '=>' + str(q['answer']) + q.get('visual',''))
+                           lambda q: re.sub(r'\s+', '', str(q['prompt'])) + '=>' + str(q['answer']) + q.get('visual',''),
+                               slot_filter=lambda q: q['unit'] != 'm_compare10')
+        for r in rounds:
+            for q in r:
+                if q['unit'] == 'm_compare10':
+                    assert q['choices'] == ['왼쪽','오른쪽'], q
         m['dup_prompt_round_pct'] = _pct(sum(1 for r in rounds if len(set(re.sub(r'\s+','',str(q['prompt']))+q.get('visual','') for q in r)) != len(r)) / max(1, len(rounds)))
         fm = {}
         for r in rounds:
