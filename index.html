@@ -8996,7 +8996,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
       if (c.learn === 'cat'){ startCat(c.cat, rec); return true; }
       if (c.learn === 'dict'){ koStartDict(c.tier || rec); return true; }
       if (c.learn === 'vocab'){ koStartVocab(c.tier || rec); return true; }
-      if (c.learn === 'read'){ openReadAtTier(rec); return true; }
+      if (c.learn === 'read'){ openReadAtTier(c.tier || rec); return true; }
       if (c.learn === 'diag'){ koStartDiag(); return true; }
       if (c.learn === 'review'){ startReview(); return true; }
     } else if (c.sub === 'ma'){
@@ -16017,6 +16017,7 @@ body.is-playing .photo-frame,.en-pic-frame,.ma-stage,.context-card{ box-shadow:0
         write: function(pid, raw){ return sSetFor(pid, window.CWQCurriculum.KEY, raw); },
         band: getBandId, subject: activeSubject,
         freeSubject: function(sub){ if (SUBJ_META[sub]){ state.subject=sub; state.hubScoped=true; } },
+        practice: function(route){ return runCourse(route); },
         cap: getCapMin,
         oldMinutes: function(){ return listHistory().filter(function(h){return isToday(h.t);}).length * MIN_PER_ROUND; },
         sync: function(){ syncScreens(); updateReviewBadge(); },

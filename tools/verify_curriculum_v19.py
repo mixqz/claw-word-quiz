@@ -20,6 +20,8 @@ def act(p,name,val=None):
     p.locator(sel).first.click(timeout=5000)
 def begin(p,id):
     p.locator('#edu-map-open').click()
+    sub=p.evaluate('(id)=>CWQCurriculumData.byId[id].subject',id)
+    p.locator('[data-edu-action="map-subject"][data-val="'+sub+'"]').click()
     p.locator('#edu-screen [data-edu-start="'+id+'"]').click(timeout=5000)
     assert p.locator('#edu-screen').is_visible() and not p.locator('.dock').is_visible()
 def shot(p,name):
@@ -126,7 +128,7 @@ with sync_playwright() as pw:
     ids=p.evaluate('CWQCurriculumData.skills.map(x=>x.id)')
     p.evaluate('navigator.serviceWorker.ready')
     p.reload(wait_until='load');p.wait_for_function('!!navigator.serviceWorker.controller')
-    cache_count=p.evaluate("async()=> (await (await caches.open('mallang-word-quiz-v20')).keys()).length")
+    cache_count=p.evaluate("async()=> (await (await caches.open('mallang-word-quiz-v21')).keys()).length")
     assert cache_count==70,cache_count
     ctx.set_offline(True)
     p.reload(wait_until='load')
@@ -135,13 +137,15 @@ with sync_playwright() as pw:
         if id=='ma-bond':continue
         begin(p,id)
         no_overflow(p)
+        if id=='ma-multiply':assert p.locator('.edu-dot-group').count()==2
+        if id=='play-data':assert p.locator('.edu-observation tbody tr').count()==3
         if id in ['ko-cv','ma-place','en-cvc','play-story','ko-reading']:shot(p,'v19-'+id+'-320.png')
         r=finish(p,id)
         assert r['learned'],(id,r)
         print('PASS offline actual full lesson',id,flush=True)
-    assert len(state(p)['skills'])==16
+    assert len(state(p)['skills'])==len(ids)
     assert not errors,errors
-    print('PASS all 16 lessons completed in actual UI, offline learning and audio reached evidence condition',flush=True)
+    print('PASS all curriculum lessons completed in actual UI, offline learning and audio reached evidence condition',flush=True)
     # Use actual approved multi-profile controls/adapter; synthetic v18 history key
     # remains byte identical throughout upgrade and cross-profile operations.
     ctx.set_offline(False)
@@ -191,6 +195,43 @@ with sync_playwright() as pw:
     r=finish(p,'en-listen',missing=True)
     assert r['last']['total']==0 and r['last']['missing']==5 and not r['learned']
     assert not err,err;c.close();print('PASS actual failed audio fallback excluded from mastery',flush=True)
+    # Missing audio without revealing answer: simulate next-day due review,
+    # recover on the same day after the browser can play again.
+    c=context(browser,360,640);p,err=page(c)
+    now=datetime.datetime.now(datetime.timezone.utc)
+    p.clock.set_fixed_time(now-datetime.timedelta(days=1));p.reload(wait_until='load')
+    begin(p,'en-listen');initial=finish(p,'en-listen')
+    p.clock.set_fixed_time(now);p.reload(wait_until='load')
+    p.route('**/en-sprite-e1.mp3',lambda route:route.abort())
+    p.locator('.dock-btn[data-tab="review"]').click();p.locator('[data-edu-review="en-listen"]').click()
+    while current(p):
+        q=current(p);act(p,'listen')
+        p.locator('#edu-audio-state').get_by_text('소리를 재생하지 못했어요.',exact=False).wait_for(timeout=22000)
+        act(p,'audio-defer')
+        assert q['item']['feedback'] not in p.locator('.edu-feedback').inner_text()
+        assert not current(p)['response']['exposed']
+        act(p,'next')
+    r=state(p)['skills']['en-listen'];assert r['due']==initial['due'] and r['learned']==initial['learned'] and not r['seen']
+    p.unroute('**/en-sprite-e1.mp3')
+    act(p,'start-again','en-listen')
+    r=finish(p,'en-listen');assert r['delayed']
+    assert not err,err;c.close();print('PASS missing audio same-day recovery without exposed answers',flush=True)
+    c=context(browser,360,640);p,err=page(c)
+    begin(p,'ma-addsub')
+    while current(p):solve(p)
+    old=p.evaluate("localStorage.getItem('cwq_curriculum_v1')")
+    act(p,'related','ma-addsub')
+    assert p.locator('#ma-play').is_visible()
+    assert '더하기' in p.locator('#ma-play-chip').inner_text()
+    assert p.evaluate("localStorage.getItem('cwq_curriculum_v1')")==old
+    assert not err,err;c.close();print('PASS related legacy practice launches actual math unit without awarding curriculum evidence',flush=True)
+    c=context(browser,320,568);p,err=page(c)
+    begin(p,'ma-multiply');act(p,'next');solve(p);assert current(p)['phase']=='independent'
+    act(p,'strategy');assert p.locator('.edu-strategy').is_visible()
+    q=current(p);act(p,'choose',q['item']['options'].index(q['item']['answer']))
+    assert not current(p)['response']['independent']
+    no_overflow(p);assert not err,err;c.close()
+    print('PASS strategy hint distinct from answer, excluded from evidence',flush=True)
     # Same-child multi-tab conflict and future-version data protection.
     c=context(browser);p,err=page(c)
     begin(p,'ma-count')
@@ -213,6 +254,7 @@ with sync_playwright() as pw:
         no_overflow(p);shot(p,'v19-home-'+str(w)+'.png')
         p.locator('#edu-map-open').focus();p.keyboard.press('Enter')
         assert p.locator('#edu-heading').inner_text()=='내 배움길'
+        p.locator('[data-edu-action="map-subject"][data-val="ma"]').click()
         p.locator('#edu-screen [data-edu-start="ma-place"]').click()
         no_overflow(p);shot(p,'v19-place-'+str(w)+'.png')
         targets=p.locator('#edu-screen button:visible').evaluate_all('bs=>bs.map(b=>[b.getBoundingClientRect().width,b.getBoundingClientRect().height])')

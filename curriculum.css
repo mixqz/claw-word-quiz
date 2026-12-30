@@ -134,3 +134,22 @@
 .edu-ten-frame .part-b{color:var(--ink);border:2px dashed var(--ink-soft)}
 .edu-cue-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .edu-cue-row .edu-btn{font-size:12px;padding:6px 4px}
+/* v21: compact subject-specific roadmap, actionable recovery and follow-on. */
+.edu-map-tabs{margin:10px 0 14px}
+.edu-map-summary{font-size:13px;font-weight:750;color:var(--ink-soft);margin:0 0 4px}
+.edu-stage-title{font-size:13px;line-height:1.4;color:var(--ink-soft);margin:13px 0 7px}
+.edu-audio-actions{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}
+.edu-audio-actions .edu-btn{width:100%}
+.edu-correct-answer{font-weight:800;color:var(--ink)}
+.edu-next-goal,.edu-related{border-top:1px solid var(--ui-outline);margin:12px 0 0;padding-top:11px;text-align:left}
+.edu-next-goal small,.edu-related small{display:block;color:var(--ink-soft);font-size:12px;margin-bottom:6px}
+.edu-next-goal .edu-btn,.edu-related .edu-btn,.edu-result>.edu-primary{width:100%;text-align:center}
+.edu-group-visual{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:13px 0}
+.edu-dot-group{display:flex;justify-content:center;align-items:center;gap:4px;min-height:44px;padding:7px;border:1px solid var(--ui-outline);border-radius:12px;background:var(--ui-surface);color:var(--primary);font-size:20px}
+.edu-observation{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px;text-align:left}
+.edu-observation caption{text-align:left;font-size:13px;color:var(--ink-soft);margin-bottom:7px}
+.edu-observation th,.edu-observation td{padding:10px;border-bottom:1px solid var(--ui-outline);overflow-wrap:anywhere}
+.edu-observation thead{background:var(--ui-surface)}
+.edu-observation td{text-align:right;font-weight:800}
+.edu-strategy{border-radius:12px;border:1px solid var(--ui-outline);padding:10px;background:var(--ui-surface)}
+.edu-strategy p{margin:5px 0}
