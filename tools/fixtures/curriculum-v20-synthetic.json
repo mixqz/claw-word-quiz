@@ -1,0 +1,678 @@
+{
+  "source": "v20 94704785 synthetic fixture",
+  "state": {
+    "v": 1,
+    "skills": {
+      "ko-syllable": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "syll-토마토",
+          "syll-수박",
+          "syll-오리",
+          "syll-자동차",
+          "syll-나비"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "syll-토마토",
+          "syll-수박",
+          "syll-오리",
+          "syll-자동차",
+          "syll-나비"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "syll-토마토",
+            "syll-수박",
+            "syll-오리",
+            "syll-자동차",
+            "syll-나비"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "ko-cv": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "cv-마",
+          "cv-이",
+          "cv-소",
+          "cv-두",
+          "cv-바"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "cv-마",
+          "cv-이",
+          "cv-소",
+          "cv-두",
+          "cv-바"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "cv-마",
+            "cv-이",
+            "cv-소",
+            "cv-두",
+            "cv-바"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "ko-coda": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "coda-밤",
+          "coda-밥",
+          "coda-손",
+          "coda-집",
+          "coda-문"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "coda-밤",
+          "coda-밥",
+          "coda-손",
+          "coda-집",
+          "coda-문"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "coda-밤",
+            "coda-밥",
+            "coda-손",
+            "coda-집",
+            "coda-문"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "ma-count": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "count-2-물고기",
+          "count-5-공",
+          "count-8-꽃",
+          "count-7-배",
+          "count-6-색연필"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "count-2-물고기",
+          "count-5-공",
+          "count-8-꽃",
+          "count-7-배",
+          "count-6-색연필"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "count-2-물고기",
+            "count-5-공",
+            "count-8-꽃",
+            "count-7-배",
+            "count-6-색연필"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "ma-bond": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "2026-12-02",
+        "due": "2026-12-05",
+        "interval": 1,
+        "initial": [
+          "bond-8-6-블록",
+          "bond-7-3-구슬",
+          "bond-equation-6-2",
+          "bond-10-7-색연필",
+          "bond-equation-9-5"
+        ],
+        "seenDay": "2026-12-02",
+        "seen": [
+          "bond-9-6-별",
+          "bond-equation-10-4",
+          "bond-8-2-딸기"
+        ],
+        "last": {
+          "day": "2026-12-02",
+          "mode": "review",
+          "ids": [
+            "bond-9-6-별",
+            "bond-equation-10-4",
+            "bond-8-2-딸기"
+          ],
+          "total": 3,
+          "correct": 3,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "ma-clock": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "clock-read-8",
+          "clock-set-2",
+          "clock-read-4",
+          "clock-set-11",
+          "clock-read-6"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "clock-read-8",
+          "clock-set-2",
+          "clock-read-4",
+          "clock-set-11",
+          "clock-read-6"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "clock-read-8",
+            "clock-set-2",
+            "clock-read-4",
+            "clock-set-11",
+            "clock-read-6"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "en-listen": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "listen-cup",
+          "listen-pig",
+          "listen-map",
+          "listen-hat",
+          "listen-bag"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "listen-cup",
+          "listen-pig",
+          "listen-map",
+          "listen-hat",
+          "listen-bag"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "listen-cup",
+            "listen-pig",
+            "listen-map",
+            "listen-hat",
+            "listen-bag"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "en-sound": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "first-ball",
+          "first-pig",
+          "first-hat",
+          "first-fish",
+          "first-map"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "first-ball",
+          "first-pig",
+          "first-hat",
+          "first-fish",
+          "first-map"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "first-ball",
+            "first-pig",
+            "first-hat",
+            "first-fish",
+            "first-map"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "en-cvc": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "spell-hat",
+          "spell-map",
+          "spell-bag",
+          "spell-cup",
+          "spell-pig"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "spell-hat",
+          "spell-map",
+          "spell-bag",
+          "spell-cup",
+          "spell-pig"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "spell-hat",
+            "spell-map",
+            "spell-bag",
+            "spell-cup",
+            "spell-pig"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "play-sort": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "sort-2",
+          "sort-3",
+          "sort-6",
+          "sort-5",
+          "sort-4"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "sort-2",
+          "sort-3",
+          "sort-6",
+          "sort-5",
+          "sort-4"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "sort-2",
+            "sort-3",
+            "sort-6",
+            "sort-5",
+            "sort-4"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "play-pattern": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "pattern-2",
+          "pattern-3",
+          "pattern-6",
+          "pattern-5",
+          "pattern-4"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "pattern-2",
+          "pattern-3",
+          "pattern-6",
+          "pattern-5",
+          "pattern-4"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "pattern-2",
+            "pattern-3",
+            "pattern-6",
+            "pattern-5",
+            "pattern-4"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "play-safety": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "safe-2",
+          "safe-3",
+          "safe-6",
+          "safe-5",
+          "safe-4"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "safe-2",
+          "safe-3",
+          "safe-6",
+          "safe-5",
+          "safe-4"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "safe-2",
+            "safe-3",
+            "safe-6",
+            "safe-5",
+            "safe-4"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "ko-reading": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "read-2",
+          "read-3",
+          "read-6",
+          "read-5",
+          "read-4"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "read-2",
+          "read-3",
+          "read-6",
+          "read-5",
+          "read-4"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "read-2",
+            "read-3",
+            "read-6",
+            "read-5",
+            "read-4"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "ma-place": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "place-3-2",
+          "place-4-0",
+          "place-9-1",
+          "place-5-4",
+          "place-1-8"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "place-3-2",
+          "place-4-0",
+          "place-9-1",
+          "place-5-4",
+          "place-1-8"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "place-3-2",
+            "place-4-0",
+            "place-9-1",
+            "place-5-4",
+            "place-1-8"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "en-sentence": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "sentence-s3",
+          "sentence-s4",
+          "sentence-s7",
+          "sentence-s6",
+          "sentence-s5"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "sentence-s3",
+          "sentence-s4",
+          "sentence-s7",
+          "sentence-s6",
+          "sentence-s5"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "sentence-s3",
+            "sentence-s4",
+            "sentence-s7",
+            "sentence-s6",
+            "sentence-s5"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      },
+      "play-story": {
+        "rev": 1,
+        "learned": "2026-12-01",
+        "delayed": "",
+        "due": "2026-12-02",
+        "interval": 0,
+        "initial": [
+          "story-2",
+          "story-3",
+          "story-6",
+          "story-5",
+          "story-4"
+        ],
+        "seenDay": "2026-12-01",
+        "seen": [
+          "story-2",
+          "story-3",
+          "story-6",
+          "story-5",
+          "story-4"
+        ],
+        "last": {
+          "day": "2026-12-01",
+          "mode": "learn",
+          "ids": [
+            "story-2",
+            "story-3",
+            "story-6",
+            "story-5",
+            "story-4"
+          ],
+          "total": 5,
+          "correct": 5,
+          "helped": 0,
+          "missing": 0,
+          "transfer": true,
+          "passed": true
+        }
+      }
+    },
+    "entry": {
+      "ko": "C"
+    },
+    "session": {
+      "id": "en-listen",
+      "rev": 1,
+      "mode": "review",
+      "day": "2026-12-02",
+      "indices": [
+        9,
+        8,
+        7
+      ],
+      "at": 0,
+      "results": [],
+      "help": false,
+      "assist": false,
+      "response": {
+        "id": "listen-bed",
+        "ok": true,
+        "independent": true,
+        "missing": false
+      },
+      "draft": []
+    },
+    "daily": {
+      "day": "2026-12-02",
+      "minutes": 3,
+      "lessons": 1,
+      "lastSubject": "ma"
+    }
+  },
+  "current": {
+    "audio": {
+      "stage": "E1",
+      "key": "bed"
+    },
+    "transfer": true,
+    "answerText": "bed",
+    "id": "listen-bed",
+    "kind": "choice",
+    "prompt": "영어 낱말을 듣고 뜻을 찾아요.",
+    "answer": "🛏️ 침대",
+    "options": [
+      "👒 챙 모자",
+      "🛏️ 침대",
+      "🐈 고양이",
+      "☕ 컵"
+    ],
+    "feedback": "bed = 침대"
+  }
+}

@@ -41,7 +41,7 @@
     }
     return errs;
   }
-  function validIds(arr,l,limit=12){return Array.isArray(arr)?[...new Set(arr.filter(id=>l.variants.some(q=>q.id===id)))].slice(0,limit):[];}
+  function validIds(arr,l,limit=l.variants.length){return Array.isArray(arr)?[...new Set(arr.filter(id=>l.variants.some(q=>q.id===id)))].slice(0,limit):[];}
   function count(n,max){return Number.isInteger(n)&&n>=0?Math.min(n,max):0;}
   function cleanLast(raw,l){
     if(!raw||!isDay(raw.day)||!['learn','review','practice'].includes(raw.mode))return null;
@@ -56,7 +56,12 @@
     const initial=validIds(raw.initial,l,5);
     const established=learned&&initial.length===5;
     return {rev:l.rev,learned:established?learned:'',delayed:established?delayed:'',due:raw.due,interval:count(raw.interval,INTERVALS.length-1),
-      initial:established?initial:[],seenDay:raw.seenDay,seen:validIds(raw.seen,l),last:cleanLast(raw.last,l)};
+      initial:established?initial:[],needsPractice:!!(established&&raw.needsPractice),seenDay:raw.seenDay,seen:validIds(raw.seen,l),last:cleanLast(raw.last,l),reviewSets:cleanReviewSets(raw,l)};
+  }
+  function cleanReviewSets(raw,l){
+    const sets=Array.isArray(raw.reviewSets)?raw.reviewSets.slice(-3).map(ids=>validIds(ids,l,3)).filter(ids=>ids.length):[];
+    if(!Array.isArray(raw.reviewSets)&&raw.last&&raw.last.mode==='review'){const last=validIds(raw.last.ids,l,3);if(last.length)sets.push(last);}
+    return sets;
   }
   function cleanSession(raw){
     const l=raw&&byId(raw.id);
@@ -69,14 +74,16 @@
     if(raw.results.length!==expected.length)return null;
     const cleanResult=(r,n)=>{
       if(!r||r.id!==l.variants[n].id||typeof r.ok!=='boolean'||typeof r.independent!=='boolean'||typeof r.missing!=='boolean')return null;
-      return {id:r.id,ok:r.ok,independent:r.independent&&!r.missing,missing:r.missing};
+      return {id:r.id,ok:r.ok,independent:r.independent&&!r.missing,missing:r.missing,exposed:r.missing?r.exposed!==false:true};
     };
     const results=raw.results.map((r,i)=>cleanResult(r,expected[i]));
     if(results.some(x=>!x))return null;
     const response=raw.response?cleanResult(raw.response,raw.indices[raw.at]):null;
     if(raw.response&&!response)return null;
     const draft=Array.isArray(raw.draft)?raw.draft.slice(0,12).filter(x=>typeof x==='string'&&x.length<30):[];
-    return {id:l.id,rev:l.rev,mode:raw.mode,day:raw.day,indices:raw.indices.slice(),at:raw.at,results,help:!!raw.help,assist:!!raw.assist,response,draft};
+    const session={id:l.id,rev:l.rev,mode:raw.mode,day:raw.day,indices:raw.indices.slice(),at:raw.at,results,help:!!raw.help,assist:!!raw.assist,response,draft};
+    if(Number.isInteger(raw.seed)&&raw.seed>=0&&raw.seed<=0xffffffff)session.seed=raw.seed;
+    return session;
   }
   function canWrite(raw){
     if(raw===null||raw===undefined)return true;
@@ -99,6 +106,7 @@
     const l=byId(id), r=l&&st.skills[id];
     if(!r||r.rev!==l.rev)return 'unseen';
     if(r.due<=day)return 'due';
+    if(r.needsPractice)return 'learning';
     if(r.delayed)return 'retained';
     if(r.learned)return 'verified';
     return 'learning';
@@ -106,57 +114,91 @@
   function due(st,day){return D.skills.filter(l=>status(st,l.id,day)==='due').sort((a,b)=>st.skills[a.id].due.localeCompare(st.skills[b.id].due));}
   const ageStage={age4:'A',age5:'B',age6:'C',age7:'C',g1:'D',g2:'E',g3:'F'};
   function recommend(st,subject,band,day){
-    const list=D.skills.filter(l=>l.subject===subject);
+    const list=D.skills.filter(l=>l.subject===subject).sort((a,b)=>a.stage.localeCompare(b.stage));
     const pending=st.session&&byId(st.session.id);if(pending&&pending.subject===subject)return pending;
-    const overdue=due(st,day).find(l=>l.subject===subject);if(overdue)return overdue;
+    const overdue=due(st,day).find(l=>l.subject===subject&&availability(st,l.id,day)!=='blocked');if(overdue)return overdue;
     const entry=st.entry[subject]||ageStage[band]||'D';
     const candidates=list.filter(l=>l.stage>=entry);const order=(candidates.length?candidates:list.slice(-1)).concat(list.filter(l=>!candidates.includes(l)));
+    const available=order.filter(l=>availability(st,l.id,day)!=='blocked');
     // Start at the recommended entry; prerequisites are advisory, never a gate.
-    return order.find(l=>status(st,l.id,day)==='unseen')||list.find(l=>status(st,l.id,day)==='learning')||order[0]||null;
+    return available.find(l=>st.skills[l.id]&&st.skills[l.id].needsPractice)||available.find(l=>status(st,l.id,day)==='unseen')||available.find(l=>status(st,l.id,day)==='learning')||available[0]||null;
   }
   function setEntry(st,sub,stage){if(!has(D.subjects,sub)||!has(D.stages,stage))return st;const n=clone(st);n.entry[sub]=stage;return n;}
+  // Pure selection and session planning: no clock, storage, or global randomness.
+  function hash(value){let h=2166136261;for(const ch of String(value)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
+  function permute(values,seed){
+    const out=values.slice();let n=seed>>>0;
+    for(let i=out.length-1;i>0;i--){n=(Math.imul(n,1664525)+1013904223)>>>0;const j=n%(i+1);[out[i],out[j]]=[out[j],out[i]];}
+    return out;
+  }
   function current(st){
     const s=st.session,l=s&&byId(s.id);if(!l)return null;
     const phase=s.mode==='review'?'review':s.at===0?'model':s.at===1?'guided':s.at===s.indices.length-1?'transfer':'independent';
-    return {lesson:l,item:l.variants[s.indices[s.at]],phase,at:s.at,length:s.indices.length,help:s.help,assist:s.assist,response:s.response};
+    const source=l.variants[s.indices[s.at]];
+    // Existing paused sessions without a seed preserve their old visible order.
+    const item=source.kind==='choice'&&!source.fixedChoiceOrder&&s.seed!==undefined?
+      {...source,options:permute(source.options,hash(s.seed+'|'+source.id+'|'+s.at))}:source;
+    return {lesson:l,item,phase,at:s.at,length:s.indices.length,help:s.help,assist:s.assist,response:s.response};
   }
   function pickIndices(pool,l,n,offset=0){
     if(pool.length<n)return [];
     const rotated=pool.slice(offset%pool.length).concat(pool.slice(0,offset%pool.length));
     const selected=rotated.slice(0,n);
     if(!selected.some(i=>l.variants[i].transfer)){const candidate=rotated.find(i=>l.variants[i].transfer);if(candidate===undefined)return [];selected[n-1]=candidate;}
-    // The final item is the context/representation check.
     const transfer=selected.findIndex(i=>l.variants[i].transfer);
     if(transfer>=0){const last=selected[n-1];selected[n-1]=selected[transfer];selected[transfer]=last;}
     return selected;
   }
-  function start(st,id,day,requested){
-    const l=byId(id);if(!l||!isDay(day)||st.session)return st;
-    const r=st.skills[id], validR=r&&r.rev===l.rev?r:null;
-    const all=l.variants.map((q,i)=>i).slice(2), seen=validR&&validR.seenDay===day?validR.seen:[];
-    let mode=requested||((validR&&validR.due<=day&&validR.learned&&validR.learned<day)?'review':'learn');
-    if(mode==='review'&&(!validR||!validR.learned||validR.learned>=day||validR.due>day))return st;
-    let indices;
-    if(mode==='review'){
-      const fresh=all.filter(i=>!validR.initial.includes(l.variants[i].id)&&!seen.includes(l.variants[i].id));
-      indices=pickIndices(fresh,l,3,validR.interval);
-      if(!indices.length)return st;
-    }else{
-      if(validR&&validR.learned)mode='practice'; // Never demote or defer a scheduled review because of voluntary practice.
-      const fresh=all.filter(i=>!seen.includes(l.variants[i].id));
-      indices=pickIndices(fresh,l,5);
-      if(!indices.length){mode='practice';indices=pickIndices(all,l,5);}
-      indices=[0,1].concat(indices);
+  function reviewPool(l,r,seen){return l.variants.map((q,i)=>i).slice(2).filter(i=>!r.initial.includes(l.variants[i].id)&&!seen.includes(l.variants[i].id));}
+  function recentReviewPick(pool,l,r,seed){
+    if(pool.length<3)return [];
+    const history=r.reviewSets||cleanReviewSets(r,l), recent=history[history.length-1]||[];
+    const order=permute(pool,seed);
+    // Enumerate only triples (bounded by authored pool size), minimize reuse of
+    // previous review; break ties using the prior two sets then stable shuffle.
+    let best=[],score=Infinity;
+    for(let a=0;a<order.length-2;a++)for(let b=a+1;b<order.length-1;b++)for(let c=b+1;c<order.length;c++){
+      const set=[order[a],order[b],order[c]],ids=set.map(i=>l.variants[i].id);
+      if(!set.some(i=>l.variants[i].transfer))continue;
+      const value=ids.filter(x=>recent.includes(x)).length*100+
+        history.slice(0,-1).reduce((sum,h,i)=>sum+ids.filter(x=>h.includes(x)).length*(i+1),0);
+      if(value<score){score=value;best=set;}
     }
-    const n=clone(st);n.session={id,rev:l.rev,mode,day,indices,at:0,results:[],help:false,assist:false,response:null,draft:[]};return n;
+    return best.length?pickIndices(best,l,3):[];
+  }
+  function plan(st,id,day,requested){
+    const l=byId(id);if(!l||!isDay(day)||(requested&&!['learn','review','practice'].includes(requested)))return null;
+    const r=st.skills[id],validR=r&&r.rev===l.rev?r:null;
+    const all=l.variants.map((q,i)=>i).slice(2),seen=validR&&validR.seenDay===day?validR.seen:[];
+    let mode=requested||((validR&&validR.due<=day&&validR.learned&&validR.learned<day)?'review':'learn');
+    const seed=hash(id+'|'+day+'|'+summary(st,day).lessons+'|'+mode+'|'+seen.join(','));
+    if(mode==='review'){
+      if(!validR||!validR.learned||validR.learned>=day||validR.due>day)return null;
+      const indices=recentReviewPick(reviewPool(l,validR,seen),l,validR,seed);
+      return indices.length?{mode,indices,seed}:null;
+    }
+    if(validR&&validR.learned)mode='practice';
+    const fresh=all.filter(i=>!seen.includes(l.variants[i].id));
+    // First study keeps the authored progression; later practice rotates variants.
+    let candidates=validR?permute(fresh,seed):fresh;
+    let indices=pickIndices(candidates,l,5);
+    if(!indices.length){mode='practice';indices=pickIndices(permute(all,seed),l,5);}
+    return indices.length?{mode,indices:[0,1].concat(indices),seed}:null;
+  }
+  function availability(st,id,day){const p=plan(st,id,day);return p?p.mode:'blocked';}
+  function start(st,id,day,requested){
+    if(st.session)return st;
+    const l=byId(id),p=plan(st,id,day,requested);if(!l||!p)return st;
+    const n=clone(st);n.session={id,rev:l.rev,mode:p.mode,day,indices:p.indices,seed:p.seed,at:0,results:[],help:false,assist:false,response:null,draft:[]};return n;
   }
   function abandon(st,day){
     if(!st.session)return st;
     // Already shown assessment variants cannot be counted as new on same-day restart.
     const n=clone(st), s=n.session,l=byId(s.id);
     const old=n.skills[s.id];
-    const base=old&&old.rev===l.rev?old:{rev:l.rev,learned:'',delayed:'',due:dayAdd(day,1),interval:0,initial:[],seenDay:day,seen:[],last:null};
-    const exposed=s.indices.slice(s.mode==='review'?0:2,s.at+1).map(i=>l.variants[i].id);
+    const base=old&&old.rev===l.rev?old:{rev:l.rev,learned:'',delayed:'',due:dayAdd(day,1),interval:0,initial:[],needsPractice:false,seenDay:day,seen:[],last:null,reviewSets:[]};
+    const exposed=s.results.filter(r=>r.exposed!==false).map(r=>r.id);
+    if((s.mode==='review'||s.at>=2)&&(!s.response||s.response.exposed!==false))exposed.push(l.variants[s.indices[s.at]].id);
     base.seen=validIds((base.seenDay===day?base.seen:[]).concat(exposed),l);base.seenDay=day;
     n.skills[s.id]=base;n.session=null;return n;
   }
@@ -172,7 +214,13 @@
     const q=current(st);if(!q||q.phase==='model'||q.response)return st;
     const n=clone(st), s=n.session;
     const missing=!!q.item.audio&&!opts.audioReady;
-    s.response={id:q.item.id,ok:correct(q.item,response),independent:q.phase!=='guided'&&!s.help&&!s.assist&&!missing,missing};
+    s.response={id:q.item.id,ok:correct(q.item,response),independent:q.phase!=='guided'&&!s.help&&!s.assist&&!missing,missing,exposed:true};
+    return n;
+  }
+  function deferAudio(st){
+    const q=current(st);if(!q||q.phase==='model'||q.response||!q.item.audio)return st;
+    const n=clone(st),s=n.session;
+    s.response={id:q.item.id,ok:false,independent:false,missing:true,exposed:!!(s.help||s.assist)};
     return n;
   }
   function summary(st,day){return st.daily.day===day?st.daily:{day,minutes:0,lessons:0,lastSubject:''};}
@@ -183,23 +231,25 @@
     s.at++;s.help=false;s.assist=false;s.response=null;s.draft=[];
     if(s.at<s.indices.length)return n;
     const previous=n.skills[l.id];
-    const r=previous&&previous.rev===l.rev?previous:{rev:l.rev,learned:'',delayed:'',due:dayAdd(day,1),interval:0,initial:[],seenDay:day,seen:[],last:null};
+    const r=previous&&previous.rev===l.rev?previous:{rev:l.rev,learned:'',delayed:'',due:dayAdd(day,1),interval:0,initial:[],needsPractice:false,seenDay:day,seen:[],last:null,reviewSets:[]};
     const results=s.results, independent=results.filter(x=>x.independent&&!x.missing);
     const got=independent.filter(x=>x.ok), transfer=got.some(x=>l.variants.find(v=>v.id===x.id).transfer);
     const passed=results.length===(s.mode==='review'?3:5)&&got.length>=(s.mode==='review'?2:4)&&transfer;
     const record={day,mode:s.mode,ids:results.map(x=>x.id),total:independent.length,correct:got.length,helped:results.filter(x=>!x.independent&&!x.missing).length,missing:results.filter(x=>x.missing).length,transfer,passed};
-    r.seen=validIds((r.seenDay===day?r.seen:[]).concat(record.ids),l);r.seenDay=day;
+    const exposed=results.filter(x=>x.exposed!==false).map(x=>x.id);
+    r.seen=validIds((r.seenDay===day?r.seen:[]).concat(exposed),l);r.seenDay=day;
+    if(s.mode==='review'&&exposed.length)r.reviewSets=(r.reviewSets||[]).concat([exposed]).slice(-3);
     if(s.mode==='review'){
-      if(passed){r.delayed=day;r.interval=Math.min(r.interval+1,INTERVALS.length-1);r.due=dayAdd(day,INTERVALS[r.interval]);}
+      if(passed){r.needsPractice=false;r.delayed=day;r.interval=Math.min(r.interval+1,INTERVALS.length-1);r.due=dayAdd(day,INTERVALS[r.interval]);}
       else if(record.missing>0){/* inconclusive audio failure: preserve existing due & evidence */}
-      else{r.learned='';r.delayed='';r.initial=[];r.interval=0;r.due=dayAdd(day,1);}
+      else{r.needsPractice=true;r.interval=0;r.due=dayAdd(day,1);}
     }else if(s.mode==='learn'){
-      if(passed){r.learned=day;r.delayed='';r.initial=record.ids.slice();r.interval=0;}
+      if(passed){r.learned=day;r.delayed='';r.initial=record.ids.slice();r.interval=0;r.needsPractice=false;}
       r.due=dayAdd(day,1);
     }
     r.last=record;n.skills[l.id]=r;
     const sum=summary(n,day);n.daily={day,minutes:Math.min(600,sum.minutes+(s.mode==='review'?3:l.minutes)),lessons:Math.min(100,sum.lessons+1),lastSubject:l.subject};
     n.session=null;return n;
   }
-  return {KEY,VERSION,INTERVALS,empty,load,canWrite,dayKey,dayAdd,validate,correct,status,due,recommend,setEntry,current,start,abandon,hint,support,draft,answer,next,summary};
+  return {KEY,VERSION,INTERVALS,empty,load,canWrite,dayKey,dayAdd,validate,correct,status,due,recommend,setEntry,current,availability,start,abandon,hint,support,draft,answer,deferAudio,next,summary};
 });

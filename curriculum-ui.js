@@ -86,11 +86,11 @@
       const pending=c.st.session&&D.byId[c.st.session.id];if(pending)return pending;
       const scope=!!eduSubject, sub=eduSubject||h.subject();
       if(scope)return E.recommend(c.st,sub,h.band(),c.day);
-      const due=E.due(c.st,c.day)[0];if(due)return due;
+      const due=E.due(c.st,c.day).find(l=>E.availability(c.st,l.id,c.day)!=='blocked');if(due)return due;
       const last=E.summary(c.st,c.day).lastSubject;
       const order=['ko','ma','en','play'];
       const next=last?order[(order.indexOf(last)+1)%order.length]:sub;
-      return E.recommend(c.st,next,h.band(),c.day);
+      return E.recommend(c.st,next,h.band(),c.day)||order.map(x=>E.recommend(c.st,x,h.band(),c.day)).find(Boolean)||null;
     }
     function renderHome(){
       const el=$('edu-home');if(!el)return;
@@ -99,11 +99,12 @@
       if(freeMode)return;
       const c=context(),rec=recommendation(c),pending=c.st.session,review=E.due(c.st,c.day).length;
       const minutes=E.summary(c.st,c.day).minutes+h.oldMinutes(), cap=h.cap();
-      if(!rec){el.innerHTML='';return;}
+      if(!rec){el.innerHTML='<section class="edu-home-card"><h2>오늘은 충분히 배웠어요</h2><p>새 복습 문제는 내일 다시 확인해요. 다른 과목이나 자유 퀴즈도 좋아요.</p>'+button('map','내 배움길','','','id="edu-map-open"')+button('free','마음대로 놀기','','','id="edu-free-open"')+'</section>';el.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.eduAction==='map')show('map');else if(b&&b.dataset.eduAction==='free')enterFree();};return;}
+      const mode=pending?pending.mode:E.availability(c.st,rec.id,c.day);
       const dueNow=E.status(c.st,rec.id,c.day)==='due';
-      el.innerHTML='<section class="edu-home-card"><div class="edu-kicker"><span>말랑 2.0 · 배움길</span><span>복습 '+review+'개</span></div>'+
+      el.innerHTML='<section class="edu-home-card"><div class="edu-kicker"><span>말랑 · 배움길</span><span>오늘 '+E.summary(c.st,c.day).lessons+'수업 · 복습 '+review+'개</span></div>'+
         '<h2>오늘의 수업</h2><div class="edu-subject-picks" role="group" aria-label="오늘의 수업 과목">'+Object.keys(D.subjects).map(sub=>'<button type="button" class="edu-btn" data-edu-subject="'+esc(sub)+'" aria-pressed="'+(rec.subject===sub)+'">'+esc(sub==='play'?'놀이':D.subjects[sub])+'</button>').join('')+'</div><p class="edu-home-goal">'+esc(rec.goal)+'</p>'+
-        '<button type="button" class="edu-primary edu-btn" id="edu-start" data-edu-start="'+esc(rec.id)+'"><span><small>'+esc(D.subjects[rec.subject]+' · '+rec.stage+' '+D.stages[rec.stage])+'</small><strong>'+esc(pending?'이어서 배우기':dueNow?'다시 배워요: '+rec.title:rec.title)+'</strong></span><span aria-hidden="true">▶</span></button>'+
+        '<button type="button" class="edu-primary edu-btn" id="edu-start" data-edu-start="'+esc(rec.id)+'"><span><small>'+esc(D.subjects[rec.subject]+' · '+rec.stage+' '+D.stages[rec.stage])+'</small><strong>'+esc(pending?'이어서 배우기':mode==='review'?'복습: '+rec.title:mode==='practice'?'연습: '+rec.title:dueNow?'다시 배워요: '+rec.title:rec.title)+'</strong></span><span aria-hidden="true">▶</span></button>'+
         '<div class="edu-home-meta"><span>약 '+(dueNow&&c.st.skills[rec.id]&&c.st.skills[rec.id].learned?3:rec.minutes)+'분 · 중간에 쉬어도 돼요</span><span>오늘 약 '+minutes+'/'+cap+'분</span></div>'+
         (minutes>=cap?'<p class="edu-cap">오늘 권장 상한에 도달했어요. 쉬고 내일 다시 만나도 좋아요.</p>':'')+
         '<div class="edu-home-links">'+button('map','내 배움길','', '', 'id="edu-map-open"')+button('free','마음대로 놀기','','','id="edu-free-open"')+'</div>'+alertHtml(message)+'</section>';
@@ -119,22 +120,19 @@
       const selected=eduSubject||h.subject();
       let out='<div class="edu-page-head">'+button('home','← 홈')+'<span>내 배움길</span></div><h2 tabindex="-1" id="edu-heading">내 배움길</h2><p class="edu-note">과목마다 다른 길을 걸어도 좋아요. 순서는 추천이고 모든 수업이 열려 있어요.</p>';
       if(c.st.session)out+='<section class="edu-small-card"><b>이어 할 수업 · '+esc(D.byId[c.st.session.id].title)+'</b><div class="edu-row">'+button('resume','이어서 배우기')+button('abandon-ask','다른 수업 선택')+'</div></section>';
-      const order=[selected,...Object.keys(D.subjects).filter(x=>x!==selected)];
-      for(const subj of order){
-        out+='<section class="edu-subject"><h3>'+esc(D.subjects[subj])+(subj==='en'?' <small>선택 학습</small>':'')+'</h3>';
-        const list=D.skills.filter(l=>l.subject===subj);
-        for(const k of Object.keys(D.stages)){
-          const lessons=list.filter(l=>l.stage===k);
-          if(!lessons.length)continue;
-          for(const l of lessons){
-            const stat=E.status(c.st,l.id,c.day),r=c.st.skills[l.id];
-            out+='<button type="button" class="edu-map-lesson" data-edu-start="'+esc(l.id)+'" '+(c.st.session&&c.st.session.id!==l.id?'disabled':'')+'><span class="edu-stage">'+k+'</span><span><small>'+esc(D.stages[k])+' · '+esc(labels[stat])+'</small><strong>'+esc(l.title)+'</strong><small>'+esc(l.goal)+'</small>'+(r&&r.due?'<small>다음 확인 '+esc(r.due)+'</small>':'')+(l.prereq.length?'<small>먼저 하면 좋은 수업: '+esc(l.prereq.map(x=>D.byId[x].title).join(', '))+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
-          }
+      out+='<div class="edu-subject-picks edu-map-tabs" role="group" aria-label="배움길 과목 선택">'+Object.keys(D.subjects).map(sub=>'<button type="button" class="edu-btn" data-edu-action="map-subject" data-val="'+sub+'" aria-pressed="'+(selected===sub)+'">'+esc(sub==='play'?'놀이':D.subjects[sub])+'</button>').join('')+'</div>';
+      const list=D.skills.filter(l=>l.subject===selected),started=list.filter(l=>c.st.skills[l.id]&&c.st.skills[l.id].learned).length,retained=list.filter(l=>c.st.skills[l.id]&&c.st.skills[l.id].delayed&&!c.st.skills[l.id].needsPractice).length;
+      out+='<section class="edu-subject"><h3>'+esc(D.subjects[selected])+(selected==='en'?' <small>선택 학습</small>':'')+'</h3><p class="edu-map-summary">스스로 확인 '+started+'/'+list.length+' · 간격 복습 확인 '+retained+'/'+list.length+'</p><progress max="'+list.length+'" value="'+started+'" aria-label="스스로 확인한 수업"></progress>';
+      for(const k of Object.keys(D.stages)){
+        const lessons=list.filter(l=>l.stage===k);
+        if(!lessons.length)continue;
+        out+='<h4 class="edu-stage-title">'+k+' · '+esc(D.stages[k])+'</h4>';
+        for(const l of lessons){
+          const stat=E.status(c.st,l.id,c.day),r=c.st.skills[l.id],blocked=E.availability(c.st,l.id,c.day)==='blocked';
+          out+='<button type="button" class="edu-map-lesson" data-edu-start="'+esc(l.id)+'" '+(blocked||(c.st.session&&c.st.session.id!==l.id)?'disabled':'')+'><span class="edu-stage">'+k+'</span><span><small>'+esc(blocked?'오늘 새 복습 문제 소진':labels[stat])+'</small><strong>'+esc(l.title)+'</strong><small>'+esc(l.goal)+'</small>'+(r&&r.due?'<small>다음 확인 '+esc(r.due)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
         }
-        const unavailable=Object.keys(D.stages).filter(k=>!list.some(l=>l.stage===k));
-        if(unavailable.length)out+='<p class="edu-roadmap-note">나머지 단계 '+unavailable.join(' · ')+'는 확장 예정이에요. 지금은 자유 퀴즈를 이용할 수 있어요.</p>';
-        out+='</section>';
       }
+      out+='</section>';
       return out;
     }
     function clock(hour){
@@ -163,11 +161,13 @@
     function itemHtml(c,q,model){
       const item=q.item,d=c.st.session.draft;
       let out='';
-      if(item.passage)out+='<div class="edu-passage">'+esc(item.passage)+'</div>'+(!model?button('read-assisted','🔊 글 읽어 주기 (도움)','','edu-quiet'):'');
+      if(item.passage&&!item.dataRows)out+='<div class="edu-passage">'+esc(item.passage)+'</div>'+(!model&&item.reading?button('read-assisted','🔊 글 읽어 주기 (도움)','','edu-quiet'):'');
       if(item.tens!==undefined){
         out+='<div class="edu-place" role="img" aria-label="10개 묶음 '+item.tens+'개와 낱개 '+item.ones+'개"><b>10개씩 모은 묶음</b><div class="edu-tens">'+Array.from({length:item.tens},()=>'<span class="edu-ten">'+Array.from({length:10},()=>'<i></i>').join('')+'</span>').join('')+'</div><b>낱개</b><div class="edu-ones">'+(item.ones?Array.from({length:item.ones},()=>'<i></i>').join(''):'<span>없어요</span>')+'</div></div>';
       }
-      if(item.display)out+='<div class="edu-display">'+esc(item.display)+'</div>';
+      if(item.visualGroups)out+='<div class="edu-group-visual" role="img" aria-label="'+esc(item.visualGroups.length+'묶음, 각 '+item.visualGroups[0]+'개')+'">'+item.visualGroups.map(n=>'<div class="edu-dot-group">'+Array.from({length:n},()=>'<span aria-hidden="true">●</span>').join('')+'</div>').join('')+'</div>';
+      if(item.dataRows)out+='<table class="edu-observation"><caption>관찰한 자료</caption><thead><tr><th scope="col">항목</th><th scope="col">수량</th></tr></thead><tbody>'+item.dataRows.map(r=>'<tr><th scope="row">'+esc(r.label)+'</th><td>'+esc(r.value+r.unit)+'</td></tr>').join('')+'</tbody></table>';
+      if(item.display&&!item.visualGroups)out+='<div class="edu-display">'+esc(item.display)+'</div>';
       if(item.sequence)out+='<div class="edu-sequence">'+item.sequence.map(x=>'<span>'+esc(x)+'</span>').join('')+'<span>?</span><span>?</span></div>';
       if(item.hour)out+=clock(item.hour);
       if(item.kind==='clock')out+=clock(model?item.answer:(d[0]||'12'));
@@ -186,7 +186,7 @@
       const allowAnswer=!item.audio||readyKey===audioKey(c,q)||q.help;
       if(answered)return out;
       const disabled=allowAnswer?'':'disabled';
-      if(item.audio&&!allowAnswer)out+=button('audio-help','소리 없이 보기 (연습만)','','edu-quiet');
+      if(item.audio&&!allowAnswer)out+='<div class="edu-audio-actions">'+button('audio-defer','음원 문제로 건너뛰기','','edu-quiet')+button('audio-help','소리 없이 보기 (연습만)','','edu-quiet')+'</div>';
       if(item.kind==='choice'){
         out+='<div class="edu-options '+(item.options.some(s=>s.length>12)?'edu-options-long':'')+'">'+item.options.map((x,i)=>button('choose',x,String(i),'edu-choice',disabled)).join('')+'</div>';
       }else if(item.kind==='tiles'){
@@ -222,11 +222,13 @@
       if(model)out+=button('next','함께 해 보기','','edu-primary');
       else if(q.response){
         const r=q.response;
-        out+='<div class="edu-feedback" role="status"><strong>'+esc(r.missing?'소리 없이 연습했어요. 독립 확인에는 포함하지 않아요.':r.ok?(r.independent?'스스로 해결했어요!':'잘 해냈어요. 도움을 받은 연습이에요.'):'괜찮아요. 방법을 살펴봐요.')+'</strong><p>'+esc(item.feedback)+'</p></div>'+button('next',q.at===q.length-1?'수업 마치기':'다음 활동','','edu-primary');
+        const deferred=r.missing&&r.exposed===false;
+        const answer=Array.isArray(item.answer)?(item.kind==='split'?'왼쪽 '+item.answer[0]+'개 · 오른쪽 '+item.answer[1]+'개':item.answer.join(' → ')):item.answer;
+        out+='<div class="edu-feedback" role="status"><strong>'+esc(deferred?'음원 문제로 건너뛰었어요. 다시 들을 때 확인해요.':r.missing?'소리 없이 연습했어요. 독립 확인에는 포함하지 않아요.':r.ok?(r.independent?'스스로 해결했어요!':'잘 해냈어요. 도움을 받은 연습이에요.'):'괜찮아요. 방법을 살펴봐요.')+'</strong>'+(!deferred?(!r.ok&&!r.missing?'<p class="edu-correct-answer">정답: '+esc(answer)+'</p>':'')+'<p>'+esc(item.feedback)+'</p>':'')+'</div>'+button('next',q.at===q.length-1?'수업 마치기':'다음 활동','','edu-primary');
       }else{
-        if(q.assist&&!q.help)out+='<p class="edu-note" role="status">글을 읽어 주는 도움을 받은 활동은 연습으로 기록해요.</p>';
+        if(q.assist&&!q.help)out+='<div class="edu-note edu-strategy" role="status"><b>함께 생각해 봐요</b><p>'+esc(l.example)+'</p><p>도움을 받은 활동은 연습으로 기록해요.</p></div>';
         if(q.help)out+='<div class="edu-feedback" role="status"><b>함께 살펴봐요</b><p>'+esc(item.feedback)+'</p><p>이 활동은 연습으로 기록해요.</p></div>';
-        else out+=button('hint','도움 받기','','edu-quiet');
+        else out+=(!q.assist?button('strategy','방법 힌트','','edu-quiet'):'')+button('hint','풀이 보기 (연습만)','','edu-quiet');
       }
       out+='</section>'+alertHtml(message);
       return out;
@@ -234,11 +236,14 @@
     function resultHtml(c){
       const l=result&&D.byId[result.id],r=l&&c.st.skills[l.id];
       if(!l||!r)return '<h2>오늘 수업을 마쳤어요.</h2>'+button('home','홈으로');
-      const last=r.last,stat=E.status(c.st,l.id,c.day);
+      const last=r.last,stat=E.status(c.st,l.id,c.day),rec=E.recommend(c.st,l.subject,h.band(),c.day),retry=last&&last.missing&&E.availability(c.st,l.id,c.day)!=='blocked';
       return '<div class="edu-page-head">'+button('home','← 홈')+'<span>수업 마침</span></div><section class="edu-result"><span class="edu-result-icon" aria-hidden="true">🌱</span><h2 tabindex="-1" id="edu-heading">'+esc(l.title)+' 수업을 마쳤어요</h2><p>배움의 한 걸음을 걸었어요. 쉬어도 좋아요.</p>'+
         '<div class="edu-evidence"><b>'+esc(labels[stat])+'</b><p>혼자 맞힌 활동 '+(last?last.correct:0)+'개 · 혼자 응답한 활동 '+(last?last.total:0)+'개</p>'+
         (last&&last.helped?'<p>도움을 받은 활동 '+last.helped+'개</p>':'')+(last&&last.missing?'<p>소리 없이 연습 '+last.missing+'개 (확인 제외)</p>':'')+
         '<p>다음 확인: '+esc(r.due)+' · 시간차를 두고 다른 문제로 확인해요.</p></div><p class="edu-activity"><b>화면 밖에서 해 보기</b><br>'+esc(l.activity)+'</p>'+
+        (retry?button('start-again','음원이 돌아오면 다시 확인하기',l.id,'edu-primary'):'')+
+        (rec&&rec.id!==l.id?'<div class="edu-next-goal"><small>다음 추천 목표</small>'+button('start-again',rec.title,rec.id)+'</div>':'')+
+        (l.practice&&h.practice?'<div class="edu-related"><small>추가 자유 연습 · 교육과정 숙달과 별도</small>'+button('related',l.practice.label,l.id)+'</div>':'')+
         '<div class="edu-row">'+button('home','오늘은 여기까지','','edu-primary')+button('map','배움길 보기')+'</div></section>';
     }
     function render(focus){
@@ -256,7 +261,7 @@
       const c=context(), pending=c.st.session;
       if(pending){if(pending.id!==id){show('map');return;}stopAll();show('lesson');return;}
       const n=E.start(c.st,id,c.day);
-      if(!n.session){message='이 수업의 새 복습 문제는 다음 날 다시 만나요.';renderHome();return;}
+      if(!n.session){message='오늘 새 복습 문제를 다 만났어요. 다른 수업을 먼저 하고 내일 다시 확인해요.';renderHome();render(false);return;}
       if(save(c,n)){stopAll();show('lesson');}else{renderHome();render(false);}
     }
     function action(b){
@@ -265,6 +270,9 @@
       if(a==='map'){stopAll();show('map');return;}
       const c=context();
       if(!fresh(c)){stopAll();render(false);return;}
+      if(a==='map-subject'){eduSubject=val;render(false);const tab=$('edu-screen').querySelector('[data-edu-action="map-subject"][data-val="'+val+'"]');if(canFocus(tab))tab.focus({preventScroll:true});return;}
+      if(a==='start-again'){start(val);return;}
+      if(a==='related'){const l=D.byId[val];if(l&&l.practice&&h.practice){clear();freeMode=true;h.freeSubject(l.practice.sub);h.home();h.practice(l.practice);}return;}
       if(b.dataset.eduStart){start(b.dataset.eduStart);return;}
       if(a==='resume'&&c.st.session){start(c.st.session.id);return;}
       if(a==='abandon-ask'){
@@ -295,6 +303,8 @@
       if(a==='counter'){selectedCounter=Number(val);render(false);const tray=$('edu-screen').querySelector('[data-edu-action="tray"]:not([disabled])');if(canFocus(tray))tray.focus({preventScroll:true});return;}
       let n=c.st,response=null,submitted=false,advance=false;
       if(a==='hint'||a==='audio-help'){n=E.hint(c.st);}
+      else if(a==='strategy'){n=E.support(c.st);}
+      else if(a==='audio-defer'){n=E.deferAudio(c.st);stopAll();}
       else if(a==='tile'&&d.length<item.answer.length){d.push(item.options[Number(val)]);n=E.draft(c.st,d);}
       else if(a==='undo'){d.pop();n=E.draft(c.st,d);}
       else if(a==='mark'){const at=d.indexOf(val);if(at<0)d.push(val);else d.splice(at,1);n=E.draft(c.st,d);}
@@ -325,7 +335,7 @@
     function parentHtml(){
       const c=context(),st=c.st,day=c.day;
       let out='<section class="edu-parent edu-small-card" id="edu-parent"><h3>배움길 · 교육과정 기록</h3><p>퀴즈 점수와 별도로, 도움 없이 새 변형 5개 중 4개 이상(새 상황 포함)을 확인하고 다음 날 이후 다른 변형 3개 중 2개 이상(새 상황 포함)을 확인해요. 학년·지능을 진단하거나 학교 과정을 대체하지 않아요.</p>';
-      const daily=E.summary(st,day);out+='<p>오늘 수업 '+daily.lessons+'개 · 예상 '+daily.minutes+'분 (퀴즈 시간 별도)</p>';
+      const daily=E.summary(st,day),overdue=E.due(st,day);out+='<p>오늘 수업 '+daily.lessons+'개 · 예상 '+daily.minutes+'분 (퀴즈 시간 별도) · 복습 대기 '+overdue.length+'개</p>';
       for(const sub of Object.keys(D.subjects)){
         const rec=E.recommend(st,sub,h.band(),day);
         out+='<div class="edu-parent-sub"><h4>'+esc(D.subjects[sub])+'</h4><label>추천 시작점 <select data-edu-entry="'+sub+'" aria-label="'+esc(D.subjects[sub])+' 추천 시작점"><option value="">나이 기준</option>'+Object.keys(D.stages).map(k=>'<option value="'+k+'" '+(st.entry[sub]===k?'selected':'')+'>'+k+' '+esc(D.stages[k])+'</option>').join('')+'</select></label>'+
@@ -335,6 +345,7 @@
           out+='<details><summary><b>'+esc(l.title)+'</b> <span>'+esc(labels[stat])+'</span></summary><p>'+esc(l.goal)+'</p>';
           if(r&&r.last)out+='<p>최근 '+esc(modeName[r.last.mode])+'('+esc(r.last.day)+'): 독립 '+r.last.correct+'/'+r.last.total+' · 도움 '+r.last.helped+' · 음원 확인 제외 '+r.last.missing+'</p>';
           if(r&&r.learned)out+='<p>새 변형 확인 '+esc(r.learned)+(r.delayed?' · 간격 복습 확인 '+esc(r.delayed):'')+'</p>';
+          if(r&&r.needsPractice)out+='<p>예전 독립 확인은 보존했어요. 최근 복습을 다시 연습하고 확인할 목표예요.</p>';
           if(r&&r.due)out+='<p>다음 확인 '+esc(r.due)+'</p>';
           out+='<p>함께 해 보기: '+esc(l.activity)+'</p></details>';
         }
@@ -355,7 +366,7 @@
     function reviewHtml(){
       const c=context(),due=E.due(c.st,c.day);
       if(!due.length)return '';
-      return '<section class="edu-small-card" id="edu-review"><h3>배움길 · 다시 확인할 목표</h3><p>다른 문제로 기억을 확인해요. 예전 퀴즈 복습과 별도예요.</p>'+due.map(l=>'<button type="button" class="edu-map-lesson" data-edu-review="'+esc(l.id)+'"><span class="edu-stage">'+l.stage+'</span><span><strong>'+esc(l.title)+'</strong><small>'+esc(D.subjects[l.subject])+'</small></span><span>›</span></button>').join('')+'</section>';
+      return '<section class="edu-small-card" id="edu-review"><h3>배움길 · 다시 확인할 목표</h3><p>다른 문제로 기억을 확인해요. 예전 퀴즈 복습과 별도예요.</p>'+due.map(l=>'<button type="button" class="edu-map-lesson" data-edu-review="'+esc(l.id)+'" '+(E.availability(c.st,l.id,c.day)==='blocked'?'disabled':'')+'><span class="edu-stage">'+l.stage+'</span><span><strong>'+esc(l.title)+'</strong><small>'+esc(D.subjects[l.subject])+(E.availability(c.st,l.id,c.day)==='blocked'?' · 내일 새 문제':'')+'</small></span><span>›</span></button>').join('')+'</section>';
     }
     function bindReview(){
       const el=$('edu-review');if(!el)return;el.onclick=e=>{

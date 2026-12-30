@@ -173,7 +173,156 @@
   lesson('play-story','play','D','일의 순서 연결하기','생활 속 행동의 자연스러운 앞뒤 관계를 생각하고 순서대로 배치해요.',['play-pattern'],
     '편지를 보내려면 먼저 글을 쓰고, 다음에 봉투에 넣고, 마지막에 발송해요. 앞 단계가 있어야 다음 단계가 가능해요.',
     '일상에서 세 가지 행동의 순서를 설명해 보세요. 여러 순서가 가능한 상황에서는 이유를 존중해요.',
-    stories.map((r,i)=>tiles('story-'+i,r[0]+' · 자연스러운 순서대로 놓아요.',r.slice(1),i%2?[r[2],r[3],r[1]]:[r[3],r[1],r[2]],r.slice(1).join(' → '),{tileLabels:['먼저','다음','마지막'],transfer:i>=4})),7);
+    stories.map((r,i)=>tiles('story-'+i,r[0]+' · '+(i===3?'종이에 밑그림을 먼저 그리고 그 그림을 칠하는 순서로 놓아요.':i===8?'비를 확인하고 젖지 않게 나가는 순서로 놓아요.':'앞 단계가 있어야 다음 단계가 가능한 순서로 놓아요.'),r.slice(1),i%2?[r[2],r[3],r[1]]:[r[3],r[1],r[2]],r.slice(1).join(' → '),{tileLabels:['먼저','다음','마지막'],transfer:i>=4})),7);
+
+  // v21 expansion: append (never reorder existing variants or change saved IDs).
+  function extend(id,variants){skills.find(l=>l.id===id).variants.push(...variants);}
+  const moreBonds=[[5,1],[5,2],[6,1],[7,2],[8,3],[9,4],[10,2],[10,6]];
+  extend('ma-bond',moreBonds.map(([n,a],i)=>i%2===0?
+    {id:'bond-v21-split-'+n+'-'+a,kind:'split',prompt:'구슬 '+n+'개를 왼쪽 '+a+'개, 나머지는 오른쪽에 놓아요.',total:n,left:a,emoji:'🔵',objectLabel:'구슬',answer:[a,n-a],feedback:a+' + '+(n-a)+' = '+n,transfer:true}:
+    tiles('bond-v21-equation-'+n+'-'+a,'두 묶음을 합치면 '+n+'이에요. 빈칸을 채워요.',[N(n-a)],Array.from({length:10},(_,j)=>N(j+1)),a+' + '+(n-a)+' = '+n,{display:n+' = '+a+' + □',tileLabels:['나머지 부분'],transfer:true})));
+  const listenExtra=[['fan','🌀','선풍기'],['bat','🦇','박쥐'],['rat','🐀','쥐'],['van','🚐','승합차'],['pan','🍳','프라이팬'],['mop','🧹','대걸레'],['log','🪵','통나무'],['kid','🧒','아이']];
+  extend('en-listen',listenExtra.map((r,i)=>choice('listen-v21-'+r[0],'영어 낱말을 듣고 뜻을 찾아요.',wordVisual(r),[r,listenExtra[(i+2)%8],listenExtra[(i+5)%8],listenExtra[(i+7)%8]].map(wordVisual),r[0]+' = '+r[2],{audio:{stage:'E1',key:r[0]},transfer:true,answerText:r[0]})));
+  // English word 'bat' is polysemous: the audio alone cannot distinguish a
+  // flying animal from a sports implement. Only one possible meaning is offered.
+  const makeChoices=(prefix,rows)=>rows.map((r,i)=>choice(prefix+'-'+i,r[0],r[1],r.slice(1,4),r[4],{transfer:i>=3,...(r[5]||{})}));
+  lesson('ko-meaning','ko','C','문장에 어울리는 낱말','앞뒤 문장을 보고 알맞은 뜻의 낱말을 골라요.',['ko-cv'],
+    '“문을 닫았어요”의 반대 행동은 문을 여는 거예요. 무엇을 하는지 문장 속에서 살펴봐요.',
+    '집 안에서 반대 행동을 찾아 두 문장으로 말해 보세요.',makeChoices('meaning',[
+      ['문을 열다의 반대는?','문을 닫다','문을 그리다','문을 만들다','열다와 닫다는 반대 행동이에요.'],
+      ['큰 상자와 반대 크기의 상자는?','작은 상자','무거운 상자','새 상자','크다와 작다는 크기를 비교하는 말이에요.'],
+      ['해가 뜨는 때는 아침이에요. 해가 지는 때는?','저녁','점심','새벽','해가 넘어갈 때는 저녁이에요.'],
+      ['간식을 다 먹고 빈 접시가 되었어요. 먹기 전 접시는?','간식이 담긴 접시','깨진 접시','떨어진 접시','먹기 전에는 간식이 접시에 있었어요.'],
+      ['목이 말라요. 무슨 행동이 어울릴까요?','물을 마셔요','책을 접어요','신발을 신어요','목이 마를 때 물을 마셔요.'],
+      ['비가 그치고 구름 사이로 해가 나왔어요. 날씨는?','맑아졌어요','눈이 와요','비가 더 많이 와요','해가 나왔으므로 맑아지는 날씨예요.'],
+      ['반가운 친구를 보고 활짝 웃었어요. 어떤 마음일까요?','기뻐요','무서워요','지루해요','반가운 마음은 기쁜 표정으로 나타날 수 있어요.'],
+      ['길을 잘 몰라 헤맸어요. 어떤 행동이 도움이 될까요?','길을 물어요','눈을 감아요','신발을 벗어요','길을 물으면 방향을 알 수 있어요.'],
+      ['바닥에 물을 쏟았어요. 무엇을 해야 할까요?','물을 닦아요','물을 더 쏟아요','종이를 찢어요','미끄럽지 않게 물을 닦아요.'],
+      ['친구와 약속을 했어요. 약속 시간에 늦는다면?','늦는다고 알려요','친구를 잊어요','시계를 숨겨요','기다리는 친구에게 상황을 알려요.'],
+      ['종이가 찢어지지 않게 가방에 넣었어요. 어떤 모습인가요?','조심스럽게 넣어요','세게 잡아당겨요','아무렇게나 던져요','조심스럽게 하면 종이가 보호돼요.'],
+      ['똑같은 모양을 하나 더 찾으려고 해요. 무엇을 비교할까요?','모양','냄새','소리','같은 모양인지 눈으로 비교해요.']
+    ]),6);
+  lesson('ko-context-spell','ko','E','문맥 속 맞춤법','발음이 비슷한 낱말이라도 문장 뜻에 맞게 써요.',['ko-coda','ko-reading'],
+    '“책을 읽어요”에서 글자를 보고 뜻을 알아내는 행동은 읽다예요. 소리와 뜻을 함께 확인해요.',
+    '생활 속 낱말을 한 문장씩 만들어 뜻을 비교해 보세요.',makeChoices('context-spell',[
+      ['도서관에서 책을 ___.','읽어요','잃어요','익어요','책을 보고 내용을 이해하는 것은 읽어요.'],
+      ['숙제할 때 연필로 글씨를 ___.','써요','서요','쏘아요','글씨는 쓰는 것이에요.'],
+      ['친구가 오기를 문 앞에서 ___.','기다려요','기달려요','기다라요','기다리다의 활용은 기다려요예요.'],
+      ['비가 올 것 같아 우산을 ___.','챙겨요','챙겨여','챙겨요요','챙기다에 -어요를 붙인 챙겨요가 맞아요.'],
+      ['달력으로 오늘의 날짜를 ___.','확인해요','화긴해요','확인헤요','확인하다가 기본 낱말이에요.'],
+      ['아픈 친구가 빨리 ___.','낫기를 바라요','낮기를 바라요','낳기를 바라요','병이나 상처가 좋아지는 것은 낫다예요.'],
+      ['잃어버린 열쇠를 드디어 ___.','찾았어요','찼았어요','차잤어요','찾다에 -았어요를 붙여 찾았어요라고 써요.'],
+      ['친구에게 선물을 ___.','줬어요','줘써요','주어써요','주었어요를 줄이면 줬어요예요.'],
+      ['밤하늘에 별이 많이 ___.','보여요','보여여','보이어요요','보이다를 활용하면 보여요예요.'],
+      ['물병에 물을 가득 ___.','채워요','체워요','채워여','비어 있는 부분을 가득하게 하는 말은 채우다예요.'],
+      ['친구와 힘을 합쳐 어려운 일을 ___.','해냈어요','해냇어요','해낫어요','해내다에 -었어요를 붙이면 해냈어요예요.'],
+      ['종이비행기가 하늘로 ___.','날아가요','나라가요','날라가요','날다와 가다를 합쳐 날아가요라고 써요.']
+    ]),7);
+  lesson('ko-evidence','ko','F','글에서 단서 찾기','짧은 글의 정보로 결론을 추론하고 그 근거를 찾을 수 있어요.',['ko-reading'],
+    '“우산이 젖어 있었어요. 바닥에 빗물이 고였어요.”라는 글은 비가 왔음을 알려 주는 단서가 있어요.',
+    '짧은 글을 읽고 결론을 내릴 때 글 속 어느 부분을 사용했는지 말해 보세요.',makeChoices('evidence',[
+      ['무엇을 가장 자연스럽게 짐작할 수 있나요?','밖에 비가 왔어요.','눈이 많이 왔어요.','햇볕이 강했어요.','젖은 우산과 빗물이 단서예요.',{passage:'현관에 젖은 우산이 세워져 있었어요. 바닥에 빗물이 조금 고여 있었어요.',reading:true}],
+      ['준이가 한 행동의 까닭은?','책이 젖지 않게 하려고요.','책을 숨기려고요.','가방을 버리려고요.','비가 올 때 책을 비닐에 넣었다는 내용이 단서예요.',{passage:'비가 오기 시작했어요. 준이는 빌려 온 책을 비닐에 넣은 뒤 가방에 넣었어요.',reading:true}],
+      ['어느 말이 근거인가요?','씨앗에서 작은 싹이 나왔다.','화분이 파란색이다.','화분 이름이 다르다.','싹이 나온 것은 씨앗이 자란 증거예요.',{passage:'민지는 화분에 씨앗을 심었어요. 며칠 뒤 작은 싹이 나왔어요. 파란 화분이에요.',reading:true}],
+      ['가장 알맞은 제목은?','도서관 책을 빌리고 반납했어요','새 장난감을 샀어요','친구와 운동했어요','글 전체는 책의 대여와 반납을 다뤄요.',{passage:'수지는 도서관에서 책을 빌렸어요. 집에서 읽고 일주일 뒤 도서관에 돌려주었어요.',reading:true}],
+      ['어떤 행동이 다음에 알맞을까요?','방송을 듣고 안내 장소로 가요.','안내를 듣지 않고 아무 길로 가요.','방송 기계를 끄러 가요.','장소가 바뀌었다는 안내를 따라야 해요.',{passage:'운동장 행사가 비 때문에 강당으로 바뀌었다고 방송했어요. 학생들은 방송을 들었어요.',reading:true}],
+      ['소윤이는 왜 시간을 확인했나요?','버스 출발에 늦지 않으려고요.','학교 시간을 바꾸려고요.','시계를 고치려고요.','버스가 곧 출발한다는 내용이 단서예요.',{passage:'버스가 10분 뒤 출발한다고 안내판에 적혀 있었어요. 소윤이는 손목시계를 보았어요.',reading:true}],
+      ['한 시간 뒤 아직 축축한 것은?','처음 젖어 있던 수건','처음 말라 있던 수건','두 수건 모두','젖은 수건은 아직 축축하다고 글에서 말해요.',{passage:'마른 수건과 젖은 수건을 널었어요. 한 시간 뒤 마른 수건은 그대로 말라 있고 젖은 수건은 아직 축축했어요.',reading:true}],
+      ['민호의 계획이 바뀐 이유는?','놀이터가 닫혀 있었기 때문이에요.','공원에 꽃이 없었어요.','친구가 이사했어요.','놀이터 문이 닫혀 있었다는 문장이 이유예요.',{passage:'민호는 놀이터에 가려 했어요. 문에 오늘 휴무라고 적혀 있었어요. 그래서 공원으로 향했어요.',reading:true}],
+      ['어떤 정보를 확인해야 하나요?','대여 기간과 반납일','책 표지의 색만','도서관 창문의 크기','책을 제때 반납하려면 반납일을 알아야 해요.',{passage:'책을 빌리는 수빈에게 사서 선생님이 반납일이 적힌 종이를 건넸어요.',reading:true}],
+      ['지우에게 필요한 물건은?','우산','선풍기','수영모','외출할 때 비가 올 것이라는 예보가 단서예요.',{passage:'지우는 밖에 나갈 준비를 했어요. 날씨 예보는 몇 분 뒤 비가 온다고 했어요.',reading:true}],
+      ['글에서 알 수 없는 것은?','화분을 누가 샀는지','잎이 시들었다는 사실','물을 주었다는 사실','누가 화분을 샀는지는 글에 나오지 않아요.',{passage:'화분의 잎이 시들어 있었어요. 영희는 흙에 물을 주고 창가로 옮겼어요.',reading:true}],
+      ['가장 알맞은 결론은?','물건을 사용한 뒤 제자리에 두면 찾기 쉬워요.','물건은 버려야 해요.','모든 물건은 책상 위에만 둬요.','연필을 연필통에 두자 다음 날 바로 찾았어요.',{passage:'어제 민지는 연필을 연필통에 넣었어요. 오늘 숙제를 할 때 연필통에서 바로 찾았어요.',reading:true}]
+    ]),8);
+  // Arithmetic variants are generated from transparent, bounded inputs. Every
+  // choice includes one computed answer; transfer uses a real-life context.
+  function numOpts(n){const pool=[n,n+1,n-1,n+2,n+3,n-2].filter(x=>x>=0);return [...new Set(pool)].slice(0,4).map(N);}
+  const addsub=[[2,3,1],[5,2,-1],[4,3,1],[6,2,-1],[3,4,1],[9,4,-1],[1,6,1],[8,5,-1],[2,7,1],[10,3,-1],[6,3,1],[7,4,-1]];
+  lesson('ma-addsub','ma','C','더하고 덜어 내기','10 이내의 덧셈과 뺄셈을 상황과 식으로 연결해요.',['ma-bond'],
+    '사과 2개에 3개를 더하면 5개예요. 5개 중 2개를 덜어 내면 3개가 남아요.',
+    '단추 6개로 몇 개를 더하거나 덜어 보세요.',addsub.map(([a,b,op],i)=>{
+      const n=a+op*b,sign=op===1?'+':'−';
+      return choice('addsub-'+i,i<4?'계산해 보세요.':op===1?'연필 '+a+'자루에 '+b+'자루를 더 가져왔어요. 모두 몇 자루일까요?':'연필 '+a+'자루 중 '+b+'자루를 나눠 주었어요. 몇 자루 남을까요?',N(n),numOpts(n),a+' '+sign+' '+b+' = '+n,{...(i<4?{display:a+' '+sign+' '+b+' = □'}:{}),transfer:i>=4});
+    }),6);
+  const tenNums=[1,2,3,4,5,6,7,8,9,10,11,12];
+  lesson('ma-ten','ma','D','10을 만들고 넘기기','10을 기준으로 수를 모아 두 자리 수와 덧셈을 이해해요.',['ma-bond','ma-addsub'],
+    '8에 2를 더하면 10이에요. 8+5는 8+2+3으로 생각하면 13이에요.',
+    '물건 열 개를 한 묶음으로 만들고 남은 개수를 세어 보세요.',tenNums.map((a,i)=>{
+      const x=i<5?a:i%5+6,y=i<5?10-a:4+i%4,n=x+y;
+      return choice('ten-v21-'+i,i<5?'10이 되려면 몇 개를 더해야 할까요?':'구슬 '+x+'개와 '+y+'개를 한데 모으면 몇 개일까요?',N(i<5?y:n),numOpts(i<5?y:n),i<5?x+' + '+y+' = 10':x+' + '+y+' = '+n+(x+y>=10?' (10개 묶음과 낱개 '+(n-10)+'개)':''),{...(i<5?{display:x+' + □ = 10'}:{}),transfer:i>=4});
+    }),7);
+  const groups=[[2,3],[3,2],[2,4],[4,2],[3,4],[4,3],[5,2],[2,5],[3,5],[5,3],[4,4],[6,2]];
+  lesson('ma-multiply','ma','E','같은 수씩 묶어 곱하기','같은 개수의 묶음을 반복 덧셈과 곱셈으로 나타내요.',['ma-addsub'],
+    '3개씩 2그릇에 담으면 3+3, 또는 2×3으로 모두 6개예요.',
+    '간식을 같은 개수씩 여러 접시에 놓고 전체 개수를 세어 보세요.',groups.map(([g,n],i)=>
+      choice('multiply-'+i,i<4?'모두 몇 개일까요?':'접시 '+g+'개에 사과를 '+n+'개씩 놓았어요. 모두 몇 개일까요?',N(g*n),numOpts(g*n),g+'묶음에 '+n+'개씩: '+Array(g).fill(n).join(' + ')+' = '+g*n,{...(i<4?{display:Array(g).fill('●'.repeat(n)).join(' / '),visualGroups:Array(g).fill(n)}:{}),transfer:i>=4})),7);
+  const divisions=[[6,2],[8,2],[9,3],[12,3],[15,3],[16,4],[18,3],[20,4],[10,2],[12,4],[21,3],[24,4]];
+  lesson('ma-divide','ma','F','똑같이 나누기','나머지 없이 똑같이 나누고 곱셈으로 답을 확인해요.',['ma-multiply'],
+    '12개를 3명에게 똑같이 나누면 한 사람에 4개씩이에요. 3×4=12로 확인해요.',
+    '실제로 블록을 2~4개의 같은 묶음으로 나누어 보세요.',divisions.map(([n,g],i)=>
+      choice('divide-'+i,i<4?'한 묶음에 몇 개씩 들어갈까요?':'사탕 '+n+'개를 친구 '+g+'명에게 똑같이 나눠요. 한 명에 몇 개씩인가요?',N(n/g),numOpts(n/g),n+' ÷ '+g+' = '+n/g+' · '+g+' × '+n/g+' = '+n,{...(i<4?{display:n+' ÷ '+g+' = □'}:{}),transfer:i>=4})),7);
+  const mixedLetters='AaBbCcDdEeFfGgHhIiJjKkLl'.match(/../g);
+  lesson('en-letter-case','en','B','알파벳 대문자와 소문자','같은 알파벳의 대문자와 소문자를 연결해요.',['en-listen'],
+    'A와 a는 모양이 다르지만 같은 알파벳이에요. B와 b도 짝이에요.',
+    '상자나 책에서 대문자와 소문자를 찾아 같은 글자끼리 짝지어 보세요.',mixedLetters.map((x,i)=>{
+      const upper=i%2===0,shown=x[upper?0:1],answer=x[upper?1:0],pool=mixedLetters.map(y=>y[upper?1:0]);
+      return choice('case-'+i,upper?'같은 글자의 소문자를 골라요.':'같은 글자의 대문자를 골라요.',answer,[answer,pool[(i+3)%12],pool[(i+6)%12],pool[(i+9)%12]],x[0]+'와 '+x[1]+'는 같은 알파벳이에요.',{display:shown,transfer:i>=3});
+    }),5);
+  const readWords=[['hat','모자'],['bed','침대'],['map','지도'],['fox','여우'],['cup','컵'],['bag','가방'],['pen','펜'],['pig','돼지'],['dog','개'],['cat','고양이'],['box','상자'],['pot','냄비']];
+  lesson('en-word-read','en','E','영어 낱말 읽고 뜻 연결하기','짧은 영어 철자를 읽고 낱말의 뜻을 찾아요.',['en-cvc','en-listen'],
+    'c-a-t를 이어 읽으면 cat, 고양이라는 뜻이에요. 소리와 철자를 연결해 읽어 봐요.',
+    '배운 영어 낱말을 종이에 적고 물건이나 그림을 찾아보세요.',readWords.map((r,i)=>
+      choice('word-read-'+r[0],'영어 낱말을 읽고 뜻을 골라요.',r[1],[r[1],readWords[(i+3)%12][1],readWords[(i+6)%12][1],readWords[(i+9)%12][1]],r[0]+' = '+r[1],{display:r[0],transfer:i>=3})),6);
+  lesson('en-text-read','en','F','영어 문장 읽고 정보 찾기','짧은 영어 문장에서 사람·물건·위치·상태 정보를 찾을 수 있어요.',['en-word-read','en-sentence'],
+    'The cat is in the box. cat은 고양이, in the box는 상자 안을 뜻해요.',
+    '집에서 물건의 위치를 짧은 영어 문장으로 읽어 보세요.',makeChoices('en-text',[
+      ['어디에 있나요?','상자 안','상자 위','책상 아래','in the box = 상자 안',{passage:'The cat is in the box.'}],
+      ['어떤 동물인가요?','개','고양이','돼지','dog = 개',{passage:'I see a dog.'}],
+      ['무엇을 가지고 있나요?','펜','지도','컵','a pen = 펜',{passage:'I have a pen.'}],
+      ['무슨 색인가요?','빨간색','파란색','초록색','red = 빨간색',{passage:'The bag is red.'}],
+      ['어디에 있나요?','침대 위','상자 안','문 옆','on the bed = 침대 위',{passage:'The hat is on the bed.'}],
+      ['어떤 상태인가요?','뜨거워요','차가워요','작아요','hot = 뜨거운',{passage:'The cup is hot.'}],
+      ['어떤 동물을 보나요?','돼지','개','여우','pig = 돼지',{passage:'She sees a pig.'}],
+      ['무엇을 가지고 있나요?','지도','냄비','모자','a map = 지도',{passage:'He has a map.'}],
+      ['어떤 크기인가요?','작아요','커요','길어요','small = 작은',{passage:'The box is small.'}],
+      ['어디에 있나요?','의자 아래','의자 위','상자 안','under the chair = 의자 아래',{passage:'The dog is under the chair.'}],
+      ['몇 개 있나요?','두 개','한 개','세 개','two = 둘',{passage:'I have two cups.'}],
+      ['무엇을 원하나요?','물','펜','가방','water = 물',{passage:'I want water.'}]
+    ]),8);
+  lesson('play-shapes','play','E','도형의 특징으로 분류하기','평면도형의 변과 꼭짓점을 관찰하고 특징으로 분류해요.',['play-sort'],
+    '세모는 직선 세 개와 꼭짓점 세 개로 이루어져요. 크기나 색이 달라도 특징은 같아요.',
+    '종이 위나 집에서 삼각형, 사각형, 원을 찾아 특징을 이야기해 보세요.',makeChoices('shape-feature',[
+      ['직선 변이 3개인 도형은?','△ 삼각형','○ 원','□ 사각형','삼각형은 변이 3개예요.'],
+      ['직선 변과 꼭짓점이 없는 도형은?','○ 원','△ 삼각형','□ 사각형','원은 둥근 곡선으로 이어져요.'],
+      ['직선 변이 4개인 도형은?','□ 사각형','△ 삼각형','○ 원','사각형은 변이 4개예요.'],
+      ['삼각형 꼭짓점은 몇 개인가요?','3개','2개','4개','삼각형에는 꼭짓점 3개가 있어요.'],
+      ['정사각형의 네 변 길이는?','모두 같아요','한 변만 길어요','모두 달라요','정사각형은 네 변이 모두 같아요.'],
+      ['아래 중 정사각형과 변의 개수가 같은 도형은?','▭ 직사각형','△ 삼각형','○ 원','정사각형과 직사각형은 모두 변이 4개예요.'],
+      ['둥근 접시의 테두리와 가까운 모양은?','○ 원','△ 삼각형','□ 사각형','동그란 접시의 테두리는 원 모양이에요.'],
+      ['꼭짓점 5개, 변 5개 도형은?','오각형','삼각형','사각형','오각형은 변과 꼭짓점이 각각 5개예요.'],
+      ['꼭짓점 6개인 다각형의 변은 몇 개?','6개','5개','7개','닫힌 다각형에서 변과 꼭짓점의 개수는 같아요.'],
+      ['삼각형을 돌려 놓으면 변의 개수는?','그대로 3개','4개가 돼요','2개가 돼요','방향이 달라져도 도형의 변은 그대로예요.'],
+      ['원 두 개의 크기가 달라요. 공통점은?','둘 다 곡선 둘레예요','둘 다 변이 3개예요','둘 다 꼭짓점이 있어요','크기가 달라도 원은 둥근 곡선으로 이어져요.'],
+      ['직사각형 색칠을 바꿨어요. 꼭짓점 개수는?','그대로 4개','3개가 돼요','0개가 돼요','색은 도형의 변과 꼭짓점을 바꾸지 않아요.']
+    ]),7);
+  const observations=[
+    ['사과 4개, 배 2개, 귤 3개','어떤 과일이 가장 많나요?','사과','배','귤','4가 3과 2보다 많아요.'],
+    ['빨강 2개, 파랑 5개, 초록 3개','어떤 색이 가장 많나요?','파랑','빨강','초록','5가 가장 큰 수예요.'],
+    ['월요일 3쪽, 화요일 5쪽, 수요일 2쪽','어느 날 가장 적게 읽었나요?','수요일','월요일','화요일','2가 가장 작은 수예요.'],
+    ['고양이 2표, 강아지 6표, 토끼 3표','어떤 동물이 가장 많은 표를 받았나요?','강아지','고양이','토끼','6표가 가장 많아요.'],
+    ['연필 4개, 지우개 2개, 자 1개','연필과 지우개를 합치면?','6개','5개','7개','4+2=6이에요.'],
+    ['빨대 A 8cm, B 5cm, C 6cm','가장 짧은 빨대는?','B','A','C','5cm가 가장 짧아요.'],
+    ['사탕 7개, 쿠키 4개, 과자 2개','사탕은 쿠키보다 몇 개 많나요?','3개','2개','4개','7−4=3이에요.'],
+    ['민지 3권, 준이 4권, 수아 5권','세 사람이 읽은 책은 모두 몇 권?','12권','11권','13권','3+4+5=12예요.'],
+    ['기온: 오전 12도, 낮 19도, 저녁 15도','어느 때 가장 따뜻했나요?','낮','오전','저녁','19도가 가장 높아요.'],
+    ['버스 10대, 자동차 7대, 자전거 5대','버스와 자동차의 차이는?','3대','5대','2대','10−7=3이에요.'],
+    ['상자 A 2개, B 4개, C 6개','B와 C를 합치면?','10개','8개','12개','4+6=10이에요.'],
+    ['식물 A 9cm, B 12cm, C 7cm','가장 큰 식물과 작은 식물의 길이 차이는?','5cm','3cm','2cm','12−7=5cm예요.']
+  ];
+  lesson('play-data','play','F','관찰한 자료로 판단하기','표처럼 정리된 자료에서 비교하고 근거를 말할 수 있어요.',['play-sort'],
+    '조사한 수량을 나란히 적으면 비교하기 쉬워요. 가장 큰 수와 작은 수를 찾아 보세요.',
+    '가족의 좋아하는 과일을 표로 정리하고 가장 많은 항목을 찾아 보세요.',observations.map((r,i)=>
+      choice('data-'+i,r[1],r[2],r.slice(2,5),r[5],{passage:r[0],dataRows:r[0].split(', ').map(part=>{const m=part.match(/^(.*?)\s*(\d+)(개|쪽|표|cm|권|도|대)$/);return {label:m[1].trim(),value:Number(m[2]),unit:m[3]};}),transfer:i>=3})),8);
 
   const basis={
     ko:{scope:'한글 자모·음절·받침 및 초등 기초 독해',sources:['https://eric.ed.gov/?id=EJ860915','https://ies.ed.gov/ncee/WWC/PracticeGuide/21']},
@@ -181,7 +330,15 @@
     en:{scope:'영어 선택 노출·기초 파닉스 및 듣기 (모국어 과정과 구별)',sources:['https://ies.ed.gov/ncee/WWC/PracticeGuide/21','https://abc.duolingo.com/how-we-teach']},
     play:{scope:'누리과정 놀이·생활 안전·관찰·규칙·순서',sources:['https://srcd.onlinelibrary.wiley.com/doi/full/10.1111/cdev.13730','https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=78061&lev=0&m=020402&opType=N&s=moe&statusYN=W']}
   };
-  for(const l of skills)l.basis=basis[l.subject];
+  const practice={
+    'ko-syllable':{sub:'ko',learn:'sound',label:'첫 글자 소리 연습'},'ko-cv':{sub:'ko',learn:'dict',tier:'easy',label:'쉬운 글자 받아쓰기'},'ko-coda':{sub:'ko',learn:'dict',tier:'mid',label:'받침 받아쓰기'},
+    'ko-reading':{sub:'ko',learn:'read',tier:'easy',label:'짧은 글 더 읽기'},'ko-meaning':{sub:'ko',learn:'vocab',tier:'easy',label:'낱말 뜻 더 연습하기'},'ko-context-spell':{sub:'ko',learn:'level',level:'medium',label:'문맥 맞춤법 연습'},'ko-evidence':{sub:'ko',learn:'read',tier:'hard',label:'읽기 이해 더 연습하기'},
+    'ma-count':{sub:'ma',learn:'unit',unit:'m_count20',diff:1,label:'수 세기 더 연습하기'},'ma-bond':{sub:'ma',learn:'unit',unit:'m_bond10',diff:1,label:'가르기·모으기 더 연습하기'},'ma-clock':{sub:'ma',learn:'unit',unit:'m_clock_hour',diff:1,label:'정각 읽기 더 연습하기'},'ma-place':{sub:'ma',learn:'unit',unit:'m_place100',diff:1,label:'자릿값 더 연습하기'},
+    'ma-addsub':{sub:'ma',learn:'unit',unit:'m_addsub10',diff:1,label:'더하기·빼기 더 연습하기'},'ma-ten':{sub:'ma',learn:'unit',unit:'m_bond_to10',diff:1,label:'10 만들기 더 연습하기'},'ma-multiply':{sub:'ma',learn:'unit',unit:'m_mul_meaning',diff:1,label:'묶어 세기 더 연습하기'},'ma-divide':{sub:'ma',learn:'unit',unit:'m_div_meaning',diff:1,label:'나눗셈 더 연습하기'},
+    'en-listen':{sub:'en',learn:'piclisten',tier:'easy',label:'듣고 그림 찾기'},'en-sound':{sub:'en',learn:'first',label:'알파벳 첫소리 연습'},'en-cvc':{sub:'en',learn:'gpc',stage:'E1',label:'글자와 소리 더 연습하기'},'en-sentence':{sub:'en',learn:'sent',stage:'E1',label:'짧은 문장 더 듣기'},'en-letter-case':{sub:'en',learn:'gpc',stage:'E0',label:'알파벳 글자 연습'},'en-word-read':{sub:'en',learn:'pic',tier:'easy',label:'그림 낱말 더 읽기'},'en-text-read':{sub:'en',learn:'sent',stage:'E1',label:'짧은 문장 듣기 연습'},
+    'play-sort':{sub:'play',learn:'color',tier:'easy',label:'색깔 분류 놀이'},'play-pattern':{sub:'play',learn:'pattern',tier:'easy',label:'규칙 더 찾아보기'},'play-safety':{sub:'play',learn:'safety',tier:'easy',label:'생활 안전 퀴즈'},'play-story':{sub:'play',learn:'story',tier:'easy',label:'그림 순서 놀이'},'play-shapes':{sub:'play',learn:'shape',tier:'mid',label:'도형 퍼즐'},'play-data':{sub:'ma',learn:'unit',unit:'m_data_bar',diff:1,label:'그림그래프 읽기'}
+  };
+  for(const l of skills){l.basis=basis[l.subject];l.practice=practice[l.id]||null;}
   const byId=Object.fromEntries(skills.map(s=>[s.id,s]));
   return {skills,byId,subjects,stages};
 });
