@@ -128,8 +128,8 @@ with sync_playwright() as pw:
     ids=p.evaluate('CWQCurriculumData.skills.map(x=>x.id)')
     p.evaluate('navigator.serviceWorker.ready')
     p.reload(wait_until='load');p.wait_for_function('!!navigator.serviceWorker.controller')
-    cache_count=p.evaluate("async()=> (await (await caches.open('mallang-word-quiz-v21')).keys()).length")
-    assert cache_count==70,cache_count
+    cache_count=p.evaluate("async()=> (await (await caches.open('mallang-word-quiz-v22')).keys()).length")
+    assert cache_count==136,cache_count
     ctx.set_offline(True)
     p.reload(wait_until='load')
     assert p.locator('#edu-start').is_visible()

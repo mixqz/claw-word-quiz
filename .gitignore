@@ -23,3 +23,6 @@ state_before.hash
 list_after.txt
 pull_out.txt
 state_*.txt
+
+# Reviewed, optimized runtime art (not raw image archives)
+!assets/pickle-v22/*.webp

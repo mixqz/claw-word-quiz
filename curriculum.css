@@ -153,3 +153,18 @@
 .edu-observation td{text-align:right;font-weight:800}
 .edu-strategy{border-radius:12px;border:1px solid var(--ui-outline);padding:10px;background:var(--ui-surface)}
 .edu-strategy p{margin:5px 0}
+/* v22: same art coverage across the whole option set, with a textual fallback. */
+.edu-art-group .edu-art-img,.edu-art-group .edu-art-label,.edu-art-group .edu-art-caption{display:none}
+.edu-art-group.edu-art-ready .edu-art-img{display:block;object-fit:contain;border-radius:10px;max-width:100%;height:auto;aspect-ratio:1;background:#f7f1e6}
+.edu-art-group.edu-art-ready .edu-art-label,.edu-art-group.edu-art-ready .edu-art-caption{display:block}
+.edu-art-group.edu-art-ready .edu-art-fallback{display:none}
+.edu-options-art .edu-choice{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:7px 5px;min-height:110px;text-align:center}
+.edu-options-art .edu-art-img{width:clamp(66px,21vw,100px)}
+.edu-art-label{font-size:inherit;line-height:1.3;word-break:keep-all}
+.edu-display-art{display:flex;flex-direction:column;align-items:center;gap:6px}
+.edu-display-art .edu-art-img{width:clamp(94px,30vw,138px)}
+.edu-display-art .edu-art-label{font-size:clamp(20px,6vw,30px)}
+.edu-object .edu-art-img{width:100%;height:100%;border-radius:7px;pointer-events:none}
+.edu-feedback-art>div{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.edu-feedback-art .edu-art-img{width:min(25vw,104px)}
+.edu-feedback-art .edu-art-caption{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:8px}

@@ -41,8 +41,8 @@ def check(name, cond, detail=''):
 
 # ============================================================================
 print('\n=== S. STATIC ===')
-check('S1 sw.js CACHE = mallang-word-quiz-v21',
-      "var CACHE = 'mallang-word-quiz-v21'" in SW)
+check('S1 sw.js CACHE = mallang-word-quiz-v22',
+      "var CACHE = 'mallang-word-quiz-v22'" in SW)
 check('S2 공용 헬퍼 존재: cwqSmartOrder · cwqPickBalanced · cwqBalanceSlots · cwqRecent · cwqPaceRound · cwqPraise',
       all(n in INLINE for n in ('function cwqSmartOrder', 'function cwqPickBalanced', 'function cwqBalanceSlots',
                                 'function cwqRecentPush', 'function cwqRecentGet', 'function cwqPaceRound',
@@ -302,13 +302,17 @@ fmts = pm.jsj("__st().maRound.qs.map(function(x){ return x.q.fmt; })")
 check('F6 수학 8문항 한 판에 출제 형식 3종 이상 교차(calc/blank/compare/result/reverse) · 첫 문항 생각 카드 아님',
       len(set(fmts)) >= 3 and pm.js("__byId('ma-play-bonus').hidden") is True
       and pm.js("__qa('#ma-stage svg').length") >= 1, fmts)
-pm.js("__maAnswer(); __click('#btn-next');")
-check('F7 수학 빈칸 형식(? + 3 = 7) 문항은 🧩 생각 카드로 표시(그림 누설 0)',
-      pm.js("__st().maRound.qs[__st().maRound.i].q.fmt") == 'blank'
-      and pm.js("!!__q('#ma-stage .ma-think-card')") is True
-      and pm.js("__qa('#ma-stage svg').length") == 0)
-for _ in range(6):
-    pm.js("__maAnswer(); __click('#btn-next');")
+# A transformed variant can be skipped when it would collide with another
+# prompt/answer. Check actual protected formats, not a fixed random slot.
+protected = []
+for i in range(len(fmts)):
+    if fmts[i] in ('blank', 'reverse', 'result'):
+        protected.append((fmts[i], pm.js("!!__q('#ma-stage .ma-think-card')") is True
+                          and pm.js("__qa('#ma-stage svg').length") == 0))
+    if i < len(fmts) - 1:
+        pm.js("__maAnswer(); __click('#btn-next');")
+check('F7 수학 빈칸·거꾸로·결과 형식 문항은 🧩 생각 카드로 표시(그림 누설 0)',
+      bool(protected) and all(ok for _, ok in protected), (fmts, protected))
 check('F8 수학 마지막 문항 ⭐ 보너스 도전 배지 표시',
       pm.js("__st().maRound.i") == 7 and pm.js("__byId('ma-play-bonus').hidden") is False
       and '보너스 도전' in (pm.js("__text('#ma-play-bonus')") or ''))

@@ -3,12 +3,12 @@
    새 버전은 설치를 마치고 기존 열린 퀴즈가 종료된 뒤 활성화된다.
    글꼴 파일은 번들하지 않는다(앱이 Jua/Pretendard 를 이름으로 제공).
    자산이 바뀐 배포마다 CACHE 버전을 올려 옛 캐시를 비운다. */
-var CACHE = 'mallang-word-quiz-v21';
+var CACHE = 'mallang-word-quiz-v22';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './math-units.js', './math-engine.js',
-  './curriculum-data.js', './curriculum-engine.js', './curriculum-ui.js', './curriculum.css',
+  './curriculum-data.js', './curriculum-engine.js', './curriculum-ui.js', './curriculum.css', './curriculum-art.js',
   './ko-vocab.js', './ko-read.js', './ko-diag.js', './ko-dict-audio.js',
   './ko-audio-play.js', './ko-audio-dict.js', './ko-audio-extra.js',
   './en-audio-e0.js', './en-audio-e1.js', './en-audio-e2.js', './en-audio-e3.js',
@@ -24,6 +24,74 @@ var ASSETS = [
   './clay-img-story.js', './clay-img-safety.js', './clay-img-size.js'
 ];
 for (var i = 1; i <= 16; i++) ASSETS.push('./imgdata-' + i + '.js');
+
+ASSETS.push(
+  './assets/pickle-v22/en_bag.webp',
+  './assets/pickle-v22/en_bed.webp',
+  './assets/pickle-v22/en_box.webp',
+  './assets/pickle-v22/en_cap.webp',
+  './assets/pickle-v22/en_cat.webp',
+  './assets/pickle-v22/en_cup.webp',
+  './assets/pickle-v22/en_dog.webp',
+  './assets/pickle-v22/en_fox.webp',
+  './assets/pickle-v22/en_hat.webp',
+  './assets/pickle-v22/en_map.webp',
+  './assets/pickle-v22/en_mat.webp',
+  './assets/pickle-v22/en_pen.webp',
+  './assets/pickle-v22/en_pig.webp',
+  './assets/pickle-v22/en_pot.webp',
+  './assets/pickle-v22/math_unit_ball.webp',
+  './assets/pickle-v22/math_unit_block.webp',
+  './assets/pickle-v22/math_unit_button.webp',
+  './assets/pickle-v22/math_unit_candy.webp',
+  './assets/pickle-v22/math_unit_fish.webp',
+  './assets/pickle-v22/math_unit_flower.webp',
+  './assets/pickle-v22/math_unit_marble.webp',
+  './assets/pickle-v22/math_unit_shell.webp',
+  './assets/pickle-v22/math_unit_star.webp',
+  './assets/pickle-v22/math_unit_teddy_bear.webp',
+  './assets/pickle-v22/scene_flowerpot.webp',
+  './assets/pickle-v22/scene_fridge.webp',
+  './assets/pickle-v22/scene_handwash.webp',
+  './assets/pickle-v22/scene_library.webp',
+  './assets/pickle-v22/scene_park.webp',
+  './assets/pickle-v22/scene_playground.webp',
+  './assets/pickle-v22/scene_postbox.webp',
+  './assets/pickle-v22/scene_rain_window.webp',
+  './assets/pickle-v22/scene_school.webp',
+  './assets/pickle-v22/scene_seed.webp',
+  './assets/pickle-v22/scene_sprout.webp',
+  './assets/pickle-v22/sort_animal_octopus.webp',
+  './assets/pickle-v22/sort_animal_rabbit.webp',
+  './assets/pickle-v22/sort_animal_sheep.webp',
+  './assets/pickle-v22/sort_clothes_coat.webp',
+  './assets/pickle-v22/sort_clothes_gloves.webp',
+  './assets/pickle-v22/sort_clothes_scarf.webp',
+  './assets/pickle-v22/sort_clothes_sneaker.webp',
+  './assets/pickle-v22/sort_clothes_sock.webp',
+  './assets/pickle-v22/sort_food_carrot.webp',
+  './assets/pickle-v22/sort_fruit_apple.webp',
+  './assets/pickle-v22/sort_fruit_grape.webp',
+  './assets/pickle-v22/sort_fruit_pear.webp',
+  './assets/pickle-v22/sort_fruit_strawberry.webp',
+  './assets/pickle-v22/sort_life_bowl.webp',
+  './assets/pickle-v22/sort_life_chair.webp',
+  './assets/pickle-v22/sort_life_clock.webp',
+  './assets/pickle-v22/sort_life_fork.webp',
+  './assets/pickle-v22/sort_life_plate.webp',
+  './assets/pickle-v22/sort_life_soap.webp',
+  './assets/pickle-v22/sort_life_toothbrush.webp',
+  './assets/pickle-v22/sort_life_umbrella.webp',
+  './assets/pickle-v22/sort_school_book.webp',
+  './assets/pickle-v22/sort_school_colored_pencil.webp',
+  './assets/pickle-v22/sort_school_pencil.webp',
+  './assets/pickle-v22/sort_toy_balloon.webp',
+  './assets/pickle-v22/sort_toy_kite.webp',
+  './assets/pickle-v22/sort_transport_bicycle.webp',
+  './assets/pickle-v22/sort_transport_bus.webp',
+  './assets/pickle-v22/sort_transport_car.webp',
+  './assets/pickle-v22/sort_transport_train.webp'
+);
 
 var SCOPE = new URL(self.registration.scope);
 var INDEX = new URL('./index.html', SCOPE).href;

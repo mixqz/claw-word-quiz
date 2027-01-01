@@ -72,8 +72,8 @@ total = sum(os.path.getsize(os.path.join(APP, f)) for f in uploaded)
 mib = total / 1048576.0
 print('  uploaded: %d files · %d bytes · %.3f MiB (headroom to 11 MiB: %.3f MiB)' % (
     len(uploaded), total, mib, 11.0 - mib))
-check('A1 runtime file count = 70 (66 + v19 curriculum data/engine/UI/CSS; deploy files incl docs = %d)' % len(app_files),
-      len(uploaded) == 70, (len(uploaded), len(app_files)))
+check('A1 runtime file count = 136 (70 baseline + 65 illustrations + registry; deploy files incl docs = %d)' % len(app_files),
+      len(uploaded) == 136, (len(uploaded), len(app_files)))
 check('A2 runtime bundle < 30.0 MiB (v10 adds Korean storyteller audio sprites play 2.0 + dict 5.9 + extra 5.2 MiB; GitHub Pages has no such limit)', total < int(30.0 * 1024 * 1024), total)
 check('A3 no bundled font files (fonts/ removed)', not any(f.startswith('fonts/') for f in uploaded),
       [f for f in uploaded if f.startswith('fonts/')])
@@ -98,16 +98,16 @@ check('B4 no woff2/ttf/otf files in the bundle', not any(f.lower().endswith(('.w
 # ============================================================================
 print('\n=== C. SERVICE WORKER ===')
 cache_ver = re.search(r"var CACHE = '([^']+)'", SW)
-check('C1 sw cache name bumped (v9)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v21', cache_ver and cache_ver.group(1))
+check('C1 sw cache name bumped (v9)', bool(cache_ver) and cache_ver.group(1) == 'mallang-word-quiz-v22', cache_ver and cache_ver.group(1))
 listed = re.findall(r"'\./([^']*)'", SW)
 assets = set(x for x in listed if x and x != '' and x != 'imgdata-')
 for i in range(1, 17):
     assets.add('imgdata-%d.js' % i)
-expected = set(f for f in uploaded if f.endswith(('.js', '.mp3', '.png', '.css')) or f in ('index.html', 'manifest.webmanifest')) - {'sw.js'}
+expected = set(f for f in uploaded if f.endswith(('.js', '.mp3', '.png', '.css', '.webp')) or f in ('index.html', 'manifest.webmanifest')) - {'sw.js'}
 missing = sorted(a for a in assets if a and not os.path.exists(os.path.join(APP, a)))
 uncovered = sorted(expected - assets)
 check('C2 sw ASSETS all exist on disk (no 404 install failures)', not missing, missing)
-check('C3 sw ASSETS covers every runtime JS/CSS/MP3/icon/manifest', not uncovered, uncovered)
+check('C3 sw ASSETS covers every runtime JS/CSS/MP3/icon/WebP/manifest', not uncovered, uncovered)
 
 # ============================================================================
 # D. 오디오 스프라이트
