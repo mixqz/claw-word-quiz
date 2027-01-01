@@ -240,7 +240,7 @@ check('E0.2 통합 학습 홈 DOM 골격: #hub-home(#hub-greet,#hub-today,#conti
       and 'id="ko-levels"' not in BODY and 'id="en-stages"' not in BODY and 'id="en-hw"' not in BODY
       and 'id="ko-back"' not in BODY and 'id="ma-back"' not in BODY and 'id="en-back"' not in BODY
       and BODY.index('id="en-modes"') < BODY.index('id="en-roadmap"') < BODY.index('id="en-head"') < BODY.index('id="en-spike"'))
-check('E0.3 sw.js CACHE bumped to v9', "var CACHE = 'mallang-word-quiz-v21'" in SW)
+check('E0.3 sw.js CACHE bumped to v9', "var CACHE = 'mallang-word-quiz-v22'" in SW)
 check('E0.4 bandToTier mapping function + PATH constants present (age4/5/6→easy · age7/g1→mid · g2/g3→hard)',
       "function bandToTier(" in INLINE and "PATH_EN_GROUPS" in INLINE and "PATH_HW_GROUPS" in INLINE
       and ("bandId === 'age4' || bandId === 'age5' || bandId === 'age6'" in INLINE and "bandId === 'age7' || bandId === 'g1'" in INLINE

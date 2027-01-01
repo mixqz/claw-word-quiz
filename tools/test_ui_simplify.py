@@ -178,8 +178,8 @@ except Exception as e:
     parse_ok = str(e)
 check('S0.1 인라인 스크립트 파싱 정상 (esprima)', parse_ok is True, parse_ok)
 
-check('S0.2 sw.js CACHE mallang-word-quiz-v21 · 3D 클레이 3종·음원 스크립트 ASSETS 등록',
-      "var CACHE = 'mallang-word-quiz-v21'" in SW
+check('S0.2 sw.js CACHE mallang-word-quiz-v22 · 3D 클레이 3종·음원 스크립트 ASSETS 등록',
+      "var CACHE = 'mallang-word-quiz-v22'" in SW
       and all(("'./%s'" % f) in SW for f in (
           'clay-img-story.js', 'clay-img-safety.js', 'clay-img-size.js',
           'ko-audio-play.js', 'ko-audio-dict.js', 'ko-audio-extra.js',

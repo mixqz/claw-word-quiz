@@ -2,14 +2,27 @@
    No analytics, external requests, global localStorage access, or remote models. */
 (function(root){
   'use strict';
-  const D=root.CWQCurriculumData,E=root.CWQCurriculum;
+  const D=root.CWQCurriculumData,E=root.CWQCurriculum,A=root.CWQCurriculumArt;
   if(!D||!E)return;
   const $=id=>document.getElementById(id);
   const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const labels={unseen:'아직 배우지 않음',learning:'배우는 중',verified:'새 변형 확인',retained:'간격 복습 확인',due:'복습할 때'};
   const phaseName={model:'먼저 배워요',guided:'함께 해요',independent:'혼자 해요',transfer:'다른 상황에 써 봐요',review:'며칠 뒤 다시'};
   const modeName={learn:'수업',review:'간격 복습',practice:'자유 연습'};
-  const button=(action,label,val='',cls='',extra='')=>'<button type="button" class="edu-btn '+cls+'" data-edu-action="'+esc(action)+'" data-val="'+esc(val)+'" '+extra+'>'+esc(label)+'</button>';
+  const button=(action,label,val='',cls='',extra='',content=null)=>'<button type="button" class="edu-btn '+cls+'" data-edu-action="'+esc(action)+'" data-val="'+esc(val)+'" '+extra+'>'+(content===null?esc(label):content)+'</button>';
+  // Art only changes the view. The original answer values and indices stay intact.
+  const artImg=id=>'<img class="edu-art-img" src="assets/pickle-v22/'+esc(id)+'.webp" width="384" height="384" alt="" aria-hidden="true" decoding="async">';
+  const artLabel=(id,label,object=false)=>artImg(id)+'<span class="edu-art-fallback">'+esc(label)+'</span>'+(object?'':'<span class="edu-art-label">'+esc(label.replace(/^[^\uac00-\ud7a3A-Za-z0-9]+\s+/u,''))+'</span>');
+  const feedbackArt=(lesson,item)=>{const ids=A?A.feedback(lesson,item):[];return ids.length?'<div class="edu-feedback-art edu-art-group"><small class="edu-art-caption">관련 그림</small><div>'+ids.map(artImg).join('')+'</div></div>':'';};
+  function prepareArt(el){
+    // A failed image request leaves every choice as text/emoji; don't mix a
+    // uniquely illustrated correct or incorrect answer even on bad networks.
+    for(const group of el.querySelectorAll('.edu-art-group')){
+      const imgs=[...group.querySelectorAll('.edu-art-img')];
+      const ready=()=>{if(group.isConnected&&imgs.length&&imgs.every(x=>x.complete&&x.naturalWidth>0))group.classList.add('edu-art-ready');};
+      imgs.forEach(img=>img.addEventListener('load',ready,{once:true}));ready();
+    }
+  }
   const alertHtml=msg=>msg?'<p class="edu-alert" role="alert">'+esc(msg)+'</p>':'';
   const canFocus=el=>el&&typeof el.focus==='function';
   function create(h){
@@ -145,16 +158,17 @@
       return '<div class="edu-slots'+(q.answer.some(x=>x.length>3)?' edu-slots-text':'')+(q.hangul?' edu-hangul'+(q.vowelBelow?' vowel-below':''):'')+'" aria-label="채울 자리">'+q.answer.map((a,i)=>'<span class="edu-slot"><small>'+esc(q.tileLabels?q.tileLabels[i]:String(i+1))+'</small><b>'+esc(vals[i]||'□')+'</b></span>').join('')+'</div>';
     }
     function objectsHtml(q,d,model){
+      const art=A&&A.counter(q);
       if(q.kind==='count'){
-        return '<div class="edu-objects" role="group" aria-label="'+esc(q.objectLabel)+' 하나씩 세기">'+q.objects.map((x,i)=>button('mark',x,String(i),'edu-object'+(model||d.includes(String(i))?' marked':''),'aria-label="'+esc(q.objectLabel+' '+(i+1))+'" aria-pressed="'+(model||d.includes(String(i)))+'"'+(model?' disabled':''))).join('')+'</div>';
+        return '<div class="edu-objects'+(art?' edu-art-group':'')+'" role="group" aria-label="'+esc(q.objectLabel)+' 하나씩 세기">'+q.objects.map((x,i)=>button('mark',x,String(i),'edu-object'+(model||d.includes(String(i))?' marked':''),'aria-label="'+esc(q.objectLabel+' '+(i+1))+'" aria-pressed="'+(model||d.includes(String(i)))+'"'+(model?' disabled':''),art?artLabel(art,x,true):null)).join('')+'</div>';
       }
       if(q.kind==='split'){
         const pos=model?Array.from({length:q.total},(_,i)=>i<q.left?'left':'right'):Array.from({length:q.total},(_,i)=>['left','right'].includes(d[i])?d[i]:'pool');
         function tray(name,label){
           const indices=pos.map((p,i)=>p===name?i:-1).filter(i=>i>=0);
-          return '<div class="edu-tray"><div class="edu-tray-name"><b>'+label+'</b><small>'+indices.length+'개</small></div><div class="edu-tray-items">'+indices.map(i=>button('counter',q.emoji,String(i),'edu-object'+(selectedCounter===i?' selected':''),'data-tray="'+name+'" aria-label="'+esc(q.objectLabel+' '+(i+1)+', '+label)+'" aria-pressed="'+(selectedCounter===i)+'"'+(model?' disabled':''))).join('')+'</div></div>';
+          return '<div class="edu-tray"><div class="edu-tray-name"><b>'+label+'</b><small>'+indices.length+'개</small></div><div class="edu-tray-items">'+indices.map(i=>button('counter',q.emoji,String(i),'edu-object'+(selectedCounter===i?' selected':''),'data-tray="'+name+'" aria-label="'+esc(q.objectLabel+' '+(i+1)+', '+label)+'" aria-pressed="'+(selectedCounter===i)+'"'+(model?' disabled':''),art?artLabel(art,q.emoji,true):null)).join('')+'</div></div>';
         }
-        return '<div class="edu-split">'+(!model?'<p class="edu-note edu-split-instruction">블록을 고르고 놓을 통을 눌러요. 이미 놓은 블록도 다시 옮길 수 있어요.</p><div class="edu-tray-controls">'+button('tray','왼쪽에 놓기','left','edu-move',selectedCounter<0?'disabled':'')+button('tray','바구니로','pool','edu-move',selectedCounter<0?'disabled':'')+button('tray','오른쪽에 놓기','right','edu-move',selectedCounter<0?'disabled':'')+'</div>':'')+tray('pool','바구니')+'<div class="edu-trays">'+tray('left','왼쪽')+tray('right','오른쪽')+'</div></div>';
+        return '<div class="edu-split'+(art?' edu-art-group':'')+'">'+(!model?'<p class="edu-note edu-split-instruction">블록을 고르고 놓을 통을 눌러요. 이미 놓은 블록도 다시 옮길 수 있어요.</p><div class="edu-tray-controls">'+button('tray','왼쪽에 놓기','left','edu-move',selectedCounter<0?'disabled':'')+button('tray','바구니로','pool','edu-move',selectedCounter<0?'disabled':'')+button('tray','오른쪽에 놓기','right','edu-move',selectedCounter<0?'disabled':'')+'</div>':'')+tray('pool','바구니')+'<div class="edu-trays">'+tray('left','왼쪽')+tray('right','오른쪽')+'</div></div>';
       }
       return '';
     }
@@ -167,7 +181,7 @@
       }
       if(item.visualGroups)out+='<div class="edu-group-visual" role="img" aria-label="'+esc(item.visualGroups.length+'묶음, 각 '+item.visualGroups[0]+'개')+'">'+item.visualGroups.map(n=>'<div class="edu-dot-group">'+Array.from({length:n},()=>'<span aria-hidden="true">●</span>').join('')+'</div>').join('')+'</div>';
       if(item.dataRows)out+='<table class="edu-observation"><caption>관찰한 자료</caption><thead><tr><th scope="col">항목</th><th scope="col">수량</th></tr></thead><tbody>'+item.dataRows.map(r=>'<tr><th scope="row">'+esc(r.label)+'</th><td>'+esc(r.value+r.unit)+'</td></tr>').join('')+'</tbody></table>';
-      if(item.display&&!item.visualGroups)out+='<div class="edu-display">'+esc(item.display)+'</div>';
+      if(item.display&&!item.visualGroups){const art=A&&A.display(q.lesson.id,item);out+='<div class="edu-display'+(art?' edu-art-group edu-display-art':'')+'">'+(art?artLabel(art,item.display):esc(item.display))+'</div>';}
       if(item.sequence)out+='<div class="edu-sequence">'+item.sequence.map(x=>'<span>'+esc(x)+'</span>').join('')+'<span>?</span><span>?</span></div>';
       if(item.hour)out+=clock(item.hour);
       if(item.kind==='clock')out+=clock(model?item.answer:(d[0]||'12'));
@@ -177,9 +191,9 @@
       if(item.kind==='tiles')out+=tileSlots(item,d,model);
       if(item.audio)out+='<div class="edu-audio">'+button('listen','🔊 영어 소리 듣기')+'<div id="edu-audio-state" aria-live="polite">'+(readyKey===audioKey(c,q)?'들었어요. 이제 답을 골라요.':'')+'</div></div>';
       if(model){
-        if(item.kind==='choice')out+='<div class="edu-display edu-model-answer">'+esc(item.answer)+'</div>';
+        if(item.kind==='choice'){const arts=A&&A.choices(q.lesson.id,item),art=arts&&arts[item.options.indexOf(item.answer)];out+='<div class="edu-display edu-model-answer'+(art?' edu-art-group edu-display-art':'')+'">'+(art?artLabel(art,item.answer):esc(item.answer))+'</div>';}
         if(item.kind==='count')out+='<div class="edu-display edu-model-answer">'+esc(item.answer)+'개</div>';
-        out+='<p class="edu-explain">'+esc(item.feedback)+'</p>';
+        out+='<p class="edu-explain">'+esc(item.feedback)+'</p>'+feedbackArt(q.lesson.id,item);
         return out;
       }
       const answered=!!q.response;
@@ -188,7 +202,8 @@
       const disabled=allowAnswer?'':'disabled';
       if(item.audio&&!allowAnswer)out+='<div class="edu-audio-actions">'+button('audio-defer','음원 문제로 건너뛰기','','edu-quiet')+button('audio-help','소리 없이 보기 (연습만)','','edu-quiet')+'</div>';
       if(item.kind==='choice'){
-        out+='<div class="edu-options '+(item.options.some(s=>s.length>12)?'edu-options-long':'')+'">'+item.options.map((x,i)=>button('choose',x,String(i),'edu-choice',disabled)).join('')+'</div>';
+        const arts=A&&A.choices(q.lesson.id,item);
+        out+='<div class="edu-options '+(item.options.some(s=>s.length>12)?'edu-options-long':'')+(arts?' edu-art-group edu-options-art':'')+'">'+item.options.map((x,i)=>button('choose',x,String(i),'edu-choice',disabled,arts?artLabel(arts[i],x):null)).join('')+'</div>';
       }else if(item.kind==='tiles'){
         out+='<div class="edu-options edu-tile-options'+(item.options.some(x=>x.length>3)?' edu-text-tiles':'')+'">'+item.options.map((x,i)=>button('tile',x,String(i),'edu-tile',disabled+(d.length>=item.answer.length?' disabled':''))).join('')+'</div>'+
           '<div class="edu-row">'+button('undo','하나 지우기','','edu-quiet',d.length?'':'disabled')+button('check','확인하기','','edu-primary',d.length===item.answer.length&&allowAnswer?'':'disabled')+'</div>';
@@ -224,7 +239,7 @@
         const r=q.response;
         const deferred=r.missing&&r.exposed===false;
         const answer=Array.isArray(item.answer)?(item.kind==='split'?'왼쪽 '+item.answer[0]+'개 · 오른쪽 '+item.answer[1]+'개':item.answer.join(' → ')):item.answer;
-        out+='<div class="edu-feedback" role="status"><strong>'+esc(deferred?'음원 문제로 건너뛰었어요. 다시 들을 때 확인해요.':r.missing?'소리 없이 연습했어요. 독립 확인에는 포함하지 않아요.':r.ok?(r.independent?'스스로 해결했어요!':'잘 해냈어요. 도움을 받은 연습이에요.'):'괜찮아요. 방법을 살펴봐요.')+'</strong>'+(!deferred?(!r.ok&&!r.missing?'<p class="edu-correct-answer">정답: '+esc(answer)+'</p>':'')+'<p>'+esc(item.feedback)+'</p>':'')+'</div>'+button('next',q.at===q.length-1?'수업 마치기':'다음 활동','','edu-primary');
+        out+='<div class="edu-feedback" role="status"><strong>'+esc(deferred?'음원 문제로 건너뛰었어요. 다시 들을 때 확인해요.':r.missing?'소리 없이 연습했어요. 독립 확인에는 포함하지 않아요.':r.ok?(r.independent?'스스로 해결했어요!':'잘 해냈어요. 도움을 받은 연습이에요.'):'괜찮아요. 방법을 살펴봐요.')+'</strong>'+(!deferred?(!r.ok&&!r.missing?'<p class="edu-correct-answer">정답: '+esc(answer)+'</p>':'')+'<p>'+esc(item.feedback)+'</p>'+feedbackArt(l.id,item):'')+'</div>'+button('next',q.at===q.length-1?'수업 마치기':'다음 활동','','edu-primary');
       }else{
         if(q.assist&&!q.help)out+='<div class="edu-note edu-strategy" role="status"><b>함께 생각해 봐요</b><p>'+esc(l.example)+'</p><p>도움을 받은 활동은 연습으로 기록해요.</p></div>';
         if(q.help)out+='<div class="edu-feedback" role="status"><b>함께 살펴봐요</b><p>'+esc(item.feedback)+'</p><p>이 활동은 연습으로 기록해요.</p></div>';
@@ -252,7 +267,7 @@
       const c=context();
       if(view==='lesson'&&!c.st.session){view='map';h.sync();}
       remember(c);
-      el.hidden=false;el.innerHTML=(view==='map'?mapHtml(c):view==='lesson'?lessonHtml(c):resultHtml(c))+ (view==='map'?alertHtml(message):'');
+      el.hidden=false;el.innerHTML=(view==='map'?mapHtml(c):view==='lesson'?lessonHtml(c):resultHtml(c))+ (view==='map'?alertHtml(message):'');prepareArt(el);
       el.onclick=event=>{const b=event.target.closest('button');if(!b||!el.contains(b)||b.disabled)return;action(b);};
       if(focus){h.scroll();const hd=$('edu-heading');if(canFocus(hd))hd.focus({preventScroll:true});}
     }
