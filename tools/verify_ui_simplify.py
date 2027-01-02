@@ -403,8 +403,8 @@ def run_live(browser, shots_dir):
     page.wait_for_timeout(900)
 
     sw_txt = page.evaluate("async () => { const r = await fetch('sw.js', {cache:'no-store'}); return await r.text(); }")
-    check('라이브 sw.js: CACHE mallang-word-quiz-v23 · 3D 클레이 3종 ASSETS 등록',
-          "var CACHE = 'mallang-word-quiz-v23'" in sw_txt
+    check('라이브 sw.js: CACHE mallang-word-quiz-v24 · 3D 클레이 3종 ASSETS 등록',
+          "var CACHE = 'mallang-word-quiz-v24'" in sw_txt
           and all(("'./%s'" % f) in sw_txt for f in ('clay-img-story.js', 'clay-img-safety.js', 'clay-img-size.js')))
 
     page.evaluate("""async () => {

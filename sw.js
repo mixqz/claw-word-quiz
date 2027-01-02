@@ -3,7 +3,7 @@
    새 버전은 설치를 마치고 기존 열린 퀴즈가 종료된 뒤 활성화된다.
    글꼴 파일은 번들하지 않는다(앱이 Jua/Pretendard 를 이름으로 제공).
    자산이 바뀐 배포마다 CACHE 버전을 올려 옛 캐시를 비운다. */
-var CACHE = 'mallang-word-quiz-v23';
+var CACHE = 'mallang-word-quiz-v24';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
@@ -112,12 +112,64 @@ ASSETS.push(
   './assets/pickle-v23/story_letter_post.webp',
   './assets/pickle-v23/story_letter_write.webp'
 );
+ASSETS.push(
+  './assets/pickle-v24/blocks_done.webp',
+  './assets/pickle-v24/blocks_fetch.webp',
+  './assets/pickle-v24/blocks_stack.webp',
+  './assets/pickle-v24/draw_color.webp',
+  './assets/pickle-v24/draw_outline.webp',
+  './assets/pickle-v24/draw_paper.webp',
+  './assets/pickle-v24/drawing_envelope.webp',
+  './assets/pickle-v24/drawing_give.webp',
+  './assets/pickle-v24/drawing_make.webp',
+  './assets/pickle-v24/en_tin_cup.webp',
+  './assets/pickle-v24/en_water.webp',
+  './assets/pickle-v24/gift_box.webp',
+  './assets/pickle-v24/gift_give.webp',
+  './assets/pickle-v24/gift_wrap.webp',
+  './assets/pickle-v24/juice_cup.webp',
+  './assets/pickle-v24/juice_drink.webp',
+  './assets/pickle-v24/juice_pour.webp',
+  './assets/pickle-v24/library_borrow.webp',
+  './assets/pickle-v24/library_read.webp',
+  './assets/pickle-v24/library_return.webp',
+  './assets/pickle-v24/milk_buy.webp',
+  './assets/pickle-v24/milk_fridge.webp',
+  './assets/pickle-v24/milk_home.webp',
+  './assets/pickle-v24/rain_check.webp',
+  './assets/pickle-v24/rain_umbrella.webp',
+  './assets/pickle-v24/rain_walk.webp',
+  './assets/pickle-v24/read_gift.webp',
+  './assets/pickle-v24/read_ginkgo.webp',
+  './assets/pickle-v24/read_pencil.webp',
+  './assets/pickle-v24/safety_ballhelp.webp',
+  './assets/pickle-v24/safety_crosswait.webp',
+  './assets/pickle-v24/safety_friend.webp',
+  './assets/pickle-v24/safety_glass_fixed.webp',
+  './assets/pickle-v24/safety_helmet.webp',
+  './assets/pickle-v24/safety_hot.webp',
+  './assets/pickle-v24/safety_lostshop.webp',
+  './assets/pickle-v24/safety_medicine.webp',
+  './assets/pickle-v24/safety_outlet.webp',
+  './assets/pickle-v24/safety_pool.webp',
+  './assets/pickle-v24/safety_stranger.webp',
+  './assets/pickle-v24/safety_wetstairs.webp',
+  './assets/pickle-v24/seed_hole.webp',
+  './assets/pickle-v24/seed_in.webp',
+  './assets/pickle-v24/seed_water.webp',
+  './assets/pickle-v24/shoes_exit.webp',
+  './assets/pickle-v24/shoes_find.webp',
+  './assets/pickle-v24/shoes_wear_fixed.webp'
+);
+
+
 var SCOPE = new URL(self.registration.scope);
 var INDEX = new URL('./index.html', SCOPE).href;
 var ROOT = SCOPE.href;
 var ASSET_URLS = ASSETS.map(function(asset){ return new URL(asset, SCOPE).href; });
 
 // Precache every revision atomically. Don't reuse older HTTP cache entries.
+
 self.addEventListener('install', function(e){
   e.waitUntil(caches.open(CACHE).then(function(cache){
     return cache.addAll(ASSET_URLS.map(function(url){ return new Request(url, { cache: 'reload' }); }));
