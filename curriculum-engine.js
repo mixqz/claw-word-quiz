@@ -4,14 +4,14 @@
   else root.CWQCurriculum=factory(root.CWQCurriculumData);
 })(typeof window!=='undefined'?window:globalThis,function(D){
   'use strict';
-  const KEY='cwq_curriculum_v1', VERSION=1, INTERVALS=[1,3,7,14,30], MAX_BYTES=60000;
+  const KEY='cwq_curriculum_v1', VERSION=2, INTERVALS=[1,3,7,14,30], MAX_BYTES=60000;
   const has=(o,k)=>o!=null&&typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
   const clone=x=>JSON.parse(JSON.stringify(x));
   const byId=id=>typeof id==='string'&&has(D.byId,id)?D.byId[id]:null;
   const isDay=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
   const dayAdd=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+86400000*n).toISOString().slice(0,10);
   const dayKey=(now=new Date())=>[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
-  function empty(){return {v:VERSION,skills:{},entry:{},session:null,daily:{day:'',minutes:0,lessons:0,lastSubject:''}};}
+  function empty(){return {v:VERSION,skills:{},entry:{},session:null,daily:{day:'',minutes:0,lessons:0,lastSubject:''},history:{skills:{},session:null}};}
   function correct(q,response){
     if(!q)return false;
     if(Array.isArray(q.answer)) return Array.isArray(response)&&q.answer.length===response.length&&q.answer.every((v,i)=>v===response[i]);
@@ -25,13 +25,15 @@
       ids.add(l.id);
       const keys=new Set();
       for(const q of l.variants){
-        if(keys.has(q.id)||!q.prompt||!q.feedback||!['choice','tiles','count','split','clock'].includes(q.kind))errs.push(l.id+': variant '+q.id);
+        if(keys.has(q.id)||!q.prompt||!q.feedback||!['choice','tiles','count','split','clock','tenframe'].includes(q.kind))errs.push(l.id+': variant '+q.id);
         keys.add(q.id);
         if(q.kind==='choice'&&(!q.options.includes(q.answer)||new Set(q.options).size!==q.options.length||q.options.length<3))errs.push(q.id+': choice');
         if(q.kind==='tiles'&&(!Array.isArray(q.answer)||!q.answer.every(a=>q.options.includes(a))))errs.push(q.id+': tiles');
         if(q.kind==='count'&&String(q.objects.length)!==q.answer)errs.push(q.id+': count');
         if(q.kind==='split'&&(q.left!==q.answer[0]||q.answer[0]+q.answer[1]!==q.total))errs.push(q.id+': split');
         if(q.kind==='clock'&&(!/^([1-9]|1[0-2])$/.test(q.answer)))errs.push(q.id+': clock');
+        if(q.kind==='tenframe'&&(!Number.isInteger(q.startCount)||!Number.isInteger(q.poolCount)||q.startCount<1||q.startCount>9||q.poolCount<10-q.startCount||q.poolCount>9||
+          !correct(q,[10-q.startCount,1,q.startCount+q.poolCount-10])))errs.push(q.id+': tenframe');
         if(q.audio&&(!['E0','E1'].includes(q.audio.stage)||!q.audio.key))errs.push(q.id+': audio');
       }
       if(!l.variants.slice(2,7).some(x=>x.transfer)||!l.variants.slice(7).some(x=>x.transfer))errs.push(l.id+': transfer');
@@ -49,6 +51,7 @@
     const total=count(raw.total,ids.length), correctN=count(raw.correct,total);
     return {day:raw.day,mode:raw.mode,ids,total,correct:correctN,helped:count(raw.helped,ids.length),missing:count(raw.missing,ids.length),transfer:!!raw.transfer,passed:!!raw.passed};
   }
+  function legacyLesson(l){return l&&l.previousIds?{...l,rev:1,variants:l.previousIds.map(id=>({id}))}:null;}
   function cleanSkill(raw,l){
     if(!raw||raw.rev!==l.rev||!isDay(raw.due)||!isDay(raw.seenDay))return null;
     const learned=isDay(raw.learned)?raw.learned:'';
@@ -56,15 +59,16 @@
     const initial=validIds(raw.initial,l,5);
     const established=learned&&initial.length===5;
     return {rev:l.rev,learned:established?learned:'',delayed:established?delayed:'',due:raw.due,interval:count(raw.interval,INTERVALS.length-1),
-      initial:established?initial:[],needsPractice:!!(established&&raw.needsPractice),seenDay:raw.seenDay,seen:validIds(raw.seen,l),last:cleanLast(raw.last,l),reviewSets:cleanReviewSets(raw,l)};
+      initial:established?initial:[],needsPractice:!!(established&&raw.needsPractice),seenDay:raw.seenDay,seen:validIds(raw.seen,l),last:cleanLast(raw.last,l),reviewSets:cleanReviewSets(raw,l),
+      ...(l.previousIds&&raw.revisionPending&&!established?{revisionPending:true}:{})};
   }
   function cleanReviewSets(raw,l){
     const sets=Array.isArray(raw.reviewSets)?raw.reviewSets.slice(-3).map(ids=>validIds(ids,l,3)).filter(ids=>ids.length):[];
     if(!Array.isArray(raw.reviewSets)&&raw.last&&raw.last.mode==='review'){const last=validIds(raw.last.ids,l,3);if(last.length)sets.push(last);}
     return sets;
   }
-  function cleanSession(raw){
-    const l=raw&&byId(raw.id);
+  function cleanSession(raw,lesson=null){
+    const l=raw&&(lesson||byId(raw.id));
     if(!l||raw.rev!==l.rev||!['learn','review','practice'].includes(raw.mode)||!isDay(raw.day)||!Array.isArray(raw.indices))return null;
     const len=raw.mode==='review'?3:7;
     if(raw.indices.length!==len||new Set(raw.indices).size!==len||!raw.indices.every(n=>validIndex(n,l))||!Number.isInteger(raw.at)||raw.at<0||raw.at>=len)return null;
@@ -88,17 +92,63 @@
   function canWrite(raw){
     if(raw===null||raw===undefined)return true;
     if(typeof raw!=='string'||raw.length>MAX_BYTES)return false;
-    try {const x=JSON.parse(raw);return !!(x&&x.v===VERSION&&typeof x.skills==='object'&&x.skills!==null&&!Array.isArray(x.skills));}
-    catch(e){return false;}
+    try{
+      const x=JSON.parse(raw);
+      if(!x||![1,VERSION].includes(x.v)||!x.skills||typeof x.skills!=='object'||Array.isArray(x.skills))return false;
+      for(const [id,r] of Object.entries(x.skills)){
+        const l=byId(id);
+        const compatible=l&&r&&(r.rev===l.rev?l:x.v===1&&r.rev===1?legacyLesson(l):null);
+        if(!compatible||!cleanSkill(r,compatible))return false;
+      }
+      if(x.session){const l=byId(x.session.id),compatible=l&&(x.session.rev===l.rev?l:x.v===1&&x.session.rev===1?legacyLesson(l):null);if(!compatible||!cleanSession(x.session,compatible))return false;}
+      if(x.v===VERSION&&x.history){
+        if(!x.history.skills||typeof x.history.skills!=='object'||Array.isArray(x.history.skills))return false;
+        for(const [id,r] of Object.entries(x.history.skills))if(!cleanSkill(r,legacyLesson(byId(id))||{}))return false;
+        if(x.history.session){const legacy=legacyLesson(byId(x.history.session.id));if(!legacy||!cleanSession(x.history.session,legacy))return false;}
+      }
+      return true;
+    }catch(e){return false;}
+  }
+  function freshRevision(l,raw){
+    const when=raw&&isDay(raw.seenDay)?raw.seenDay:raw.day;
+    return {rev:l.rev,learned:'',delayed:'',due:when,interval:0,initial:[],needsPractice:false,seenDay:when,
+      seen:validIds(raw.seen,l),last:null,reviewSets:[],revisionPending:true};
+  }
+  function migrateSession(st,raw){
+    const l=raw&&byId(raw.id),legacy=legacyLesson(l);
+    if(!legacy||raw.rev!==1)return cleanSession(raw);
+    const old=cleanSession(raw,legacy);if(!old)return null;
+    // Unchanged Korean items retain their index, answer and session phase.
+    // Previous arithmetic-only sessions cannot prove the new manipulation objective.
+    const unchanged=!l.requiredTransfer&&old.indices.every(i=>legacy.variants[i].id===l.variants[i]?.id);
+    if(unchanged)return cleanSession({...old,rev:l.rev},l);
+    st.history.session=old;
+    const r=st.skills[l.id]||freshRevision(l,old);
+    const exposed=old.results.filter(x=>x.exposed!==false).map(x=>x.id);
+    if((old.mode==='review'||old.at>=2)&&(!old.response||old.response.exposed!==false))exposed.push(legacy.variants[old.indices[old.at]].id);
+    // Previously exposed unchanged items still cannot certify this day's fresh work.
+    if(r.seenDay<=old.day){r.seen=validIds((r.seenDay===old.day?r.seen:[]).concat(exposed),l);r.seenDay=old.day;}
+    st.skills[l.id]=r;
+    return null;
   }
   function load(raw){
     const st=empty();
     if(typeof raw!=='string'||raw.length>MAX_BYTES)return st;
     let json;try{json=JSON.parse(raw);}catch(e){return st;}
-    if(!json||json.v!==VERSION)return st;
-    for(const l of D.skills){const rawSkill=json.skills&&has(json.skills,l.id)?json.skills[l.id]:null;const s=cleanSkill(rawSkill,l);if(s)st.skills[l.id]=s;}
+    if(!json||![1,VERSION].includes(json.v))return st;
+    if(json.v===VERSION&&json.history){
+      for(const l of D.skills){const legacy=legacyLesson(l),r=legacy&&json.history.skills&&has(json.history.skills,l.id)?cleanSkill(json.history.skills[l.id],legacy):null;if(r)st.history.skills[l.id]=r;}
+      const oldSession=json.history.session,legacy=oldSession&&legacyLesson(byId(oldSession.id));
+      if(legacy)st.history.session=cleanSession(oldSession,legacy);
+    }
+    for(const l of D.skills){
+      const rawSkill=json.skills&&has(json.skills,l.id)?json.skills[l.id]:null,s=cleanSkill(rawSkill,l);
+      if(s){st.skills[l.id]=s;continue;}
+      const legacy=json.v===1&&legacyLesson(l),old=legacy&&cleanSkill(rawSkill,legacy);
+      if(old){st.history.skills[l.id]=old;st.skills[l.id]=freshRevision(l,old);}
+    }
     for(const sub of Object.keys(D.subjects)) if(json.entry&&has(json.entry,sub)&&has(D.stages,json.entry[sub]))st.entry[sub]=json.entry[sub];
-    st.session=cleanSession(json.session);
+    st.session=json.v===1?migrateSession(st,json.session):cleanSession(json.session);
     if(json.daily&&isDay(json.daily.day))st.daily={day:json.daily.day,minutes:count(json.daily.minutes,600),lessons:count(json.daily.lessons,100),lastSubject:has(D.subjects,json.daily.lastSubject)?json.daily.lastSubject:''};
     return st;
   }
@@ -121,7 +171,7 @@
     const candidates=list.filter(l=>l.stage>=entry);const order=(candidates.length?candidates:list.slice(-1)).concat(list.filter(l=>!candidates.includes(l)));
     const available=order.filter(l=>availability(st,l.id,day)!=='blocked');
     // Start at the recommended entry; prerequisites are advisory, never a gate.
-    return available.find(l=>st.skills[l.id]&&st.skills[l.id].needsPractice)||available.find(l=>status(st,l.id,day)==='unseen')||available.find(l=>status(st,l.id,day)==='learning')||available[0]||null;
+    return available.find(l=>st.skills[l.id]&&(st.skills[l.id].needsPractice||st.skills[l.id].revisionPending))||available.find(l=>status(st,l.id,day)==='unseen')||available.find(l=>status(st,l.id,day)==='learning')||available[0]||null;
   }
   function setEntry(st,sub,stage){if(!has(D.subjects,sub)||!has(D.stages,stage))return st;const n=clone(st);n.entry[sub]=stage;return n;}
   // Pure selection and session planning: no clock, storage, or global randomness.
@@ -140,12 +190,13 @@
       {...source,options:permute(source.options,hash(s.seed+'|'+source.id+'|'+s.at))}:source;
     return {lesson:l,item,phase,at:s.at,length:s.indices.length,help:s.help,assist:s.assist,response:s.response};
   }
+  const isTransfer=(l,q)=>!!q&&!!q.transfer&&(!l.requiredTransfer||q.kind===l.requiredTransfer);
   function pickIndices(pool,l,n,offset=0){
     if(pool.length<n)return [];
     const rotated=pool.slice(offset%pool.length).concat(pool.slice(0,offset%pool.length));
     const selected=rotated.slice(0,n);
-    if(!selected.some(i=>l.variants[i].transfer)){const candidate=rotated.find(i=>l.variants[i].transfer);if(candidate===undefined)return [];selected[n-1]=candidate;}
-    const transfer=selected.findIndex(i=>l.variants[i].transfer);
+    if(!selected.some(i=>isTransfer(l,l.variants[i]))){const candidate=rotated.find(i=>isTransfer(l,l.variants[i]));if(candidate===undefined)return [];selected[n-1]=candidate;}
+    const transfer=selected.findIndex(i=>isTransfer(l,l.variants[i]));
     if(transfer>=0){const last=selected[n-1];selected[n-1]=selected[transfer];selected[transfer]=last;}
     return selected;
   }
@@ -159,7 +210,7 @@
     let best=[],score=Infinity;
     for(let a=0;a<order.length-2;a++)for(let b=a+1;b<order.length-1;b++)for(let c=b+1;c<order.length;c++){
       const set=[order[a],order[b],order[c]],ids=set.map(i=>l.variants[i].id);
-      if(!set.some(i=>l.variants[i].transfer))continue;
+      if(!set.some(i=>isTransfer(l,l.variants[i])))continue;
       const value=ids.filter(x=>recent.includes(x)).length*100+
         history.slice(0,-1).reduce((sum,h,i)=>sum+ids.filter(x=>h.includes(x)).length*(i+1),0);
       if(value<score){score=value;best=set;}
@@ -181,6 +232,13 @@
     const fresh=all.filter(i=>!seen.includes(l.variants[i].id));
     // First study keeps the authored progression; later practice rotates variants.
     let candidates=validR?permute(fresh,seed):fresh;
+    // A historical Korean evidence record is not certification of revised prompts.
+    // On the same day after exposure, practice is allowed but mastery waits.
+    if(validR&&validR.revisionPending&&l.revisionEvidence){
+      const required=l.revisionEvidence.map(id=>l.variants.findIndex(q=>q.id===id));
+      if(required.every(i=>fresh.includes(i)))candidates=required.concat(candidates.filter(i=>!required.includes(i)));
+      else mode='practice';
+    }
     let indices=pickIndices(candidates,l,5);
     if(!indices.length){mode='practice';indices=pickIndices(permute(all,seed),l,5);}
     return indices.length?{mode,indices:[0,1].concat(indices),seed}:null;
@@ -233,8 +291,9 @@
     const previous=n.skills[l.id];
     const r=previous&&previous.rev===l.rev?previous:{rev:l.rev,learned:'',delayed:'',due:dayAdd(day,1),interval:0,initial:[],needsPractice:false,seenDay:day,seen:[],last:null,reviewSets:[]};
     const results=s.results, independent=results.filter(x=>x.independent&&!x.missing);
-    const got=independent.filter(x=>x.ok), transfer=got.some(x=>l.variants.find(v=>v.id===x.id).transfer);
-    const passed=results.length===(s.mode==='review'?3:5)&&got.length>=(s.mode==='review'?2:4)&&transfer;
+    const got=independent.filter(x=>x.ok), transfer=got.some(x=>isTransfer(l,l.variants.find(v=>v.id===x.id)));
+    const revisedOK=!r.revisionPending||!l.revisionEvidence||l.revisionEvidence.every(id=>got.some(x=>x.id===id));
+    const passed=results.length===(s.mode==='review'?3:5)&&got.length>=(s.mode==='review'?2:4)&&transfer&&revisedOK;
     const record={day,mode:s.mode,ids:results.map(x=>x.id),total:independent.length,correct:got.length,helped:results.filter(x=>!x.independent&&!x.missing).length,missing:results.filter(x=>x.missing).length,transfer,passed};
     const exposed=results.filter(x=>x.exposed!==false).map(x=>x.id);
     r.seen=validIds((r.seenDay===day?r.seen:[]).concat(exposed),l);r.seenDay=day;
@@ -244,7 +303,7 @@
       else if(record.missing>0){/* inconclusive audio failure: preserve existing due & evidence */}
       else{r.needsPractice=true;r.interval=0;r.due=dayAdd(day,1);}
     }else if(s.mode==='learn'){
-      if(passed){r.learned=day;r.delayed='';r.initial=record.ids.slice();r.interval=0;r.needsPractice=false;}
+      if(passed){r.learned=day;r.delayed='';r.initial=record.ids.slice();r.interval=0;r.needsPractice=false;delete r.revisionPending;}
       r.due=dayAdd(day,1);
     }
     r.last=record;n.skills[l.id]=r;

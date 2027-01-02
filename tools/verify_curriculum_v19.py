@@ -59,6 +59,10 @@ def solve(p,*,key=KEY,helped=False,missing=False,full=True):
         for k in range(len(i['objects'])):
             if str(k) not in d:act(p,'mark',k)
         act(p,'count-num',i['answer']);act(p,'check')
+    elif kind=='tenframe':
+        d=state(p,key)['session']['draft']
+        for _ in range(i['answer'][0]-int(d[0] if d else '0')):act(p,'ten-move',0)
+        act(p,'ten-digit-t',i['answer'][1]);act(p,'ten-digit-o',i['answer'][2]);act(p,'check')
     elif kind=='clock':
         act(p,'hour',i['answer']);act(p,'check')
     else:raise AssertionError(kind)
@@ -128,8 +132,8 @@ with sync_playwright() as pw:
     ids=p.evaluate('CWQCurriculumData.skills.map(x=>x.id)')
     p.evaluate('navigator.serviceWorker.ready')
     p.reload(wait_until='load');p.wait_for_function('!!navigator.serviceWorker.controller')
-    cache_count=p.evaluate("async()=> (await (await caches.open('mallang-word-quiz-v22')).keys()).length")
-    assert cache_count==136,cache_count
+    cache_count=p.evaluate("async()=> (await (await caches.open('mallang-word-quiz-v23')).keys()).length")
+    assert cache_count==152,cache_count
     ctx.set_offline(True)
     p.reload(wait_until='load')
     assert p.locator('#edu-start').is_visible()

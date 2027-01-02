@@ -168,3 +168,24 @@
 .edu-feedback-art>div{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:8px 0}
 .edu-feedback-art .edu-art-img{width:min(25vw,104px)}
 .edu-feedback-art .edu-art-caption{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:8px}
+/* v23 ten-frame: exact capacity, accessible tap controls, and distinct objects. */
+.edu-ten-activity{margin:12px 0;min-width:0}
+.edu-ten-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;max-width:290px;margin:9px auto;padding:8px;border:2px solid var(--ui-outline);border-radius:13px;background:var(--ui-surface)}
+.edu-ten-cell{display:grid;place-items:center;aspect-ratio:1;min-width:0;border:1px solid var(--ui-outline);border-radius:7px}
+.edu-ten-cell i,.edu-ten-counter i{display:block;width:68%;aspect-ratio:1;max-width:30px;border-radius:50%;background:#da6940;border:2px solid #98472a;box-shadow:inset 0 3px 0 #ffffff35}
+.edu-ten-cell.moved i,.edu-ten-counter i{background:#3f9b8b;border-color:#23675e}
+.edu-ten-pool{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;min-height:44px;margin:6px 0}
+.edu-ten-counter{display:grid;place-items:center;width:44px;height:44px;padding:4px}
+.edu-ten-digits{margin:10px 0}
+.edu-ten-digits>b{display:block;color:var(--ink-soft);font-size:13px;margin-bottom:5px}
+.edu-ten-digits>div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.edu-ten-digits .edu-num{min-height:44px;font-size:19px}
+.edu-ten-activity>.edu-primary{width:100%;min-height:48px}
+.edu-story-art.edu-art-ready .edu-tile{display:flex;align-items:center;gap:10px;text-align:left;min-height:64px}
+.edu-story-art.edu-art-ready .edu-art-img{width:clamp(60px,21vw,88px);flex:none}
+.edu-story-art.edu-art-ready .edu-art-label{flex:1;min-width:0}
+.edu-story-model{display:grid;gap:8px;margin:10px 0}
+.edu-story-step{display:flex;align-items:center;gap:8px;background:var(--ui-surface);border-radius:12px;padding:7px}
+.edu-story-step small{min-width:36px;font-size:12px;color:var(--ink-soft)}
+.edu-story-model.edu-art-ready .edu-art-img{width:70px;flex:none}
+.edu-story-step .edu-art-label,.edu-story-step .edu-art-fallback{font-size:15px;line-height:1.4}
