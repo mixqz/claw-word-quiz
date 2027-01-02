@@ -11,7 +11,7 @@
   const modeName={learn:'수업',review:'간격 복습',practice:'자유 연습'};
   const button=(action,label,val='',cls='',extra='',content=null)=>'<button type="button" class="edu-btn '+cls+'" data-edu-action="'+esc(action)+'" data-val="'+esc(val)+'" '+extra+'>'+(content===null?esc(label):content)+'</button>';
   // Art only changes the view. The original answer values and indices stay intact.
-  const artImg=id=>'<img class="edu-art-img" src="assets/pickle-v22/'+esc(id)+'.webp" width="384" height="384" alt="" aria-hidden="true" decoding="async">';
+  const artImg=id=>'<img class="edu-art-img" src="'+esc(A&&A.path?A.path(id):'assets/pickle-v22/'+id+'.webp')+'" width="384" height="384" alt="" aria-hidden="true" decoding="async">';
   const artLabel=(id,label,object=false)=>artImg(id)+'<span class="edu-art-fallback">'+esc(label)+'</span>'+(object?'':'<span class="edu-art-label">'+esc(label.replace(/^[^\uac00-\ud7a3A-Za-z0-9]+\s+/u,''))+'</span>');
   const feedbackArt=(lesson,item)=>{const ids=A?A.feedback(lesson,item):[];return ids.length?'<div class="edu-feedback-art edu-art-group"><small class="edu-art-caption">관련 그림</small><div>'+ids.map(artImg).join('')+'</div></div>':'';};
   function prepareArt(el){
@@ -33,6 +33,7 @@
       // The same profile and the exact version read by the action must still be current.
       if(h.child()!==c.child||h.read(c.child)!==c.raw){message='다른 화면에서 기록이 바뀌었어요. 최신 기록을 다시 열었어요.';return false;}
       const raw=JSON.stringify(n);
+      if(!E.canWrite(raw)){message='기록을 안전하게 저장할 수 없어요. 기존 기록을 보존했어요.';return false;}
       if(!h.write(c.child,raw)){message='기록을 저장하지 못했어요. 저장 공간을 확인한 뒤 다시 시도해 주세요.';return false;}
       message='';return true;
     }
@@ -118,6 +119,7 @@
       el.innerHTML='<section class="edu-home-card"><div class="edu-kicker"><span>말랑 · 배움길</span><span>오늘 '+E.summary(c.st,c.day).lessons+'수업 · 복습 '+review+'개</span></div>'+
         '<h2>오늘의 수업</h2><div class="edu-subject-picks" role="group" aria-label="오늘의 수업 과목">'+Object.keys(D.subjects).map(sub=>'<button type="button" class="edu-btn" data-edu-subject="'+esc(sub)+'" aria-pressed="'+(rec.subject===sub)+'">'+esc(sub==='play'?'놀이':D.subjects[sub])+'</button>').join('')+'</div><p class="edu-home-goal">'+esc(rec.goal)+'</p>'+
         '<button type="button" class="edu-primary edu-btn" id="edu-start" data-edu-start="'+esc(rec.id)+'"><span><small>'+esc(D.subjects[rec.subject]+' · '+rec.stage+' '+D.stages[rec.stage])+'</small><strong>'+esc(pending?'이어서 배우기':mode==='review'?'복습: '+rec.title:mode==='practice'?'연습: '+rec.title:dueNow?'다시 배워요: '+rec.title:rec.title)+'</strong></span><span aria-hidden="true">▶</span></button>'+
+        (c.st.history&&c.st.history.session&&c.st.skills[c.st.history.session.id]?.revisionPending?'<p class="edu-note">새 활동으로 바뀐 수업은 다시 시작해요. 이전 학습 기록은 보관했어요.</p>':'')+
         '<div class="edu-home-meta"><span>약 '+(dueNow&&c.st.skills[rec.id]&&c.st.skills[rec.id].learned?3:rec.minutes)+'분 · 중간에 쉬어도 돼요</span><span>오늘 약 '+minutes+'/'+cap+'분</span></div>'+
         (minutes>=cap?'<p class="edu-cap">오늘 권장 상한에 도달했어요. 쉬고 내일 다시 만나도 좋아요.</p>':'')+
         '<div class="edu-home-links">'+button('map','내 배움길','', '', 'id="edu-map-open"')+button('free','마음대로 놀기','','','id="edu-free-open"')+'</div>'+alertHtml(message)+'</section>';
@@ -135,14 +137,15 @@
       if(c.st.session)out+='<section class="edu-small-card"><b>이어 할 수업 · '+esc(D.byId[c.st.session.id].title)+'</b><div class="edu-row">'+button('resume','이어서 배우기')+button('abandon-ask','다른 수업 선택')+'</div></section>';
       out+='<div class="edu-subject-picks edu-map-tabs" role="group" aria-label="배움길 과목 선택">'+Object.keys(D.subjects).map(sub=>'<button type="button" class="edu-btn" data-edu-action="map-subject" data-val="'+sub+'" aria-pressed="'+(selected===sub)+'">'+esc(sub==='play'?'놀이':D.subjects[sub])+'</button>').join('')+'</div>';
       const list=D.skills.filter(l=>l.subject===selected),started=list.filter(l=>c.st.skills[l.id]&&c.st.skills[l.id].learned).length,retained=list.filter(l=>c.st.skills[l.id]&&c.st.skills[l.id].delayed&&!c.st.skills[l.id].needsPractice).length;
-      out+='<section class="edu-subject"><h3>'+esc(D.subjects[selected])+(selected==='en'?' <small>선택 학습</small>':'')+'</h3><p class="edu-map-summary">스스로 확인 '+started+'/'+list.length+' · 간격 복습 확인 '+retained+'/'+list.length+'</p><progress max="'+list.length+'" value="'+started+'" aria-label="스스로 확인한 수업"></progress>';
+      const migrated=list.filter(l=>c.st.skills[l.id]?.revisionPending&&c.st.history?.skills[l.id]?.learned).length;
+      out+='<section class="edu-subject"><h3>'+esc(D.subjects[selected])+(selected==='en'?' <small>선택 학습</small>':'')+'</h3><p class="edu-map-summary">스스로 확인 '+started+'/'+list.length+' · 간격 복습 확인 '+retained+'/'+list.length+(migrated?' · 이전 기록 보관 '+migrated+'수업':'')+'</p><progress max="'+list.length+'" value="'+started+'" aria-label="스스로 확인한 수업"></progress>';
       for(const k of Object.keys(D.stages)){
         const lessons=list.filter(l=>l.stage===k);
         if(!lessons.length)continue;
         out+='<h4 class="edu-stage-title">'+k+' · '+esc(D.stages[k])+'</h4>';
         for(const l of lessons){
           const stat=E.status(c.st,l.id,c.day),r=c.st.skills[l.id],blocked=E.availability(c.st,l.id,c.day)==='blocked';
-          out+='<button type="button" class="edu-map-lesson" data-edu-start="'+esc(l.id)+'" '+(blocked||(c.st.session&&c.st.session.id!==l.id)?'disabled':'')+'><span class="edu-stage">'+k+'</span><span><small>'+esc(blocked?'오늘 새 복습 문제 소진':labels[stat])+'</small><strong>'+esc(l.title)+'</strong><small>'+esc(l.goal)+'</small>'+(r&&r.due?'<small>다음 확인 '+esc(r.due)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
+          out+='<button type="button" class="edu-map-lesson" data-edu-start="'+esc(l.id)+'" '+(blocked||(c.st.session&&c.st.session.id!==l.id)?'disabled':'')+'><span class="edu-stage">'+k+'</span><span><small>'+esc(blocked?'오늘 새 복습 문제 소진':r&&r.revisionPending?'이전 기록 보관 · 새 내용 확인':labels[stat])+'</small><strong>'+esc(l.title)+'</strong><small>'+esc(l.goal)+'</small>'+(r&&r.due?'<small>다음 확인 '+esc(r.due)+'</small>':'')+'</span><span aria-hidden="true">›</span></button>';
         }
       }
       out+='</section>';
@@ -153,8 +156,28 @@
       let ticks='';for(let i=1;i<=12;i++){const t=i*Math.PI/6;ticks+='<text x="'+(100+76*Math.sin(t)).toFixed(1)+'" y="'+(100-76*Math.cos(t)+6).toFixed(1)+'" text-anchor="middle">'+i+'</text>';}
       return '<svg class="edu-clock" role="img" aria-label="긴바늘이 12를 가리키고 짧은바늘이 '+n+'를 가리키는 시계" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96"/>'+ticks+'<line class="long" x1="100" y1="100" x2="100" y2="32"/><line class="short" x1="100" y1="100" x2="'+(100+47*Math.sin(angle)).toFixed(1)+'" y2="'+(100-47*Math.cos(angle)).toFixed(1)+'"/><circle class="center" cx="100" cy="100" r="5"/></svg>';
     }
-    function tileSlots(q,d,model){
+    function tenFrameHtml(item,d,model,answered){
+      const moved=model?item.answer[0]:Math.max(0,Math.min(10-item.startCount,item.poolCount,Number(d[0])||0));
+      const tens=model?String(item.answer[1]):d[1]||'',ones=model?String(item.answer[2]):d[2]||'';
+      const locked=model||answered;
+      const filled=item.startCount+moved;
+      const cells=Array.from({length:10},(_,i)=>{
+        const initial=i<item.startCount,extra=!initial&&i<filled;
+        return '<span class="edu-ten-cell '+(initial?'initial':extra?'moved':'')+'" aria-label="'+(initial?'처음 구슬':extra?'옮긴 구슬':'빈 자리')+'">'+(initial||extra?'<i aria-hidden="true"></i>':'')+'</span>';
+      }).join('');
+      const pool=Array.from({length:item.poolCount-moved},(_,i)=>button('ten-move','구슬 옮기기',String(i),'edu-ten-counter',(locked||filled===10?'disabled ':'')+'aria-label="바깥 구슬 '+(i+1)+'을 십칸으로 옮기기"','<i aria-hidden="true"></i>')).join('');
+      function digits(kind,values,sel,label){
+        return '<div class="edu-ten-digits"><b>'+label+'</b><div role="group" aria-label="'+label+'">'+values.map(x=>button(kind,String(x),String(x),'edu-num'+(sel===String(x)?' selected':''),(locked?'disabled ':'')+'aria-pressed="'+(sel===String(x))+'"')).join('')+'</div></div>';
+      }
+      return '<div class="edu-ten-activity"><p class="edu-note">'+(model?'빈칸을 채우고 10개 한 묶음과 남은 낱개를 봐요.':'바깥 구슬을 눌러 빈칸을 채워요. 필요하면 되돌릴 수 있어요.')+'</p><div class="edu-ten-grid" role="group" aria-label="십칸">'+cells+'</div><div class="edu-ten-pool" role="group" aria-label="바깥 구슬">'+(pool||'<span class="edu-note">바깥 구슬이 없어요</span>')+'</div>'+
+        (!locked?button('ten-return','구슬 하나 되돌리기','','edu-quiet',moved?'':'disabled'):'')+
+        digits('ten-digit-t',[0,1,2],tens,'십의 자리')+digits('ten-digit-o',Array.from({length:10},(_,i)=>i),ones,'일의 자리')+
+        (!locked?button('check','확인하기','','edu-primary',tens!==''&&ones!==''?'':'disabled'):'')+'</div>';
+    }
+    function tileSlots(q,d,model,lesson){
       const vals=model?q.answer:d;
+      const arts=model&&A&&A.tiles?A.tiles(lesson,q):null;
+      if(arts)return '<div class="edu-story-model edu-art-group" role="group" aria-label="이야기 순서">'+q.answer.map((a,i)=>'<div class="edu-story-step"><small>'+esc(q.tileLabels?q.tileLabels[i]:String(i+1))+'</small>'+artLabel(arts[q.options.indexOf(a)],a)+'</div>').join('')+'</div>';
       return '<div class="edu-slots'+(q.answer.some(x=>x.length>3)?' edu-slots-text':'')+(q.hangul?' edu-hangul'+(q.vowelBelow?' vowel-below':''):'')+'" aria-label="채울 자리">'+q.answer.map((a,i)=>'<span class="edu-slot"><small>'+esc(q.tileLabels?q.tileLabels[i]:String(i+1))+'</small><b>'+esc(vals[i]||'□')+'</b></span>').join('')+'</div>';
     }
     function objectsHtml(q,d,model){
@@ -188,7 +211,8 @@
       if(item.kind==='split'&&model)out+='<div class="edu-ten-frame" role="img" aria-label="십틀: '+item.total+'개 중 왼쪽 '+item.left+'개와 오른쪽 '+(item.total-item.left)+'개">'+Array.from({length:10},(_,i)=>'<span class="'+(i<item.left?'part-a':i<item.total?'part-b':'')+'">'+(i<item.total?'●':'')+'</span>').join('')+'</div>';
       if(item.kind==='count'||item.kind==='split')out+=objectsHtml(item,d,model);
       if(item.spoken)out+=button('speak-word','🔊 글자 소리 듣기','','edu-quiet');
-      if(item.kind==='tiles')out+=tileSlots(item,d,model);
+      if(item.kind==='tiles')out+=tileSlots(item,d,model,q.lesson.id);
+      if(item.kind==='tenframe')out+=tenFrameHtml(item,d,model,!!q.response);
       if(item.audio)out+='<div class="edu-audio">'+button('listen','🔊 영어 소리 듣기')+'<div id="edu-audio-state" aria-live="polite">'+(readyKey===audioKey(c,q)?'들었어요. 이제 답을 골라요.':'')+'</div></div>';
       if(model){
         if(item.kind==='choice'){const arts=A&&A.choices(q.lesson.id,item),art=arts&&arts[item.options.indexOf(item.answer)];out+='<div class="edu-display edu-model-answer'+(art?' edu-art-group edu-display-art':'')+'">'+(art?artLabel(art,item.answer):esc(item.answer))+'</div>';}
@@ -205,7 +229,8 @@
         const arts=A&&A.choices(q.lesson.id,item);
         out+='<div class="edu-options '+(item.options.some(s=>s.length>12)?'edu-options-long':'')+(arts?' edu-art-group edu-options-art':'')+'">'+item.options.map((x,i)=>button('choose',x,String(i),'edu-choice',disabled,arts?artLabel(arts[i],x):null)).join('')+'</div>';
       }else if(item.kind==='tiles'){
-        out+='<div class="edu-options edu-tile-options'+(item.options.some(x=>x.length>3)?' edu-text-tiles':'')+'">'+item.options.map((x,i)=>button('tile',x,String(i),'edu-tile',disabled+(d.length>=item.answer.length?' disabled':''))).join('')+'</div>'+
+        const arts=A&&A.tiles?A.tiles(q.lesson.id,item):null;
+        out+='<div class="edu-options edu-tile-options'+(item.options.some(x=>x.length>3)?' edu-text-tiles':'')+(arts?' edu-art-group edu-story-art':'')+'">'+item.options.map((x,i)=>button('tile',x,String(i),'edu-tile',disabled+(d.length>=item.answer.length?' disabled':''),arts?artLabel(arts[i],x):null)).join('')+'</div>'+
           '<div class="edu-row">'+button('undo','하나 지우기','','edu-quiet',d.length?'':'disabled')+button('check','확인하기','','edu-primary',d.length===item.answer.length&&allowAnswer?'':'disabled')+'</div>';
       }else if(item.kind==='count'){
         out+='<p class="edu-note">하나씩 눌러 표시하고 마지막에 개수를 골라요.</p><div class="edu-number-grid">'+Array.from({length:10},(_,i)=>button('count-num',String(i+1),String(i+1),'edu-num'+(d.includes('n'+(i+1))?' selected':''),'aria-pressed="'+d.includes('n'+(i+1))+'"')).join('')+'</div>'+
@@ -238,7 +263,7 @@
       else if(q.response){
         const r=q.response;
         const deferred=r.missing&&r.exposed===false;
-        const answer=Array.isArray(item.answer)?(item.kind==='split'?'왼쪽 '+item.answer[0]+'개 · 오른쪽 '+item.answer[1]+'개':item.answer.join(' → ')):item.answer;
+        const answer=Array.isArray(item.answer)?(item.kind==='split'?'왼쪽 '+item.answer[0]+'개 · 오른쪽 '+item.answer[1]+'개':item.kind==='tenframe'?item.answer[0]+'개 옮기기 · 십의 자리 '+item.answer[1]+' · 일의 자리 '+item.answer[2]:item.answer.join(' → ')):item.answer;
         out+='<div class="edu-feedback" role="status"><strong>'+esc(deferred?'음원 문제로 건너뛰었어요. 다시 들을 때 확인해요.':r.missing?'소리 없이 연습했어요. 독립 확인에는 포함하지 않아요.':r.ok?(r.independent?'스스로 해결했어요!':'잘 해냈어요. 도움을 받은 연습이에요.'):'괜찮아요. 방법을 살펴봐요.')+'</strong>'+(!deferred?(!r.ok&&!r.missing?'<p class="edu-correct-answer">정답: '+esc(answer)+'</p>':'')+'<p>'+esc(item.feedback)+'</p>'+feedbackArt(l.id,item):'')+'</div>'+button('next',q.at===q.length-1?'수업 마치기':'다음 활동','','edu-primary');
       }else{
         if(q.assist&&!q.help)out+='<div class="edu-note edu-strategy" role="status"><b>함께 생각해 봐요</b><p>'+esc(l.example)+'</p><p>도움을 받은 활동은 연습으로 기록해요.</p></div>';
@@ -320,6 +345,14 @@
       if(a==='hint'||a==='audio-help'){n=E.hint(c.st);}
       else if(a==='strategy'){n=E.support(c.st);}
       else if(a==='audio-defer'){n=E.deferAudio(c.st);stopAll();}
+      else if(item.kind==='tenframe'&&['ten-move','ten-return','ten-digit-t','ten-digit-o'].includes(a)&&!q.response){
+        const moved=Math.max(0,Math.min(10-item.startCount,item.poolCount,Number(d[0])||0)), next=[String(moved),d[1]||'',d[2]||''];
+        if(a==='ten-move'&&moved<Math.min(10-item.startCount,item.poolCount))next[0]=String(moved+1);
+        else if(a==='ten-return'&&moved>0)next[0]=String(moved-1);
+        else if(a==='ten-digit-t'&&/^[012]$/.test(val))next[1]=val;
+        else if(a==='ten-digit-o'&&/^[0-9]$/.test(val))next[2]=val;
+        n=E.draft(c.st,next);
+      }
       else if(a==='tile'&&d.length<item.answer.length){d.push(item.options[Number(val)]);n=E.draft(c.st,d);}
       else if(a==='undo'){d.pop();n=E.draft(c.st,d);}
       else if(a==='mark'){const at=d.indexOf(val);if(at<0)d.push(val);else d.splice(at,1);n=E.draft(c.st,d);}
@@ -333,6 +366,7 @@
         if(item.kind==='count')response=(d.find(x=>x.startsWith('n'))||'n').slice(1);
         if(item.kind==='split')response=[d.filter(x=>x==='left').length,d.filter(x=>x==='right').length];
         if(item.kind==='clock')response=d[0];
+        if(item.kind==='tenframe')response=[Number(d[0]||0),d[1]!==''&&d[1]!==undefined?Number(d[1]):-1,d[2]!==''&&d[2]!==undefined?Number(d[2]):-1];
         submitted=true;
       }else if(a==='next'){n=E.next(c.st,c.day);advance=true;}
       if(submitted)n=E.answer(c.st,response,{audioReady:readyKey===audioKey(c,q)});
@@ -358,6 +392,9 @@
         for(const l of D.skills.filter(x=>x.subject===sub)){
           const r=st.skills[l.id],stat=E.status(st,l.id,day);
           out+='<details><summary><b>'+esc(l.title)+'</b> <span>'+esc(labels[stat])+'</span></summary><p>'+esc(l.goal)+'</p>';
+          const past=st.history&&st.history.skills[l.id];
+          if(past)out+='<p>이전 교육 버전 기록 보관: '+esc(past.learned||past.seenDay)+(past.delayed?' · 간격 복습 '+esc(past.delayed):'')+'</p>'+(past.last?'<p>이전 최근 결과: 독립 '+past.last.correct+'/'+past.last.total+' · 도움 '+past.last.helped+' · 날짜 '+esc(past.last.day)+'</p>':'');
+          if(r&&r.revisionPending)out+='<p>내용이 개선된 목표만 다시 확인해요. 이전 기록을 지우지 않았어요.</p>';
           if(r&&r.last)out+='<p>최근 '+esc(modeName[r.last.mode])+'('+esc(r.last.day)+'): 독립 '+r.last.correct+'/'+r.last.total+' · 도움 '+r.last.helped+' · 음원 확인 제외 '+r.last.missing+'</p>';
           if(r&&r.learned)out+='<p>새 변형 확인 '+esc(r.learned)+(r.delayed?' · 간격 복습 확인 '+esc(r.delayed):'')+'</p>';
           if(r&&r.needsPractice)out+='<p>예전 독립 확인은 보존했어요. 최근 복습을 다시 연습하고 확인할 목표예요.</p>';

@@ -78,6 +78,7 @@ test('new arithmetic answers agree with visible stimulus and one unique option',
  let checked=0;
  for(const id of ['ma-addsub','ma-ten','ma-multiply','ma-divide']){
   for(const q of D.byId[id].variants){
+   if(q.kind==='tenframe'){assert.deepEqual(q.answer,[10-q.startCount,1,q.startCount+q.poolCount-10],q.id);continue;}
    let expected;
    if(q.display&&q.display.includes('□')){
     const m=q.display.match(/^(\d+) ([+−÷]) (\d+|□) = (\d+|□)$/);

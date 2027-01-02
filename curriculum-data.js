@@ -251,6 +251,37 @@
       const x=i<5?a:i%5+6,y=i<5?10-a:4+i%4,n=x+y;
       return choice('ten-v21-'+i,i<5?'10이 되려면 몇 개를 더해야 할까요?':'구슬 '+x+'개와 '+y+'개를 한데 모으면 몇 개일까요?',N(i<5?y:n),numOpts(i<5?y:n),i<5?x+' + '+y+' = 10':x+' + '+y+' = '+n+(x+y>=10?' (10개 묶음과 낱개 '+(n-10)+'개)':''),{...(i<5?{display:x+' + □ = 10'}:{}),transfer:i>=4});
     }),7);
+  // v23 content revisions: retain the exact v22 IDs for migration/audit.
+  // Replaced items get new identities; old evidence is retained separately.
+  const evidence23=skills.find(l=>l.id==='ko-evidence');
+  evidence23.previousIds=evidence23.variants.map(q=>q.id);
+  evidence23.rev=2;
+  evidence23.revisionEvidence=['evidence-v23-growth','evidence-v23-hall','evidence-v23-return'];
+  evidence23.variants[2]=choice('evidence-v23-growth','씨앗이 자랐다는 것을 보여 주는 문장을 골라요.','며칠 뒤 작은 싹이 나왔어요.',
+    ['민지는 화분에 씨앗을 심었어요.','며칠 뒤 작은 싹이 나왔어요.','파란 화분이에요.'],'작은 싹이 나왔다는 문장이 씨앗이 자란 근거예요.',
+    {passage:evidence23.variants[2].passage,reading:true,transfer:true});
+  evidence23.variants[4]=choice('evidence-v23-hall','방송을 들은 학생들은 행사에 가려면 어디로 가야 하나요?','강당',
+    ['강당','운동장','교실'],'운동장 행사가 비 때문에 강당으로 바뀌었다고 방송했어요.',
+    {passage:evidence23.variants[4].passage,reading:true,transfer:true});
+  // Clarify the purpose of checking the lent book without guessing context.
+  evidence23.variants[8]=choice('evidence-v23-return','책을 제때 반납하려면 종이에서 무엇을 확인해야 하나요?','반납일',
+    ['반납일','책 표지의 색','도서관 창문의 크기'],'반납일을 알면 책을 제때 돌려줄 수 있어요.',
+    {passage:evidence23.variants[8].passage,reading:true,transfer:true});
+  const ten23=skills.find(l=>l.id==='ma-ten');
+  ten23.previousIds=ten23.variants.map(q=>q.id);
+  ten23.rev=2;
+  ten23.requiredTransfer='tenframe';
+  function tenFrame(id,a,b){
+    const moved=10-a,ones=a+b-10;
+    return {id,kind:'tenframe',prompt:'10칸을 가득 채우고 십의 자리와 일의 자리를 골라요.',startCount:a,poolCount:b,
+      answer:[moved,1,ones],feedback:a+'개에 '+moved+'개를 옮겨 10을 만들어요. 남은 '+ones+'개와 합쳐 '+(a+b)+'개(10 한 묶음, 낱개 '+ones+'개)예요.',transfer:true};
+  }
+  const oldModels=ten23.variants.slice(0,2);
+  ten23.variants[0]=tenFrame('ten-v23-model',8,5);
+  ten23.variants[1]=tenFrame('ten-v23-guided',7,4);
+  ten23.variants.push(...oldModels);
+  const pairs=[[1,9],[2,9],[3,7],[4,8],[5,5],[6,7],[7,3],[7,8],[8,2],[8,4],[9,1],[9,9],[6,4],[5,9],[4,6],[3,9]];
+  ten23.variants.push(...pairs.map(([a,b])=>tenFrame('ten-v23-'+a+'-'+b,a,b)));
   const groups=[[2,3],[3,2],[2,4],[4,2],[3,4],[4,3],[5,2],[2,5],[3,5],[5,3],[4,4],[6,2]];
   lesson('ma-multiply','ma','E','같은 수씩 묶어 곱하기','같은 개수의 묶음을 반복 덧셈과 곱셈으로 나타내요.',['ma-addsub'],
     '3개씩 2그릇에 담으면 3+3, 또는 2×3으로 모두 6개예요.',

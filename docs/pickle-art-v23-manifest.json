@@ -1,0 +1,175 @@
+{
+  "version": "v23",
+  "source": "Pickle actual attached image, original exported through Photos 2027-01-02 14:01 KST",
+  "source_file": "sheets/B5B8AB22-63C4-4DE9-A9F9-5386A9A5A666.png",
+  "source_sha256": "075c0fbbea4a867a3bc5711c6bfee8f2232be1e6cb4915c0c83a62297d132f39",
+  "source_bytes": 1879924,
+  "dimensions": [
+    1536,
+    1536
+  ],
+  "tile_size": 384,
+  "review": "All 16 tiles inspected at original resolution. Hand-wash wet and rinse have similar poses, but rinse has visible residual foam. Always show descriptive text with all three picture cards; do not score from pictures alone. English items are meaningful; use whole-set fallback. Evidence images are feedback-only.",
+  "items": [
+    {
+      "id": "en_fan",
+      "file": "images/en_fan.webp",
+      "row": 1,
+      "column": 1,
+      "width": 384,
+      "height": 384,
+      "bytes": 8914,
+      "sha256": "87069b05d0e27c7ff2af71104da70551813c35d839cba133df44f4e0b1470503"
+    },
+    {
+      "id": "en_bat",
+      "file": "images/en_bat.webp",
+      "row": 1,
+      "column": 2,
+      "width": 384,
+      "height": 384,
+      "bytes": 7142,
+      "sha256": "a798a804eecdee1702076bd2f66a310faf0d468894c8c4694287b6e7408c4086"
+    },
+    {
+      "id": "en_rat",
+      "file": "images/en_rat.webp",
+      "row": 1,
+      "column": 3,
+      "width": 384,
+      "height": 384,
+      "bytes": 8082,
+      "sha256": "099105285a57136a2f0b18c4d12aaf6e9572a16366ef490575277978de8825e7"
+    },
+    {
+      "id": "en_van",
+      "file": "images/en_van.webp",
+      "row": 1,
+      "column": 4,
+      "width": 384,
+      "height": 384,
+      "bytes": 9510,
+      "sha256": "f6b84ba928665824b51c8fd2f667095e5b1b18a95912fc9c2898d62506c9b6f4"
+    },
+    {
+      "id": "en_pan",
+      "file": "images/en_pan.webp",
+      "row": 2,
+      "column": 1,
+      "width": 384,
+      "height": 384,
+      "bytes": 4608,
+      "sha256": "ce242a8647c127d7ccf8f33b91bcd1a3e989c1362bbaddafe2a2645c6f5ffed8"
+    },
+    {
+      "id": "en_mop",
+      "file": "images/en_mop.webp",
+      "row": 2,
+      "column": 2,
+      "width": 384,
+      "height": 384,
+      "bytes": 5096,
+      "sha256": "155a43317dbf422c2b76bf15f10b791cc512e7d969e16bbec6c8010395883375"
+    },
+    {
+      "id": "en_log",
+      "file": "images/en_log.webp",
+      "row": 2,
+      "column": 3,
+      "width": 384,
+      "height": 384,
+      "bytes": 8938,
+      "sha256": "61e94bc49556ad0ac4d9bb720678f574fce6580f97b46cc500473b73b0357eea"
+    },
+    {
+      "id": "en_kid",
+      "file": "images/en_kid.webp",
+      "row": 2,
+      "column": 4,
+      "width": 384,
+      "height": 384,
+      "bytes": 7328,
+      "sha256": "3804addfae4def3303b5a27f026c2d128009acccb365865e2119f1507bf6de3d"
+    },
+    {
+      "id": "story_handwash_wet",
+      "file": "images/story_handwash_wet.webp",
+      "row": 3,
+      "column": 1,
+      "width": 384,
+      "height": 384,
+      "bytes": 8958,
+      "sha256": "e7766d7f005c3dd4cfc686c61475f12744b2dce4a8b8a36bdc280c33532d36d6"
+    },
+    {
+      "id": "story_handwash_soap",
+      "file": "images/story_handwash_soap.webp",
+      "row": 3,
+      "column": 2,
+      "width": 384,
+      "height": 384,
+      "bytes": 8978,
+      "sha256": "0473c24fa8759a418c52e044fd39cd5feaf50f65aaab592a42b6117e91b2440f"
+    },
+    {
+      "id": "story_handwash_rinse",
+      "file": "images/story_handwash_rinse.webp",
+      "row": 3,
+      "column": 3,
+      "width": 384,
+      "height": 384,
+      "bytes": 8992,
+      "sha256": "59b982d63d1a8c497c45ec709840b4633cdbb46ee42fce1a6ed38db8915b7a1a"
+    },
+    {
+      "id": "scene_event_hall",
+      "file": "images/scene_event_hall.webp",
+      "row": 3,
+      "column": 4,
+      "width": 384,
+      "height": 384,
+      "bytes": 11942,
+      "sha256": "ee4de27105aa3362078bc6f643de895aaafa4de5f7d30751ad6abcbbb97cc91f"
+    },
+    {
+      "id": "story_letter_write",
+      "file": "images/story_letter_write.webp",
+      "row": 4,
+      "column": 1,
+      "width": 384,
+      "height": 384,
+      "bytes": 10350,
+      "sha256": "00f0e1c3ed7cd5ea6b1d9621f1b614dcb60ff9b858d61eeebe5a03ac0f4fad9f"
+    },
+    {
+      "id": "story_letter_envelope",
+      "file": "images/story_letter_envelope.webp",
+      "row": 4,
+      "column": 2,
+      "width": 384,
+      "height": 384,
+      "bytes": 9238,
+      "sha256": "24922795f4b3363d1ae2fbe90ac48911bbf867da6ec9f1f049ead68e927a687b"
+    },
+    {
+      "id": "story_letter_post",
+      "file": "images/story_letter_post.webp",
+      "row": 4,
+      "column": 3,
+      "width": 384,
+      "height": 384,
+      "bytes": 11722,
+      "sha256": "fe4b69baae68517330f5477b0eaafd0bfe59ec015e627408232fa2695019ae49"
+    },
+    {
+      "id": "scene_plant_evidence",
+      "file": "images/scene_plant_evidence.webp",
+      "row": 4,
+      "column": 4,
+      "width": 384,
+      "height": 384,
+      "bytes": 7836,
+      "sha256": "0c1da6f9ad9562f8048ccc49a5fd77afa0b55fcb318ae4c6b27334ef6bc21881"
+    }
+  ]
+}

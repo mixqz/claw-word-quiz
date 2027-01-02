@@ -3,7 +3,7 @@
    새 버전은 설치를 마치고 기존 열린 퀴즈가 종료된 뒤 활성화된다.
    글꼴 파일은 번들하지 않는다(앱이 Jua/Pretendard 를 이름으로 제공).
    자산이 바뀐 배포마다 CACHE 버전을 올려 옛 캐시를 비운다. */
-var CACHE = 'mallang-word-quiz-v22';
+var CACHE = 'mallang-word-quiz-v23';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
@@ -93,6 +93,25 @@ ASSETS.push(
   './assets/pickle-v22/sort_transport_train.webp'
 );
 
+
+ASSETS.push(
+  './assets/pickle-v23/en_bat.webp',
+  './assets/pickle-v23/en_fan.webp',
+  './assets/pickle-v23/en_kid.webp',
+  './assets/pickle-v23/en_log.webp',
+  './assets/pickle-v23/en_mop.webp',
+  './assets/pickle-v23/en_pan.webp',
+  './assets/pickle-v23/en_rat.webp',
+  './assets/pickle-v23/en_van.webp',
+  './assets/pickle-v23/scene_event_hall.webp',
+  './assets/pickle-v23/scene_plant_evidence.webp',
+  './assets/pickle-v23/story_handwash_rinse.webp',
+  './assets/pickle-v23/story_handwash_soap.webp',
+  './assets/pickle-v23/story_handwash_wet.webp',
+  './assets/pickle-v23/story_letter_envelope.webp',
+  './assets/pickle-v23/story_letter_post.webp',
+  './assets/pickle-v23/story_letter_write.webp'
+);
 var SCOPE = new URL(self.registration.scope);
 var INDEX = new URL('./index.html', SCOPE).href;
 var ROOT = SCOPE.href;
